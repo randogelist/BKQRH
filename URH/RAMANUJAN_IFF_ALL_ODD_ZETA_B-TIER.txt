@@ -1,0 +1,232 @@
+RAMANUJAN_IFF_ALL_ODD_ZETA
+===========================
+VERSION: 1.0
+DATE: 2026-12-12
+BRANCH: main
+MODE: B-Tier
+TARGET:
+  RAM_BKQR IFF ALL_ODD_ZETA_IRRATIONAL
+
+SOURCE SNAPSHOTS
+BKQRH main observed: 28354da41c7f43d0176ffef0f850d003319db168
+attack-on-stokes source used by the passed parent target:
+  a31470da28c753f48e55d50ce2bd328ddfafb881
+workflow provider observed:
+  65bf1f1591988e0fb3b73260a2bee50ab815506d
+
+EVIDENCE BOUNDARY
+Paper derivation and static source inspection only for the new literal
+odd-zeta equivalence. The parent theorem
+  BKQRH IFF RH_zeta AND RAM_BKQR
+has a matching native E work pass, but that receipt does not verify the
+new direct literal-odd-zeta module proposed here. No local Lean/Lake/kernel
+execution, final certification, database admission, or binary publication
+is claimed in this dossier.
+
+NOTATION AND NAMING SEPARATION
+Let
+  AllOddIrrational :=
+    forall k : Nat, 1 <= k ->
+      Irrational (Re(zeta(2*k+1))).
+
+Let OZI_Fourier denote the existing project predicate BKQ.OZI, namely the
+prime-product/Fourier zero-limit statement. It is not definitionally the
+same proposition as AllOddIrrational.
+
+Let
+  rho = Res_(s=2) B(s)
+      = sum_{k>=1, zeta(2*k+1) rational}
+          (zeta(2*k+1)-1).
+
+Let
+  a_B = 1+4*rho,
+and define the rank-one BKQR Satake datum S_B by
+  rank=1, q=2, alpha_B=a_B.
+Set
+  RAM_BKQR := SatakeRamanujan(S_B).
+
+CORRECTION
+The earlier statement that the reverse implication
+  AllOddIrrational -> RAM_BKQR
+needs PrimePolynomialWeyl applies only to the route
+  AllOddIrrational -> OZI_Fourier -> RAM_BKQR.
+For the literal arithmetic theorem, PrimePolynomialWeyl is unnecessary:
+the canonical residue is already the positive sum over rational odd-zeta
+exceptions. Its vanishing is directly equivalent to AllOddIrrational.
+This preserves the target and removes an avoidable analytic dependency.
+
+FROZEN CAPSTONES
+
+  RAM_BKQR IFF AllOddIrrational.                         (RO-0)
+
+Combining with the passed parent identity gives
+
+  BKQRH IFF RH_zeta AND AllOddIrrational.                (RO-0B)
+
+TEN-STEP ENDPOINT LIST
+======================
+
+AX-RO01 — POSITIVE ODD-ZETA WEIGHTS
+----------------------------------
+For k>=1 define
+  w_k = zeta(2*k+1)-1.
+Then w_k>0. Indeed
+  zeta(2*k+1)=1+sum_{n>=2} n^(-(2*k+1)),
+and the tail is strictly positive.
+Status: AX, elementary absolutely convergent zeta series.
+
+AX-RO02 — EXCEPTION SET AND CANONICAL RESIDUE
+---------------------------------------------
+Define
+  E = {k>=1 : zeta(2*k+1) is rational}.
+The canonical BKQR coefficient calculation identifies
+  rho = sum_{k in E} w_k.
+The ambient positive series satisfies
+  sum_{k>=1} w_k = 1/4,
+so the subseries is well-defined and
+  0<=rho<=1/4; using Apery's theorem at k=1 gives the sharper
+  0<=rho<1/16 used by the parent BKQR package.
+Dependencies: AX-RO01 and canonical BKQR coefficient theorem.
+Status: AX identity from the canonical paper derivation.
+
+BX-RO03 — EMPTY EXCEPTION SET IMPLIES ZERO RESIDUE
+--------------------------------------------------
+If E is empty, the exceptional subseries is empty, hence rho=0.
+Dependencies: AX-RO02.
+Status: BX.
+
+BX-RO04 — ZERO RESIDUE EXCLUDES EVERY EXCEPTION
+-----------------------------------------------
+If rho=0 and k belongs to E, then
+  0 < w_k <= sum_{j in E} w_j = rho=0,
+a contradiction. Therefore E is empty.
+This uses only nonnegativity of the remaining terms and strict positivity
+of the selected term; no quantitative lower bound uniform in k is needed.
+Dependencies: AX-RO01, AX-RO02.
+Status: BX.
+
+BX-RO05 — RESIDUE / LITERAL ODD-ZETA EQUIVALENCE
+------------------------------------------------
+By RO03 and RO04,
+  rho=0 IFF E is empty
+        IFF AllOddIrrational.                           (RO-1)
+Dependencies: BX-RO03, BX-RO04 and the definition of E.
+Status: BX.
+
+AX-RO06 — CANONICAL RANK-ONE PARAMETER
+--------------------------------------
+Define
+  a_B=1+4*rho.
+Since rho>=0,
+  a_B>=1>0.
+The normalized Dirichlet coefficients of 4*B satisfy
+  A_n=1+4*rho*(n-1),
+so a_B=A_2. The parameter is therefore intrinsic to the canonical BKQR
+series and not an arbitrary attached scalar.
+Dependencies: AX-RO02 and the canonical continuation formula.
+Status: AX definition/identity endpoint.
+
+AX-RO07 — CANONICAL RANK-ONE SATAKE DATUM
+-----------------------------------------
+Define S_B by
+  rank(S_B)=1,
+  q(S_B)=2,
+  alpha_B(0)=a_B.
+All datum obligations hold: rank>0, q>1 and alpha_B(0)!=0.
+Define
+  RAM_BKQR := SatakeRamanujan(S_B).
+Dependencies: AX-RO06.
+Status: AX construction endpoint.
+
+BX-RO08 — RANK-ONE RAMANUJAN REDUCTION
+--------------------------------------
+For rank one,
+  RAM_BKQR IFF |a_B|=1.
+Equivalently, for
+  E_B(z)=1-a_B*2^(-z),
+all zeros of E_B lie on Re(z)=0 iff |a_B|=1.
+This is the finite Satake zero-line theorem specialized to S_B.
+Dependencies: AX-RO07.
+Status: BX specialization of the existing finite Satake theorem.
+
+BX-RO09 — POSITIVITY COLLAPSES UNIT MODULUS TO ZERO RESIDUE
+-----------------------------------------------------------
+Since a_B is real and a_B>=1,
+  |a_B|=1 IFF a_B=1.
+By a_B=1+4*rho,
+  a_B=1 IFF rho=0.
+Therefore
+  RAM_BKQR IFF rho=0.                                  (RO-2)
+Dependencies: AX-RO06, BX-RO08.
+Status: BX. This algebraic endpoint is already represented in the passed
+parent A-tier module as ramanujan_iff_rho_zero.
+
+BX-RO10 — RAMANUJAN / ALL-ODD CAPSTONE [!!]
+-------------------------------------------
+Compose RO-2 with RO-1:
+
+  RAM_BKQR IFF AllOddIrrational.                        (RO-3)
+
+Combining RO-3 with the passed conditional-formal parent theorem
+  BKQRH IFF RH_zeta AND RAM_BKQR
+gives
+
+  BKQRH IFF RH_zeta AND AllOddIrrational.               (RO-4)
+
+Canonical theorem names:
+  RAM_BKQR_IFF_ALL_ODD_IRRATIONAL;
+  BKQRH_IFF_RH_AND_ALL_ODD_IRRATIONAL.
+Dependencies: BX-RO05, BX-RO09, passed parent capstone.
+Status: BX.
+Signal: !! substantial structural identification; significance is not a
+proof of either side of the conjectural equivalence.
+
+DEPENDENCY SPINE
+================
+
+AX-RO01 -> AX-RO02 -> BX-RO03 --+
+       \-> AX-RO02 -> BX-RO04 --+-> BX-RO05
+AX-RO02 -> AX-RO06 -> AX-RO07 -> BX-RO08 -> BX-RO09
+BX-RO05 + BX-RO09 -> BX-RO10.
+Passed parent capstone + BX-RO10 -> RO-4.
+
+RELATION TO THE EXISTING FORMAL OZI ROUTE
+=========================================
+
+The passed parent source already proves, conditional on CanonicalBKQRData,
+  RAM_BKQR IFF OZI_Fourier.
+The existing odd-zeta project proves
+  OZI_Fourier -> AllOddIrrational
+without PrimePolynomialWeyl, and
+  OZI_Fourier IFF AllOddIrrational
+when PrimePolynomialWeyl is supplied.
+
+Thus the forward implication
+  RAM_BKQR -> AllOddIrrational
+is already a direct composition of existing formal theorems.
+
+For the reverse implication, the current formal route asks for
+PrimePolynomialWeyl because CanonicalBKQRData exposes
+  OZI_Fourier IFF rho=0
+rather than the more direct literal field
+  AllOddIrrational IFF rho=0.
+The B-tier route above shows this is a formal-interface issue, not a
+mathematical WX. A direct A-tier module may either:
+  (A) define the actual exceptional residue and prove RO03--RO05, or
+  (B) extend the explicit theorem-input structure by the paper-closed field
+      allOdd_iff_rho_zero : AllOddIrrational IFF rho=0.
+Route (A) is the stronger native realization; route (B) is the minimal
+conditional formal bridge. Neither introduces a conjectural input.
+
+STATUS REGISTER
+===============
+AX: RO01, RO02, RO06, RO07.
+BX: RO03, RO04, RO05, RO08, RO09, RO10.
+CX: none.
+WX: none.
+
+The target is B-tier closed. The new literal odd-zeta capstone has not yet
+received its own native E work check.
+
+Remaining WX endpoints: 0
+A-Tierability ready
