@@ -5267,3 +5267,515 @@ are auxiliary extensions, not project-goal changes.
 No Lean verification, actual residue enclosure or
 literature novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 16 / VERSION 1.15 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+Retain AR77--98 notation: g=2k+1, alpha_k=zeta(g),
+a_k=alpha_k-1. Let L be a fixed even positive multiple of
+g, with coefficient-clearing condition for the constant-anchor
+law or without that condition for the corrected law AR95.
+Use B_(k,L)(d) for the corresponding limiting mass of points
+of exact finite shifted torsion order d. Under hypothetical
+rationality alpha_k=a/b reduced, Q=b/gcd(b,L) and sum B=1.
+Under irrationality B(d)=0 for every finite d.
+For real r>=0 define the generalized Jordan factor
+ J_(1+r)(d)=d^(1+r)*product_(ell|d)(1-ell^(-1-r)),
+and the compensated moment
+ Psi_(k,L)(r)=sum_(d>=1) B_(k,L)(d)*J_(1+r)(d)/phi(d).
+At r=0 this is the finite-order mass, either zero or one.
+At r=1 the compensator is the Dedekind psi function
+ psi(d)=J_2(d)/phi(d)=d*product_(ell|d)(1+1/ell).
+For each fixed k,L, the sum has finite support or is zero,
+by the established phase-law theorem. It does NOT integrate
++infinity at points of infinite order.
+These observables are auxiliary; canonical BKQRH is unchanged.
+
+BX-AR99: EXACT JORDAN-COMPENSATED ORDER IDENTITY [!!].
+At weight level i>=1 put M_i=lcm(L,g^i),
+ Q_i=b/gcd(b,M_i), and use normalized lambda_i from AR84.
+At a prime-power ell^e||b, put v=v_ell(M_i).
+For v>=1 the local residual order law is the uniform
+grid order distribution, with masses phi(ell^j)/ell^d
+at ell^j for 0<=j<=d=max(e-v,0). Thus its compensated
+moment is exactly
+ ell^(-d)*sum_(j=0)^d J_(1+r)(ell^j)=ell^(r*d),
+by telescoping the prime-power Jordan identity.
+For v=0 the local law of AR84 has counts phi(ell^j)
+for 0<=j<e and (ell-2)*ell^(e-1) for j=e, normalized
+by phi(ell^e). Its compensated moment equals
+ [ell^((1+r)*(e-1))
+   +(ell-2)/(ell-1)*
+        (ell^((1+r)*e)-ell^((1+r)*(e-1)))]/phi(ell^e)
+ =ell^(r*e)*[1-(1-ell^(-r))/(ell-1)^2].
+All such rough primes ell are odd since 2|L.
+The compensator is multiplicative in coprime d, so
+by CRT at each weight level the compensated moments
+multiply. Since g|L, the rough prime support never
+changes with i. Consequently the exact identity is
+ Psi_(k,L)(r)=C_R(r)*sum_(i>=1)lambda_i*Q_i^r,
+ C_R(r)=product_(ell|Q, ell does not divide L)
+                       [1-(1-ell^(-r))/(ell-1)^2].
+Here Q_1=Q and every Q_i divides Q. The infinite level
+sum is actually a finite sum plus geometric tail,
+as in AR84. All factors are numerator-independent.
+For irrational alpha_k, Psi=0.
+For rational alpha_k and r>0,
+  (1-g^-5)*Q^r/2 < Psi_(k,L)(r) <= Q^r.
+Indeed lambda_1=(1-g^-5)/(phi(L)*z_g(L))>=1-g^-5
+and for any finite set of odd primes,
+ product [1-1/(ell-1)^2] >1/2
+by comparison with the telescoping product
+ prod_(n=2)^N(1-1/n^2)=(N+1)/(2N)>1/2.
+This removes the unbounded totient-product loss in
+AR93's ordinary positive order moments. In particular
+Psi(1) determines Q within a universal multiplicative
+factor, conditional on the rationality case.
+The estimate is a gap statement and not an independent
+upper bound on the actual compensated moment.
+
+BX-AR100: EXPLICIT UNIFORM PRODUCT IMPROVEMENT [!!].
+At r=1 the rough factors reduce to
+ 1-1/[ell*(ell-1)].
+Let A=prod_(3<=ell<=100, ell prime)(1-1/[ell*(ell-1)]),
+ B=prod_(3<=ell<=100, ell prime)(1-1/(ell-1)^2).
+There are 24 primes in each product.
+The exact rational checks are A*(99/100)>74/100 and
+B*(98/99)>13/20. For any finite set of omitted primes
+above 100, the inequality prod(1-x)>=1-sum x for
+0<=x<=1 follows by induction. Bound the sums by all
+integers above 100. In the first case
+ sum_(n=101)^infinity 1/[n*(n-1)]=1/100;
+in the second case
+ sum_(n=101)^infinity 1/(n-1)^2<=integral_99^infinity x^-2 dx=1/99.
+Including every factor up to 100 can only decrease
+the products. Hence for all hypothetical denominators
+and every r>0,
+ C_R(r)>13/20, and C_R(1)>74/100.
+In particular
+ (74/100)*(1-g^-5)*Q < Psi_(k,L)(1) <= Q.
+Use AR87's certified first 20 digits of the integer
+Farey thresholds. In all nine rows Q>(3/2)*10^E
+with E=3009 for k=2,...,6, E=3008 for k=7,...,10.
+Since (74/100)*(242/243)*(3/2)>1, we obtain the
+unconditional two-branch separations:
+ k=2,...,6: Psi(1)=0 or Psi(1)>10^3009;
+ k=7,...,10: Psi(1)=0 or Psi(1)>10^3008.
+The zero branch is exactly irrationality, and the
+positive branch exactly hypothetical rationality.
+This is stronger than the ordinary positive-moment
+gap in AR93, without increasing enclosure precision.
+
+BX-AR101: COMPENSATED LOGARITHMIC DENOMINATOR READOUT [!!].
+For each fixed k,L define the actual finite-order log moment
+ Lambda_(k,L)=sum_(d>=1) B_(k,L)(d)*
+              [log d+sum_(ell|d) log(ell)/(ell-1)].
+It is the derivative in r of Psi_(k,L)(r) at r=0,
+since the derivative at zero of J_(1+r)(d)/phi(d)
+equals the bracket (differentiate the finite Euler product).
+For irrational alpha_k, Lambda=0.
+In the hypothetical rational case, differentiate AR99
+at r=0 (finite-support order distribution and finite
+collapsed level sum). As C_R(0)=1 and
+ C_R'(0)=-sum_(ell|Q,ell does not divide L) log(ell)/(ell-1)^2,
+the exact identity becomes
+ Lambda_(k,L)
+ =log Q - sum_i lambda_i*log(Q/Q_i)
+        -sum_(ell|Q,ell does not divide L) log(ell)/(ell-1)^2.
+Each subtracted quantity is nonnegative.
+Furthermore Q/Q_i<=M_i/L<=g^(i-1), since g|L.
+The weight formula and density lower bound give
+lambda_i<=g^(-5(i-1)) for the original uncollapsed levels.
+Thus
+ sum_i lambda_i*log(Q/Q_i)
+ <=log(g)*g^-5/(1-g^-5)^2
+ <=g^-4/(1-g^-5)^2 <1/50 (g>=3);
+the final inequality follows from 50*243^2<81*242^2.
+For the rough-prime term, enlarge to all integers n>=3:
+ sum_(n>=3) log(n)/(n-1)^2
+ <=sum_(m>=2)[log(m)/m^2+1/m^3] <3/2.
+Here log(m+1)<=log m+1/m; the two positive functions
+decrease for m>=2, so the first sum is at most
+ log(2)/4 + integral_2^infinity log(x)/x^2 dx
+ =(3*log(2)+2)/4, and the second at most
+ 1/8+integral_2^infinity x^-3 dx=1/4.
+Use log 2<1. Hence, uniformly for arbitrary rational
+denominators and every allowed weight base,
+  log Q-2 < Lambda_(k,L) <= log Q.
+This also gives exp(Lambda)<=Q<exp(Lambda+2) when
+rational, an additive logarithmic height readout.
+No equality at a finite harmonic sample is asserted.
+Q=1 is allowed, in which case Lambda=0 even though
+the rational limiting law is a point mass. The large
+AR87 quotient certificates exclude this case for the
+nine specific odd-zeta values.
+The elementary log identity
+ log(10)=2*sum_(n>=0) (9/11)^(2n+1)/(2n+1)
+follows from integrating the geometric series for
+1/(1-x^2). Its first 20 terms were checked by exact
+rational arithmetic to exceed 23/10.
+Thus for all k=2,...,10 at the AR87 moduli,
+hypothetical rationality gives
+ Lambda_(k,L_k)>3008*log(10)-2>6900.
+In the irrational case Lambda=0. Consequently
+  Lambda_(k,L_k)<=6900 iff alpha_k irrational.
+In particular the single independently established upper
+bound Lambda_(2,120)<=6900 would imply zeta(5) irrational
+and hence the canonical residue threshold of WX-AR01.
+This is an alternative sufficient target on a moderate
+logarithmic scale, not a proof of the required bound.
+
+BX-AR102: CRITICAL HEIGHT-MOMENT COUNTING CRITERION [!!].
+Use the corrected auxiliary phases of AR95 and the
+economical moduli L=2g, g=2k+1. Write
+  tilde_Psi_k(1)=Psi_(k,2g)(1)
+for these corrected observables.
+Under hypothetical reduced rationality alpha_k=a/b,
+a_k=alpha_k-1>=1/b and Q>=b/(2g).
+By AR100,
+ g*a_k*tilde_Psi_k(1)
+ > (74/100)*(1-g^-5)*g*a_k*Q
+ >=(74/100)*(242/243)/2 >1/3.
+Every irrational index contributes zero.
+Therefore the actual number R_N of rational odd zeta
+values among the first N indices satisfies
+ R_N <= 3*sum_(k=1)^N g*a_k*tilde_Psi_k(1),
+and the inequality is strict if R_N>0.
+For the infinite nonnegative sum,
+ sum_(k>=1) g*a_k*tilde_Psi_k(1)<infinity
+ iff only finitely many odd zeta values are rational.
+If the rational indices are infinite, the terms exceed
+1/3 on an infinite subsequence and do not tend to zero.
+If they are finite, only finitely many finite moments
+contribute. This is a linear-height (r=1) compensated
+criterion, instead of AR96's ordinary moments at r>1.
+The factor g in the weighting compensates for possible
+absorption of denominator factors by the progression
+modulus 2g; it is not silently discarded.
+A weaker consequence at the unmodified weights:
+ if sum_(k>=1) a_k*tilde_Psi_k(1)<infinity, then
+ sum_(k:alpha_k rational) 1/(2k+1)<infinity.
+Indeed each rational index contributes >1/(3g).
+This implies natural density zero for the rational
+indices: for fixed K, the proportion of rational
+indices K<=k<=N is bounded by
+ (2N+1)/N * sum_(k>=K:alpha_k rational) 1/(2k+1);
+the finitely many indices below K have limiting density
+zero, and then the convergent tail tends to zero as
+K->infinity. This weaker statement does NOT imply
+that the rational index set is finite.
+No convergence of either actual infinite moment sum is
+established; the counting and density implications are
+conditional on independently justified finiteness.
+
+BX-AR103: EXACT FINITE HARMONIC DENOMINATOR GROWTH [!!].
+For fixed k>=1, let d_k(p) be the reduced denominator
+of the rational corrected harmonic phase
+ t_k(p)+E_k(p), or equivalently its exact finite order
+modulo 1. The same asymptotic below holds for the
+uncorrected rational t_k(p).
+Let D_k be a positive common denominator of E_k's
+coefficients (take D_k=1 in the uncorrected case).
+Write g=2k+1, H_j=sum_(m=1)^j m^-g.
+Then unconditionally, through primes p->infinity,
+  log(d_k(p))/p -> g.
+Upper bound: d_k(p) divides
+ D_k*lcm(1,...,p-1)^g.
+This follows directly from the rational harmonic sum
+and its integer prefactor, and from D_k clearing E_k.
+The logarithm of the lcm is the Chebyshev prime-power
+sum, which is p+o(p) by the prime number theorem:
+the prime sum is p+o(p), while higher prime powers
+contribute O(sqrt(p)*log(p)^2)=o(p).
+For the lower bound fix any integer M>=2. For all
+sufficiently large primes p, each prime ell with
+p/M<ell<=p-1 satisfies ell^2>p-1 and ell>M.
+Put j=floor((p-1)/ell)<=M.
+In the p-harmonic sum H_(p-1), after multiplication
+by ell^g, terms whose indices are not divisible by
+ell have positive ell-adic valuation, and the others
+sum to H_j. The finitely many positive rationals H_j,
+1<=j<=M, have only finitely many prime divisors of
+numerators and denominators. Thus for sufficiently
+large p every such ell is coprime to all these
+numerators and denominators, and also to D_k.
+Consequently ell^g*H_(p-1) is an ell-adic unit:
+ v_ell(H_(p-1))=-g.
+The factor p^(3k-1) is an ell-adic unit, while
+v_ell(p-1)<=1 because ell^2>p-1. Hence
+ v_ell(t_k(p))=-g+v_ell(p-1)<0.
+The correction E_k(p) is ell-integral, so the same
+negative valuation holds after adding it. Therefore
+ell^(g-v_ell(p-1)) divides the reduced denominator.
+Multiplying across all the distinct primes in this
+interval yields the logarithmic lower bound
+ log d_k(p) >= g*sum_(p/M<ell<=p-1,ell prime) log ell
+                  -log(p-1).
+Use the prime number theorem for the Chebyshev prime
+sum to obtain liminf log(d_k(p))/p>=g*(1-1/M).
+Let M->infinity. Together with the upper bound, this
+proves the exact asymptotic, without any rationality
+assumption about the limiting zeta value.
+This is stronger than merely having a single prime
+valuation witness for finite phase injectivity.
+
+BX-AR104: FINITE-ORDER LOG-MOMENT DIVERGENCE OBSTRUCTION [!!].
+Define on positive integer order d
+ h(d)=log d+sum_(ell|d) log(ell)/(ell-1),
+so that Lambda is its limiting finite-order submeasure
+moment. For d=d_k(p) of AR103, its prime factors are
+at most p-1 or belong to the fixed prime support of D_k.
+The additional sum above log d is at most a fixed
+constant plus sum_(n=2)^(p-1) log n/(n-1)
+=O(log(p)^2)=o(p), by elementary harmonic bounds.
+Thus h(d_k(p))/p ->g.
+At any fixed modulus L divisible by g, let Z_(k,L)(X)
+be the canonical total selected weight. AR77's
+fixed-modulus density gives Z_(k,L)(X)~z_g(L)*pi(X).
+For every 0<u<=1, Z_(k,L)(uX)/Z_(k,L)(X)->u.
+Hence the weighted p/X law tends weakly to uniform
+on [0,1] and the normalized weighted mean of p/X
+tends to 1/2. Alternatively the same follows by
+partial summation. The pointwise asymptotic for
+h(d_k(p)) then implies
+ lim_(X->infinity)
+   [sum_(p<=X,p=1 mod L) W_k(p)*h(d_k(p))]
+                   /[X*Z_(k,L)(X)] =g/2.
+To justify replacing h(d_k(p)) by gp, for any eps>0
+its error is <=eps*p above a fixed prime threshold;
+the finitely many smaller primes contribute o(1)
+to the displayed normalized average.
+The empirical compensated logarithmic moment grows
+linearly in X in BOTH possible rationality cases.
+CORRECTION: direct averaging of the exact rational
+denominators of finite harmonic phases cannot give
+the required upper bound Lambda_(2,120)<=6900.
+Those finite orders grow exponentially in p even
+when the limiting phase law is Haar (and Lambda=0).
+Weak convergence does not transport this unbounded,
+discontinuous finite-order observable. Any successful
+upper-bound argument must control the limiting
+finite-order submeasure independently, or introduce
+a justified regularization with the correct order
+of limits. This proves an obstruction to a tempting
+finite-sample route; it does not prove or disprove
+the desired upper bound on Lambda itself.
+
+BX-AR105: EXACT ARITHMETIC CHECKS [!].
+First use the same nine odd bases g, two moduli and
+16 hypothetical denominators as AR98, for 288 cases.
+Enumerate admissible units at each changing canonical
+weight level and compare the actual polynomial order
+with b/gcd(b,x-1) (1,538,270 unit-order checks).
+For r=1,2,3,4, compare the direct conditional order
+histogram's compensated moment with AR99's local
+product formula; 1,720 comparisons passed.
+Compare the weighted mixture with the global order
+histogram; all 1,152 moment comparisons passed,
+including the exact upper and uniform lower bounds.
+For each prime dividing Q compare the exact rational
+coefficient of log(ell) in AR101 using the order
+histogram with the level-weighted formula; all 393
+comparisons passed. Thus no floating-point evaluation
+of logarithms was needed for these identities.
+Example g=5,L=120,b=343:
+ Q=343, Psi(1)=2009/6, Psi(2)=343343/3,
+ Lambda=(107/36)*log(7).
+For b=117649=7^6 the same modulus gives
+ Psi(1)=689087/6, Psi(2)=40393960607/3,
+ Lambda=(215/36)*log(7).
+For g=5,L=120,b=875:
+ Q=175, Psi(1)=250231327961/1464843750,
+ Psi(2)=21818727730943/732421875,
+ Lambda=(488265624/244140625)*log(5)+(35/36)*log(7).
+The two explicit prime-product bounds and the 20-term
+log(10) lower bound were checked exactly as in AR100/101.
+
+The finite harmonic denominator verification initially
+attempted all primes below 1000 and exceeded the
+execution limit; no completed result is claimed for
+that attempt. A reduced exact run below 300 succeeded:
+all six k=1,...,6, all 62 primes p<=293.
+Compute actual uncorrected and corrected rational
+denominators using the common harmonic integer lcm
+and the exact rational E_k formula in PROOF.md.
+All 372 upper divisibility comparisons passed (each
+checks both the corrected and uncorrected denominator).
+For every prime ell<p satisfying ell^2>p-1, check
+the predicted valuation whenever ell is coprime
+to the numerator and denominator of H_floor((p-1)/ell).
+For the corrected test also require ell not dividing D_k.
+There were 9,491 uncorrected and 9,476 corrected local
+valuation checks. For M in (2,3,4,8) check the product
+lower bound whenever all primes in that interval meet
+these local conditions; all 1,209 such comparisons passed.
+For example at p=293, the reduced denominator digit
+counts for g=3,5,7,9,11,13 are respectively
+380,631,890,1145,1400,1655 for both corrected and
+uncorrected phases. These finite checks illustrate
+the denominator mechanism; the asymptotic AR103
+uses its on-paper valuation proof and PNT, not
+extrapolation from these digit counts.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic; no Lean execution).
+Reuse factors, val, phi, density(g,L), Hg and term
+from round 13 and long-integer display setting from
+round 04. Here all compensated-moment and logarithmic
+coefficient comparisons are exact rational arithmetic.
+from fractions import Fraction as F
+from collections import Counter,defaultdict
+from math import gcd,lcm,prod,factorial,isqrt
+def psi(d,r):
+    return d**r*prod(F(p**(r+1)-1,p**r*(p-1)) for p,e in factors(d))
+gs=range(5,22,2)
+Ls=(120,84,72,660,936,420,4080,684,840)
+bs=(1,16,27,25,81,125,225,343,441,875,1225,1925,
+    3125,3969,9261,117649)
+cases=units=local_checks=global_checks=log_checks=0
+for g,L0 in zip(gs,Ls):
+    k=(g-1)//2
+    for L in (L0,2*g):
+        Z=density(g,L)
+        for b in bs:
+            Q=b//gcd(b,L);H=Hg(g,L,b)
+            qs=factors(Q)
+            hist=defaultdict(F)
+            preds=[F(0)]*4
+            logpred={p:F(0) for p,e in qs}
+            weights=F(0)
+            for i in range(1,H+1):
+                M=lcm(L,g**i);a=gcd(M,b);qi=b//a
+                wt=term(g,L,i)/Z
+                if i==H:wt/=1-F(1,g**6)
+                weights+=wt
+                C=Counter()
+                for x in range(b):
+                    if gcd(x,b)!=1 or (x-1)%a:continue
+                    y=pow(x,3*k-1,b)*(x-1)%b
+                    o=b//gcd(b,y)
+                    assert o==b//gcd(b,x-1)
+                    C[o]+=1;units+=1
+                T=sum(C.values())
+                for d,n in C.items():hist[d]+=wt*F(n,T)
+                for r in range(1,5):
+                    c=prod(1-F(p**r-1,p**r*(p-1)**2)
+                           for p,e in qs if L%p)
+                    m=c*qi**r
+                    assert m==sum(F(n,T)*psi(d,r) for d,n in C.items())
+                    preds[r-1]+=wt*m;local_checks+=1
+                for p,e in qs:
+                    c=F(val(qi,p))
+                    if L%p:c-=F(1,(p-1)**2)
+                    logpred[p]+=wt*c
+            assert weights==sum(hist.values())==1
+            assert all(Q%d==0 for d in hist)
+            for r in range(1,5):
+                m=sum(w*psi(d,r) for d,w in hist.items())
+                assert m==preds[r-1]
+                assert F(13,20)*(1-F(1,g**5))*Q**r<m<=Q**r
+                if r==1:assert F(74,100)*(1-F(1,g**5))*Q<m
+                global_checks+=1
+            for p,e in qs:
+                c=sum(w*(val(d,p)+F(1,p-1))
+                      for d,w in hist.items() if d%p==0)
+                assert c==logpred[p] and 0<=c<=e
+                log_checks+=1
+            cases+=1
+assert (cases,units,local_checks,global_checks,log_checks)==(
+    288,1538270,1720,1152,393)
+ps=[p for p in range(3,101) if all(p%d for d in range(2,isqrt(p)+1))]
+assert len(ps)==24
+A=prod(1-F(1,p*(p-1)) for p in ps)
+B=prod(1-F(1,(p-1)**2) for p in ps)
+assert A*F(99,100)>F(74,100)
+assert B*F(98,99)>F(13,20)
+assert sum(F(2*9**(2*n+1),(2*n+1)*11**(2*n+1))
+           for n in range(20))>F(23,10)
+assert F(74,100)*F(242,243)*F(3,2)>1
+assert F(74,100)*F(242,243)/2>F(1,3)
+assert 50*243**2<81*242**2
+assert 23*3008-20>6900*10
+# Exact finite harmonic denominator tests:
+N=300
+ps=[p for p in range(2,N) if all(p%d for d in range(2,isqrt(p)+1))]
+p_set=set(ps)
+L0=lcm(*range(1,N))
+bern={2:F(1,6),4:F(-1,30),6:F(1,42)}
+phase_checks=valuation_checks=correction_checks=product_checks=0
+for k in range(1,7):
+    g=2*k+1
+    bc=[F(1,2*k),F(1,2)]
+    for i in range(2,k+1):
+        bc.append(bern[i]*F(prod(range(g,g+i-1)),factorial(i))
+                  if i%2==0 else F(0))
+    D=lcm(*(x.denominator for x in bc))
+    den=L0**g;H=0;lp=1
+    hs=[F(0)]
+    for j in range(1,21):hs.append(hs[-1]+F(1,j**g))
+    for m in range(1,N):
+        H+=(L0//m)**g;lp=lcm(lp,m);p=m+1
+        if p not in p_set:continue
+        t=F(p**(3*k-1)*(p-1)*H,den)
+        E=(p-1)*sum(bc[i]*p**(k-1-i) for i in range(k))+bc[k]
+        dt,dc=t.denominator,(t+E).denominator
+        assert lp**g%dt==0 and D*lp**g%dc==0
+        phase_checks+=1
+        good=set()
+        for ell in ps:
+            if ell>=p:break
+            if ell**2<=m:continue
+            j=m//ell
+            h=hs[j]
+            if h.numerator%ell==0 or h.denominator%ell==0:continue
+            e=g-int(m%ell==0)
+            assert dt%ell**e==0 and dt%ell**(e+1)!=0
+            valuation_checks+=1
+            if D%ell:
+                assert dc%ell**e==0 and dc%ell**(e+1)!=0
+                correction_checks+=1;good.add(ell)
+        for M in (2,3,4,8):
+            rs=[ell for ell in ps if ell<p and ell*M>p]
+            if all(ell in good for ell in rs):
+                z=prod(ell**(g-int(m%ell==0)) for ell in rs)
+                assert dc%z==0
+                product_checks+=1
+assert (phase_checks,valuation_checks,correction_checks,product_checks)==(
+    372,9491,9476,1209)
+print("ROUND16 EXACT COMPENSATED MOMENT AND DENOMINATOR CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR101 supplies the alternative sufficient
+target Lambda_(2,120)<=6900, and AR100 a compensated
+positive-moment gap. No independent upper bound on the
+actual Lambda or Psi has been established. No canonical
+residue enclosure obtained.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR102 gives conditional
+counting and density criteria at linear compensated height.
+AR103/104 prove that direct finite exact-denominator
+averages cannot justify the desired limiting moment bound.
+The next structural requirement is a rigorously justified
+regularization controlling the limiting finite-order
+submeasure, or an independent arithmetic obstruction.
+No irrationality or cofinality proof established.
+CX: None introduced. AX: canonical PROOF.md, AR77--98,
+elementary CRT, totient/Jordan product identities,
+positive series, elementary logarithm and integral
+bounds, prime number theorem and weighted fixed-modulus
+prime density. BX-AR99..105 paper derivations;
+exact finite comparisons executed as specified. The
+initial larger denominator test timed out; the reduced
+test passed. No Lean verification, actual residue
+enclosure or literature novelty claimed. Only this
+dossier updated.
+Remaining WX endpoints: 2
