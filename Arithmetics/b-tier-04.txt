@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.2 | 2026-12-12 | branch main
+Version 1.3 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -507,4 +507,237 @@ that uses special harmonic structure; do not assume the conclusion.
 Round 03 evidence: mathematical derivations and exact integer tests
 as stated, not Lean verification. No new CX. No literature novelty
 claim. The choice of factorial indices is a finite test design.
+
+ROUND 04 — 2026-12-12
+Meso unchanged. Replace the second-coefficient diagnostic by a
+strictly discriminating third-coefficient Fourier energy at fixed j.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No consumer pin adoption,
+new CX, Lean execution, CI submission or formal certification.
+
+BX-04.11 — BKQRH_FIXED_PROGRESSION_THIRD_ENERGY (!!)
+Write C_{k,j}(n) for the inner X->infinity limit of the canonical
+pair average, with k,j fixed, before the outer j limit.
+Write mu for the limiting weighted phase law on R/Z and
+F(h)=integral exp(2*pi*i*h*x) dmu(x). Existence and passage from
+harmonic to polynomial phases are the paper results in PROOF.md.
+For the third kernel K(x)=(1-2||x||)^2,
+ its Fourier coefficient at h=0 is 1/3;
+ at each nonzero integer h it is 2/(pi^2*h^2).
+Indeed integrate 2*(1-2x)^2 cos(2*pi*h*x) on [0,1/2] twice by
+parts: the first endpoint terms vanish, and the derivative is -4
+at 0 and zero at 1/2, giving 8/(2*pi*h)^2. The Fourier series
+converges absolutely and represents the continuous kernel.
+Thus, integrating termwise against mu times mu,
+ C_{k,j}(3)=1/3+(4/pi^2)*sum_{h>=1}|F(h)|^2/h^2.
+In the irrational case PROOF.md gives the uniform law and equality
+to 1/3 at EVERY fixed j. In the rational case the polynomial phase
+has rational coefficients, hence its law is supported on a finite
+rational grid; a common coefficient denominator h gives |F(h)|=1.
+This implies strict inequality. Therefore for EVERY k,j>=1:
+ zeta(2k+1) irrational iff C_{k,j}(3)=1/3.
+No outer factorial limit is required for this equivalence.
+For k=2,j>=5 and alpha=A/B rational in lowest terms, put
+ M=j!, r=B/gcd(B,M). BX-04.08 yields |F(hr)|=1 for all h>=1.
+The multiple-of-r terms in the positive series imply the sharp bound
+ C_{2,j}(3) >= 1/3+2/(3*r^2).
+Equality holds exactly when the limiting law is uniform on the
+rotated r-grid containing it: equality forces every off-multiple
+Fourier coefficient to vanish; discrete Fourier inversion gives
+uniform mass, and conversely. This is a fixed-level lower gap,
+not an unconditional positive gap independent of B.
+
+BX-04.12 — BKQRH_SMOOTH_DENOMINATOR_WEIGHT_LAW (!!)
+Suppose hypothetically alpha=A/B in lowest terms, j>=5, M=j!,
+and rad(B)|M, i.e. every prime factor of B divides M.
+Let g=gcd(B,M), r=B/g, v=v_5(M), e=v_5(r). Then
+P(1+M*t)/M=t*(1+M*t)^5 is a permutation modulo r.
+For each prime ell|r the difference of this polynomial at t,u
+is (t-u)*(1+M*integer), so has exactly v_ell(t-u) valuation
+(the congruence of the second factor to 1 mod ell suffices).
+This proves injectivity and hence bijectivity modulo r.
+Also gcd(A*M/g,r)=1; the rational phase modulo 1 is the constant
+-5/12 plus A*(M/g)*[P(p)/M]/r.
+For the unweighted primes p==1 mod M, t=(p-1)/M is uniform mod r
+by PNT in fixed progressions: all r classes of p mod M*r are
+coprime to M*r under rad(B)|M. Upon adding t==0 mod 5^d the phase
+is uniform on a rotated subgroup of size r/5^min(d,e), again
+by PNT/CRT and the polynomial permutation preserving divisibility.
+The canonical weight is the nonnegative expansion
+ W_2(p)=1-5^(-5v)+
+ sum_{d>=1}(1-5^(-5))*5^(-5(v+d-1))*1_{5^d|t}.
+Each extra level has unweighted relative prime density 5^(-d).
+The normalized limiting law is therefore a mixture of the subgroup
+laws indexed by d>=0, with common shift -5/12. If D is its random
+level index, summing the geometric series gives
+ Pr(D>=d)=eta*5^(-6(d-1)), d>=1,
+ eta=781/(3906*5^(5v)-3125).
+Here the unnormalized positive-level tail at d=1 is
+ [(5^5-1)/(5^6-1)]*5^(-5v); the total normalization is
+ 1-5^(-5v)+that tail. Interchange of levels and prime limits
+is justified by the uniform geometric bound as in PROOF.md.
+For two independent levels D1,D2 the difference of independent
+uniform points in the corresponding nested subgroups is uniform
+on the larger subgroup, of size R=r/5^min(D1,D2,e).
+For a uniform cyclic grid of size R the pair third coefficient is
+ 1/3+2/(3*R^2);
+ the second is 1/2 for even R and 1/2+1/(2*R^2) for odd R.
+These formulas follow by summing (1-2*min(a,R-a)/R)^i for
+a=0,...,R-1 and i=1,2, using sums of integers and their squares
+(the formulas include R=1). Averaging over the two independent
+levels uses the finite telescoping identity for 25^min(D1,D2,e):
+ G(v,e)=1+sum_{d=1}^e(25^d-25^(d-1))*Pr(D>=d)^2
+       =1+24*eta^2*sum_{i=0}^{e-1}5^(-10i).
+Consequently the canonical weighted coefficients are EXACT:
+ C_{2,j}(3)=1/3+2*G(v,e)/(3*r^2),
+ C_{2,j}(2)=1/2                     if r is even,
+ C_{2,j}(2)=1/2+G(v,e)/(2*r^2)       if r is odd.
+In particular, for r even the second moment cannot distinguish
+this rational case from the uniform irrational phase law even
+with the actual BKQRH weight. The third always distinguishes.
+For 5 not dividing r, G=1 and BX-04.11's lower bound is attained.
+For 5 dividing r, G>1; the weight correction is explicit.
+The smoothness condition is automatic once j reaches the largest
+prime factor of a hypothetical B, but is NOT assumed for the
+actual unknown denominator at any specified j.
+
+BX-04.13 — WEIGHT_LAW_EXACT_RESIDUE_TEST (!)
+Exact arithmetic tested 14 synthetic residual moduli
+ r=1,2,3,4,5,6,10,15,25,30,50,75,125,250 at j=5, M=120,
+ A=7, B=M*r. All satisfy gcd(A,B)=1 and rad(B)|M.
+Each calculation independently enumerated t=0,...,r-1 and
+assigned mass to residue 7*t*(1+120*t)^5 mod r.
+To average the unresolved 5-adic valuation when 5^e|t, use
+ E[5^(-5*h)]=(1-1/5)/(1-5^(-6))=3125/3906
+ for the extra valuation h with Pr(h>=d)=5^(-d).
+With common weight denominator L=3906*5^(5*(v+e)), the integer
+weight for t with a=min(v_5(t),e) is
+ L-3906*5^(5*(e-a)) if a<e, and L-3125 if a=e
+ (take a=e when t=0).
+Summing the exact weighted pair kernels gave agreement with BOTH
+closed formulas in all 14 cases. Selected exact results:
+ r     C(2)                  C(3)
+ 1     1                     1
+ 2     1/2                   1/2
+ 3     5/9                   11/27
+ 4     1/2                   3/8
+ 5     3173828137/6103515625  2197265641/6103515625
+ 6     1/2                   19/54
+ 10    1/2                   4150390633/12207031250
+ 50    1/2                   994205474931640633/2980232238769531250
+These are hypothetical rational parameter tests, not assignments
+of rationality or denominator to zeta(5).
+
+Reproduction of the synthetic residue comparisons (Python 3;
+equivalent to executed BigInt comparisons):
+from fractions import Fraction as F
+def v5(n):
+    v=0
+    while n and n%5==0:
+        n//=5
+        v+=1
+    return v
+for r in [1,2,3,4,5,6,10,15,25,30,50,75,125,250]:
+    v,e=1,v5(r)
+    L=3906*5**(5*(v+e))
+    w=[0]*r
+    for t in range(r):
+        z=7*t*(1+120*t)**5%r
+        a=min(v5(t),e) if t else e
+        assert w[z]==0
+        w[z]=L-3906*5**(5*(e-a)) if a<e else L-3125
+    W=sum(w)
+    eta=F(781,3906*5**(5*v)-3125)
+    G=1+24*eta**2*sum(F(1,5**(10*i)) for i in range(e))
+    for n in (2,3):
+        s=sum(w[a]*w[b]*(r-2*min(abs(a-b),r-abs(a-b)))**(n-1)
+              for a in range(r) for b in range(r))
+        pred=F(1,3)+2*G/(3*r*r) if n==3 else (
+             F(1,2) if r%2==0 else F(1,2)+G/(2*r*r))
+        assert F(s,W*W*r**(n-1))==pred
+
+BX-04.14 — ACTUAL_FINITE_HARMONIC_PAIR_TEST (!)
+Compute canonical finite samples at k=2,j=5, X=10000,50000,100000.
+These use the TRUE finite harmonic phases t_2(p), not the synthetic
+polynomial model or a presumed value of alpha.
+Set Q=10^50. For each prime p==1 mod 120 compute the integer
+ Hlo(p)=sum_{m=1}^{p-1} floor(Q/m^5).
+Then 0<=t_2(p)-P(p)*Hlo(p)/Q <= P(p)*(p-1)/Q.
+Take x_p=P(p)*Hlo(p) mod Q, and E=max_p P(p)*(p-1).
+Use integer weights w_p=5^(5V)-5^(5(V-v_5(p-1))) where
+V=max_p v_5(p-1). This is an exact common scaling of W_2.
+The finite pair moments at the surrogate centers have numerators
+ S_i=sum_{p,q} w_p*w_q*(Q-2*min(|x_p-x_q|,Q-|x_p-x_q|))^i
+ and denominators Q^i*(sum w_p)^2 for i=1,2.
+The error for C(2) is <=4E/Q, and for C(3) <=8E/Q, from
+the kernel Lipschitz constants 2,4 and the phase difference
+error <=2E/Q. Apply outward rounding to 12 decimal places.
+Executed exact-integer sieve, summation and all ordered pairs:
+ X       count   finite C(2) enclosure
+ 10000   35      [0.502604887008,0.502604887009]
+ 50000   149     [0.500751874716,0.500751874717]
+ 100000  286     [0.501003272955,0.501003272956]
+ X       count   finite C(3) enclosure
+ 10000   35      [0.339660146775,0.339660146776]
+ 50000   149     [0.334750880738,0.334750880739]
+ 100000  286     [0.334849633514,0.334849633515]
+The tested cutoffs and progression are selected for tractable
+finite arithmetic. The third moments are close to 1/3 but not
+monotone over these cutoffs. The enclosures bound rounding error
+only, NOT the difference to the limiting coefficients.
+Reproduction (Python 3, equivalent to executed exact integer code):
+Q=10**50
+MAX=100000
+S=10**12
+comp=bytearray(MAX+1)
+for n in range(2,1+__import__('math').isqrt(MAX)):
+    if not comp[n]:
+        for u in range(n*n,MAX+1,n): comp[u]=1
+H=0
+ps=[]
+for p in range(2,MAX+1):
+    H+=Q//(p-1)**5
+    if not comp[p] and p%120==1:
+        P=p**5*(p-1)
+        ps.append((p,v5(p-1),P*H%Q,P*(p-1)))
+for X,count in [(10000,35),(50000,149),(100000,286)]:
+    rows=[row for row in ps if row[0]<=X]
+    assert len(rows)==count
+    V=max(row[1] for row in rows)
+    E=max(row[3] for row in rows)
+    weighted=[(x,5**(5*V)-5**(5*(V-v))) for p,v,x,err in rows]
+    W=sum(w for x,w in weighted)
+    for i in (1,2):
+        N=sum(w*z*(Q-2*min(abs(x-y),Q-abs(x-y)))**i
+              for x,w in weighted for y,z in weighted)
+        den=Q**i*W*W
+        margin=(4 if i==1 else 8)*E*Q**(i-1)*W*W
+        lo=S*(N-margin)//den
+        hi=-((-S*(N+margin))//den)
+        print(X,i+1,lo,hi) # endpoints in units of 10^(-12)
+
+CORRECTION: For the active zeta(5) bit, one need not attempt
+nonlocking at cofinally many factorial levels. The exact third
+coefficient equality at any SINGLE fixed level suffices.
+This reduces the target's analytic interface, not its difficulty
+to a solved theorem. The second coefficient's Haar value is
+demonstrably not a discriminant at fixed j.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+A sufficient replacement interface is the proof
+ C_{2,5}(3)=1/3 (or an upper bound <=1/3, since the positive
+Fourier energy supplies the matching lower bound).
+The exact rational gap can turn any justified upper bound
+ C_{2,5}(3)<=1/3+delta, delta>0, into a necessary
+ r>=sqrt(2/(3*delta)) if alpha is rational. No such bound
+on the actual LIMIT is supplied by the finite sample tests.
+Finite empirical proximity to 1/3, even rigorously enclosed,
+does not prove equality; a fixed positive delta cannot exclude
+arbitrarily large r. Next investigate exact decay of the
+nonzero Fourier energies using special harmonic arithmetic,
+not by assuming the irrational case of Rhin's theorem.
+
+Evidence: paper derivations, 14 synthetic exact residue tests,
+and three exact finite harmonic pair computations. No Lean
+verification, new CX, or literature novelty assessment.
 Remaining WX endpoints: 1
