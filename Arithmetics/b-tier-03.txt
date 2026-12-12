@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 2.0
+VERSION: 2.1
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1473,8 +1473,208 @@ for m,expected_e,expected_n,b in [(7,9,31,20),(8,11,54,34),(9,12,97,58),(10,13,1
 
 Evidence status: new paper identities with exact arithmetic model and bound checks. No new CX. No changes to canonical BKQRH definition, provider pin, or evidence classification. The new conductor transform and its boundary-control criterion do not evaluate rho or decide any unknown odd-zeta rationality bit. Both WX remain open.
 
-48. ACTIVE WX
+48. BX03-43 — PRIME-ADIC COMPRESSION OF THE EULER APPROXIMANTS
+This endpoint concerns the exact Euler approximants used for finite denominator exclusion in BX03-06/14/36. Fix integer g>=2, and write
+  H_t(g)=sum_{m=0}^t (-1)^m*binom(t,m)/(m+1)^g,
+  E_J(g)=sum_{t=0}^{J-1} H_t(g)/2^(t+1),
+  A_J(g)=2^(g-1)/(2^(g-1)-1)*E_J(g).
+Let Q_J(g) be the reduced positive denominator of A_J(g). This Q_J is the denominator of the approximant, NOT the minimum possible rational denominator in its enclosing interval (Q_g of BX03-36).
+For any odd prime p<=J, let a>=1 satisfy p^a<=J<p^(a+1), and set r=floor(J/p^a), so 1<=r<p. Then in the localization Z_(p),
+  p^(a*g)*E_J(g) = E_r(g) mod p.
+Proof: all denominators m+1 in the defining sum have p-valuation <=a; since p is odd, powers of 2 are units. Upon scaling by p^(a*g), the terms with valuation less than a vanish mod p. The remaining indices satisfy m+1=i*p^a, 1<=i<=r. Lucas's theorem shows binom(t,i*p^a-1) vanishes mod p unless all a low base-p digits of t are p-1. Thus write t=j*p^a-1, i<=j<=r; Lucas gives binom(t,i*p^a-1)=binom(j-1,i-1) mod p. Also (-1)^(i*p^a-1)=(-1)^(i-1), and 2^(-j*p^a)=2^(-j) mod p by Fermat. The surviving double sum is exactly E_r(g) mod p. Because r<p, E_r(g) is p-integral. This proves the congruence at every odd prime, with no assumption on rationality of zeta(g).
+Consequently, if E_r(g) is nonzero mod p,
+  v_p(Q_J(g))=a*g+v_p(2^(g-1)-1).
+If E_r(g)=0 mod p, the exponent is strictly smaller than that nominal value. This supplies an exact local criterion for denominator cancellation; it does not assert that every cancellation is exactly one power.
+At J=2^a, a>=1, the 2-adic denominator exponent is also explicit:
+  v_2(Q_J(g))=J+a*g-(g-1).
+Indeed put D=lcm(1,...,J)^g and N=sum_{t=0}^{J-1} D*H_t(g)*2^(J-1-t). The integers D*H_t(g) are integral. Modulo 2 only the last term survives, and among its harmonic summands only m+1=J has full 2-adic denominator exponent a*g. Its binomial coefficient is 1 and D/J^g is odd. Hence N is odd, E_J=N/(D*2^J) has 2-adic valuation -(a*g+J), and the eta-to-zeta prefactor adds g-1. This proves the formula.
+Dependencies: Euler approximation identity and elementary valuations, Lucas's theorem. No new CX. No assertion of literature novelty.
+Significance: !! the large exact Euler approximant compresses at each odd prime to a small approximant with index <p.
+
+49. BX03-44 — ASYMPTOTIC DENOMINATOR GROWTH AND DIRECT LINEAR-FORM OBSTRUCTION
+Let odd(Q) mean Q/2^v_2(Q). For fixed integer g>=2,
+  lim_{J->infinity} log(odd(Q_J(g)))/J = g.
+Proof of upper bound: A_J(g) has denominator dividing
+  (2^(g-1)-1)*2^J*lcm(1,...,J)^g.
+Thus log odd(Q_J)<=log(2^(g-1)-1)+g*psi(J), where psi is the Chebyshev prime-power sum. The prime number theorem gives psi(J)/J->1.
+For the lower bound fix any integer R>=1. Every prime p in (J/(R+1),J] has a=1 and r=floor(J/p) in [1,R] for sufficiently large J (since p^2>J). Each E_r(g) is a positive rational, from the positive integral representation of H_t in BX03-34. The union over r=1,...,R of the prime divisors of their nonzero numerators is finite. Thus every prime in the indicated interval is eventually odd and avoids those finitely many exceptions. By BX03-43 each contributes at least p^g to the reduced denominator. Therefore
+  log odd(Q_J)>=g*(theta(J)-theta(J/(R+1)))
+for sufficiently large J, with theta the prime Chebyshev sum. The PNT gives liminf >=g*R/(R+1). Let R->infinity. Together with the upper bound this proves the limit.
+
+The actual approximation error epsilon_J=zeta(g)-A_J(g)>0 satisfies
+  lim_{J->infinity} log(epsilon_J)/J=-log 2.
+For the upper bound use BX03-34, epsilon_J<=2^(g-1)/(2^(g-1)-1)*2^(-J).
+For a lower bound, use
+  H_J(g)=1/(g-1)!*integral_0^1 (1-x)^J*(-log x)^(g-1) dx.
+On 0<x<=1/[2(J+1)], we have (1-x)^J>=1-J*x>1/2 and -log x>=1 (J>=1). Hence H_J(g)>=1/[4(J+1)(g-1)!]. The first omitted Euler term alone gives epsilon_J>=2^(-J)/[8(J+1)(g-1)!], since the eta-to-zeta prefactor is >1. The claimed logarithmic limit follows.
+Consequently
+  liminf_{J->infinity} log(Q_J(g)*epsilon_J)/J >= g-log(2)>0.
+In particular the positive denominator-cleared linear form Q_J*zeta(g)-numerator(A_J) tends to infinity, not zero. Along the subsequence J=2^a the 2-adic formula of BX03-43 proves the more precise limits
+  log(Q_J(g))/J -> g+log(2),
+  log(Q_J(g)*epsilon_J)/J -> g.
+No rationality or irrationality assumption occurs here. The argument uses the classical PNT and the explicit Euler remainder bounds; it does not require RH.
+CORRECTION: The Euler approximants remain valid for arbitrary finite rational interval exclusions, but reduction of their exact rational denominators cannot make this particular sequence a vanishing integer linear-form irrationality proof. This does not rule out different Padé/linear-combination approximants or arithmetic mechanisms.
+Significance: !! a proved asymptotic arithmetic obstruction, rather than a heuristic comparison of unreduced denominators.
+
+50. BX03-45 — EXACT LOGARITHMIC RESIDUAL CONDUCTOR MOMENT
+Use M_k(d), L=L_k^*, and the conductor law of BX03-40. If alpha=zeta(2k+1)=a/q is rational reduced, put D=q/gcd(q,L). In the rational case M_k is a probability distribution and the local exponent of d is max(0,h-w), where h=v_p(f_chi) and w=v_p(L). At p^e||q the cumulative local probability for h<=t, 0<=t<=e, is phi(p^t)/phi(p^e), by the character-count identity. If w<e, the expected deficit of the residual exponent from its maximum e-w is
+  delta_{p,e,w}=sum_{t=w}^{e-1} Pr(h<=t)
+               =sum_{t=w}^{e-1} phi(p^t)/phi(p^e).
+The first equality follows by counting the number of integers t between w and e-1 for which h<=t. Using sum_{t=0}^n phi(p^t)=p^n gives
+  delta=0 if w>=e;
+  delta=1/(p-1) if w=0;
+  delta=(1-p^(w-e))/(p-1) if 0<w<e.
+Therefore the exact mean logarithm in bits is
+  h_k=sum_{d>=1} M_k(d)*log_2(d)
+      =log_2(D)-sum_{p^e||q} delta_{p,e,w}*log_2(p).
+For the irrational case set h_k=0, since every M_k(d)=0. No q is assumed in that case.
+
+Since 0<=delta<=1/(p-1) and delta=0 when e<=w, split the correction at 101. For p>=101, the correction is <=(1/100)*sum_{p|D} log_2(p)<=(1/100)*log_2(D). For p<101, bound log_2(p) by ceil(log_2(p)), then the sum over all such primes is at most the exact rational
+  C0=sum_{p<101 prime} ceil(log_2(p))/(p-1)
+     =17569778687/2627937312 <7.
+Thus in every rational model
+  (99/100)*log_2(D)-C0 <= h_k <= log_2(D).
+This controls the actual missing boundary moment in terms of a hypothetical reduced denominator, with explicit constants; it is not an upper estimate independent of q.
+
+Using the exact lower denominator certificates of BX03-36 and minimal moduli of BX03-35, integer comparisons give the following bounds in the hypothetical rational case:
+g | L | D>2^b | (99/100)*b-C0 strictly greater than
+5 | 4 | b=1022 | 1005
+7 | 4 | b=1020 | 1003
+9 | 8 | b=1021 | 1004
+11 | 15 | b=1021 | 1004
+13 | 8 | b=1020 | 1003
+Thus each such order, if rational, has mean log residual conductor exceeding 1000 bits. In particular with a_2=zeta(5)-1, the elementary positive partial sum m=2,3,4 gives a_2>9/250. For the actual universal moment in extended nonnegative reals
+  H2=sum_{k>=1} a_k*h_k=sum_{k,d>=1} a_k*M_k(d)*log_2(d),
+we obtain the explicit unconditional implication
+  H2<=36 -> Irrational(zeta(5)).
+Proof: if zeta(5) is rational, then H2>=a_2*h_2>(9/250)*1000=36. The premise H2<=36 is NOT established. No assumption of this premise is made; it is an isolated sufficient candidate input to WX03-01.
+The criterion concerns the base-2 logarithmic moment; for the natural logarithmic moment H of BX03-41 the equivalent sufficient upper bound is H<=36*log(2).
+Significance: !! exact local mean-conductor deficit and explicit arithmetic threshold for the missing boundary estimate.
+
+51. BX03-46 — BOUNDARY DERIVATIVE AND DENOMINATOR-MOMENT EQUIVALENCE
+For the actual conductor transform C(s) from BX03-41, nonnegative coefficients and the identity C(0)=rho imply, as sigma decreases to 0 through positive reals,
+  (rho-C(sigma))/sigma
+    =sum_{k,d} a_k*M_k(d)*(1-d^(-sigma))/sigma
+    increases to log(2)*H2 in [0,infinity].
+Indeed for each d>=1 the ratio equals integral_0^{log d} exp(-sigma*t) dt, increasing to log d, and monotone convergence applies to the positive countable sum. Thus the finite right derivative of C at zero exists iff H2 is finite, and then C'(0+)=-log(2)*H2; if H2 is infinite the right difference quotient of C tends to minus infinity. This is a one-sided boundary derivative, not a claim of analytic continuation across zero.
+
+Define the weighted reduced-denominator moment
+  K2=sum_{k:zeta(2k+1) rational} a_k*log_2(q_k),
+where q_k is its reduced denominator only on those indices. Then
+  H2 <= K2 <= (100/99)*(H2+C0/4)+61/27
+in extended nonnegative reals. In particular, H2 is finite iff K2 is finite.
+For the first inequality use h_k<=log_2(D)<=log_2(q_k) in rational cases. For the second, BX03-45 gives
+  log_2(q_k)<= (100/99)*(h_k+C0)+log_2(L_k^*)
+because gcd(q_k,L_k^*)<=L_k^*. Sum over finite sets of rational indices and use sum a_k<=1/4.
+It remains to justify the uniform sum over moduli. Bernoulli recursion
+  B_n=-(1/(n+1))*sum_{h=0}^{n-1} binom(n+1,h)*B_h
+shows inductively denom(B_n)|(n+1)! (B_0=1; every earlier denominator divides n!). The denominators of the beta_{k,h} with even h>=2 and h<k therefore divide h!*(h+1)!, which divides (k!)^2. The beta_{k,0}, beta_{k,1} denominators divide 2k and 2 respectively. Thus d_k of BX03-35 divides 2k*(k!)^2, so L_k^*<=2k*(k!)^2. In particular log_2(L_k^*)<=1+k+2*k^2, using log_2(k)<=k. Also a_k<=4^(-(k-1))*a_1<4^(-k), because m^(-2(k-1))<=4^(-(k-1)) for m>=2 and a_1<1/4 (integral bound 2^-3+integral_2^infinity x^-3 dx=1/4, strictly). Thus
+  sum_{k>=1} a_k*log_2(L_k^*) <= sum_{k>=1} (1+k+2*k^2)*4^(-k)=61/27.
+This proves the claimed finite-prefix inequality uniformly, hence the extended limit by monotonicity.
+In particular, a verified numerical upper bound on H2 would give, for every rational index, an explicit upper bound on its possible reduced denominator by the individual bound from BX03-45:
+  log_2(q_k)<=(100/99)*(H2/a_k+C0)+log_2(L_k^*).
+A certified upper bound on H2 and positive rational lower bound on a_k would therefore give a finite denominator search space for that index. If the value is irrational, sufficiently refined rational enclosures eventually exclude that entire finite set, giving a finite certificate. If the value is rational, exact equality to a remaining candidate still requires separate justification; no general decision procedure for rationality is asserted.
+CORRECTION: General character arithmetic cannot simply supply the boundary moment estimate independently of denominators: its finiteness is exactly equivalent to summability of their weighted logarithms. An actual upper bound remains missing. This equivalence and the direct Euler-approximant obstruction explain which new arithmetic information is required, rather than relabeling the missing bound as proved.
+
+52. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch completed ordinary Python exact integer and Fraction arithmetic checks in the available computation environment (not Lean, a kernel audit, native E worker execution, CI, or a repository script run). An initial Code Mode BigInt attempt timed out; no evidence is taken from that incomplete attempt. The completed checks below used exact comparisons; any printed decimal approximations were descriptive only. No explicit hashing or provider pin adoption. Active provider notes NOTE-0051 through NOTE-0053 were read before work.
+
+Test A: compute E_J(g) using exact finite differences for g in {3,5,7,9,11,13}, J in {16,32,33,64,75,120,128,256,300,503,512}, and check the compression at every odd prime <=J, with exact modular inversion of the p-integral rational denominators after multiplying by p^(a*g). Check the reduced denominator exponent of A_J in both the nonzero and zero compression cases. The powers-of-two 2-adic formula was checked separately.
+g | local congruences | full nominal exponent | cancellation cases | powers-of-two checks | digits of Q_512 | digits of odd(Q_512) | v_2(Q_512)
+3 | 426 | 421 | 5 | 6 | 824 | 663 | 537
+5 | 426 | 418 | 8 | 6 | 1269 | 1102 | 553
+7 | 426 | 425 | 1 | 6 | 1720 | 1548 | 569
+9 | 426 | 418 | 8 | 6 | 2165 | 1989 | 585
+11 | 426 | 426 | 0 | 6 | 2614 | 2433 | 601
+13 | 426 | 420 | 6 | 6 | 3060 | 2874 | 617
+All 2,556 local congruences, including 2,528 exact nominal exponents and 28 strict cancellation cases, passed. All 36 2-adic tests passed. The digit counts refer to the approximant denominator, not to the minimum denominator of any rational in the certified interval. No extrapolation from tests is needed for the paper asymptotic proof.
+
+Reproducible ordinary Python used for Test A:
+from math import gcd,lcm,isqrt
+from fractions import Fraction as F
+maxJ=512
+selected=[16,32,33,64,75,120,128,256,300,503,512]
+ps=[p for p in range(2,maxJ+1) if all(p%d for d in range(2,isqrt(p)+1))]
+L=lcm(*range(1,maxJ+1))
+def val(n,p):
+    v=0
+    while n%p==0:
+        assert n
+        n//=p; v+=1
+    return v
+def res(f,p):
+    assert f.denominator%p
+    return f.numerator*pow(f.denominator,-1,p)%p
+total=zero=nonzero=power2=0
+for g in (3,5,7,9,11,13):
+    D=L**g
+    v=[D//i**g for i in range(1,maxJ+1)]
+    N=0; E=[None]
+    for t in range(maxJ):
+        assert 0<v[0]<=D
+        N=2*N+v[0]
+        E.append(F(N,D*2**(t+1)))
+        v=[x-y for x,y in zip(v,v[1:])]
+    c=2**(g-1)
+    for J in selected:
+        A=F(c,c-1)*E[J]
+        for p in ps:
+            if p==2: continue
+            if p>J: break
+            a=0; P=1
+            while P*p<=J:
+                P*=p; a+=1
+            r=J//P
+            left=res(P**g*E[J],p); right=res(E[r],p)
+            assert left==right
+            total+=1
+            exp=a*g+val(c-1,p)
+            actual=val(A.denominator,p)
+            if right:
+                assert actual==exp
+                nonzero+=1
+            else:
+                assert actual<exp
+                zero+=1
+        if J&(J-1)==0:
+            a=J.bit_length()-1
+            assert val(A.denominator,2)==J+a*g-(g-1)
+            power2+=1
+assert (total,nonzero,zero,power2)==(2556,2528,28,36)
+
+Test B: exact local expectation identity of BX03-45. For 28 primes from 2 through 127 (all primes <=101, plus 103 and 127), e=1,...,12, and w=0,...,e+1, compute the local conductor counts as the successive differences of phi(p^h), and compare the mean deficit with the closed formula. All 2,856 comparisons passed. Also evaluate C0 and the five lower log-moment thresholds using exact rational and integer comparisons.
+Reproducible ordinary Python:
+from math import isqrt
+from fractions import Fraction as F
+ps=[p for p in range(2,101) if all(p%d for d in range(2,isqrt(p)+1))]
+C0=sum((F((p-1).bit_length(),p-1) for p in ps),F(0))
+assert C0==F(17569778687,2627937312) and C0<7
+for g,L,h,n,b,t in [(5,4,2270496,302,1022,1005),
+                    (7,4,7093727,301,1020,1003),
+                    (9,8,1873967,302,1021,1004),
+                    (11,15,3409646,302,1021,1004),
+                    (13,8,1389176,302,1020,1003)]:
+    Q=h*10**n
+    assert L*2**b<=Q<L*2**(b+1)
+    assert F(99,100)*b-C0>t>=1000
+assert sum(F(1,m**5) for m in range(2,5))>F(9,250)
+cnt=0
+for p in [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,127]:
+    for e in range(1,13):
+        phi=lambda h: 1 if h==0 else p**(h-1)*(p-1)
+        for w in range(e+2):
+            weights=[1]+[phi(h)-phi(h-1) for h in range(1,e+1)]
+            assert sum(weights)==phi(e)
+            left=F(sum((max(0,e-w)-max(0,h-w))*c for h,c in enumerate(weights)),phi(e))
+            right=F(0) if w>=e else F(1,p-1) if w==0 else (1-F(1,p**(e-w)))/(p-1)
+            assert left==right
+            cnt+=1
+assert cnt==2856
+
+Evidence status: exact finite arithmetic tests and new paper identities/estimates only. The new denominator-growth obstruction applies to the explicit Euler approximant sequence, not every possible approximation method. The conditional H2 threshold is derived but its premise remains unproved. No new CX, no changes to canonical BKQRH definition, provider pin, or evidence classification. Neither unknown rationality bit, canonical rho, nor the distinguished zero is determined.
+
+53. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-42 are partial progress. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-46 are partial progress. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
