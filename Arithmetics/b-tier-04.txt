@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.11 | 2026-12-12 | branch main
+Version 1.12 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -3217,4 +3217,394 @@ small-ball plateau does not yield it. No independent proof of
 exact vanishing or unbounded denominator exclusion has been
 obtained. No new CX, Lean verification, or literature novelty
 assessment.
+
+ROUND 13 — 2026-12-12
+Meso unchanged. Exact critical-fiber counts, higher collision
+moments and an improved largest-atom enclosure.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical comparisons in this round were actually executed
+using standalone Python integer/Fraction arithmetic in the
+assistant workspace, not a Leaner worker. The test parameters
+were chosen within the existing scope. No novelty assessment.
+
+BX-04.53 — BKQRH_LOCAL_QUADRATIC_FIBER_IDENTITY (!!)
+Fix k>=1, d=3k, and P(x)=x^(d-1)*(x-1).
+Let p be a good prime, meaning p does not divide d*(d-1);
+such p is odd. For a>=1 choose c=(d-1)/d modulo p^a and
+write v*=P(c) modulo p^a and u=P''(c)/2 modulo p.
+By the derivative formula, u=d*c^(d-2)/2 mod p is a unit.
+For z mod p define h_z to be the number of nonsingular
+unit roots x mod p of P(x)=z (i.e. exclude c).
+Each nonsingular root lifts uniquely to a root of P(x)=y
+modulo p^a for every y reducing to z, by successive linear
+Taylor congruences with a unit derivative.
+
+The critical fiber on x=c mod p has the following exact
+description. Write x=c+w, p|w. Taylor expansion gives
+ P(c+w)-P(c)==w^2*V(w) mod p^a,
+where V(w) is an integer polynomial with V(w)==u mod p;
+the linear term vanishes since P'(c)==0 mod p^a.
+Choose the unit u0=V(0) modulo p^a. For each such w,
+V(w)/u0 has a unique square root e(w)==1 mod p, by
+successive simple-root lifting of T^2-V(w)/u0.
+The map w -> w*e(w) is a permutation of pZ/p^a:
+if w-w' has valuation b<a then the two roots e(w),e(w')
+are congruent modulo p^b (same simple root of congruent
+polynomials); the difference of the mapped w's has valuation
+exactly b since e(w) is a unit and p|w'. Thus the map is
+injective, and the finite domain makes it bijective.
+For a=1 the domain is the singleton zero.
+Consequently the critical contribution C_a(y-v*) is
+the number of solutions to u0*w^2=y-v* modulo p^a with p|w.
+
+For a residue t mod p^a:
+ C_a(0)=p^floor(a/2);
+ if t!=0 and v_p(t)=2b with 1<=b and 2b<a,
+ C_a(t)=2*p^b if the unit t/p^(2b)/u0 is a square mod p,
+ and C_a(t)=0 otherwise.
+For all other t!=0, C_a(t)=0.
+Proof of the nonzero case: w has valuation b; its unit part
+has exactly two roots mod p^(a-2b) if the residue is a square,
+by simple-root lifting, each with p^b unrestricted higher
+digits. The zero case counts multiples of p^ceil(a/2).
+In particular the exact unit histogram at every level is
+ H_a(y)=h_(y mod p)+C_a(y-v*).                            (R13.1)
+This determines the full fiber structure; no asymptotic
+character-sum approximation is needed.
+
+BX-04.54 — BKQRH_LOCAL_HIGHER_COLLISION_MOMENTS (!!)
+For integer t>=1 define the critical power sum
+ Q_t(a)=sum_{y mod p^a} C_a(y)^t.
+By the explicit square fiber counts in R13.1,
+ Q_t(a)=p^(t*floor(a/2))
+       +2^(t-1)*(p-1)*sum_{b=1}^{floor((a-1)/2)}
+                                  p^(a-1+(t-2)*b).       (R13.2)
+The number of targets of valuation 2b with square unit part
+is (p-1)*p^(a-2b-1)/2, proving this formula.
+For every integer m>=1 the exact full unit histogram moment is
+ sum_y H_a(y)^m =
+   p^(a-1)*sum_{z mod p} h_z^m
+   +sum_{t=1}^m binom(m,t)*h_(v* mod p)^(m-t)*Q_t(a).
+                                                               (R13.3)
+Use 0^0=1 for the zero-exponent factor. Expand R13.1 and
+note that a nonzero critical contribution only occurs at
+y reducing to v*. The formula includes m=1,2 and agrees
+with the prior collision formula at m=2.
+
+For p>d and a>=2 the exact largest unit fiber is
+ max_y H_a(y) =
+   h_(v* mod p)+p^floor(a/2),       a even;
+   h_(v* mod p)+2*p^floor(a/2),     a odd.                (R13.4)
+Indeed the largest critical contribution follows from R13.1.
+For even a the zero target dominates all nonzero targets
+since p>2; for odd a>=3 the square targets with valuation
+a-1 attain the larger value. All noncritical-only fibers
+have size <=d by the degree bound over F_p. The critical
+maximum is >=p>d. Also h_(v* mod p)<=d-2 by the exact double
+root at c, where P''(c) is nonzero modulo p.
+
+There is a sharp change at moment order m=2. For fixed good
+exterior p and m>=3, let
+ K_m(p^a)=sum_y (H_a(y)/phi(p^a))^m.
+In R13.3 all lower-t terms become negligible compared
+with p^(m*a/2) as a->infinity: Q_1(a)=p^(a-1),
+Q_2(a)=O_p(a*p^a), and Q_t(a)=O_(p,t)(p^(t*a/2))
+for t>=3, directly from R13.2. The baseline p^(a-1)
+is also negligible. Sum the geometric progression in
+Q_m(a) to obtain the exact parity-dependent limits:
+ lim over even a of p^(m*a/2)*K_m(p^a)
+  = (1-1/p)^(-m)*
+      [1+2^(m-1)*(1-1/p)/(p^(m-2)-1)];
+ lim over odd a of p^(m*a/2)*K_m(p^a)
+  = (1-1/p)^(-m)*p^(-m/2)*
+      [1+2^(m-1)*(p-1)/(1-p^(-(m-2)))].                 (R13.5)
+Both constants are strictly positive. In contrast m=2
+has the previously established a/p^a scale from R10.2.
+These are statements for the free rational family at
+prime-power conductors, not conclusions about zeta.
+
+BX-04.55 — BKQRH_WEIGHTED_HIGHER_COLLISION_EULER_LAW (!!)
+Use the fixed-j rational-model scope of BX-04.29 or k=2,j=5.
+For reduced alpha=A/B put M=j!, r=B/gcd(B,M), and r=s*b
+with s supported on primes dividing M and gcd(b,M)=1.
+Retain the nested layer law L_D of BX-04.39, including
+correlated valuations when the base g=2k+1 is composite.
+For m>=2 define the limiting m-way collision probability
+ Kappa_m=Pr(X_1=...=X_m)=sum_x mu({x})^m
+for independent X_i with the limiting phase law mu.
+For a rational phase law the exact numerator-independent formula is
+ Kappa_m =
+ s^(1-m)*E[prod_{i=1}^m G_i / max_{i<=m}G_i]
+       *prod_{p^a||b} K_m(p^a),                          (R13.6)
+where G_i=gcd(s,L_(D_i)) and D_i are independent layer indices,
+and K_m(p^a) is given by R13.3 after normalization.
+Proof: CRT and PNT make the exterior polynomial factors
+independent of the entire inside-M layer mixture, just as
+in BX-04.39. On the i-th inside layer a residue x has mass
+G_i/s if G_i|x and zero otherwise. The G_i are nested by
+divisibility; their least common multiple is their maximum.
+The number of residues x mod s in all these subgroups is
+s/max G_i. Multiplying their masses, summing over x and
+averaging over independent layers gives the inside factor.
+Invertible numerator changes preserve collisions, and the
+exterior power sums multiply. This proves R13.6.
+
+A convenient finite evaluation: group the layer law by
+h=gcd(s,L_D), let pi_h=Pr(G=h), and put
+ T_h=sum_{v<=h} v*pi_v, T_(h-)=sum_{v<h}v*pi_v.
+Then the expectation in R13.6 is exactly
+ sum_h (T_h^m-T_(h-)^m)/h.
+This groups the m independent choices by their maximum.
+The layer tail is geometric as proved in BX-04.39, so
+these are finite rational calculations. At m=2 this
+recovers the exact weighted collision Euler law R10.4.
+
+The largest atom M_inf=sup_x mu({x}) also factorizes:
+ M_inf = [E(G)/s]*prod_{p^a||b} max_y H_a(y)/phi(p^a).
+                                                               (R13.7)
+Every inside layer includes zero and has its maximal mass
+there, so E(G)/s is the exact maximum of the inside mixture.
+The CRT independence allows simultaneous attainment of
+the separate maxima. The numerator only permutes them.
+
+For the irrational case the law is Haar and Kappa_m=0,
+M_inf=0. Thus Kappa_m=0 for any ONE m>=2 is equivalent
+to irrationality, but passing to the limit m->infinity
+is not sufficient: even a nontrivial finite distribution
+with all atom masses <1 has Kappa_m->0. The correct
+large-m readout is lim_m Kappa_m^(1/m)=M_inf, by bounding
+the sum below by the largest atom to the m-th power
+and above by M_inf^(m-1). This holds also for the
+non-atomic case. Do not confuse large-m collision decay
+with the large-kernel-order pair coefficient in R10.1.
+
+BX-04.56 — EXACT_FIBER_AND_HIGHER_COLLISION_TEST (!)
+Executed direct unit histograms for k=1,...,8, and for
+each k the good-prime cases from the list
+ [(3,1),(3,2),(3,3),(5,1),(5,2),(5,3),
+  (7,1),(7,2),(7,3),(7,4),(7,5),(11,1),(11,2),(11,3),
+  (13,1),(13,2),(13,3),(17,1),(17,2),(19,2),(23,2),
+  (29,2),(31,2),(37,2)].
+All 181791/181791 individual residue-fiber comparisons
+passed across 143 modulus cases, and all 858/858 power
+sum comparisons at m=1,2,3,4,5,8 passed. For exterior
+p>d and a>=2 the exact largest-fiber formula also passed
+in every case in this test list. Illustrative k=2 values:
+ p    h_(v* mod p)   max H_2   max H_3
+ 7    0               7        14
+ 11   1              12        23
+ 13   1              14        27
+ 17   0              17        34
+ 19   2              21        40
+ 23   1              24        47
+ 29   2              31        60
+ 31   0              31        62
+ 37   1              38        75
+All 20 weighted rational histogram cases of BX-04.41 were
+also recomputed with exact Fraction arithmetic, using
+m=2,3,4,8: all 80/80 global factorization comparisons
+with R13.6 passed, including composite weight base g=15.
+These are synthetic rational-model tests, not assignments
+of rationality to actual odd zeta values.
+
+Reproduction of local comparisons (executed Python 3):
+from math import gcd,isqrt,comb,prod
+from fractions import Fraction as F
+def local(k,p,a):
+    d=3*k
+    q=p**a
+    c=(d-1)*pow(d,-1,q)%q
+    vc=pow(c,d-1,q)*(c-1)%q
+    h=[0]*p
+    for x in range(1,p):
+        if x!=c%p: h[pow(x,d-1,p)*(x-1)%p]+=1
+    H=[0]*q
+    for x in range(1,q):
+        if x%p: H[pow(x,d-1,q)*(x-1)%q]+=1
+    for z in range(q):
+        t=(z-vc)%q
+        C=0
+        if t==0:
+            C=p**(a//2)
+        else:
+            v=0
+            while t%p==0: t//=p; v+=1
+            if v>=2 and v%2==0:
+                u=d*pow(c,d-2,p)*pow(2,-1,p)%p
+                if pow(t*pow(u,-1,p)%p,(p-1)//2,p)==1:
+                    C=2*p**(v//2)
+        assert H[z]==h[z%p]+C
+    if a>=2 and p>d:
+        assert max(H)==h[vc%p]+(p**(a//2) if a%2==0
+                                else 2*p**(a//2))
+    def Q(t):
+        return p**(t*(a//2))+2**(t-1)*(p-1)*sum(
+            p**(a-1+(t-2)*b) for b in range(1,(a-1)//2+1))
+    for m in (1,2,3,4,5,8):
+        predicted=p**(a-1)*sum(x**m for x in h)+sum(
+            comb(m,t)*h[vc%p]**(m-t)*Q(t) for t in range(1,m+1))
+        assert sum(x**m for x in H)==predicted
+    return q
+cases=[(3,1),(3,2),(3,3),(5,1),(5,2),(5,3),(7,1),(7,2),
+       (7,3),(7,4),(7,5),(11,1),(11,2),(11,3),(13,1),
+       (13,2),(13,3),(17,1),(17,2),(19,2),(23,2),(29,2),
+       (31,2),(37,2)]
+count=coef=moment=0
+for k in range(1,9):
+    for p,a in cases:
+        if gcd(p,3*k*(3*k-1))!=1: continue
+        coef+=local(k,p,a)
+        count+=1
+        moment+=6
+assert (count,coef,moment)==(143,181791,858)
+
+Reproduction of global higher collisions, using the existing
+weighted histogram loop of BX-04.41. Insert the following after
+H,W,s have been formed (layers still contain UNNORMALIZED masses,
+and Z is their sum). Initialize checks=0 before the loop.
+def local_power(k,p,a,m):
+    q=p**a
+    d=3*k
+    c=(d-1)*pow(d,-1,p)%p
+    v=pow(c,d-1,p)*(c-1)%p
+    h=[0]*p
+    for x in range(1,p):
+        if x!=c: h[pow(x,d-1,p)*(x-1)%p]+=1
+    def Q(t):
+        return p**(t*(a//2))+2**(t-1)*(p-1)*sum(
+            p**(a-1+(t-2)*b) for b in range(1,(a-1)//2+1))
+    num=p**(a-1)*sum(z**m for z in h)+sum(
+        comb(m,t)*h[v]**(m-t)*Q(t) for t in range(1,m+1))
+    return F(num,((p-1)*p**(a-1))**m)
+# Insert inside the 20-case loop:
+gprobs={}
+for L,w in layers:
+    h=gcd(L,s)
+    gprobs[h]=gprobs.get(h,F(0))+w/Z
+for m in (2,3,4,8):
+    accum=F(0)
+    inside=F(0)
+    for h,w in sorted(gprobs.items()):
+        new=accum+h*w
+        inside+=(new**m-accum**m)/h
+        accum=new
+    inside/=s**(m-1)
+    outside=prod(local_power(k,p,a,m)
+                 for p,a in factors(r) if M%p)
+    assert sum((x/W)**m for x in H)==inside*outside
+    checks+=1
+# After the loop: assert checks==80
+
+BX-04.57 — BKQRH_ACTUAL_LARGEST_ATOM_AND_HIGHER_COLLISION_BOUND (!!)
+For actual zeta(5), k=2,j=5, use R13.4--R13.7
+rather than the Cauchy--Schwarz bound sqrt(Kappa_2).
+For exterior p>=7 define Hmax(p)=max_y H_1(y) and
+h(p)=h_(v* mod p). We have Hmax(p)<=6, h(p)<=4.
+For a>=2, multiplying the normalized largest local mass
+by p^(a/2) gives an upper bound (p+h(p))/(p-1).
+For even a this follows since p^floor(a/2)>=p.
+For odd a>=3 use 2/sqrt(p)<=1 and
+p^(-floor(a/2)-1/2)<=1/p.
+For a=1 the corresponding factor is
+Hmax(p)*sqrt(p)/(p-1); at p>=37 it is <=p/(p-1)
+since 6*sqrt(p)<=p. For smaller primes bound sqrt(p)
+by isqrt(p)+1.
+Define rational factors for p>=7:
+ G_p=(p+h(p))/(p-1) when p>=37;
+ G_p=max((p+h(p))/(p-1),
+          Hmax(p)*(isqrt(p)+1)/(p-1)) when p<37.
+They are all >=1, and bound the normalized local maximum
+after multiplying by p^(a/2), for all a>=1.
+For p>=2000 also G_p<=(p+4)/(p-1)<=p^(1/2000).
+Indeed the ratio (p+4)/(p-1) decreases with p and the
+right side increases; at p=2000 the equivalent exact
+integer comparison is 2004^2000<2000*1999^2000.
+
+The exact finite product C=prod_{7<=p<2000, p prime}G_p
+has 300 factors and satisfies C<11, as verified by
+direct prime-field histograms and Fraction arithmetic.
+For the inside-M mixture, E(G)/s<=E(L_D)/s=1/(s*Z0)
+<2/s<=2/sqrt(s), as in the proof of R10.5.
+Therefore for every reduced rational alpha=A/B,
+ M_inf(A/B)<=2*C*r^(-1/2+1/2000)
+            <22*r^(-999/2000).                          (R13.8)
+This avoids the unnecessarily coarse uniform fiber-degree
+bound on small primes.
+
+The original N=8192 Euler-Farey enclosure was independently
+re-executed in this round. The same 2327 steps and strict
+determinant-one bracket give the sharper numeric comparison
+ B>=b+d>5*10^1230 if zeta(5) is rational.
+No precision increase was used. This implies
+ r=B/gcd(B,120)>10^1228.
+The exact inequalities 22^8<10^11 and
+ 1228*999*8 > 2000*(612*8+11)
+imply from R13.8 that M_inf<10^(-612).
+In the irrational case M_inf=0.
+Thus unconditionally for the ACTUAL fixed-j limiting law:
+ sup_x mu_(2,5)({x}) < 10^(-612).                        (R13.9)
+This is stronger than the previously available largest-atom
+bound 10^(-550) from sqrt(Kappa_2).
+It is a statement about point masses, not all arcs of length
+10^(-2100); that earlier finite-window estimate is unchanged
+unless a separate window argument is supplied.
+
+Combining R13.9 with the previously proved R10.7,
+Kappa_2<10^(-1100), yields simultaneously for all m>=2
+ 0<=Kappa_m<10^(-(1100+612*(m-2))).                      (R13.10)
+Indeed Kappa_m<=M_inf^(m-2)*Kappa_2. For example
+Kappa_3<10^(-1712) and Kappa_4<10^(-2324).
+No inference of non-atomicity is made: the m-th root
+of these bounds approaches the positive constant
+10^(-612), not zero.
+
+Reproduction (executed Python 3 exact integer/Fraction test).
+The Euler-Farey bracket uses the unchanged N=8192 code
+of BX-04.26: assert steps==2327, b*c-a*d==1,
+a*D<L*b and U*d<c*D, and additionally
+assert b+d>5*10**1230.
+The following verifies the finite product and final exponents:
+from math import isqrt
+from fractions import Fraction as F
+def prime(p):
+    return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+C=F(1)
+cnt=0
+for p in range(7,2000):
+    if not prime(p): continue
+    c=5*pow(6,-1,p)%p
+    v=pow(c,5,p)*(c-1)%p
+    H=[0]*p
+    for x in range(1,p):
+        H[pow(x,5,p)*(x-1)%p]+=1
+    h=H[v]-1
+    assert 0<=h<=4 and max(H)<=6
+    G=F(p+h,p-1)
+    if p<37:
+        G=max(G,F(max(H)*(isqrt(p)+1),p-1))
+    C*=G
+    cnt+=1
+assert cnt==300 and C<11
+assert 2004**2000<2000*1999**2000
+assert 22**8<10**11
+assert 1228*999*8>2000*(612*8+11)
+
+CORRECTION: Higher-order collision probabilities tending to
+zero are not sufficient for irrationality; any finite phase
+law with no atom of mass one does this. The correct
+large-order readout is their m-th root, which detects the
+largest atom. The exact local quadratic-fiber and global
+higher-collision laws give a sharper positive-width estimate
+for that readout, but do not prove it vanishes.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The new numerator-independent
+higher collision invariants and exact fiber calculations do not
+give an independent upper bound on the hypothetical rational
+denominator, nor a vanishing concentration rate for the actual
+limiting law. A proof of M_inf=0, Kappa_2=0, or genuine cofinal
+arithmetic exclusion is still needed. No new CX assumptions,
+Lean verification or literature novelty claim.
 Remaining WX endpoints: 1
