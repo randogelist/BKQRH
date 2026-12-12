@@ -1828,3 +1828,332 @@ BX-AR34..39 paper derivations; exact integer product tests,
 executed. No Lean verification, actual residue enclosure,
 or literature novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 08 / VERSION 1.7 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS / SCOPE
+Extend the auxiliary fixed-progression phase law from j! to any
+positive integer L divisible by 120, writing mu_L for the weighted
+limiting law of t_2(p) on primes p=1 mod L. The canonical phase,
+weight W_2(p), and order of limits are unchanged. The original
+BKQRH function is NOT redefined. PROOF.md's fixed-modulus argument
+applies verbatim with L in place of j!, including existence of
+mu_L. Write
+  D(L)=integral integral 1_{x=y} dmu_L(x)dmu_L(y),
+  X(L,M)=integral integral 1_{x=y} dmu_L(x)dmu_M(y).
+Here equality is on the circle. Equivalently X(L,M) is the
+n->infinity limit of the mixed K_n pair moment of the already
+limiting laws, by dominated convergence. This does not exchange
+the n and prime-cutoff limits. In particular D(j!)=D_j for j>=5.
+If alpha=zeta(5) irrational, all these laws are Haar and all
+D and X vanish. In the hypothetical reduced rational case
+alpha=a/b, the laws are finite atomic and D>0.
+X(L,M) is symmetric. All the formulas below are for exact
+inner-limit quantities, not finite sample approximations.
+
+BX-AR40: LOCAL DENOMINATOR VALUATION RESPONSE [!!].
+For the rational case, write e_p=v_p(b), r_p=v_p(L).
+The AR29/30 proofs use only 4|L, 5|L and absence of primes
+2,3,5 from the rough denominator; these conditions hold here.
+They therefore extend to every 120|L. In particular the
+collision product factors by prime:
+  D(L)=J(r_5,d_5) * product_{p|b} F_p(e_p,r_p),
+  F_p(e,r)=p^(-max(e-r,0)) if r>=1,
+           H(p,e) if r=0, e>=1,
+  d_5=max(e_5-r_5,0),
+  J(r,d)=1+4*tau_r^2*sum_{i=0}^{d-1}5^(-11i),
+  tau_r=781/(3906*5^(5r)-3125),
+  H(p,e)=[e*(p-1)+p-gcd(5,p-1)-gcd(6,p-1)]/
+           [(p-1)^2*p^(e-1)].
+Factors for e=0 are understood as 1, and the empty product
+as 1. The factor at p=5 includes J only once. This follows
+by exactly the CRT product and geometric weight computation
+of AR29/30. For any prime ell!=5 dividing L, multiplication
+of L by ell changes only F_ell. Hence
+  D(ell*L)/D(L)=ell if e_ell>r_ell, and 1 otherwise.
+This detects each successive remaining prime power by
+saturation, while D(L)>0 permits division. It cannot
+distinguish the valuations already absorbed by L.
+
+BX-AR41: ROUGH-PRIME ENTRY / NONMONOTONICITY [!!].
+For a prime ell not dividing L (thus ell>=7), write
+  e=v_ell(b), c_ell=ell-gcd(5,ell-1)-gcd(6,ell-1).
+If e=0, D(ell*L)/D(L)=1.
+If e>=1, the rough local H factor at exponent e is replaced
+by the uniform grid collision factor ell^(-(e-1)), giving
+  D(ell*L)/D(L)=(ell-1)^2/[e*(ell-1)+c_ell].
+The integer c_ell counts admissible t-classes in AR27, so
+0<=c_ell<ell-1 (also the sum of gcds is >=3).
+For ell=7 it equals zero. For ell=11 it is 4, and for
+ell>=13 it is >=ell-11>0, since the gcds are <=5 and <=6.
+Consequently a rough prime can enter without changing D:
+this occurs for the rational denominator exponent e=6
+at ell=7. For e>=ell the response is <1, because the
+denominator is >=e*(ell-1). Thus D(L) is not in general
+monotone under divisibility, despite increasing along
+already smooth prime components. These observations concern
+hypothetical rational phase laws; no actual rationality
+is asserted.
+CORRECTION: an attempted monotone extrapolation of the
+fixed-progression collision probability toward its outer
+factorial limit is unjustified. Even equality at a single
+rough-prime entry does not exclude that prime. The mixed
+collision readout below removes this ambiguity.
+
+BX-AR42: MIXED COLLISION PRIME PRESENCE AND EXPONENT [!!].
+Fix ell not dividing L, so ell>=7, and set M=ell^s*L,
+s>=1. In the hypothetical rational case alpha=a/b,
+let e=v_ell(b). For e=0 the laws agree and X(L,M)=D(M)=D(L).
+For e>=1, factor the laws at the coprime denominator
+components ell^e and b/ell^e. Their second component agrees
+because varying ell does not change the other CRT conditions
+or the normalized 5-adic level weights. Those weights have
+the same normalizer ratios since phi(lcm(M,5^h)) differs
+from phi(lcm(L,5^h)) by a fixed factor independent of h.
+The common shift -E(1) cancels since 4|L,M.
+At the ell component the old law is P(x) times a unit,
+mod ell^e, with x uniformly distributed over units. The new
+law is uniform on the grid of size ell^(e-min(e,s)),
+by the polynomial bijection in AR09. Write t=min(e,s).
+The old phase is on that grid exactly when P(x)=0 mod ell^t.
+Since P(x)=x^5(x-1) and x is a unit, this is equivalent to
+x=1 mod ell^t, which has ell^(e-t) unit solutions modulo
+ell^e. Therefore its collision probability with an
+independent uniform new grid draw is
+  [ell^(e-t)/phi(ell^e)] / ell^(e-t)=1/phi(ell^e).
+The other component contributes the same positive factor
+to both self collisions and the mixed collision. Consequently
+  X(L,ell^s*L)/D(ell^s*L)
+     = ell^(e-t)/phi(ell^e) = ell^(1-t)/(ell-1),
+  D(L)/X(L,ell^s*L)
+     = H(ell,e)*phi(ell^e)
+     = e+c_ell/(ell-1).
+For s=1 the first ratio is exactly 1/(ell-1), independent
+of e; if e=0 it is 1 instead. Thus ONE new modulus and a
+mixed collision gives both presence and the full exponent:
+  e=0 iff X(L,ell*L)=D(ell*L),
+  e>=1 iff X(L,ell*L)=D(ell*L)/(ell-1),
+  in the latter case e=floor(D(L)/X(L,ell*L)).
+This works also for ell=7,e=6, the self-collision ambiguity
+in AR41. No need to search increasing powers of a rough
+prime. The divisions and floors require exact values with
+positive D(L), which is not established for actual zeta(5).
+In the irrational case all collisions are zero and the ratios
+are undefined; the zero equalities alone do not decide e.
+
+BX-AR43: EXACT 5-ADIC SATURATION AND ONE-RATIO INVERSION [!!].
+For r=v_5(L)>=1 and d=max(v_5(b)-r,0), the rational-case
+ratio satisfies
+  D(5L)/D(L)=1 when d=0,
+  D(5L)/D(L)=5*J(r+1,d-1)/J(r,d) when d>=1.
+For d>=1 the value is strictly between 4 and 5:
+J(r+1,d-1)<J(r,d) by tau_(r+1)<tau_r and shorter sum;
+J(r,d)<1+10^-6, J(r+1,d-1)>=1.
+Thus saturation is exactly identifiable and not confused
+with any nonzero remaining 5-power.
+The full d>=1 can also be recovered from a SINGLE exact ratio.
+Set u=5^-11, A=4*tau_r^2/(1-u), B=4*tau_(r+1)^2/(1-u),
+y=D(5L)/(5*D(L)), and x=u^(d-1). Then
+  y=(1+B-B*x)/(1+A-A*u*x),
+  x=[1+B-y*(1+A)]/[B-y*A*u].
+The denominator is positive: tau_(r+1)/tau_r>
+(1/2)*5^-5, because writing T=3906*5^(5r)>6250 gives
+tau_(r+1)/tau_r=(T-3125)/(3125*T-3125)>1/(2*3125).
+Hence B/A>1/(4*5^10)>u, and y<1.
+The function of x in the first equation is strictly decreasing,
+since its derivative numerator is
+  A*u*(1+B)-B*(1+A)=A*u-B-A*B*(1-u)<0.
+Thus the response ratio is strictly increasing with integer
+d>=1 (x decreases), and uniquely determines d by the exact
+power test x=u^(d-1). It approaches a limit below 5, so
+fixed finite precision cannot uniformly distinguish d.
+The count d=0 is detected separately by ratio 1.
+
+BX-AR44: MULTIPLICATIVE COLLISION LATTICE [!!].
+For any L,M divisible by 120,
+  D(L)*D(M)=D(gcd(L,M))*D(lcm(L,M)).
+In the rational case, for each prime the two valuations
+r_p(L),r_p(M) are permuted into their min and max. The local
+factor of AR40 depends only on that prime's modulus valuation
+and the hypothetical denominator, including the 5 factor.
+The products are therefore identical. In the irrational
+case both sides are zero. No division or logarithm of zero
+is needed. This is an identity of actual inner-limit values
+valid in both cases. It does not assert monotonicity.
+
+BX-AR45: FINITE QUOTIENT RECONSTRUCTION GIVEN EXACT COLLISIONS [!].
+If D(L)=0, the phase-law theorem implies alpha irrational.
+If D(L)>0, it implies alpha rational. The AR30 bound extended
+to L divisible by 120 gives
+  Q=b/gcd(b,L)<(1.000001/D(L))^2.
+Thus an exact positive collision value bounds the finite set
+of possible missing prime factors and powers. For primes
+ell already dividing L other than 5, apply AR40 until ratio
+1; this counts each missing exponent. For 5 use AR43. For
+all primes ell not dividing L below the bound on Q, use one
+AR42 mixed query and self collision at ell*L, detecting the
+exponent directly. Multiplying the recovered prime powers
+gives exactly Q, so finite exact collision oracle access
+would recover the quotient without the full Fourier readout
+of AR34. This reconstruction is for Q, not necessarily b:
+the entire family of collision queries at multiples of L
+cannot in general recover exponents already absorbed by L
+(for example different denominators dividing L have all
+those self and mixed collisions equal to 1).
+No exact collision oracle is supplied by the canonical
+qualitative equidistribution theorem. The actual tiny
+positive-width bounds of AR38 are not exact oracle access.
+
+BX-AR46: EXACT MODULUS RESPONSE TESTS [!].
+Direct finite enumeration of the canonical collapsed weighted
+unit law modulo hypothetical b, using common full b phase
+coordinates for both L and M (common shift omitted).
+Tested L=120, b in
+ (1,16,32,27,25,125,625,7,49,343,77,112,175,875,
+  1225,2800,3150,1925,17875,117649)
+and primes ell in (2,3,5,7,11,13), except that for b=117649
+only ell=7 is tested. For each of the 115 comparisons the
+direct self collision values agreed with AR40's product.
+38 smooth non-5 response and mixed checks, 58 rough response
+and mixed checks, and 19 weighted 5-power response checks
+passed. For smooth non-5 primes the mixed collision equals
+D(L), since the new uniform grid is a subgroup of the old one.
+For rough-prime tests, all positive exponent readouts
+floor(D(L)/X(L,ell*L)) returned the true exponent.
+Example (L=120, b=49, ell=7):
+ D(L)=1/21, D(ell*L)=1/7, X=1/42,
+ D(L)/X=2, X/D(ell*L)=1/6.
+Example (L=120, b=117649=7^6, ell=7):
+ D(L)=D(ell*L)=1/16807, X=1/100842.
+Despite the identical self collisions, D(L)/X=6 and
+X/D(ell*L)=1/6 identify the missing 7^6.
+Additionally 160 exact 5-ratio inversions at r=1,...,8,
+d=1,...,20 confirmed strict monotonicity in d and recovered
+u^(d-1) exactly. 44 lattice identity comparisons were performed
+at 11 hypothetical denominators and four modulus pairs.
+All tests passed. No floating-point comparison or actual
+rationality inference was used.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to exact arithmetic executed this round; no Lean).
+from fractions import Fraction as F
+from math import gcd,lcm
+from collections import Counter,defaultdict
+def val(n,p):
+    e=0
+    while n%p==0:
+        n//=p;e+=1
+    return e
+def factors(n):
+    z=[];p=2
+    while p*p<=n:
+        if n%p==0:
+            e=0
+            while n%p==0:n//=p;e+=1
+            z.append((p,e))
+        p+=1
+    if n>1:z.append((n,1))
+    return z
+def tau(r):
+    return F(781,3906*5**(5*r)-3125)
+def J(r,d):
+    return 1+4*tau(r)**2*sum(F(1,5**(11*i)) for i in range(d))
+def H(p,e):
+    return F(e*(p-1)+p-gcd(5,p-1)-gcd(6,p-1),(p-1)**2*p**(e-1))
+def productD(L,b):
+    r=val(L,5);d=max(0,val(b,5)-r);D=J(r,d)
+    for p,e in factors(b):
+        v=val(L,p)
+        D*=H(p,e) if v==0 else F(1,p**max(0,e-v))
+    return D
+def law(L,b):
+    g=gcd(L,b);r=val(L,5);d=max(0,val(b,5)-r)
+    def tail(i):
+        return F(1) if i==0 else (tau(r)/5**(6*(i-1)) if i<=d else F(0))
+    out=defaultdict(F)
+    for i in range(d+1):
+        gi=g*5**i
+        C=Counter((pow(x,5,b)*(x-1))%b for x in range(b)
+                  if gcd(x,b)==1 and (x-1)%gi==0)
+        T=sum(C.values())
+        w=tail(i)-tail(i+1)
+        for y,n in C.items():out[y]+=w*F(n,T)
+    assert sum(out.values())==1
+    return out
+def cross(A,B):
+    return sum((w*B.get(y,F(0)) for y,w in A.items()),F(0))
+count=smooth=rough=five=0
+for b in (1,16,32,27,25,125,625,7,49,343,77,112,175,
+          875,1225,2800,3150,1925,17875,117649):
+    L=120;A=law(L,b);D=cross(A,A)
+    assert D==productD(L,b)
+    for p in (2,3,5,7,11,13):
+        if b==117649 and p!=7:continue
+        M=L*p;B=law(M,b);E=cross(B,B);X=cross(A,B)
+        assert E==productD(M,b)
+        e,v=val(b,p),val(L,p)
+        if p==5:
+            d=max(0,e-v)
+            assert E/D==(5*J(v+1,d-1)/J(v,d) if d else 1)
+            five+=1
+        elif v:
+            assert E/D==(p if e>v else 1) and X==D
+            smooth+=1
+        else:
+            c=p-gcd(5,p-1)-gcd(6,p-1)
+            assert E/D==(F((p-1)**2,e*(p-1)+c) if e else 1)
+            assert X/E==F(1,p-1 if e else 1)
+            if e:assert (D/X)//1==e
+            rough+=1
+        count+=1
+assert (count,smooth,rough,five)==(115,38,58,19)
+n=0
+for r in range(1,9):
+    prev=F(0);u=F(1,5**11)
+    A=4*tau(r)**2/(1-u);B=4*tau(r+1)**2/(1-u)
+    for d in range(1,21):
+        y=J(r+1,d-1)/J(r,d)
+        assert F(4,5)<y<1 and prev<y
+        prev=y
+        assert (1+B-y*(1+A))/(B-y*A*u)==u**(d-1)
+        n+=1
+assert n==160
+n=0
+for b in (1,16,27,125,49,117649,175,875,1925,17875,
+          2**8*3**4*5**4*7*11):
+    for L,M in ((120*7,120*11),(120*25,120*5*7),
+                (120*4*9,120*2*7),(120*49*5,120*7*25)):
+        assert productD(L,b)*productD(M,b)==productD(gcd(L,M),b)*productD(lcm(L,M),b)
+        n+=1
+assert n==44
+print("ROUND08 EXACT MODULUS RESPONSE CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. No actual residue enclosure obtained. Collision
+lattice and mixed identities are exact but do not evaluate
+the actual inner limits. Nonmonotonicity precludes naive
+extrapolation of the finite-width bounds to the outer limit.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR40--45 recover missing
+denominator valuations given exact positive collision
+access, but such access is not available. The next direction
+is an independent finite certificate for a collision zero,
+or a structural inequality that rules out every positive
+rational collision law rather than estimating its small size.
+No proof of irrationality or of cofinality is established.
+CX: None introduced. AX: canonical phase-law calculation,
+AR09/24/27/29/30 and elementary CRT, finite grids and series.
+BX-AR40..46 paper derivations; 115 direct response tests,
+160 exact inversions, 44 lattice tests executed. No Lean
+verification, actual residue enclosure or literature novelty
+claimed. Only this dossier updated.
+Remaining WX endpoints: 2
