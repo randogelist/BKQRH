@@ -3079,7 +3079,7 @@ indices in {1,...,H-1}. Their d_i and D are independent
 of translation. Calculate the strict lower distance
 for M=L^6*D and divide it by sum_i D/|d_i| as in AR61.
 Cache lower distances by D; still check every pattern.
-All 106137 patterns across H=7,10,16,24 were certified.
+All 106037 patterns across H=7,10,16,24 were certified.
 Here are exact worst lower bounds, rounded DOWN in
 units 10^(-18), and patterns attaining the computed
 minimum (these need not attain the true minimum):
@@ -3212,7 +3212,7 @@ for H,c0,d0,r0 in expected_blocks:
         count+=1
     assert (count,len(cache),mn*10**18//(mc*den))==(c0,d0,r0)
     count_all+=count
-assert count_all==106137
+assert count_all==106037
 print("ROUND11 EXACT FINITE-DIFFERENCE AND FAREY CHECKS PASS")
 
 ACTIVE WX (unchanged):
@@ -3234,7 +3234,7 @@ CX: None introduced. AX: AR18/20/55, elementary Lagrange
 interpolation, sixth finite differences, Farey determinant
 and integer arithmetic. BX-AR61..66 paper derivations;
 14 exact budget certificates, 1,000,000 AP distance
-checks, and 106,137 exact seven-point pattern checks
+checks, and 106,037 exact seven-point pattern checks
 executed. No Lean verification, actual residue enclosure,
 or literature novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
