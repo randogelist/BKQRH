@@ -402,3 +402,211 @@ identity that forces the entire positive Fourier energy to vanish
 without assuming the target irrationality. Preserve nested limit
 scope and distinguish actual phase law from rational surrogates.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 03 / VERSION 1.2 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read; no pin change, CI submission, Lean execution, or
+evidence promotion. Exact finite integer arithmetic only.
+
+BX-AR12: FACTORIAL LOCKING / FINITE DENOMINATOR CERTIFICATE [!!].
+Let alpha=zeta(5), P(p)=p^5(p-1), H(p)=sum_{m=1}^{p-1}m^(-5),
+t(p)=P(p)H(p) and E(p)=(p^2+p)/4-1/12 (AR08).
+The alternating tail enclosure (AR03) at R=1 gives
+  zeta(5)-H(p) = 1/(4p^4)+1/(2p^5)+5/(12p^6)-r_p,
+  0<r_p<7/(24p^8).
+Multiplying by P(p) and collecting the polynomial part gives the
+EXACT identity t(p)=alpha P(p)-E(p)+delta_p with
+  delta_p=5/(12p)+P(p)r_p,
+  0<delta_p<5/(12p)+7/(24p^2)<1/p for p>=2.
+If j>=5, L=j!, and p,q are primes congruent to 1 mod L, then
+L|P(p),P(q), and E(q)-E(p) is an integer since 4|L.
+If alpha=a/b is reduced and b|L, the polynomial contribution to
+t(q)-t(p) is integral and
+  ||t(q)-t(p)|| <= |delta_q-delta_p| < 1/min(p,q).
+Indeed both errors are positive and individually less than 1/min(p,q).
+Thus a single pair with
+  p,q prime, p!=q, p=q=1 mod j!, ||t(q)-t(p)||>=1/4
+certifies b does NOT divide j! for any hypothetical reduced rational
+representation alpha=a/b. Here p,q>=j!+1>4.
+The certificate is exact and finite: t(p),t(q) are rational sums.
+For fast verification it suffices to enclose alpha and use the explicit
+Euler--Maclaurin error above rather than sum up to p-1 and q-1.
+This excludes divisibility by the factorial, not all denominators
+less than the factorial. It excludes every b<=j and every divisor
+of j!, including enormous smooth denominators.
+
+BX-AR13: COFINAL FACTORIAL CERTIFICATES EQUIVALENCE [!!].
+Write Hit(j) for the existence of the finite prime-pair certificate
+of AR12 at integer j>=5. Hit(J) implies Hit(j) whenever 5<=j<=J,
+since j!|J!. If alpha=a/b is rational, then for every j>=max(5,b),
+b|j! and Hit(j) is false by AR12. If alpha is irrational, at every
+fixed j the canonical weighted phase law converges to the uniform
+circle law by PROOF.md Steps 1--2 (Rhin, Weyl, fixed progressions).
+In particular both small open arcs centered at 0 and 1/2, of radius
+1/16, contain canonical phases of selected primes for sufficiently
+large X. Each arc has positive limiting mass, hence contains at
+least one prime; the primes are distinct and the difference has
+circle distance >3/8>1/4. Thus Hit(j) holds for every j>=5.
+Therefore
+  zeta(5) irrational <=> for all j>=5 Hit(j)
+                      <=> Hit(j) for arbitrarily large j.
+No new CX. No joint limit or quantitative PNT estimate needed.
+This is an exact equivalence with cofinal existence of decidable
+finite certificates, NOT a proof of their cofinal existence.
+Searching j by j is only a partial algorithm: if a required
+certificate does not exist the search may never terminate.
+
+BX-AR14: ACCELERATED EXACT ZETA5 ENCLOSURE [!].
+For real s=5, the Laplace integral gives
+ eta(5)=1/24*integral_0^infty x^4 e^(-x)/(1+e^(-x)) dx
+       =(15/16) zeta(5).
+Expand 1/(1+e^(-x))=sum_{r>=0}(1-e^(-x))^r/2^(r+1).
+All terms of this expansion are nonnegative; integrate each finite
+binomial expansion. For N>=1 the truncation is
+ eta_N=sum_{r=0}^{N-1}2^(-r-1)sum_{m=0}^r
+               (-1)^m binom(r,m)/(m+1)^5.
+Its strict remainder satisfies 0<eta(5)-eta_N<2^(-N),
+since the integral of x^4 e^(-x)/24 is 1 and (1-e^(-x))^r<1
+for x>0 and r>=N. Let D=lcm(1,...,N), and define
+ w_m=sum_{v=m+1}^N binom(N,v), 0<=m<N.
+The identity w_m=sum_{r=m}^{N-1} 2^(N-1-r) binom(r,m) follows
+by induction in N using Pascal's identity, including m=N-1.
+Consequently for
+ A=sum_{m=0}^{N-1}(-1)^m w_m (D/(m+1))^5,
+ den=15*2^N*D^5, low=16*A, up=low+16*D^5,
+ we have low/den<alpha<up/den and width 16/(15*2^N).
+The w_m can be generated from w_0=2^N-1 by subtracting
+binom(N,m+1) at each step. This needs N summands instead of N^2
+and avoids floating-point rounding in the enclosure.
+
+BX-AR15: EXACT FACTORIAL CERTIFICATE TESTS THROUGH 100! [!!].
+Use N=3500 in AR14, giving strict enclosure width 16/(15*2^3500).
+For each row below, L=j!, p=m1*L+1, q=m2*L+1, Delta=P(q)-P(p).
+Check primality by a complete factorization of n-1 (small factors
+from j! and m). For every distinct prime ell|n-1 require a witness
+a>=2 with a^(n-1)=1 mod n and gcd(a^((n-1)/ell)-1,n)=1.
+For any prime divisor r of n, the multiplicative order of the
+witness mod r contains the full ell-primary factor of n-1.
+Thus n-1|r-1 by Lagrange and all prime factors r>=n, proving n prime.
+No probabilistic primality assumption is used; factorization of
+j! and the small multiplier uses elementary trial division.
+All 16 primality certificates passed with witnesses <=1024.
+With f=floor(Delta*low/den), set l=Delta*low-f*den,
+u=Delta*up-f*den. Verify 3*l>den and 3*u<2*den.
+Then ||Delta*alpha||>min(l,den-u)/den and
+ ||t(q)-t(p)|| > min(l,den-u)/den - 1/p >1/4.
+All eight comparisons were checked twice with exact integer arithmetic
+for the listed pairs; the following six-place decimals are OUTWARD
+rounded bounds (columns are integers in units 10^(-6)).
+  j   m1   m2   frac lower upper    canonical lower
+ 10    3    9   342878   342879   342877
+ 20   17  124   602021   602022   397978
+ 30   20   35   354614   354615   354614
+ 40    3   41   343385   343386   343385
+ 50   66  136   553958   553959   446041
+ 60   36   54   349693   349694   349693
+ 80   29  152   497363   497364   497363
+100   15  139   511914   511915   488085
+For j=100 the 160-digit and 161-digit primes are
+  p=15*100!+1, q=139*100!+1.
+The exact rational certificate establishes
+  ||t(q)-t(p)|| > 488085/1000000 > 1/4,
+so if zeta(5)=a/b in lowest terms, b does not divide 100!.
+The integer 100! has 158 decimal digits and exactly 39001250856960000 positive
+divisors (product over primes ell<=100 of (1+v_ell(100!))).
+This excludes every one of those denominators, including 100! itself.
+It is complementary to the earlier Farey denominator lower bound:
+it does not assert b>100! or exclude nondivisors below 100!.
+The eight certificates are nested in their consequences; the
+100! pair alone suffices for all j between 5 and 100.
+
+REPRODUCTION OF ROUND 03 (Python 3 standard library only;
+equivalent to exact integer checks executed in this round):
+from math import gcd, lcm, factorial
+def factors(n):
+    ans=[]
+    d=2
+    while d*d<=n:
+        if n%d==0:
+            ans.append(d)
+            while n%d==0:
+                n//=d
+        d+=1
+    if n>1:
+        ans.append(n)
+    return ans
+def prime_check(j,m):
+    n=factorial(j)*m+1
+    fs={ell for t in range(2,j+1) for ell in factors(t)}
+    fs.update(factors(m))
+    rest=n-1
+    for ell in fs:
+        while rest%ell==0:
+            rest//=ell
+        assert any(pow(a,n-1,n)==1 and
+                   gcd(pow(a,(n-1)//ell,n)-1,n)==1
+                   for a in range(2,1025))
+    assert rest==1
+    return n
+N=3500
+D=lcm(*range(1,N+1))
+w=(1<<N)-1
+binom=1
+A=0
+for m in range(N):
+    A+=(-1)**m*w*(D//(m+1))**5
+    binom=binom*(N-m)//(m+1)
+    w-=binom
+assert w==0
+den=15*(1<<N)*D**5
+low,up=16*A,16*A+16*D**5
+def P(p):
+    return p**5*(p-1)
+for j,m1,m2 in [[10,3,9],[20,17,124],[30,20,35],[40,3,41],[50,66,136],[60,36,54],[80,29,152],[100,15,139]]:
+    p,q=prime_check(j,m1),prime_check(j,m2)
+    d=P(q)-P(p)
+    f=d*low//den
+    l,u=d*low-f*den,d*up-f*den
+    assert 3*l>den and 3*u<2*den
+    margin=min(l,den-u)*p-den
+    assert 4*margin>p*den
+    print(j,m1,m2,10**6*l//den,(10**6*u+den-1)//den,
+          10**6*margin//(p*den))
+tau=1
+for ell in {ell for t in range(2,101) for ell in factors(t)}:
+    a=factorial(100); e=0
+    while a%ell==0:
+        a//=ell; e+=1
+    tau*=e+1
+assert tau==39001250856960000
+
+SEARCH DIAGNOSTIC / CORRECTION:
+Initial exploratory search capped witness bases at 64; it did
+not produce prime certificates for j=80 or j=100. This was not
+evidence against Hit(j). For p=1 mod j! with j>=80, every
+prime factor of a positive base a<=64 divides j!, and each such
+base is a quadratic residue by quadratic reciprocity (p=1 mod 8
+for 2). Thus a witness for ell=2 requires a larger base. Raising
+the witness cap to 1024 resolved this obstruction; fixed pairs
+above were rechecked with the complete order criterion.
+This is a search correction, not a change to the theorem.
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. Not obtained in this round.
+WX-AR02: prove cofinal Hit(j), equivalently unbounded reduced
+denominator exclusion / zeta(5) irrationality. AR13 gives an exact
+finite certificate formulation and AR15 establishes Hit(j) for
+5<=j<=100, but no argument for arbitrarily large j. A finite
+set of successful searches cannot imply cofinality.
+CX: None introduced. AX: canonical phase-law proof, elementary
+series estimates, Euler--Maclaurin remainder from AR03 and
+elementary modular order criterion. BX-AR12..15 paper derivations;
+AR15 exact finite checks executed; no Lean verification, actual
+residue enclosure, or literature novelty claimed.
+Remaining WX endpoints: 2
