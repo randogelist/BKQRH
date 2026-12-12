@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 3.1
+VERSION: 3.2
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -3709,8 +3709,205 @@ for n in range(1,65):
 
 Evidence status: paper derivations of BX03-82--85 using the previously recorded analytic inputs; conditional full-Haar consequences explicitly use CX BKQRH or its weaker individual-irrationality consequence. Unconditional structural identities are stated separately. The new endpoints are not formal Lean verification, and the conditional hypothesis is not proved. Novelty relative to mathematical literature is unverified. The canonical BKQRH definition and goal are unchanged. Neither the actual canonical residue nor any unknown rationality bit, nor any additional rational linear independence of odd-zeta values, is established unconditionally. No canonical WX closure.
 
-102. ACTIVE WX
+102. BX03-86 — FULL SHIFT DIMENSION AND WEIGHTED RATIONAL INDEPENDENCE BASIS
+Scope: continuation of the structural question under BKQRH, not a new unconditional proof of BKQRH. CX03-STRUCT remains the canonical BKQRH hypothesis, used only through the individual irrationality consequence from PROOF.md when marked. BX03-82 gives the paper-level affine torus theorem for polynomial phases on the iterated factorial progression limits. No additional conjectural input. No current literature verification is available; novelty claims are relative to the dossier only.
+
+Let I be a nonempty finite set of positive indices, alpha_k=zeta(2k+1), d_k=3k, P_k(x)=x^(d_k)-x^(d_k-1), and E_k the rational correction polynomial of PROOF.md. The native phases obey
+  t_k(m)=alpha_k*P_k(m)-E_k(m)+O_k(1/m)
+at integer m>=2. For each k choose at least d_k distinct fixed integer shifts h_(k,j), and form their joint phase vector (t_k(p+h_(k,j)) mod 1)_(k,j). Use the same factorial progression and iterated prime cutoff limit as BX03-82; a common fixed finite product of the original W_k weights is also allowed there.
+Define, for J subset I,
+  r(J)=dim_Q span_Q({1} union {alpha_k:k in J})-1,
+with r(empty)=0. Equivalently r(J) is the dimension of the span of their classes alpha_k+Q in the Q-vector space R/Q.
+Put d_max=max_{k in I} d_k and I_l={k in I:d_k>=l}, l=1,...,d_max.
+Then the dimension of the actual limiting affine Haar torus is exactly
+  D(I)=sum_{l=1}^{d_max} r(I_l).
+This formula is unconditional, even when some alpha_k are rational or rationally dependent. The shifts need not agree across orders. The dimension is independent of the choice of distinct shifts as long as each order has at least d_k.
+
+Proof. For an integer vector of Fourier coefficients b_(k,j), the nonconstant coefficient of degree l of the combined P polynomial in that order is an integral linear form in b_(k,j); let A_k be this rational coefficient matrix with rows l=1,...,d_k. By BX03-83(3), its rank is d_k: the nonconstant coefficients are an invertible triangular transformation of the first d_k moments sum_j b_(k,j)*h_(k,j)^a, a=0,...,d_k-1. Thus over Q the map b_k -> A_k*b_k is onto Q^(d_k). Rational E_k corrections do not affect nonconstant coefficients modulo Q. The rational-linear map
+  b -> (sum_{k in I_l} alpha_k*(A_k*b_k)_l + Q)_(l=1,...,d_max)
+has image exactly the direct sum of the coefficient spaces span_Q({alpha_k+Q:k in I_l}). The surjectivity of each A_k means that for a given k its rational coefficients at different degrees can be chosen independently, so the image is the full direct sum, not merely a subspace of it. Its kernel is the space of rational Fourier coefficient vectors whose combined nonconstant phase coefficients are rational. Intersecting with Z^(total samples) produces precisely the relation lattice of BX03-82; clearing denominators of a Q-basis shows its rank equals the dimension of the rational kernel. Hence the dimension of the limiting torus equals the image dimension by rank-nullity and BX03-82. This proves the formula.
+If I={1,...,K}, let r_(i,K)=r({i,...,K}), i=1,...,K. Each suffix occurs for exactly three successive degrees, so
+  D_K=3*sum_{i=1}^K r_(i,K).
+Under CX BKQRH every alpha_k is irrational, so 1<=r_(i,K)<=K-i+1 and
+  3*K<=D_K<=3*K*(K+1)/2.
+For K>=1 the upper equality holds iff all the classes alpha_1+Q,...,alpha_K+Q are Q-linearly independent, equivalently {1,alpha_1,...,alpha_K} is independent. The lower equality holds iff their span in R/Q has dimension one. Neither extreme is asserted for the actual unknown ranks beyond what is proved.
+
+Weighted basis characterization. Traverse I in decreasing k, retain k iff alpha_k+Q is not in the span of previously retained classes, and call the resulting set J_*. For every l the classes retained from I_l form a basis for its coefficient space, because the greedy traversal first processes exactly that suffix. Hence r(I_l)=#(J_* intersect I_l), giving
+  D(I)=sum_{k in J_*} d_k
+      =max{sum_{k in J} d_k : J subset I and {alpha_k+Q:k in J} is Q-linearly independent}.
+For the maximum claim, any independent J has #(J intersect I_l)<=r(I_l) for every degree l; summing these inequalities bounds its weight by D(I). The greedy construction attains the bound. This is a weighted rational matroid rank, with strictly increasing native degrees.
+In fact D(I) is exactly the maximum possible number of raw translated phase coordinates from the orders I that can have full joint Haar in the iterated limit: no selection can have larger rank than the full coefficient-space image above. Taking d_k distinct shifts for each k in J_* attains full Haar in dimension D(I), since the coefficient classes of those orders are independent, and each individual nonconstant shift matrix with d_k columns is injective. For this attaining selection full Haar also holds on each fixed reduced prime progression by BX03-82. The choice J_* depends on the unknown actual rational relations; the existence statement is not an effective algorithm for finding them.
+For suffixes, D({i,...,K})-D({i+1,...,K})=3*i*(r_(i,K)-r_(i+1,K)), with the empty suffix rank and dimension zero. Thus dropping the lowest order changes dimension by either zero or its native degree, and these differences recover the suffix rank increments. The formula provides additional graded information beyond the single linearized rank of BX03-85.
+For instance under CX BKQRH, D({1,2}) is either 6 (the classes of zeta(3),zeta(5) are dependent) or 9 (they are independent). No inference of actual dimension 9 is made. Full independence remains unproved.
+Significance: !! exact full-shift dimension and weighted-basis realization, giving a native arithmetic filtration of rational relations. Classical rank and torus arguments are the ingredients; no claim of external priority.
+
+103. BX03-87 — UNIVERSAL FIXED-SHIFT HAAR CRITERION
+Consider a fixed finite set of shifts with m_k coordinates for order k, allowing m_k=0, and let d_max be the largest participating native degree (the all-empty system is trivial). Let A be the rational matrix whose columns are the nonconstant coefficient vectors of P_k(x+h_(k,j)) in degrees 1,...,d_max, padded by zeros. Put M=sum_k m_k.
+Define universal here to mean guaranteed from the polynomial-phase architecture, rational correction polynomials and the sole hypothesis that every participating leading coefficient alpha_k is irrational, for ALL such real leading-coefficient choices. This is a model-level criterion, not a proof of logical independence of statements about the actual zeta values.
+The selected phase system has full joint Haar for every individually irrational leading-coefficient choice if and only if
+  rank_Q A=M.
+If A has full column rank, a rational left inverse exists. For a character b in Z^M whose combined nonconstant coefficients are rational, the vector A*(b_(k,j)*alpha_k) has rational entries after discarding rational corrections. Applying the rational left inverse shows each b_(k,j)*alpha_k is rational. Individual irrationality forces every b_(k,j)=0. Thus the Fourier criterion of BX03-82 proves full Haar, also at each fixed reduced prime progression.
+Conversely, if A is rank deficient, there exists a nonzero integer vector b in its kernel. Choose a general leading-coefficient model with every alpha_k equal to the same irrational number, for example sqrt(2), with the same rational correction polynomials. The combined nonconstant coefficients along b are rational, since the nonconstant P terms vanish. This produces a nontrivial relation character and prevents full Haar in the iterated limit. At any fixed prime progression, multiplying the character by a common denominator of its rational nonconstant coefficients also prevents full Haar. Such coefficient models can be defined directly by the indicated polynomials plus vanishing errors. They are NOT claims about actual zeta values, their finite harmonic sums, or the possibility of BKQRH proving more by a different argument.
+Under CX BKQRH the sufficient rank condition applies to the actual t_k. If the rank condition fails, full Haar of the actual phases may still hold because the actual alpha_k may supply additional rational independence. The criterion is sharp precisely for the stated universal guarantee based on individual irrationalities.
+Dependencies: BX03-82 and rational linear algebra. No new CX beyond the marked use of BKQRH for the actual phases.
+
+104. BX03-88 — SHARP PREFIX CAPACITY AND CONSTRUCTIVE SHIFT ALLOCATION
+Let m_1,...,m_K be nonnegative integers. There exists a choice of m_k distinct integer shifts at each order k satisfying the universal Haar guarantee of BX03-87 if and only if
+  sum_{k=1}^i m_k <= 3*i for every i=1,...,K.
+Necessity: every column from orders k<=i is supported in the first 3*i coefficient degrees. If the number of such columns exceeds 3*i, they are linearly dependent over Q, so full column rank is impossible by BX03-87.
+Sufficiency: construct in increasing order k. At step k use only candidate shifts h=0,1,...,3*k-1. Their 3*k nonconstant coefficient vectors form a rational basis of the coefficient space of degrees 1,...,3*k by the triangular Vandermonde argument of BX03-83(3). Suppose earlier selected columns are independent, span a subspace of this space, and number M_(k-1). The assumed prefix bound gives M_(k-1)+m_k<=3*k. Repeatedly add a candidate vector not in the current span until m_k have been added. Such a vector exists at each step because the candidates span the whole space and the current dimension is still below 3*k. A previously selected candidate of the same order cannot be added twice, because it is already in the span. This produces distinct shifts and keeps all selected columns independent, proving full rank. The construction is an exact rational greedy algorithm independent of the alpha values.
+Examples for K=3: (3,3,3), (1,5,3) and (0,0,9) are feasible; (4,2,3) and (3,4,2) violate prefix capacity. One explicit selection for (1,5,3) is shifts {0}, {0,1,2,3,4}, {0,1,2}, respectively, checked by exact integer rank. In particular the total maximum guaranteed raw translated sample dimension under individual irrationality alone is 3*K. The equal-three-per-order construction is one extremal allocation, not the only one.
+This is an existence/constructive choice theorem, not an assertion that every possible set of distinct shifts meeting the counts is automatically full rank. The fixed-shift criterion of BX03-87 remains exact. The capacity concerns raw fixed integer translations of these native polynomials, NOT the arbitrary polynomial time reparameterizations of BX03-83(4), whose degrees may increase without this bound. Nor does it upper-bound actual full-Haar selections when additional independence is known; their precise maximum is D(I) in BX03-86.
+Significance: !! necessary and sufficient capacity inequalities for distributing jointly uniform native phase samples, together with a constructive integer-shift selection. No additional conjectures or literature priority claim.
+
+105. BX03-89 — DEGREE-GRADED CENTERED TORUS NORMAL FORM
+For each k set d=3*k and use shifts h=0,...,d. There is an explicit rational preprocessing of the real native harmonic sums which isolates every monomial alpha_k*p^r, r=0,...,d, with vanishing error. To construct it, let Delta act by unit forward differences on polynomials, and define
+  B_r(x)=Delta^(d-r) P_k(x)/(d!/r!), r=0,...,d.
+Each B_r is monic of degree r by the leading coefficient formula for finite differences. For any input function f on integer arguments define rational shift operators U_r recursively:
+  V_r[f](p) = Delta^(d-r) f(p)/(d!/r!),
+  U_0=V_0,
+  U_r=V_r-sum_{s=0}^{r-1} [x^s]B_r(x)*U_s for r>=1.
+Then U_r[P_k](p)=p^r by induction, including U_0[P_k]=1. All U_r are rational linear combinations of evaluations at the shifts 0,...,d. Use the corrected native real phase f_k(m)=t_k(m)+E_k(m). Define M_(k,r)(p)=U_r[f_k](p). Since f_k(m)=alpha_k*P_k(m)+O_k(1/m), the fixed finite shift operators yield
+  M_(k,r)(p)=alpha_k*p^r+O_(k,r)(1/p).
+Define the centered real rational observables for r>=1 by
+  Z_(k,r)(p)=M_(k,r)(p)-M_(k,0)(p).
+They satisfy
+  Z_(k,r)(p)=alpha_k*(p^r-1)+O_(k,r)(1/p).
+These are actual rational arithmetic quantities at every sufficiently large integer p, since t_k and E_k are rational at integer arguments and U_r has rational coefficients. All rational operations occur BEFORE reduction modulo one. In particular no ill-defined division by a rational number on R/Z and no torus coordinate isomorphism by a rational matrix is assumed.
+
+For a finite set I, group the centered coordinates by degree r=1,...,d_max and use I_r={k in I:d_k>=r}. For each J subset I define its rational-relation lattice
+  L(J)={h in Z^J:sum_{k in J} h_k*alpha_k is rational}
+and its connected annihilator torus
+  H(J)={x in (R/Z)^J:h dot x=0 mod 1 for every h in L(J)}.
+Then the joint centered Z observable on the iterated factorial prime progressions has limiting law exactly
+  tensor_{r=1}^{d_max} Haar(H(I_r)).
+Indeed its polynomial model is the list alpha_k*(x^r-1). A Fourier character belongs to its relation lattice precisely when each independent degree-r coefficient sum_{k in I_r} h_(k,r)*alpha_k is rational. Thus the relation lattice is the direct sum of the L(I_r), the annihilator is their product torus, and the polynomial model is zero at x=1. BX03-82 therefore gives centered Haar, not just an unidentified affine translate. Haar on the finite product equals the product of the individual Haar laws. This proof asserts independence across degree layers IN THE LIMIT, not stochastic independence at any finite prime or across successive primes. For a fixed progression without the outer factorial limit the rational coefficient characters may not be constant; the general product formula is only asserted in the indicated iterated limit, or where the full character proof at a fixed level separately applies.
+
+In particular the degree layers carry the exact suffix ranks r(I_r), and their sum recovers BX03-86. Under CX BKQRH each nonempty degree layer has positive dimension, and each individual coordinate is Haar; within any layer multiple orders need not be jointly full Haar without their independence. The construction gives an explicit degree-normalized arithmetic observation system separating the different sources of rational dependence. It is not a proof of additional rational linear independence or algebraic independence. No new CX. No changes to canonical BKQRH.
+
+106. EXACT ARITHMETIC RECEIPT / SCOPE
+This batch executed ordinary Python integer and Fraction arithmetic in the assistant workspace. No Lean, Lake, kernel audit, native E worker execution, CI submission, provider pin adoption or explicit hashing. Active provider notes NOTE-0051 through NOTE-0053 read prior to this batch.
+- 342 full shift dimension comparisons on all nonempty subsets of orders 1,...,K, K=1,...,5, across six formal rational-coordinate models of leading coefficients modulo Q (including independent, dependent and zero classes). For each model also 342 weighted greedy formula comparisons and 342 checks that selected basis-order arrays realize that dimension. These test the finite coefficient-space identity, not actual rational relations of zeta values.
+- All 1,135 feasible prefix allocations for K=1,...,4 checked by the constructive rational-column algorithm; counts by K were 4,22,140,969. The selected arrays had 9,357 columns in total (counted across allocations, including repetitions) and full rank in each case.
+- 319 prefix-infeasible allocations for K=1,...,3 with each m_k<=3*k+1 independently checked against actual fixed consecutive-shift coefficient matrices, all rank deficient as required.
+- Additional exploratory test: 225 two-order arrays with m=(2,4), selecting each distinct shift set from {-2,-1,0,1,2,3}. All were full rank. This is NOT a proof of arbitrary-shift full rank at all feasible allocations; the theorem uses the constructive selection, and the rank criterion remains necessary for a particular array.
+- 246 exact monomial normalizations and 234 exact centered polynomial identities checked using rational finite-difference preprocessing for k=1,...,12. All passed.
+
+Reproducible ordinary Python equivalent to the executed checks:
+from math import comb,gcd,factorial
+from itertools import product,combinations
+from functools import reduce
+from fractions import Fraction as F
+def insert(basis,vec):
+    v=list(vec)
+    for i,b in sorted(basis.items()):
+        if v[i]:
+            v=[b[i]*x-v[i]*y for x,y in zip(v,b)]
+            d=reduce(gcd,v,0)
+            if d:v=[x//d for x in v]
+    t=next((i for i,x in enumerate(v) if x),None)
+    if t is None:return False
+    d=reduce(gcd,v,0);v=[x//d for x in v]
+    if v[t]<0:v=[-x for x in v]
+    basis[t]=tuple(v);return True
+def rank(cols):
+    B={}
+    for v in cols:insert(B,v)
+    return len(B)
+def coeff(k,h,D):
+    d=3*k
+    return tuple((comb(d,j)*h**(d-j) if j<=d else 0)-(comb(d-1,j)*h**(d-1-j) if j<d else 0) for j in range(1,D+1))
+def models(K):
+    return [
+        [tuple(int(i==j) for j in range(K)) for i in range(K)],
+        [(1,) for i in range(K)],
+        [(1,i%2) for i in range(K)],
+        [(i%3,(i+1)%3) for i in range(K)],
+        [(0,0) if i%2==0 else (1,i) for i in range(K)],
+        [(1,i,i*i) for i in range(K)]]
+def arrays(I,vs):
+    D=3*max(I)
+    return [tuple(x*y for x in coeff(k,2*h-k,D) for y in vs[k-1]) for k in I for h in range(3*k)]
+form=greedy=raw=0
+for K in range(1,6):
+    for v in models(K):
+        for s in range(1,K+1):
+            for I in combinations(range(1,K+1),s):
+                d=rank(arrays(I,v))
+                expected=sum(rank([v[k-1] for k in I if 3*k>=j]) for j in range(1,3*max(I)+1))
+                assert d==expected;form+=1
+                B={};chosen=[]
+                for k in reversed(I):
+                    if insert(B,v[k-1]):chosen.append(k)
+                assert d==sum(3*k for k in chosen);greedy+=1
+                if chosen:assert rank(arrays(chosen,v))==d
+                else:assert d==0
+                raw+=1
+assert (form,greedy,raw)==(342,342,342)
+def allocs(K):
+    def go(k,ms,total):
+        if k>K:yield tuple(ms);return
+        for m in range(3*k-total+1):yield from go(k+1,ms+[m],total+m)
+    return go(1,[],0)
+alloc=columns=0;counts=[]
+for K in range(1,5):
+    ct=0
+    for ms in allocs(K):
+        B={};selected=[]
+        for k,m in enumerate(ms,1):
+            hs=[]
+            for h in range(3*k):
+                if len(hs)==m:break
+                if insert(B,coeff(k,h,3*K)):hs.append(h)
+            assert len(hs)==m
+            selected.append(hs)
+        assert len(B)==sum(ms)
+        assert rank([coeff(k,h,3*K) for k,hs in enumerate(selected,1) for h in hs])==sum(ms)
+        if ms==(1,5,3):assert selected==[[0],[0,1,2,3,4],[0,1,2]]
+        ct+=1;alloc+=1;columns+=sum(ms)
+    counts.append(ct)
+assert (counts,alloc,columns)==([4,22,140,969],1135,9357)
+trial=bad=0
+for hs in combinations(range(-2,4),2):
+    for ht in combinations(range(-2,4),4):
+        trial+=1
+        if rank([coeff(1,h,6) for h in hs]+[coeff(2,h,6) for h in ht])<6:bad+=1
+assert (trial,bad)==(225,0)
+invalid=0
+for K in range(1,4):
+    for ms in product(*(range(3*k+2) for k in range(1,K+1))):
+        if all(sum(ms[:k])<=3*k for k in range(1,K+1)):continue
+        A=[coeff(k,h,3*K) for k,m in enumerate(ms,1) for h in range(m)]
+        assert rank(A)<sum(ms)
+        invalid+=1
+assert invalid==319
+def fullpoly(d,h):
+    return [comb(d,j)*h**(d-j)-(comb(d-1,j)*h**(d-1-j) if j<d else 0) for j in range(d+1)]
+def combine(pol,weights):
+    return [sum(c*v[j] for c,v in zip(weights,pol)) for j in range(len(pol[0]))]
+normal=center=0
+for k in range(1,13):
+    d=3*k;pol=[fullpoly(d,h) for h in range(d+1)];ws=[]
+    for r in range(d+1):
+        n=d-r;den=factorial(d)//factorial(r)
+        w=[F((-1)**(n-h)*comb(n,h),den) if h<=n else F(0) for h in range(d+1)]
+        v=combine(pol,w)
+        assert v[r]==1 and all(not x for x in v[r+1:])
+        for s in range(r):
+            c=v[s]
+            w=[a-c*b for a,b in zip(w,ws[s])]
+        assert combine(pol,w)==[int(i==r) for i in range(d+1)]
+        ws.append(w);normal+=1
+        if r:
+            z=[a-b for a,b in zip(w,ws[0])]
+            assert combine(pol,z)==[int(i==r)-int(i==0) for i in range(d+1)]
+            center+=1
+assert (normal,center)==(246,234)
+
+Evidence status: exact finite coefficient and rational arithmetic checks plus complete on-paper derivations of BX03-86--89 using the inherited affine-torus theorem. Conditional consequences use CX BKQRH only through relevant individual irrationalities. Sharpness models vary leading coefficients and are not countermodels of actual zeta constants. New structural results do not determine actual unknown rational-relation ranks, prove new independence, or decide canonical rho. Literature novelty is unverified. No new CX, Lean verification, evidence promotion or canonical WX closure.
+
+107. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-85 are partial progress and explicitly scoped structural derivations. The version 3.1 joint affine torus theorem, conditional BKQRH multishift/multiscale Haar laws, mixed-moment tensorization and linearized rational-relation rank are additional structure, not proof of BKQRH or rational linear independence. CX BKQRH is used only for the marked conditional consequences; neither canonical WX is closed. The integer transfer certificate for common exceptional primes gives O(h log(n+h)) shared logarithmic mass. Pairwise overlap packing strengthens fixed-order and finite-order-union exceptional denominator counts to O((log X)^2), with logarithmic separation for low-denominator indices below exponent g/2. This supersedes the earlier power-saving subsequence count; the remaining exceptional indices and both canonical WX are unresolved. The two evaluation identities remove the leading-coefficient restriction for all short-gap transfer polynomials. Weighted gap counting strengthens Z(p) to O(p^(2/3)), with a uniform finite-field Legendre extension; the exceptional individual-denominator and vanishing-linear-form subsequence counts improve to O(X^(2/3)). The remaining sparse exceptional indices are not controlled individually; neither canonical WX is closed. The unconditional Delannoy zero-sparsity bound Z(p)=O(p/log p) gives individual Legendre denominator growth >=g-epsilon except O_{g,epsilon}(X/log X) indices through X. Any vanishing-linear-form subsequence must lie in a sparse exceptional set, which remains uncontrolled individually; neither canonical WX is closed. The previous all-block nonvanishing problem for the signed Legendre determinant V_a is now paper closed by a positive Rodrigues integral comparison and eta increment order monotonicity. The exact increment-denominator lower growth exponent is strengthened to g-1 for every integer g>=2; this remains an auxiliary rational-increment result, not a single-endpoint or canonical irrationality proof. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The finite-block increment barriers of version 2.6 are superseded by the all-block bound of version 2.7 (BX03-69--71); no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-89 are partial progress and explicitly scoped structural derivations. Version 3.2 derives the exact full-shift torus dimension as the sum of suffix rational ranks, its weighted basis realization, the sharp universal prefix sampling capacity and an explicit degree-graded centered torus normal form. Actual unknown rational-relation ranks remain undetermined; neither canonical WX is closed. The version 3.1 joint affine torus theorem, conditional BKQRH multishift/multiscale Haar laws, mixed-moment tensorization and linearized rational-relation rank are additional structure, not proof of BKQRH or rational linear independence. CX BKQRH is used only for the marked conditional consequences; neither canonical WX is closed. The integer transfer certificate for common exceptional primes gives O(h log(n+h)) shared logarithmic mass. Pairwise overlap packing strengthens fixed-order and finite-order-union exceptional denominator counts to O((log X)^2), with logarithmic separation for low-denominator indices below exponent g/2. This supersedes the earlier power-saving subsequence count; the remaining exceptional indices and both canonical WX are unresolved. The two evaluation identities remove the leading-coefficient restriction for all short-gap transfer polynomials. Weighted gap counting strengthens Z(p) to O(p^(2/3)), with a uniform finite-field Legendre extension; the exceptional individual-denominator and vanishing-linear-form subsequence counts improve to O(X^(2/3)). The remaining sparse exceptional indices are not controlled individually; neither canonical WX is closed. The unconditional Delannoy zero-sparsity bound Z(p)=O(p/log p) gives individual Legendre denominator growth >=g-epsilon except O_{g,epsilon}(X/log X) indices through X. Any vanishing-linear-form subsequence must lie in a sparse exceptional set, which remains uncontrolled individually; neither canonical WX is closed. The previous all-block nonvanishing problem for the signed Legendre determinant V_a is now paper closed by a positive Rodrigues integral comparison and eta increment order monotonicity. The exact increment-denominator lower growth exponent is strengthened to g-1 for every integer g>=2; this remains an auxiliary rational-increment result, not a single-endpoint or canonical irrationality proof. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The finite-block increment barriers of version 2.6 are superseded by the all-block bound of version 2.7 (BX03-69--71); no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
