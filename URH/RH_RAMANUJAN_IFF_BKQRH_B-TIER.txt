@@ -1,0 +1,169 @@
+RH_AND_RANK_ONE_RAMANUJAN_IFF_BKQRH
+====================================
+VERSION: 1.0
+DATE: 2026-12-12
+BRANCH: main
+MODE: B-Tier
+TARGET: (RH_zeta AND RAM_BKQR) IFF BKQRH
+
+SOURCE SNAPSHOTS
+BKQRH main observed: f89541ab8d73b4f10eab595adbb0dc5d423e69e3
+attack-on-stokes main observed: 253c723c1a59387f7cb266f09bb37a201cb414d1
+workflow provider observed: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+
+SCOPE AND NOTATION
+RH_zeta means the classical Riemann hypothesis.
+RAM_BKQR does NOT mean the unrestricted Ramanujan conjecture. It means the
+single rank-one Satake condition SatakeRamanujan(S_B) for the canonical
+BKQR datum S_B defined below.
+
+No new CX is introduced. BKQRH remains an open conjecture. This file proves
+an exact equivalence of formulations on paper; it does not prove either side.
+No Lean execution, work pass, final certification, database admission, or
+binary publication is claimed.
+
+FROZEN CAPSTONE
+
+  (RH_zeta AND RAM_BKQR) IFF BKQRH.
+
+Equivalently,
+
+  BKQRH IFF (RH_zeta AND SatakeRamanujan(S_B)).
+
+TEN-STEP ENDPOINT LIST
+======================
+
+AX-RR01 — ODD-ZETA ASSERTION AND CANONICAL RESIDUE
+--------------------------------------------------
+Define
+  OZI := forall k>=1, zeta(2k+1) is irrational,
+and
+  rho := Res_(s=2) B(s)
+       = sum_{k>=1, zeta(2k+1) rational}
+           (zeta(2k+1)-1).
+The canonical BKQR coefficient calculation gives 0<=rho<1/16. Every summand
+in the displayed exceptional sum is strictly positive.
+Status: AX definition/range endpoint available from the canonical BKQR paper.
+
+BX-RR02 — POSITIVE RESIDUE DECODER
+----------------------------------
+Because all exceptional summands are strictly positive,
+  rho=0 IFF OZI.
+Proof: an empty exceptional set gives rho=0; any rational odd-zeta value
+contributes one positive summand and forces rho>0.
+Dependencies: AX-RR01.
+Status: BX.
+
+BX-RR03 — CANONICAL BKQR SPLIT
+------------------------------
+The canonical disk and continuation argument proves
+  BKQRH IFF (RH_zeta AND OZI).
+The forward direction uses the distinguished disk zero to force rho=0,
+then B=zeta/4. The reverse direction uses OZI to get rho=0 and RH_zeta to
+place all strip zeros of B=zeta/4 on the critical line.
+Dependencies: canonical BKQR coefficient theorem and disk lemma.
+Status: BX.
+
+BX-RR04 — RESIDUE NORMAL FORM
+-----------------------------
+Substitute BX-RR02 into BX-RR03:
+  BKQRH IFF (RH_zeta AND rho=0).
+Dependencies: BX-RR02, BX-RR03.
+Status: BX.
+
+AX-RR05 — SINGLE BKQR PARAMETER
+-------------------------------
+Define
+  a_B := 1+4*rho.
+From 0<=rho<1/16,
+  1<=a_B<5/4,
+so a_B is a positive nonzero real number.
+The normalized Dirichlet coefficients of 4*B satisfy
+  A_n=1+4*rho*(n-1),
+and in particular A_2=a_B.
+Dependencies: AX-RR01 and the canonical continuation formula.
+Status: AX definition/identity endpoint.
+
+AX-RR06 — CANONICAL RANK-ONE SATAKE DATUM
+-----------------------------------------
+Define S_B by
+  rank(S_B)=1,
+  q(S_B)=2,
+  alpha_B(0)=a_B.
+The Satake-data obligations hold:
+  rank>0,
+  q>1,
+  alpha_B(0)!=0.
+Define
+  RAM_BKQR := SatakeRamanujan(S_B).
+Dependencies: AX-RR05.
+Status: AX construction endpoint.
+
+AX-RR07 — RANK-ONE RAMANUJAN REDUCTION
+--------------------------------------
+For a rank-one Satake datum,
+  SatakeRamanujan(S_B) IFF |a_B|=1.
+Equivalently, for the local inverse Euler factor
+  E_B(z)=1-a_B*exp(-log(2)*z)=1-a_B*2^(-z),
+the project finite-Satake theorem gives
+  RAM_BKQR
+    IFF every zero z of E_B satisfies Re(z)=0.
+Dependencies: AX-RR06 and the existing finite Satake zero-line theorem.
+Status: AX specialization of an existing project theorem.
+
+BX-RR08 — POSITIVITY REMOVES THE PHASE
+--------------------------------------
+Since a_B is real and a_B>=1,
+  |a_B|=1 IFF a_B=1.
+Dependencies: AX-RR05.
+Status: BX.
+
+BX-RR09 — RAMANUJAN/RESIDUE IDENTIFICATION
+------------------------------------------
+By definition a_B=1+4*rho, hence
+  a_B=1 IFF rho=0.
+Combining AX-RR07 and BX-RR08,
+  RAM_BKQR IFF rho=0 IFF OZI.
+Dependencies: AX-RR07, BX-RR08, BX-RR02.
+Status: BX.
+
+BX-RR10 — GOLD CAPSTONE
+-----------------------
+Replace rho=0 in BX-RR04 by RAM_BKQR using BX-RR09:
+
+  BKQRH IFF (RH_zeta AND RAM_BKQR).
+
+By symmetry,
+
+  (RH_zeta AND RAM_BKQR) IFF BKQRH.
+
+Canonical theorem name:
+  BKQRH_IFF_RH_AND_RANK_ONE_RAMANUJAN.
+Dependencies: BX-RR04, BX-RR09.
+Status: BX.
+Signal: !! substantial structural compression; significance is not proof.
+
+DEPENDENCY SPINE
+================
+
+AX-RR01 -> BX-RR02 -> BX-RR04 --------------------+
+       \-> BX-RR03 -> BX-RR04                     |
+AX-RR01 -> AX-RR05 -> AX-RR06 -> AX-RR07 -> BX-RR09
+                         AX-RR05 -> BX-RR08 -> BX-RR09
+BX-RR04 + BX-RR09 -> BX-RR10.
+
+GAPS AND PARENT-TARGET BOUNDARY
+===============================
+
+There is no active WX inside this equivalence target. The equivalence is
+B-Tier closed and ready for A-Tier formalization.
+
+The separate parent target
+  UNIVERSAL_RH(selectedUniversal) -> BKQRH
+still reduces to the distinct transport endpoint
+  UNIVERSAL_RH(selectedUniversal) -> RAM_BKQR.
+That parent WX is not counted in this file. It must be handled in its own
+B-Tier dossier and, under the recursive rule, dissected into ten endpoints.
+
+Remaining WX endpoints: 0
+A-Tierability ready
