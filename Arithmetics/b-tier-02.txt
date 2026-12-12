@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.7
+VERSION: 1.8
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -2219,4 +2219,315 @@ awaiting Lean verification; arithmetic tests are separate
 finite evidence. AX02-01/02 remain source paper dependencies,
 with the established Weil bound explicitly added for the
 Fourier branch.
+Round 08 remaining WX endpoints: 1
+
+ROUND 09 / VERSION 1.8 / NEAR-OPTIMAL COLLISION AND DIVISOR TRANSFORMS
+===================================================================
+2026-12-12. Preserve the canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+All new bounds concern the fixed-j limiting phase laws; no transfer
+to canonical outer-j residue rho is claimed.
+
+BX02-41 / NEAR-OPTIMAL COLLISION DECAY
+For k=2,j=5, the normalized rational collision H(b)=H_2,5(b)
+satisfies, for every epsilon>0,
+    1/b <= H(b) <= K_epsilon*b^(-1+epsilon)
+with a finite computable constant K_epsilon.
+Proof: choose integer n>=2 with 1/n<=epsilon. For an
+unrestricted prime p>=7 and e>=1, put
+    N1=2*p-1-gcd(5,p-1)-gcd(6,p-1),
+    N_e=N1+(e-1)*(p-1).
+By BX02-21/32 the local collision is
+    H_p(e)=N_e/[p^(e-1)*(p-1)^2].
+The diagonal pairs imply N1>=p-1, and the two gcd terms
+have sum >=3, hence N1<=2*(p-2).
+Set R_p(e)=H_p(e)^n*p^((n-1)*e).
+The ratio R_p(e+1)/R_p(e)=(1+(p-1)/N_e)^n/p
+is <=(1+1/e)^n/p. For p>=2^n, R_p(1)<2^n/p<=1,
+using 2*(p-2)/(p-1)^2<2/p, and the successive ratio
+is <=2^n/p<=1. Thus all these prime powers need no
+constant. For 7<=p<2^n and e>=n the ratio is
+<3/p<1, by (1+1/n)^n<3. Thus
+    K_n^n = prod_(7<=p<2^n, p prime) max(1,R_p(1),...,R_p(n))
+is finite, rational and computable. For the restricted part
+b_R supported on {2,3,5}, BX02-32 gives C5/b_R where
+C5=(5^10-1)/(5^10-5)<1.000001. Combining the blocks,
+    H(b)<=C5*K_n*b^(-1+1/n)<=C5*K_n*b^(-1+epsilon).
+The lower bound 1/b follows by Cauchy-Schwarz as before.
+This identifies the decay exponent as 1 up to arbitrary
+epsilon and the exponent 1 is attained on powers of 2.
+No external theorem on divisor growth is needed.
+
+BX02-42 / EXPLICIT ACTUAL COLLISION UPPER BOUND
+For n=10 use R_p(e)=N_e^10*p^(10-e)/(p-1)^20
+for e=1,...,10 and p<1024. The exact test examined
+169 primes and 1690 prime-power comparisons. For each prime
+take the ceiling of max(1,R_p(1),...,R_p(10)).
+166 factors were >1, and the highest maximizing exponent
+among them was 5. Their product was exactly
+311799679223160321989185382794488970505088734053168598296644027789746567466908123136000000000000000000
+(a 102-digit integer). Direct integer comparison gives
+    product < (2*10^10)^10.
+This proves K_10<2*10^10 and hence
+    H_2,5(b)<2.000002*10^10*b^(-9/10).
+The denominator exclusion of BX02-34 gives b>10^600 if
+actual zeta(5) is rational. If it is irrational the limiting
+collision is zero. Therefore, unconditionally,
+    0 <= actual normalized collision <2.000002*10^(-530).
+For the original fixed-j harmonic phase the rational
+effective denominator is b/gcd(b,120)>10^600/120.
+The integer comparison 76^10>120^9 yields
+    0 <= actual original collision <1.53*10^(-528).
+These supersede the corresponding bounds in BX02-40.
+No exact zero or irrationality follows.
+
+Reproducer (JavaScript BigInt; exact final n=10 test executed):
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function prime(p){for(let q=2;q*q<=p;q++)if(p%q===0)return false;return p>=2}
+let P=1n,checked=0,active=0,primes=0,peakE=0;
+for(let p=7;p<1024;p++)if(prime(p)){
+ primes++;
+ let N1=2*p-1-gcd(5,p-1)-gcd(6,p-1),maxnum=1n,maxden=1n,me=0;
+ for(let e=1;e<=10;e++){
+  let num=BigInt(N1+(e-1)*(p-1))**10n*BigInt(p)**BigInt(10-e);
+  let den=BigInt(p-1)**20n;
+  if(num*maxden>maxnum*den){maxnum=num;maxden=den;me=e}
+  checked++;
+ }
+ if(maxnum>maxden){active++;P*=((maxnum+maxden-1n)/maxden);peakE=Math.max(peakE,me)}
+}
+if(P>=(2n*10n**10n)**10n||76n**10n<=120n**9n||
+   primes!==169||checked!==1690||active!==166||peakE!==5)
+ throw Error("bound");
+console.log({primes,checked,active,peakE,product:P.toString()});
+The choice n=10 was selected after exploratory exact factor
+bounds for other integer exponents; it is not claimed to
+be the globally optimal constant or exponent at this cutoff.
+
+BX02-43 / EXACT NUMERATOR-AVERAGED COLLISION-ENERGY TRANSFORM [!!]
+Fix k,j and use the normalized phase of BX02-31. For each b>=1,
+let nu_b be its rational-model limiting distribution on Z/bZ
+at numerator 1. For c mod b let E_b(c) be Q_3-1/3 after
+multiplication by c on the circle. Denote the ordinary collision
+of nu_b by H(b), and its finite Fourier coefficients by F_b(m).
+The laws are compatible under reduction modulo divisors d|b:
+the pushforward of nu_b is nu_d. This follows directly by
+projecting the weighted prime residue laws (or reducing the
+integer normalized polynomial at every level). Hence F_b(m)
+is F_d(r) for m=(b/d)*r and gcd(r,d)=1.
+For b=1 use the singleton group, with H(1)=1 and E_1(0)=2/3.
+All statements in this endpoint are rational-model identities;
+they do not assume actual rationality of any zeta value.
+
+Define Ebar(b)=(1/b)*sum_(c mod b) E_b(c), with all numerators
+included, including c=0. By BX02-16,
+    E_b(c)=(4/pi^2)*sum_(m>=1)|F_b(c*m)|^2/m^2.
+If d=b/gcd(b,m), the map c -> c*m mod b gives a uniform
+average over the characters of the d-quotient. Finite Parseval
+says (1/d)*sum_(r mod d)|F_d(r)|^2=H(d). To see it, expand
+the square and sum the characters; orthogonality leaves
+exactly the equal-residue pairs. Thus the average of
+|F_b(c*m)|^2 over c is H(d).
+All Fourier summands are nonnegative and bounded by 1/m^2.
+Group the sum by d|b, writing m=(b/d)*r, gcd(r,d)=1.
+By inclusion-exclusion and the Basel identity,
+    sum_(r>=1, gcd(r,d)=1) r^(-2)
+       = (pi^2/6)*prod_(p|d)(1-p^(-2)).
+Write J2(d)=d^2*prod_(p|d)(1-p^(-2)), including J2(1)=1.
+We obtain the exact finite transform
+    Ebar(b)=(2/(3*b^2))*sum_(d|b) J2(d)*H(d).
+Ordinary Mobius inversion (sum_(d|n) mu(d)=1_{n=1}) gives
+    H(b)=(3/(2*J2(b)))*sum_(d|b) mu(b/d)*d^2*Ebar(d).
+Both directions are finite rational identities. Thus the
+complete family of all-numerator quadratic excess averages
+and collision probabilities are mutually reconstructible.
+A bound on an average over rational numerators is not a
+bound of the same size on each individual numerator.
+
+BX02-44 / REDUCED-NUMERATOR AND PRIMITIVE-CONDUCTOR TRANSFORM
+For d>=1 define
+    M(d)=(1/phi(d))*sum_(r mod d,gcd(r,d)=1)|F_d(r)|^2.
+For d=1 the single character is trivial, M(1)=1.
+Partitioning all characters modulo b by conductor gives
+    b*H(b)=sum_(d|b) phi(d)*M(d)
+and hence
+    phi(d)*M(d)=sum_(r|d) mu(d/r)*r*H(r).
+In particular these signed divisor sums are nonnegative.
+Averaging E_b(c) over only reduced numerators c mod b
+instead of all numerators, the projection from units mod b
+onto units mod d is surjective by the CRT and all fibers
+have equal size. Thus the mean of |F_b(c*m)|^2 is M(d),
+where d=b/gcd(b,m). The same absolutely convergent
+conductor partition gives
+    Ebar_unit(b)=(2/(3*b^2))*sum_(d|b) J2(d)*M(d)
+      =(2/(3*b^2))*sum_(d|b) (J2(d)/phi(d))
+                   *sum_(r|d) mu(d/r)*r*H(r).
+This is an exact rational expression despite the individual
+Fourier coefficients being sums of roots of unity.
+It applies also to composite g with the coupled weighting
+of BX02-28; no independence approximation is made.
+
+BX02-45 / QUADRATIC-ONLY ROBUST DENOMINATOR DETECTOR
+For any circle probability law nu, put
+    E[m]=Q_3(m_*nu)-1/3, B[m]=|F(m)|^2.
+The absolutely convergent identity BX02-16 gives
+    E[m]=(4/pi^2)*sum_(r>=1) B[m*r]/r^2.
+Mobius inversion over multiples, using absolute convergence
+of the double sum bounded by zeta(2)^2, gives
+    B[m]=(pi^2/4)*sum_(r>=1) mu(r)*E[m*r]/r^2.
+Since 0<=E[m]<=2/3, truncation after integer R>=1 has
+error at most (pi^2/6)*sum_(r>R) r^(-2) <=pi^2/(6*R).
+This is a finite-error reconstruction of a Fourier amplitude
+from limiting quadratic excesses. It is not a bound for the
+error from finite prime cutoff X.
+
+There is also a direct robust threshold for the actual
+normalized zeta(5) phase law at j=5 without taking high-order
+kernel moments. If alpha=A/b is rational and d=b/gcd(b,m),
+then d=1 gives E[m]=2/3. If d>=2, the primitive coefficient
+of the reduced law has squared magnitude <2/5: for d=2,3,4,6
+it is zero because one of the uniform 2- or 3-local components
+is nontrivial; for d=5 use the restricted estimate d^(-5)
+of BX02-38; for every d>=7 use d^(-1/2)<=7^(-1/2)<2/5.
+From the exact Fourier sum and the nonnegative deficit
+    2/3-E[m]=(4/pi^2)*sum_(r>=1)(1-|F(m*r)|^2)/r^2
+             >=(4/pi^2)*(1-|F(m)|^2)
+we conclude E[m]<1/2, since pi^2<12 implies
+(4/pi^2)*(3/5)>1/5 and 2/3-1/5=7/15<1/2.
+For irrational alpha all E[m]=0 for m>=1 by Haar.
+Consequently
+    Q_3(m_*nu)>5/6 iff b|m in the rational case,
+and never in the irrational case.
+This gives a robust quadratic-only saturation detector
+instead of taking the additional n->infinity collision limit.
+It remains conditional on obtaining certified enclosures
+of the limiting Q_3 values, not merely finite samples.
+
+EXACT DIVISOR-TRANSFORM TESTS
+Direct rational residue histograms and exact kernel averages
+were compared with both BX02-43 and BX02-44. Grid:
+(k,j) in {(2,5),(2,2),(7,2),(4,5)}, b=1,...,100 and
+b in {120,125,225,343,600}. Total 420 models,
+25852 all-numerator configurations and 15000 unit-numerator
+configurations. All comparisons passed; all computed primitive
+conductor sums were nonnegative. Selected reduced exact values:
+(k,j,b): H(b); Ebar(b); Ebar_unit(b)
+(2,5,1): 1; 2/3; 2/3
+(2,5,2): 1/2; 5/12; 1/6
+(2,5,5): 244140629/1220703125;
+    14160156442/91552734375; 488281298/18310546875
+(2,5,7): 1/6; 6/49; 2/63
+(2,5,49): 1/21; 242/7203; 58/3087
+(2,5,120): 244140629/29296875000;
+    1791259789913/158203125000000; 244140649/5273437500000
+(7,2,225): 1122274146402003268212890639/252511682940423488616943359375;
+    780354623131518833707324224862/170445385984785854816436767578125;
+    149636552853842628925781698/11363025732319056987762451171875.
+
+Reproducer (JavaScript BigInt; exact arithmetic; uses gcd,
+bgcd, frac, add, mul, div, cmp, fac, powmod from round 06):
+function divisors(n){
+ let ds=[1];for(const [p,e] of fac(n)){
+  let old=ds.slice();for(let i=1;i<=e;i++)ds.push(...old.map(x=>x*p**i))
+ }return ds.sort((a,b)=>a-b);
+}
+function mob(n){let f=fac(n);return f.some(([p,e])=>e>1)?0:(f.length%2?-1:1)}
+function phi(n){let z=BigInt(n);for(const [p] of fac(n))z=z/BigInt(p)*BigInt(p-1);return z}
+function J2(n){let z=BigInt(n)**2n;for(const [p] of fac(n))z=z/BigInt(p*p)*BigInt(p*p-1);return z}
+function histogram(k,j,b){
+ const g=2*k+1,a=3*k-1,B=BigInt(b),fg=new Map(fac(g)),fb=new Map(fac(b)),fj=new Map();
+ for(let i=2;i<=Math.max(j,2);i++)
+  for(const [p,e] of fac(i))fj.set(p,(fj.get(p)||0)+e);
+ const sup=new Set([...fj.keys(),...fg.keys()]);
+ let H=1;
+ for(const [p,r] of fg)
+  H=Math.max(H,Math.ceil((Math.max(fj.get(p)||0,r)+(fb.get(p)||0))/r));
+ let lev=[],Z=[0n,1n],L1;
+ for(let h=1;h<=H;h++){
+  let L=1n,ph=1n;
+  for(const p of sup){
+   let e=Math.max(fj.get(p)||0,h*(fg.get(p)||0)),P=BigInt(p);
+   L*=P**BigInt(e);ph*=P**BigInt(e-1)*(P-1n);
+  }
+  if(h===1)L1=L;
+  let u=frac(1n,BigInt(g)**BigInt(5*(h-1))*ph);
+  if(h===H){let t=BigInt(g)**6n;u=mul(u,frac(t,t-1n))}
+  Z=add(Z,u);lev.push({L,r:L/L1,u});
+ }
+ let lists=[],W=1n;
+ for(const {L,r,u} of lev){
+  let arr=[];
+  for(let m=0;m<b;m++){
+   let M=BigInt(m),p=(1n+L*M)%B;
+   if(bgcd(p,B)!==1n)continue;
+   arr.push(Number(r*M*powmod(p,a,B)%B));
+  }
+  let w=div(div(u,Z),frac(BigInt(arr.length),1n));
+  W=W/bgcd(W,w[1])*w[1];lists.push({arr,w});
+ }
+ let weights=Array(b).fill(0n);
+ for(const {arr,w} of lists){let v=W/w[1]*w[0];for(const x of arr)weights[x]+=v}
+ if(weights.reduce((a,b)=>a+b,0n)!==W)throw Error("mass");
+ let dif=Array(b).fill(0n);
+ for(let x=0;x<b;x++)for(let y=0;y<b;y++)dif[(x-y+b)%b]+=weights[x]*weights[y];
+ return {H:frac(dif[0],W*W),dif,W};
+}
+let cases=0,allNumerators=0,unitNumerators=0;
+for(const [k,j] of [[2,5],[2,2],[7,2],[4,5]]){
+ const cache=new Map();
+ const get=b=>{if(!cache.has(b))cache.set(b,histogram(k,j,b));return cache.get(b)};
+ const bs=[...Array.from({length:100},(_,i)=>i+1),120,125,225,343,600];
+ for(const b of bs){
+  let {H,dif,W}=get(b),B=BigInt(b),all=0n,unit=0n,nu=0;
+  let denom=3n*B*B*W*W;
+  for(let c=0;c<b;c++){
+   let x=0n;
+   for(let r=0;r<b;r++){
+    let q=c*r%b,s=BigInt(b-2*Math.min(q,b-q));x+=dif[r]*s*s;
+   }
+   let n=3n*x-B*B*W*W;all+=n;allNumerators++;
+   if(gcd(c,b)===1){unit+=n;nu++;unitNumerators++}
+  }
+  let Eall=frac(all,denom*B),Eunit=frac(unit,denom*BigInt(nu));
+  let theoryA=[0n,1n],theoryU=[0n,1n];
+  for(const d of divisors(b)){
+   theoryA=add(theoryA,mul(frac(J2(d),1n),get(d).H));
+   let P=[0n,1n];
+   for(const c of divisors(d))
+    P=add(P,mul(frac(BigInt(mob(d/c)*c),1n),get(c).H));
+   if(P[0]<0n)throw Error("negative primitive");
+   theoryU=add(theoryU,mul(frac(J2(d),phi(d)),P));
+  }
+  theoryA=mul(theoryA,frac(2n,3n*B*B));
+  theoryU=mul(theoryU,frac(2n,3n*B*B));
+  if(cmp(Eall,theoryA)!==0n||cmp(Eunit,theoryU)!==0n)
+   throw Error("mean "+[k,j,b]);
+  cases++;
+ }
+}
+if(cases!==420||allNumerators!==25852||unitNumerators!==15000)
+ throw Error("count");
+console.log({cases,allNumerators,unitNumerators});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED)
+Actual normalized collision now <2.000002*10^(-530);
+original fixed-j collision <1.53*10^(-528). The collision
+decay exponent is 1 up to arbitrary epsilon in the rational
+models, and exact divisor transforms relate those models'
+collision and quadratic-energy means. The robust quadratic
+threshold gives a new route to full denominator recovery
+if exact limiting enclosures or an independent denominator
+upper bound become available. Neither numerator-averaging
+nor the finite model tests determines actual zeta(5) rationality.
+The open task remains exact zero of the actual collision or
+quadratic excess, or another independent equivalent endpoint.
+No new WX or CX is introduced. Test ranges, exponent choice and
+normalization are investigator-selected. No claim of literature
+novelty, Lean verification or final certification.
+BX02-01..45 are paper endpoints awaiting Lean verification,
+with separately evaluated finite arithmetic tests.
 Remaining WX endpoints: 1
