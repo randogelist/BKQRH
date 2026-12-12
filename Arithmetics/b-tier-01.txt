@@ -3662,3 +3662,656 @@ checks and exact product comparisons executed. No
 Lean verification, actual residue enclosure or
 literature novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 13 / VERSION 1.12 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+For k=2, L divisible by 120, alpha=zeta(5), P(p)=p^5(p-1),
+let mu_L be the limiting canonical weighted phase law of t_2(p).
+Recall E(1)=5/12 (AR12), and t_2(p)+5/12=alpha*P(p)+delta_p
+modulo 1 on this progression. For positive integer h define
+  A_L(h)=mu_L({x on the circle : h*(x+5/12)=0 modulo 1}).
+Call this the anchored torsion return. It is not the self
+collision D(L), nor a finite count of exact harmonic phases.
+Its shift is fixed by the canonical Euler--Maclaurin correction,
+not by selecting an unknown atom. We also use the weighted
+prime density z(L)=lim_(X->infinity) Z_L(X)/pi(X).
+These are auxiliary quantities; the original BKQRH definition
+and limit order are unchanged.
+
+BX-AR74: ANCHORED RETURN / EXACT DENSITY-RATIO IDENTITY [!!].
+For r=v_5(L)>=1 define
+  w(r)=1-(3125/3906)*5^(-5r), z(L)=w(r)/phi(L).
+This follows from the fixed-modulus PNT:
+conditional on p=1 mod L, the limiting probability that
+v_5(p-1)=r+i is (1-1/5)*5^(-i), i>=0. Indeed the condition
+v_5>=r+i gives progression modulus 5^i*L of relative
+density 5^(-i). Summing the bounded geometric weight
+W_2(p)=1-5^(-5*v_5(p-1)) gives the expectation
+  1-5^(-5r)*(4/5)/(1-5^-6)=w(r).
+The same formula follows from AR24's positive expansion.
+If alpha is irrational, mu_L is Haar and every anchored
+return A_L(h)=0, as the target set is finite.
+Suppose hypothetically alpha=a/b reduced, b>0. The polynomial
+phase law of alpha*P(p) agrees with the shifted limiting
+harmonic phase law (delta_p->0), as established in PROOF.md
+and AR29. Away from the finitely many primes dividing b,
+p is a unit modulo b. Thus
+  h*a*P(p)=0 mod b
+  iff b/gcd(b,h) divides P(p)
+  iff p=1 mod b/gcd(b,h).
+The corresponding weighted polynomial-phase mass is the
+relative weighted density of the intersection of the two
+progressions. Therefore the exact rational-case identity is
+  A_L(h)=z(lcm(L,b/gcd(b,h)))/z(L).
+It concerns the limiting law; passing an indicator of an
+atom directly through weak convergence of the harmonic
+phases would not be justified. Here the event is evaluated
+in the finite polynomial-phase residue law, whose limit
+equals the harmonic limit as measures.
+All z(M)>0, so A_L(1)>0 iff alpha is rational. No critical
+fiber count or exponential character sum is needed to
+evaluate this rational-case return.
+
+BX-AR75: EXPLICIT QUOTIENT, SATURATION AND RETURN LATTICE [!!].
+In the hypothetical rational case set Q=b/gcd(b,L) and
+q_h=Q/gcd(Q,h). By taking prime valuations,
+  lcm(L,b/gcd(b,h))=L*q_h.
+Hence
+  A_L(h)= [w(r+v_5(q_h))/w(r)] / q_h
+                   * product_(ell|q_h, ell does not divide L) ell/(ell-1).
+Here every new prime ell is at least 7. The formula is
+numerator-independent. It has the following exact consequences:
+ (i) A_L(h)=1 iff Q divides h. Otherwise 0<A_L(h)<=1/2.
+Proof: if q_h=1 the formula is 1. If q_h>1, each smooth
+non-5 prime power contributes its reciprocal, each rough
+prime power ell^e contributes 1/phi(ell^e)<=1/6, and the
+nontrivial 5 factor is <=(3906/3905)/5<1/2.
+All nontrivial local factors are <=1/2 and all others <=1.
+Thus there is an exact half-gap below saturation.
+ (ii) A_L(1)<=A_L(h)<=gcd(Q,h)*A_L(1)<=h*A_L(1).
+Monotonicity follows from inclusion of the torsion sets;
+the upper bound follows from the formula because increasing
+h removes at most prime powers from q_h, the weight ratio
+w(r+v_5(q_h)) is nonincreasing, and the rough prime product
+can only lose factors >=1.
+ (iii) For any h,k>=1,
+  A_L(h)*A_L(k)=A_L(gcd(h,k))*A_L(lcm(h,k)).
+For rational alpha this is the local-factor lattice identity
+(swap each pair of valuations into their min and max).
+For irrational alpha both sides are zero.
+ (iv) For every prime ell, let d=v_ell(Q) and t>=0.
+The exact rational-case ratio
+  A_L(ell^(t+1))/A_L(ell^t)
+equals 1 if t>=d. If t<d it equals:
+   ell, when ell!=5 and ell divides L;
+   ell, when ell does not divide L and t+1<d;
+   ell-1, when ell does not divide L and t+1=d;
+   5*w(r+d-t-1)/w(r+d-t), when ell=5.
+The 5 response is strictly between 4 and 5, since w is
+strictly increasing, w(r)>=3905/3906 and w<=1.
+Every unsaturated response is >1. Thus d is the first
+nonnegative t with ratio one. These divisions require
+actual A_L(1)>0; the values are all zero in the irrational
+case and the ratios are then undefined.
+In particular Q=min{h>=1:A_L(h)=1}, given rationality.
+The half-gap and multiplicative response provide a simpler
+exact torsion-denominator readout than the mixed collision
+oracle of round 08, though exact return values are not
+independently available. Unlike the self-collision D(L),
+the anchored law is monotone as h increases by divisibility.
+For a fixed h in the irrational case it is identically zero;
+no positive lower bound uniform over rational denominators
+is asserted.
+
+BX-AR76: ACTUAL ANCHORED MASS / TORSION BOUNDS [!!].
+At L=100!, every rough prime ell>100. The previous quotient
+certificate AR23 at this modulus gives, in the rational case,
+ Q>=the certified Farey denominator threshold whose first
+ 20 digits are 65695131170906081079 and which has 2932 digits.
+In particular Q>Q0=(13/2)*10^2931. (The first digits and
+ exponent are from AR23's exact interval calculation.)
+Use AR75 at h=1:
+  A_(100!)(1) < (1001/1000)/Q *
+                    product_(ell|Q, ell>100) ell/(ell-1).
+The weight factor is <=3906/3905<1001/1000.
+For primes 100<ell<200000 the exact finite product
+of ell/(ell-1) is <3. The sieve finds 17959 such primes,
+largest 199999, and the exact floor of the product times
+10^6 is 2616164. The product bound is checked by integer
+numerator/denominator comparison, not a prime-density
+asymptotic.
+For ell>=200000,
+  log(ell/(ell-1)) <= 1/(ell-1) < 6/10^6.
+The last inequality follows from 10^6<6*199999.
+Thus (ell/(ell-1))^(10^6)<exp(6)<3^6<200000<=ell.
+Multiplying over distinct large primes dividing Q gives
+ product_(ell|Q, ell>=200000) ell/(ell-1) <= Q^(1/10^6).
+The elementary log and exp inequalities here are standard
+real inequalities (e<3 from its convergent series).
+Consequently A_(100!)(1) <3*(1001/1000)*Q^(-1+1/10^6).
+Use monotonic decrease of this power on Q>Q0.
+The integer comparison 101^1000>10^4*100^1000 implies
+ (101/100)^(10^6)>10^4000>Q0,
+so Q0^(1/10^6)<101/100.
+Therefore the actual anchored bound in the rational case is
+ A_(100!)(1) <
+  [3*(1001/1000)*(101/100)/(13/2)]*10^-2931
+ <5*10^-2932.
+In the irrational case the anchored value is zero.
+Thus, without either rationality or irrationality assumption,
+  0<=mu_(100!)({-5/12})=A_(100!)(1)<5*10^-2932.
+By AR75(ii) (and the zero irrational case), for every
+positive integer h the actual torsion mass satisfies
+  0<=A_(100!)(h)<5*h*10^-2932,
+as well as A_(100!)(h)<=1.
+This is much sharper than the maximum-atom bound AR70
+for this distinguished phase; it does not bound every
+arbitrary atom by the same value. The improvement uses
+the unique unit root P(x)=0 mod ell^e, rather than the
+quadratic critical fibers that govern the largest atoms.
+The enclosure still has positive width, and neither
+A_(100!)(1)=0 nor an actual residue bound follows.
+
+BX-AR77: GENERAL ODD-ZETA ANCHORED LAW / COMPOSITE WEIGHTS [!!].
+For each k>=1 set g=2k+1, alpha_k=zeta(g),
+P_k(x)=x^(3k-1)*(x-1). From PROOF.md there is a rational
+polynomial E_k(x) with t_k(p)=alpha_k*P_k(p)-E_k(p)+O_k(1/p).
+Choose a positive integer L_k divisible by 2, g, and by
+a common denominator of the coefficients of E_k. Then
+E_k(p)=E_k(1) mod 1 on p=1 mod L_k. For k=2 we may
+retain L_2=120. More generally use any multiple L of L_k.
+Let mu_(k,L) be the canonical limiting weighted circle law
+at that fixed modulus and
+ A_(k,L)(h)=mu_(k,L)({x:h*(x+E_k(1))=0 mod 1}), h>=1.
+The weighted density is
+ z_g(L)=sum_(i>=1) (1-g^-5)*g^(-5(i-1))/
+                            phi(lcm(L,g^i)).
+This follows directly from PROOF.md's positive weight
+expansion for v_g (using divisibility by the entire
+possibly composite base g, not a prime-adic valuation).
+All terms nonnegative and the geometric tail bounds the
+finite-prime normalized tail uniformly. The fixed-modulus
+PNT supplies the level densities, hence the identity.
+For computation, take
+ H=max(1,max_(ell|g) ceil(v_ell(L)/v_ell(g))).
+For i>=H, lcm(L,g^(i+1))=g*lcm(L,g^i) and the prime
+support is unchanged, so the phi ratio is exactly g.
+The summand ratio is then g^-6. Hence z_g(L) is an
+explicit positive rational, computed from finitely many
+terms and one geometric tail. This covers composite g
+without any independent prime-adic approximation of the weight.
+If alpha_k irrational, the canonical law is Haar at fixed
+L and A_(k,L)(h)=0 for all h.
+If hypothetically alpha_k=a/b reduced, the limiting shifted
+law equals the polynomial residue law as in PROOF.md.
+At primes coprime to b, P_k(p)=p^(3k-1)*(p-1) has the same
+divisibility by b/gcd(b,h) as p-1. Thus
+  A_(k,L)(h)=z_g(lcm(L,b/gcd(b,h)))/z_g(L).
+This is the all-odd-zeta extension of AR74, with composite
+weight bases included exactly. In particular A_(k,L)(1)>0
+iff alpha_k rational. We do NOT assert that the local
+factor lattice AR75(iii) holds for a composite g, since
+its weight can couple prime-power components. The torsion
+set inclusion still gives monotonicity under divisibility.
+
+BX-AR78: EXACT ORDER DISTRIBUTION AND MONOTONE RESIDUE READOUT [!!].
+For the general setting of AR77 define B_(k,L)(d) to be the
+mass of points whose shifted phase x+E_k(1) has exact finite
+order d in the additive circle. By partitioning h-torsion
+according to order,
+  A_(k,L)(h)=sum_(d|h) B_(k,L)(d),
+  B_(k,L)(d)=sum_(h|d) mobius(d/h)*A_(k,L)(h).
+The second formula is the finite integer Mobius inversion
+identity, obtained from sum_(m|n)mobius(m)=1 if n=1 else 0.
+In the rational case with Q=b/gcd(b,L), the order of the
+shifted polynomial phase at a unit p is exactly
+ b/gcd(b,P_k(p))=b/gcd(b,p-1), so it divides Q. The entire
+order distribution therefore follows from the simple
+density-ratio formula, even when the phase fibers have
+complicated multiplicities. In the irrational case every
+finite torsion-order mass vanishes.
+For L chosen as in AR77, every divisor d of Q has positive
+mass in the rational case: for each ell^e||b, specify
+min(e,v_ell(p-1))=e-v_ell(d) by an admissible residue class
+mod ell^e (if this equals e use p=1; if it is positive
+and below e use 1+ell^s; if it is zero use p=2).
+The last case only occurs for ell odd because L is even.
+These prescriptions are compatible with p=1 mod L, by
+the condition d|Q and CRT. The resulting reduced class
+has positive prime density, and W_k(p)>=1-g^-5>0
+on it since g|L. Hence each stated order mass is positive.
+No order outside divisors of Q occurs, up to the finite
+exception primes dividing b which have zero limiting mass.
+
+Let a_k=zeta(2k+1)-1, and retain the actual BKQRH residue
+rho=sum_(k>=1:alpha_k rational) a_k from canonical PROOF.md.
+Choose fixed L_k as in AR77, independently of rationality.
+For m>=1 define
+  R_m=sum_(k>=1) a_k A_(k,L_k)(m!).
+Every summand is nonnegative, at most a_k, and increases
+as m increases by torsion set inclusion. If alpha_k irrational
+the return is zero for all m; if rational it is 1 as soon
+as b divides m!. Hence monotone convergence of the positive
+summation (sum a_k=1/4) yields
+  rho=sup_m R_m=lim_(m->infinity) R_m.
+Equivalently rho=sup_(K,m) sum_(k=1)^K a_k A_(k,L_k)(m!).
+Also
+ rho=0 iff sum_(k>=1) a_k A_(k,L_k)(1)=0
+       iff all A_(k,L_k)(1)=0.
+This supplies an exact MONOTONE auxiliary readout of the
+residue using only fixed progression moduli at each k
+and increasing frequency, rather than increasing j and
+self-collision probabilities. The readout is monotone from
+below. No upper enclosure of rho follows from an upper
+bound at finitely many m. Evaluating the actual anchored
+limits exactly remains the same fundamental obstacle.
+
+BX-AR79: ONE-POINT CRITICAL-SCALE LAW AND REVERSED-LIMIT TRAP [!!].
+For k=2, L divisible by 120 and h>=1 fixed, let
+  U_(L,X)(n,h)= (1/Z_L(X)) *
+      sum_(p<=X, p=1 mod L) W_2(p)*K_n(h*(t_2(p)+5/12)),
+where K_n is the canonical kernel from round 09.
+For n(X)->infinity, n(X)/X->lambda in [0,infinity],
+the exact simultaneous-limit identity is
+ lim_(X->infinity) U_(L,X)(n(X),h)
+     = A_L(h)*V_h(lambda),
+ V_h(lambda)=integral_0^1 exp[-(5/6)*h*lambda/u] du.
+Set V_h(0)=1 and V_h(infinity)=0. For finite lambda this
+is positive. The proof follows AR52's fixed-class/time
+product law, but only one prime draw is required.
+If alpha is irrational, fixed-order weighted kernel limits
+are 1/n by Haar invariance under multiplication by h, and
+monotonicity in n gives zero in the simultaneous limit.
+In the rational case restrict first to p>=epsilon*X,
+0<epsilon<1. The omitted weighted probability tends to
+epsilon by the fixed-modulus PNT. If the polynomial phase
+does not satisfy the anchored congruence, its h-fold phase
+is separated from zero by a fixed positive grid distance,
+so its kernel tends uniformly to zero on the bulk.
+If it does, then for large p the actual circle distance
+is h*delta_p=5h/(12p)+O_h(p^-2) by AR50. For finite
+lambda the log expansion log(1-2t)=-2t+O(t^2) gives the
+displayed profile uniformly on the bulk. The joint
+polynomial-class/time weak limit from AR52 factors
+into its class mass and the uniform p/X variable; thus
+the anchored mass A_L(h) multiplies the integral.
+Let epsilon->0, by the omitted probability bound.
+For lambda=infinity use n(X)>=ceil(aX) eventually for
+any a>0, monotonicity, the finite-scale law, and V_h(a)->0.
+For the large-lambda profile write s=5h*lambda/6. Then
+ V_h(lambda)=integral_1^infinity exp(-s*a)*a^-2 da,
+ s*exp(s)*V_h(lambda)=integral_0^infinity exp(-v)*(1+v/s)^-2 dv
+ ->1 by dominated convergence. Thus its decay is exponential
+with the exact endpoint prefactor, unlike the polynomial
+pair-collision profile of AR53. This is a profile asymptotic
+after taking the X limit, not a uniform finite-X rate.
+In particular for n(X)=floor(X^(2/3)) the limiting value
+is exactly A_L(h). A_L(1)=0 is equivalent to irrationality.
+
+CORRECTION: exact finite anchored returns do not establish
+the absence of limiting atoms. For p in this progression
+and p>2h, choose by Bertrand a prime ell with p/2<ell<p-1.
+Here p>=241, so ell>3 and ell>h. The valuation argument
+of AR47 gives v_ell(t_2(p))=-5, while 5/12 is ell-integral
+and h is an ell-adic unit. Hence h*(t_2(p)+5/12) is not
+integral. Only finitely many selected primes p<=2h can
+contribute to the exact finite anchor count. In particular
+for h=1 there are NO exact anchored returns at any
+finite nonempty cutoff. Taking n->infinity first and
+then X->infinity gives zero for every h, irrespective
+of rationality. The valid sublinear scale above, not
+that reversed limit, is required.
+
+BX-AR80: EXACT ONE-POINT FINITE HARMONIC KERNEL CERTIFICATES [!!].
+The finite return kernel can be rigorously evaluated by
+outward-rounded fixed-point exponentiation, with no
+floating-point exponent or exponential-tail approximation.
+Use the AR18 N=256 strict enclosure low/den<alpha<up/den
+and width=up-low (integer numerator of the width).
+For each selected prime p, use integer approximating residue
+ R_p=(P(p)*low+floor(5*den/(12*p))) mod den,
+and integer error
+ E_p=P(p)*width+ceil(7*den/(24*p^2))+1.
+By AR50 the circle distance between the actual shifted
+phase t_2(p)+5/12 and R_p/den is at most E_p/den.
+For frequency h put z=h*R_p mod den, d=min(z,den-z),
+ l=max(0,d-h*E_p), u=min(den/2,d+h*E_p).
+Thus the actual h-fold circle distance is in [l/den,u/den].
+The kernel base lies in [(den-2u)/den,(den-2l)/den].
+The denominator den is even. With S0=2^80, round the lower
+base down and upper base up to integer multiples of 1/S0.
+Raise the bounds to integer power n-1 by repeated squaring
+and multiplication, rounding each scaled product down for
+the lower bound and up for the upper bound. Induction on
+the nonnegative products verifies enclosure throughout;
+all computed scaled base and power bounds are between
+0 and S0. Sum against the exact integer weights from AR59
+and divide by S0 times the total integer weight.
+This gives rigorous lower and upper bounds on the actual
+finite weighted kernel average U_(120,X)(n,h).
+The fixed-point exponentiation was separately checked
+on all a/d with 2<=d<=23, 0<=a<=d, and powers 1..10
+(2970 exact rational comparisons).
+The actual selected primes were enumerated by Eratosthenes
+sieve up to X=10^7. For n=floor(X^(2/3)) and h in (1,5,120),
+all 12 enclosures were computed by exact integer arithmetic
+(70257 prime-kernel evaluations across the four cutoffs and
+three frequencies, counting repetitions between cutoffs).
+The following bounds are outward rounded in units 10^-12:
+ X         n      h    prime count     lower          upper
+ 10000     464    1        35                0              1
+ 10000     464    5        35        301287710      301302086
+ 10000     464  120        35       3272307915     3283130969
+ 100000   2154    1       286            31841          31843
+ 100000   2154    5       286       1329232244     1329234035
+ 100000   2154  120       286       1273242996     1273423291
+ 1000000 10000    1      2426         28583132       28583149
+ 1000000 10000    5      2426          6164195        6164228
+ 1000000 10000  120      2426        357792693      357819074
+ 10000000 46415   1     20672         37686788       37686790
+ 10000000 46415   5     20672         21224846       21224848
+ 10000000 46415 120     20672         23798817       23806288
+These intervals concern the original finite harmonic phases
+and weights, not hypothetical rational phase laws.
+Finite return averages are not necessarily monotone in X:
+the h=1 bounds at 10^6 and 10^7 certify an increase, for
+example. The monotonicity of AR78 concerns a different,
+already limiting torsion-return quantity indexed by factorial
+frequency. No convergence rate or limit is inferred from
+these finite enclosures.
+
+BX-AR81: EXACT DENSITY, ORDER AND PRIME RESPONSE CHECKS [!].
+For k=2, direct enumeration of the canonical collapsed
+weighted unit laws at 27 hypothetical (L,b) pairs:
+ L=120, b in (1,16,32,27,25,125,625,7,49,343,77,112,175,
+              875,1225,2800,3150,117649,144,2500,945,735,2401,242),
+ and (L,b)=(720,1925),(3628800,17875),(600,3125).
+For each case use reduced numerator a starting at 2 and
+increasing until coprime to b. Compare the direct shifted
+torsion mass at h in the set
+ {1,2,3,5,7,11,13,25,35,49,120,125,343,625,Q,2Q}
+with both density-ratio and quotient formulas.
+419 exact comparisons passed, including half-gap,
+saturation and gcd upper bound checks.
+Also 389 prime-power response comparisons for
+ell in (2,3,5,7,11,13), 0<=t<min(7,v_ell(Q)+2),
+and 135 multiplicative lattice comparisons (five per case)
+passed. Sample L=120, b=49 gives
+ A(1)=1/42, A(7)=1/6, A(49)=1,
+whereas b=7^6 gives A(1)=1/100842.
+For L=600, b=3125 the exact weighted A(1) is
+ 476959267590629/59619903564453125,
+which is also the global maximum in that smooth-only case
+(AR73). For rough factors the anchored point need not be
+a maximum atom.
+
+General-weight verification: for k in (1,2,3,4,5,7,10),
+take L_k=lcm(2,g,denominators of the b_i coefficients
+of the Euler--Maclaurin formula in PROOF.md for i<=k).
+This clears E_k. For k=2 use L_2=120. For each k enumerate
+the corrected polynomial law at the 15 hypothetical reduced
+denominators b in
+ (1,16,27,25,81,125,225,343,441,875,1225,1925,3125,3969,9261).
+Use the exact weight-level mixture from AR77 with geometric
+tail after the last changing unit class, i.e. after
+ H'=max(1,max_(ell|g) ceil(max(v_ell(L),v_ell(b))/v_ell(g))).
+At each level enumerate the allowed units modulo b,
+rather than inferring the return event from a density
+ratio. Normalize the resulting law, then compare its
+torsion mass to AR77 at h in
+ {1,2,3,5,7,9,15,21,25,49,81,125,Q,2Q}.
+All 1416 exact general return checks passed across 105
+cases, including 602 for composite g=9,15,21.
+Direct exact-order histograms were also compared to
+Mobius inversion for all divisors of Q: all 513 passed.
+For example k=7,g=15,L=420,b=875,Q=25 gives
+ A(1)=25949276690629/648731689453125,
+ A(5)=11390629/56953125.
+These tests concern hypothetical rational polynomial laws,
+not the actual values of any unknown zeta rationality bit.
+Only AR76 and AR80 yield bounds on actual return quantities.
+The additional 17959-prime product and exponent inequalities
+used in AR76 were checked exactly.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact integer arithmetic. No Lean execution.)
+Reuse enclosure(N), ceildiv, icbrt, and the prime sieve from
+round 10; the following includes the general density and
+fixed-point kernel verifiers.
+from math import gcd,lcm,isqrt,factorial,prod
+from fractions import Fraction as F
+from collections import defaultdict,Counter
+def factors(n):
+    z=[];p=2
+    while p*p<=n:
+        if n%p==0:
+            e=0
+            while n%p==0:n//=p;e+=1
+            z.append((p,e))
+        p+=1
+    if n>1:z.append((n,1))
+    return z
+def val(n,p):
+    e=0
+    while n%p==0:n//=p;e+=1
+    return e
+def phi(n):
+    v=n
+    for p,e in factors(n):v=v//p*(p-1)
+    return v
+def w(r):
+    return 1-F(3125,3906*5**(5*r))
+def z5(L):
+    return w(val(L,5))/phi(L)
+def A5(L,b,h):
+    return z5(lcm(L,b//gcd(b,h)))/z5(L)
+def Aq(L,b,h):
+    Q=b//gcd(b,L);q=Q//gcd(Q,h);r=val(L,5)
+    return w(r+val(q,5))/(q*w(r))*prod(
+        F(p,p-1) for p,e in factors(q) if L%p)
+def tau(r):
+    return F(781,3906*5**(5*r)-3125)
+def tail(r,d,i):
+    return F(1) if i==0 else (tau(r)/5**(6*(i-1)) if i<=d else F(0))
+def P(x,b,k=2):
+    return pow(x,3*k-1,b)*(x-1)%b
+def direct5(L,b,a):
+    g=gcd(L,b);r=val(L,5);d=max(0,val(b,5)-r)
+    out=defaultdict(F)
+    for i in range(d+1):
+        C=Counter(a*P(x,b)%b for x in range(b)
+                  if gcd(x,b)==1 and (x-1)%(g*5**i)==0)
+        T=sum(C.values());wt=tail(r,d,i)-tail(r,d,i+1)
+        for y,n in C.items():out[y]+=wt*F(n,T)
+    assert sum(out.values())==1
+    return out
+cases=[(120,b) for b in (1,16,32,27,25,125,625,7,49,343,
+ 77,112,175,875,1225,2800,3150,117649,144,2500,945,735,2401,242)]
+cases += [(720,1925),(3628800,17875),(600,3125)]
+n=rat=lat=0
+for L,b in cases:
+    Q=b//gcd(b,L);a=2
+    while gcd(a,b)!=1:a+=1
+    law=direct5(L,b,a)
+    for h in {1,2,3,5,7,11,13,25,35,49,120,125,343,625,Q,2*Q}:
+        v=sum(m for y,m in law.items() if h*y%b==0)
+        x=A5(L,b,h)
+        assert v==x==Aq(L,b,h)
+        assert (x==1)==(h%Q==0)
+        assert x==1 or 0<x<=F(1,2)
+        assert A5(L,b,1)<=x<=gcd(Q,h)*A5(L,b,1)
+        n+=1
+    for p in (2,3,5,7,11,13):
+        d=val(Q,p);r=val(L,5)
+        for t in range(min(7,d+2)):
+            x=A5(L,b,p**(t+1))/A5(L,b,p**t)
+            if t>=d:v=1
+            elif p==5:
+                v=5*w(r+d-t-1)/w(r+d-t)
+                assert 4<v<5
+            elif L%p==0 or t+1<d:v=p
+            else:v=p-1
+            assert x==v;rat+=1
+    for h,k in ((6,35),(25,7),(49,125),(120,343),(Q,35)):
+        assert A5(L,b,h)*A5(L,b,k)==A5(L,b,gcd(h,k))*A5(L,b,lcm(h,k))
+        lat+=1
+assert (len(cases),n,rat,lat)==(27,419,389,135)
+
+def divisors(n):
+    ds=[i for i in range(1,isqrt(n)+1) if n%i==0]
+    return sorted(set(ds+[n//i for i in ds]))
+def mob(n):
+    fs=factors(n)
+    return 0 if any(e>1 for p,e in fs) else (-1)**len(fs)
+bern={2:F(1,6),4:F(-1,30),6:F(1,42),8:F(-1,30),10:F(5,66)}
+def Lk(k):
+    g=2*k+1
+    bs=[F(1,2*k),F(1,2)]
+    for i in range(2,k+1,2):
+        bs.append(bern[i]*F(prod(range(g,g+i-1)),factorial(i)))
+    return lcm(2,g,*(x.denominator for x in bs))
+def Hg(g,L,b=1):
+    return max(1,*((max(val(L,p),val(b,p))+e-1)//e for p,e in factors(g)))
+def term(g,L,i):
+    return F(g**5-1,g**(5*i)*phi(lcm(L,g**i)))
+def density(g,L):
+    H=Hg(g,L)
+    return sum((term(g,L,i) for i in range(1,H)),F(0))+term(g,L,H)/(1-F(1,g**6))
+def general_law(k,L,b,a):
+    g=2*k+1;H=Hg(g,L,b);out=defaultdict(F)
+    Z=density(g,L)
+    for i in range(1,H+1):
+        M=lcm(L,g**i);d=gcd(M,b)
+        wt=term(g,L,i)/Z
+        if i==H:wt/=1-F(1,g**6)
+        C=Counter(a*P(x,b,k)%b for x in range(b)
+                  if gcd(x,b)==1 and (x-1)%d==0)
+        T=sum(C.values())
+        for y,n in C.items():out[y]+=wt*F(n,T)
+    assert sum(out.values())==1
+    return out
+n=comp=orders=cases=0
+for k in (1,2,3,4,5,7,10):
+    L=120 if k==2 else Lk(k);g=2*k+1
+    for b in (1,16,27,25,81,125,225,343,441,875,1225,1925,3125,3969,9261):
+        Q=b//gcd(b,L);a=2
+        while gcd(a,b)!=1:a+=1
+        hist=defaultdict(F)
+        for y,v in general_law(k,L,b,a).items():hist[b//gcd(b,y)]+=v
+        def A(h):return density(g,lcm(L,b//gcd(b,h)))/density(g,L)
+        for h in {1,2,3,5,7,9,15,21,25,49,81,125,Q,2*Q}:
+            assert sum(v for d,v in hist.items() if h%d==0)==A(h)
+            n+=1;comp+=int(g in (9,15,21))
+        for d in divisors(Q):
+            assert sum(mob(d//h)*A(h) for h in divisors(d))==hist[d]
+            orders+=1
+        assert all(Q%d==0 for d in hist)
+        cases+=1
+assert (cases,n,comp,orders)==(105,1416,602,513)
+
+T=200000
+sieve=bytearray(b'\x01')*T
+sieve[:2]=b'\x00\x00'
+for p in range(2,isqrt(T-1)+1):
+    if sieve[p]:sieve[p*p::p]=b'\x00'*((T-1-p*p)//p+1)
+ps=[p for p in range(101,T) if sieve[p]]
+A=prod(ps);B=prod(p-1 for p in ps)
+assert len(ps)==17959 and ps[-1]==199999 and A<3*B
+assert 10**6*A//B==2616164
+assert 10**6<6*199999 and 3**6<200000
+assert 101**1000>10**4*100**1000
+assert F(3)*F(1001,1000)*F(101,100)/F(13,2)<F(1,2)
+# Reuse quotient() from AR23 and its N=20000 enclosure to check:
+# assert quotient(factorial(100))[0] > 65*10**2930
+
+S0=1<<80
+def bp(base,e,upper):
+    result=S0
+    def times(a,b):
+        return ceildiv(a*b,S0) if upper else a*b//S0
+    while e:
+        if e&1:result=times(result,base)
+        e//=2
+        if e:base=times(base,base)
+    return result
+n=0
+for d in range(2,24):
+    for a in range(d+1):
+        for e in range(1,11):
+            lo=bp(S0*a//d,e,False);hi=bp(ceildiv(S0*a,d),e,True)
+            assert lo*d**e<=S0*a**e<=hi*d**e
+            n+=1
+assert n==2970
+low,up,den=enclosure(256)
+width=up-low
+Xmax=10**7
+prime=bytearray(b'\x01')*(Xmax+1)
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(Xmax)+1):
+    if prime[p]:prime[p*p::p]=b'\x00'*((Xmax-p*p)//p+1)
+expected=[
+ [(0,1),(301287710,301302086),(3272307915,3283130969)],
+ [(31841,31843),(1329232244,1329234035),(1273242996,1273423291)],
+ [(28583132,28583149),(6164195,6164228),(357792693,357819074)],
+ [(37686788,37686790),(21224846,21224848),(23798817,23806288)]]
+evals=0
+for ix,X in enumerate((10000,100000,1000000,10000000)):
+    n=icbrt(X*X)
+    ps=[p for p in range(121,X+1,120) if prime[p]]
+    assert len(ps)==(35,286,2426,20672)[ix]
+    WD=5**(5*max(val(p-1,5) for p in ps))
+    Z=0;ss=[[0,0] for h in (1,5,120)]
+    for p in ps:
+        wt=WD-WD//5**(5*val(p-1,5));Z+=wt
+        P0=p**5*(p-1)
+        R=(P0*low+5*den//(12*p))%den
+        E=P0*width+ceildiv(7*den,24*p*p)+1
+        for i,h in enumerate((1,5,120)):
+            z=h*R%den;d=min(z,den-z)
+            l=max(0,d-h*E);u=min(den//2,d+h*E)
+            a=bp(S0*(den-2*u)//den,n-1,False)
+            b=bp(ceildiv(S0*(den-2*l),den),n-1,True)
+            assert 0<=a<=b<=S0
+            ss[i][0]+=wt*a;ss[i][1]+=wt*b;evals+=1
+    D=Z*S0
+    assert [(a*10**12//D,ceildiv(b*10**12,D))
+            for a,b in ss]==expected[ix]
+assert evals==70257
+print("ROUND13 EXACT ANCHORED RETURN AND FINITE KERNEL CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR78 gives a monotone anchored residue readout,
+but only from below and with unknown limiting return values.
+AR76 is a positive-width bound on actual fixed-frequency
+torsion mass, not an enclosure of rho. No actual residue
+bound obtained.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR74--79 give a simpler
+anchored rationality detector and exact critical-scale law;
+AR80 gives actual finite kernel enclosures. The limit in
+the valid sublinear window is still not proved zero. Neither
+small positive-width upper bounds nor reversed-order
+exact-return collapse force irrationality. An independent
+uniform-in-budget obstruction or exact-zero theorem remains
+necessary. No irrationality or cofinality proof established.
+CX: None introduced. AX: canonical PROOF.md phase-law
+calculation, fixed-modulus PNT, AR12/18/23/24/29/50/52,
+elementary CRT, totient identities, geometric summation,
+Mobius inversion, monotone/dominated convergence and
+exact outward-rounded integer arithmetic. BX-AR74..81
+paper derivations; exact tests as specified. The all-odd-zeta
+generalization is an auxiliary extension of the ongoing
+arithmetic target, not a change to the canonical function.
+No Lean verification, actual residue enclosure or literature
+novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
