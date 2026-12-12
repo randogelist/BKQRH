@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.8
+VERSION: 2.9
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -6516,4 +6516,294 @@ investigator-selected. No external novelty verification,
 Lean verification or final certification is claimed.
 BX02-01..100 are paper endpoints awaiting Lean verification,
 with separately evaluated exact finite arithmetic tests.
+Round 19 remaining WX endpoints: 1
+
+ROUND 20 / VERSION 2.9 / CERTIFIED BOUNDED-HEIGHT ALGEBRAIC EXCLUSION
+====================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+This batch uses local integer/rational arithmetic for the explicitly
+authorized arithmetic tests only. No local Lean, Lake, kernel audit,
+or remote-worker assignment. No infrastructure pilot.
+Auxiliary polynomial and cross-zeta tests do not redefine canonical
+BKQRH, the residue decoder or the active zeta(5) threshold.
+The finite-height exclusions below concern actual zeta values, unlike
+the synthetic denominator models used in earlier rounds.
+
+BX02-101 / EXACT LATTICE EXCLUSION CERTIFICATE FOR A FINITE REAL FAMILY [!!]
+Let x_1,...,x_n be reals given by certified rational intervals
+[L_i,U_i]. Let C be a positive integer scale, R_i integers, and
+suppose the exact rational comparisons establish
+    R_i <= C*L_i <= C*U_i < R_i+2  for every i.
+In particular 0<=C*x_i-R_i<2.
+Construct the rank-n integer row lattice with basis M whose
+i-th row is the i-th standard basis vector of Z^n followed
+by the last coordinate R_i:
+    M=[I_n | R].
+It is full row rank since the first block is the identity.
+Use any integer n-by-n matrix U with determinant +1 or -1
+to obtain a new row basis V=U*M. Equality V=U*M and
+unimodularity are exact finite checks; these alone establish
+that both matrices generate the same lattice over Z.
+Let v_1^*,...,v_n^* be the exact rational Gram-Schmidt vectors
+of the rows of V and put
+    lambda=min_i ||v_i^*||_2^2.
+Every nonzero lattice vector has squared norm >=lambda.
+Indeed write it as sum_i t_i*v_i with integer t_i, and
+let j be the largest index with t_j!=0. Its orthogonal
+projection onto the complement of span(v_1,...,v_(j-1))
+equals t_j*v_j^*, and |t_j|>=1.
+For any nonzero integer coefficient vector a with
+max_i |a_i|<=B, its corresponding lattice vector
+    v=(a_1,...,a_n, sum_i a_i*R_i)
+is nonzero. If |sum_i a_i*x_i|<=B/C, then
+    |sum_i a_i*R_i| <= C*|sum_i a_i*x_i|
+                          +sum_i |a_i|*|R_i-C*x_i|
+                       <= (2*n+1)*B,
+and therefore ||v||_2^2 <= K_n*B^2, K_n=n+(2*n+1)^2.
+Hence the single EXACT rational comparison
+    lambda > K_n*B^2
+certifies the entire bounded-height family:
+    for all nonzero a in Z^n with ||a||_infinity<=B,
+        |sum_i a_i*x_i| > B/C.
+No numerical lattice minimum estimate or unproved LLL
+performance bound is used in this implication. A basis
+reduction routine can SEARCH for V, but correctness follows
+from the independent exact matrix and Gram-Schmidt checks.
+The hypothesis is a finite rational certificate, not a CX.
+
+BX02-102 / CERTIFIED ZETA INTERVALS AND MONOMIAL LIFT
+Reuse the signed Euler evaluator of BX02-51 for integer
+k>=1 and s=2*k+1:
+    J positive, S=2^J, E=(J+2)*S/2,
+    w_m=2^J-sum_(i=0)^m binom(J,i), 0<=m<J,
+    A_s=sum_(m=0)^(J-1) (-1)^m*w_m*floor(S/(m+1)^s),
+    C_k=2^(2*k).
+The exact enclosure is
+    C_k*(A_s-E)/[(C_k-1)*S^2]
+        <= zeta(s) <=
+    C_k*(A_s+E)/[(C_k-1)*S^2].
+The proof of the signed-weight identity, positivity of the
+Euler differences, rounding bound and geometric tail is
+BX02-51. We verify the weight normalization again.
+All zeta values here are positive. Therefore intervals for
+integer nonnegative powers and mixed monomials follow by
+multiplying the corresponding positive lower endpoints and
+positive upper endpoints. The constant monomial has interval
+[1,1]. For any lifted monomial interval [L_i,U_i], choose
+R_i=floor(C*L_i) by exact integer division. Require
+    R_i<=C*L_i<=C*U_i<R_i+2
+by exact rational comparison before attempting the lattice
+certificate. Thus no floating-point approximation of zeta,
+of the monomials, or of a lattice-vector norm is needed.
+J and C may be adjusted with dimension; no claim is made
+that any chosen bit precision or bound is optimal.
+
+BX02-103 / ACTUAL ZETA5 BOUNDED-HEIGHT POLYNOMIAL EXCLUSIONS [!!]
+Apply BX02-101 to x=(1,zeta(5),...,zeta(5)^d), n=d+1.
+For each line below the displayed degree d, scale C=10^D,
+and coefficient bound B=10^h were actually certified:
+  d    J      D      h      D-h    margin-floor
+  2    4096   1000   332    668     4291
+  3    1024    240    58    182     7867
+  4    4096   1000   198    802    49612
+  5    1024    240    38    202    56710
+  6    1024    240    33    207     1389
+  8    1024    240    25    215     6638
+The integer margin-floor is
+    floor(1000*lambda/(K_n*B^2)).
+Every value exceeds 1000, and the verification also checks
+lambda>K_n*B^2 directly. In each row:
+    for every nonzero P in Z[X] with degree <=d
+    and coefficient height H(P)=max |coefficients| <=10^h,
+        |P(zeta(5))| >10^(-(D-h)).
+In particular no polynomial of degree <=2 and height <=10^332,
+nor one of degree <=4 and height <=10^198, can vanish at
+the actual zeta(5). Zero padding accounts for smaller degrees.
+All bounds are finite and refer to actual zeta(5).
+The previously proved rational-denominator exclusion b>10^4900
+(BX02-90) is retained; the current tests do not improve that
+specific degree-one denominator bound. They are a distinct
+nonlinear and algebraic-height exclusion. They do not prove
+that zeta(5) is irrational, algebraic or transcendental, and
+they supply no unbounded polynomial-height exclusion.
+
+BX02-104 / ACTUAL CROSS-ZETA LINEAR AND QUADRATIC EXCLUSIONS [!!]
+Use the actual family x=(1,zeta(3),zeta(5),...,zeta(2*m+1))
+with n=m+1. Apply the same certificate without assuming any
+linear independence of the zeta values. Results:
+  m    J      D      h      D-h    margin-floor
+  2    4096   1000   332    668     7576
+  3    1024    240    59    181     1102
+  4    1024    240    46    194    63103
+  6    1024    240    33    207     1568
+  8    1024    240    25    215     5578
+In every row all nonzero integer vectors (u_0,...,u_m) with
+max |u_i|<=10^h satisfy
+    |u_0+sum_(k=1)^m u_k*zeta(2*k+1)| >10^(-(D-h)).
+For m=2 this specifically excludes every nonzero integer
+triple of height <=10^332, with lower separation 10^(-668).
+
+In addition, lift the six monomials in two variables
+x=zeta(3), y=zeta(5) of total degree <=2, in this order:
+    1, y, y^2, x, x*y, x^2.
+At J=1024, D=240, n=6, the certificate gave
+h=38, D-h=202, margin-floor=32586.
+Therefore every nonzero P in Z[X,Y] of total degree <=2
+and coefficient height <=10^38 satisfies
+    |P(zeta(3),zeta(5))| >10^(-202).
+This excludes a specified bounded portion of potential
+cross-zeta algebraic relations. It does NOT prove algebraic
+independence or unrestricted Q-linear independence.
+The actual arithmetic values were enclosed directly, not
+selected as rational or irrational synthetic surrogates.
+
+BX02-105 / EXACT ARITHMETIC TEST RECEIPT AND REPRODUCER
+Two completed final batches (15 lattice certificates in total):
+  J=1024, C=10^240: 12 certificates;
+  J=4096, C=10^1000: 3 certificates.
+Every final basis identity, determinant check, certified
+interval comparison, Gram-Schmidt positivity check, and
+lambda > K_n*B^2 comparison passed. The 12 smaller-precision
+certificates include the degree 2 and 4 polynomial cases and
+the two-zeta linear case at the weaker precision, followed
+by their independently certified stronger-precision versions.
+No finite claim is based on a failed or incomplete attempt.
+
+Obstructions encountered and resolved:
+The initial SymPy pure-Python LLL call raised a size-reduction
+assertion at large integer precision. The module used a floor
+routine on its domain rationals; the basis SEARCH was rerun
+with exact numerator//denominator rounding in that local
+process. No library installation or persistent service change
+was made. The final certificate verifier does not rely on
+the LLL inequalities, only on V=U*M, det U=+/-1 and the exact
+rational Gram-Schmidt lower bound. The initial assertion
+failure is not counted as a certificate.
+An exploratory J=4096, C=10^1000 run timed out during the
+degree-eight lattice after completing the first two lower
+degree cases. The final high-precision batch was restricted
+to degrees two and four and the two-zeta linear family and
+completed. Higher dimensions use the completed smaller
+precision batch. No claim is made about the unfinished
+high-dimensional run.
+
+Reproducer (Python 3, fractions.Fraction, SymPy exact integer
+matrix arithmetic; executed as a pure arithmetic test).
+Run with arguments 1024 240, then 4096 1000. These are
+reproducibility instructions for the arithmetic test, not
+a request that the user run any command or a Lean job.
+The function check prints the family, dimension, exponent h,
+separation exponent D-h, and exact lower certificate ratio
+in thousandths.
+
+from fractions import Fraction as Q
+from sympy import Matrix, Rational
+import sympy.polys.matrices.lll as lll_module
+import sys
+# Exact rounding in the candidate basis search only.
+lll_module.mfloor=lambda x: x.numerator//x.denominator
+J,D=map(int,sys.argv[1:3])
+S=1<<J
+C=10**D
+E=(J+2)*S//2
+weights=[]
+rem=S
+ch=1
+for m in range(J):
+    rem-=ch
+    weights.append((-1 if m%2 else 1)*rem)
+    ch=ch*(J-m)//(m+1)
+assert rem==1 and sum(map(abs,weights))==J*S//2
+
+def zeta(k):
+    A=sum(w*(S//((m+1)**(2*k+1))) for m,w in enumerate(weights))
+    c=1<<(2*k)
+    return Q(c*(A-E),(c-1)*S*S),Q(c*(A+E),(c-1)*S*S)
+
+Z={k:zeta(k) for k in range(1,9)}
+
+def check(name,ints):
+    n=len(ints)
+    R=[]
+    for lo,hi in ints:
+        a=(C*lo).__floor__()
+        assert Q(a)<=C*lo<=C*hi<Q(a+2)
+        R.append(a)
+    M=Matrix([[int(i==j) for j in range(n)]+[R[i]] for i in range(n)])
+    # LLL proposes a basis; the following certificate is exact
+    # and does not rely on reduced-basis quality guarantees.
+    V,U=M.lll_transform(delta=Rational(3,4))
+    assert U*M==V and abs(U.det())==1
+    star=[]
+    norms=[]
+    for row in V.tolist():
+        u=list(map(Q,row))
+        v=u[:]
+        for s,q in zip(star,norms):
+            mu=sum(a*b for a,b in zip(u,s))/q
+            v=[a-mu*b for a,b in zip(v,s)]
+        q=sum(a*a for a in v)
+        assert q>0
+        star.append(v)
+        norms.append(q)
+    lb=min(norms)
+    k=0
+    K=n+(2*n+1)**2
+    while lb>K*10**(2*(k+1)):
+        k+=1
+    assert lb>K*10**(2*k)
+    margin=(lb*1000/(K*10**(2*k))).__floor__()
+    print(name,n,k,D-k,margin,flush=True)
+
+if D==240:
+    for d in [2,3,4,5,6,8]:
+        check('power'+str(d),[(Z[2][0]**j,Z[2][1]**j) for j in range(d+1)])
+    for m in [2,3,4,6,8]:
+        check('zeta'+str(m),[(Q(1),Q(1))]+[Z[k] for k in range(1,m+1)])
+    check('mixed3_5_degree2',[
+        (Z[1][0]**i*Z[2][0]**j,Z[1][1]**i*Z[2][1]**j)
+        for i in range(3) for j in range(3-i)])
+else:
+    for d in [2,4]:
+        check('power'+str(d),[(Z[2][0]**j,Z[2][1]**j) for j in range(d+1)])
+    check('zeta2',[(Q(1),Q(1)),Z[1],Z[2]])
+
+Exact completed final output, columns name n h D-h margin-floor:
+power2 3 78 162 75365
+power3 4 58 182 7867
+power4 5 46 194 75559
+power5 6 38 202 56710
+power6 7 33 207 1389
+power8 9 25 215 6638
+zeta2 3 78 162 54849
+zeta3 4 59 181 1102
+zeta4 5 46 194 63103
+zeta6 7 33 207 1568
+zeta8 9 25 215 5578
+mixed3_5_degree2 6 38 202 32586
+power2 3 332 668 4291
+power4 5 198 802 49612
+zeta2 3 332 668 7576
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; ALGEBRAIC TEST BRANCH)
+The new actual polynomial and simultaneous zeta-family certificates
+exclude nontrivial integer relations at the stated finite heights.
+This is a distinct arithmetic check on the leading obstruction,
+not a new assumption and not a change of the active goal.
+The zeta(5) denominator lower bound 10^4900 and universal cutoff
+10^900 remain unchanged. No argument excluding ALL possible
+denominators or polynomial heights has been obtained. The lattice
+certificate theorem gives finite explicit separation; taking
+the tested precision to infinity without a uniform certificate
+theorem would be an invalid quantifier change.
+No new WX or CX. Arithmetic precision, lattice dimensions and
+tested monomial families were investigator-selected. One library
+assertion and one high-dimensional timeout were resolved or
+excluded from the final completed evidence as documented.
+No claim of literature novelty, Lean verification or final
+certification. BX02-01..105 are paper endpoints awaiting Lean
+verification, with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
