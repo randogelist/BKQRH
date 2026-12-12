@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.6 | 2026-12-12 | branch main
+Version 1.7 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -1449,4 +1449,304 @@ denominator exclusions for zeta(5). Further work should target
 an independent unbounded denominator obstruction or another
 exact vanishing argument, not just more numerical precision.
 No new CX, Lean verification, or literature novelty assessment.
+
+ROUND 08 — 2026-12-12
+Meso unchanged. General odd-order stationary phase, near-inverse
+denominator decay, and sharpness. Provider PATCH-NOTES.json reread
+at observed main 65bf1f1591988e0fb3b73260a2bee50ab815506d.
+No consumer pin adoption, new CX, Lean, or CI execution.
+Reuse the established finite-field Weil estimate AX-04.04
+in its standard degree-d form with degree d<ell.
+The new tests and proof extensions are selected within the
+existing arithmetic research scope, not a change of macro goal.
+
+BX-04.27 — BKQRH_UNIVERSAL_UNIT_STATIONARY_PHASE (!!)
+For every k>=1, put d=3k, P_k(x)=x^(d-1)*(x-1).
+For prime ell, a>=2, q=ell^a, gcd(u,ell)=1, define
+ S_(k,q)(u)=sum_{x mod q, ell not dividing x}
+             exp(2*pi*i*u*P_k(x)/q).
+Then
+ |S_(k,q)(u)|^2 =
+     q    if ell does not divide d*(d-1),
+     0    if ell divides d*(d-1).                         (R08.1)
+Indeed P_k'(x)=x^(d-2)*(d*x-(d-1)).
+In the bad-prime case the linear factor has no root among
+units modulo ell (if ell|d-1 the only root is zero; if
+ell|d there is no root). The linear-character cancellation
+obtained by splitting x=x0+ell^ceil(a/2)*y therefore kills
+every term. This includes ell=2.
+In the good-prime case ell is odd, and the unique critical
+unit modulo every ell^m is x*=(d-1)/d.
+The even-a proof of BX-04.23 applies without change.
+For odd a=2m+1>=3 the same expansion at a representative
+of x* mod ell^(m+1) has quadratic coefficient
+ P_k''(x*)/2 == d*x*^(d-2)/2 mod ell,
+which is a unit. The quadratic Gauss sum has squared
+modulus ell by the orthogonality argument of BX-04.23.
+This proves R08.1 for ALL k, including the bad-prime case,
+using only elementary residue arithmetic.
+
+BX-04.28 — UNIVERSAL_STATIONARY_PHASE_INTEGER_TEST (!)
+Tested k=1,...,8, and for each k the moduli with (ell,a) in
+ [(2,2),(2,3),(3,2),(3,3),(5,2),(5,3),
+  (7,2),(7,3),(11,2),(11,3),(13,2)].
+The unit histogram and cyclic difference counts of BX-04.24
+are formed with P_k in place of P_2. The constant cyclotomic
+remainder is q in the good case, zero in the bad case.
+Actual exact arithmetic results:
+ 88 total modulus tests, 44 good-prime and 44 bad-prime;
+ 15696/15696 cyclotomic coefficient comparisons passed.
+Per k there were 1962 coefficient checks.
+ k       good    bad
+ 1       7       4
+ 2       5       6
+ 3       7       4
+ 4       5       6
+ 5       3       8
+ 6       7       4
+ 7       3       8
+ 8       7       4
+All integer-valued JavaScript Number operations were below
+2^53: modular products are <=1331^2 in exponentiation and
+histogram pair counts <=1331^2. No floating approximations
+to complex exponentials were used.
+
+Reproduction (Python 3 exact integer equivalent):
+cases=[(2,2),(2,3),(3,2),(3,3),(5,2),(5,3),
+       (7,2),(7,3),(11,2),(11,3),(13,2)]
+good=bad=checks=0
+for k in range(1,9):
+    d=3*k
+    for ell,a in cases:
+        q=ell**a
+        s=q//ell
+        ok=d%ell!=0 and (d-1)%ell!=0
+        good+=int(ok)
+        bad+=int(not ok)
+        H=[0]*q
+        for x in range(1,q):
+            if x%ell:
+                H[pow(x,d-1,q)*(x-1)%q]+=1
+        nz=[(t,n) for t,n in enumerate(H) if n]
+        A=[0]*q
+        for t,n in nz:
+            for v,m in nz:
+                A[(t-v)%q]+=n*m
+        for b in range(s):
+            for i in range(ell-1):
+                assert A[b+i*s]-A[b+(ell-1)*s]==(
+                    q if ok and b==i==0 else 0)
+                checks+=1
+assert (good,bad,checks)==(44,44,15696)
+
+BX-04.29 — BKQRH_GENERAL_WEIGHT_AND_CONDUCTOR_ENVELOPE (!!)
+Fix k and j with M=j!, j>=max(5,3k,2k+1), and choose j
+large enough that M is a common multiple of the denominators
+of the rational polynomial E_k in PROOF.md. Such fixed j
+exists for every k. This scope ensures g=2k+1 divides M,
+and every prime outside M is >3k and >=7.
+For k=2 the earlier arguments permit j=5 directly.
+
+For the free real parameter alpha let Delta_(k,j)(alpha)
+be C_(k,j)(3;alpha)-1/3, using the limiting polynomial
+phase model of PROOF.md. For the actual alpha=zeta(g)
+this equals the limiting harmonic third coefficient excess.
+If alpha is irrational Delta=0 by the existing Rhin/Weyl
+argument. For rational alpha=A/B in lowest terms, put
+ r=B/gcd(B,M), c=A*M/gcd(B,M), gcd(c,r)=1.
+For p=1+M*t the phase is c*f(t)/r-E_k(1) mod 1,
+ f(t)=t*(1+M*t)^(3k-1).
+For every ell|M, f is a permutation modulo each ell^a
+and preserves divisibility, since
+ f(t)-f(u)=(t-u)*(1+M*integer).
+For ell outside M, convert t to the unit x=1+M*t.
+
+Composite-base weights are included without assuming that
+the base g is prime. Put v=v_g(M)>=1 and
+ L_n=g^(v+n)/gcd(g^(v+n),M), n>=1.
+Then g^(v+n)|p-1 iff L_n|t. Every prime of L_n divides M.
+The canonical weight expands into
+ W_k(p)=c_0+sum_{n>=1}c_n*1_{L_n|t},
+ c_0=1-g^(-5v),
+ c_n=(1-g^(-5))*g^(-5(v+n-1)).
+PNT in fixed progressions gives relative density 1/L_n
+for each restricted layer because phi(M*L_n)=L_n*phi(M).
+The normalized layer probabilities are c_0/Z0 and
+ c_n/(L_n*Z0), where Z0=c_0+sum c_n/L_n>=c_0>0.
+The geometric weight tail allows termwise limiting.
+
+For the h-th Fourier factor let q=r/gcd(r,h), and split
+q=s*t0 with s supported on primes dividing M, t0 coprime
+to M. Under each layer the local t variable modulo q has
+independent CRT components; this follows by counting reduced
+prime residue classes modulo M*lcm(q,L_n), then applying
+PNT in fixed progressions. At primes dividing M, t runs
+uniformly on the subgroup of multiples of the corresponding
+factor of gcd(L_n,q), and f permutes that subgroup. At
+primes outside M, x runs uniformly on units with no
+constraint from L_n. The latter factors are independent of
+n and factor out of the weight mixture. The primitive
+additive character of the s component averages to 1 if
+s|L_n, and to 0 otherwise, by the subgroup orthogonality.
+For the base layer take L_0=1.
+Hence the joint inside-M Fourier factor is exactly the
+probability of a layer with s|L_n, up to the common phase
+shift and CRT multipliers, which do not affect its modulus.
+For s=1 it is 1. For s>1 it is at most
+ (1/Z0)*sum_{n>=1,s|L_n}c_n/L_n
+ <= g^(-5v)/(s*(1-g^(-5v))) < 1/s.
+This argument respects the correlation between the different
+prime divisors of composite g; no false independent-weight
+factorization is used.
+
+Consequently squared Fourier magnitudes are bounded by the
+product of local bounds indexed by the conductor q:
+ for ell|M, b_(ell,a)=ell^(-2a) for a>=1;
+ for ell not dividing M, b_(ell,1)<=min(1,(d+1)^2/ell),
+ and b_(ell,a)=(1-1/ell)^(-2)*ell^(-a) for a>=2,
+ where d=3k and b_(ell,0)=1 throughout.
+The a=1 bound follows from Weil at degree d<ell and
+removal of the x=0 term: the normalized unit sum has
+modulus <= ((d-1)+1/sqrt(ell))/(sqrt(ell)*(1-1/ell))
+ <=(d+1)/sqrt(ell), since ell>=d+1.
+The a>=2 identity follows from R08.1, because ell>d.
+Now use exactly the h^(-2)/zeta(2) valuation expectation
+of BX-04.25 to get Delta <=(2/3)*prod E_(ell,a), with
+E defined there from the above local squared bounds.
+For ell|M one has
+ E_(ell,a)=ell^(-2a)*(1+a*(1-ell^(-2)))<=ell^(-a)
+ since a+1<=2^a<=ell^a.
+For ell outside M and a>=2 the R07 estimate gives
+ E_(ell,a)<3/ell^a. For a=1 it gives
+ E_(ell,1)<=min(1,((d+1)^2+1)/ell).
+Writing C_k=(3k+1)^2+1 and omega_ext(r) for the number
+of distinct prime factors of r outside M, we have
+ 0<Delta_(k,j)(A/B)
+    <= (2/3)*C_k^omega_ext(r)/r.                           (R08.2)
+Positivity follows from the rational finite-grid law
+BX-04.11. The bound is uniform in the numerator A.
+For k=2,j=5, use the sharper C=31 from BX-04.25; indeed
+the explicit local factors there satisfy ell^a*E<=1 for
+ell=2,3,5 (for ell=5 the bracket is <2 and ell^a>=5),
+and ell^a*E<=31 for ell>=7.
+
+For every fixed 0<eps<1, put
+ H_(k,eps)=prod_{ell<C_k^(1/eps),ell prime}
+                  max(1,C_k/ell^eps).
+The product is finite. Dividing C_k^omega_ext(r) by
+r^eps shows it is <=H_(k,eps)*r^eps: each large prime
+contributes a factor <=1, and each small distinct prime
+contributes at most its displayed factor.
+Thus, uniformly over reduced A/B,
+ Delta_(k,j)(A/B)
+ <= (2/3)*H_(k,eps)*r^(-1+eps)
+ <= (2/3)*H_(k,eps)*M^(1-eps)*B^(-1+eps).                (R08.3)
+This is the near-inverse-denominator envelope for every
+odd order at a suitable fixed progression level.
+Constants depend on k,j,eps and are not uniform as
+k or j tend to infinity.
+
+BX-04.30 — BKQRH_SHARP_PRIME_POWER_ENERGY_ASYMPTOTIC (!!)
+For any fixed k,j satisfying BX-04.29 (or k=2,j=5),
+fix a prime ell outside M, ell>3k, and let alpha=A/ell^a
+with gcd(A,ell)=1. Then r=ell^a. The weights on primes
+dividing M have no nontrivial conductor factor, so they
+cancel out of the normalized phase law by CRT/PNT.
+When v_ell(h)=i<=a-2, R08.1 gives EXACT squared Fourier
+magnitude (1-1/ell)^(-2)*ell^(-a+i).
+Use the valuation expectation with i in 0,...,a-2:
+ Delta_(k,j)(A/ell^a)
+  = (2/3)*(1-ell^(-2))*(1-1/ell)^(-2)*ell^(-a)
+       *sum_{i=0}^{a-2}ell^(-i) + R_a,
+ 0<=R_a<=(2/3)*ell^(-2*(a-1)).
+The remainder comprises frequencies with i>=a-1, whose
+total normalized weight is ell^(-2*(a-1)); their squared
+Fourier magnitudes are at most 1.
+Therefore, uniformly in reduced numerators A,
+ lim_{a->infinity} ell^a*Delta_(k,j)(A/ell^a)
+       = (2/3)*(1+1/ell)/(1-1/ell)^2.                    (R08.4)
+The nonzero constant proves that no uniform power-law
+upper bound O(B^(-1-delta)), delta>0, is possible across
+the free rational parameter family.
+In this precise exponent sense, the B^(-1+eps) result
+is optimal. This does not assert an exact O(1/B) bound
+for arbitrary composite denominators or a rate of prime
+sample convergence.
+
+BX-04.31 — SAME_PRECISION_PRIMORIAL_OPTIMIZATION (!)
+Specialize to k=2,j=5. The previous N=8192 Euler--Farey
+certificate (BX-04.26) excludes B<=10^1230 if zeta(5)
+is rational. We do NOT increase its precision in this
+round. By R08.2 with C=31,
+ Delta <= (2/3)*31^m/r,
+ m=omega_ext(r), r=B/gcd(B,120)>R=floor(10^1230/120).
+Let p_i be the increasing primes >=7 and Q_m their product,
+Q_0=1. Since r has m distinct primes >=7, r>=Q_m.
+Choose m0 with Q_m0<=R<Q_(m0+1).
+For m<=m0 the energy is bounded by
+ U0=(2/3)*31^m0/R.
+For m>=m0+1, the bound is (2/3)*31^m/Q_m. Once the next
+prime exceeds 31, the latter sequence is decreasing.
+For the actual m0 below this gives
+ U1=(2/3)*31^(m0+1)/Q_(m0+1).
+The maximum of U0,U1 is therefore an upper bound uniform
+over all hypothetical denominators B>10^1230.
+Exact BigInt primorial test returned:
+ m0=414, p_(m0+1)=2887;
+ Q_414 has 1227 decimal digits, starting
+ 883940251256255068240180754117;
+ Q_415 has 1231 decimal digits, starting
+ 255193550537680838200940183713.
+Both exact comparisons hold:
+ 2*31^414*10^610 < 3*R,
+ 2*31^415*10^610 < 3*Q_415.
+Hence in the rational case Delta<10^(-610), and in
+the irrational case Delta=0. Without any rationality
+assumption this proves the actual infinite-limit bound
+ 0 <= C_(2,5)(3)-1/3 < 10^(-610).                         (R08.5)
+This improves R07.4's 10^(-576) using the SAME 8192-term
+denominator certificate; only the arithmetic upper-envelope
+argument changed. No bound on the actual outer-limit
+residue follows.
+
+Reproduction (Python 3 exact integer equivalent):
+from math import isqrt
+def prime(n):
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+R=10**1230//120
+Q=1
+m=0
+p=7
+while True:
+    if prime(p):
+        if Q*p>R:
+            break
+        Q*=p
+        m+=1
+    p+=1
+assert (m,p)==(414,2887)
+assert Q<=R<Q*p
+assert len(str(Q))==1227 and len(str(Q*p))==1231
+assert 2*31**m*10**610<3*R
+assert 2*31**(m+1)*10**610<3*Q*p
+
+CORRECTION: The prior B^(-1/2) bound is not the limiting
+exponent of the arithmetic structure. The local factors give
+near-inverse-denominator decay for all odd orders and the
+prime-power asymptotic proves the natural exponent ceiling.
+For the current numerical certificate the primorial argument
+gives a stronger bound without further precision.
+None of these structural statements estimates the actual
+denominator from above or proves irrationality.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The actual fixed-level limiting energy is enclosed by R08.5
+but exact zero is not established. The general upper envelope,
+even at nearly inverse-denominator strength, remains compatible
+with arbitrarily large hypothetical rational denominators.
+A proof of cofinal denominator exclusion or another independent
+exact vanishing mechanism is still needed. Future finite
+precision may sharpen an enclosure but cannot be assumed
+to exclude denominators unboundedly. No new CX, Lean
+verification, or literature novelty assessment.
 Remaining WX endpoints: 1
