@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.6
+VERSION: 1.7
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1888,4 +1888,335 @@ novelty, Lean verification or final certification.
 AX02-01/02 remain source paper dependencies; BX02-01..35
 are paper endpoints awaiting Lean verification, with separately
 evaluated exact finite arithmetic tests.
+Round 07 remaining WX endpoints: 1
+
+ROUND 08 / VERSION 1.7 / UNIFORM FOURIER DECAY AND QUADRATIC ENERGY
+================================================================
+2026-12-12. Preserve the canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer tests below evaluated in the conversation's arithmetic
+tool, not on a Lean worker. No infrastructure pilot.
+New established mathematical input: Weil's classical finite-field
+complete additive polynomial exponential-sum bound, in the form
+|sum_(x mod ell) exp(2*pi*i*h*f(x)/ell)| <= (D-1)*sqrt(ell) for
+prime ell, h a unit, polynomial degree 1<=D<ell with nonzero
+leading coefficient. Used ONLY at D=6, ell>=1296, f=x^5(x-1).
+This is an established finite-field theorem (not classical RH,
+GRH or a new CX assumption). No fresh external source/literature
+verification is claimed. All other bounds below are derived.
+
+BX02-36 / LOCAL UNIFORM FOURIER BOUND AT ORDER FIVE [!!]
+Write f(x)=x^5(x-1) and e_M(z)=exp(2*pi*i*z/M).
+For all primes ell>=7, e>=1, gcd(h,ell)=1,
+    |S_(ell,e)(h)|/phi(ell^e) <= ell^(-e/4),
+    S_(ell,e)(h)=sum_(x unit mod ell^e) e_(ell^e)(h*f(x)).
+Proof for e=1, ell>=1296:
+Weil's bound for the complete sum gives |S_(ell,1)(h)|
+<=5*sqrt(ell)+1, since f(0)=0. Thus the normalized bound
+is <=ell^(-1/4): indeed ell^(1/4)>=6 and
+5+1/sqrt(ell)<=6*(1-1/ell) in this range.
+For e=1 and 7<=ell<1296 the rigorous finite arithmetic
+certification is BX02-37. It covers every prime in that range
+and every nonzero frequency by conjugation symmetry.
+
+Proof for prime powers e>=2:
+f'(x)=x^4*(6*x-5) has a unique critical unit class modulo
+ell^r for every r>=1, namely 5/6. Its second derivative
+at that class is 6*x^4, a unit modulo ell. The quadratic
+coefficient f''(x)/2 is also a unit (ell>=7).
+If e=2r, write x=x0+ell^r*y with x0 unit mod ell^r
+and y mod ell^r. Taylor expansion modulo ell^(2r) makes
+the inner y-sum zero unless f'(x0)=0 mod ell^r, in which
+case it has magnitude ell^r. There is exactly one such x0.
+Therefore |S_(ell,2r)(h)|=ell^r.
+If e=2r+1>=3, write x=x0+ell^r*(u+ell*v) with x0 unit
+mod ell^r, u mod ell, v mod ell^r. Taylor expansion through
+degree two is exact modulo ell^(2r+1) since 3r>=2r+1.
+Summing in v again forces f'(x0)=0 mod ell^r, with one x0.
+The remaining u-sum is a complete quadratic Gauss sum with
+nonzero quadratic coefficient h*f''(x0)/2 mod ell.
+Its magnitude is sqrt(ell): on squaring the absolute
+value and substituting the difference u-u', the sum over
+u' vanishes unless that difference is zero, giving ell.
+Thus |S_(ell,2r+1)(h)|=ell^r*sqrt(ell).
+In both cases
+    |S_(ell,e)(h)|/phi(ell^e)
+      = ell^(-e/2)/(1-1/ell) <= ell^(-e/4).
+The last comparison follows from e>=2 and ell>=7.
+No p-adic asymptotic or unproved cancellation is used.
+
+BX02-37 / EXACT SMALL-PRIME FOURIER CERTIFICATE [!!]
+For every prime ell in [7,1296) and frequency
+1<=h<=(ell-1)/2, the e=1 bound in BX02-36 was checked
+with exact integers and rigorous outward error bounds.
+The opposite frequencies give conjugate sums.
+The finite verification uses no floating-point trigonometric
+function. An exploratory floating-point diagnostic preceded
+it but is not evidence for the certified inequalities.
+
+Details of the root-of-unity enclosure:
+Let S=10^30, U=10^40, T=10^9. Use Machin's identity
+pi=16*arctan(1/5)-4*arctan(1/239), which follows by the
+tangent addition formula and the branch 0<4*arctan(1/5)
+-arctan(1/239)<pi/2.
+For each arctan use the first N alternating Taylor terms,
+rounding each magnitude downward at scale U. The termwise
+rounding error is at most N/U and the alternating tail
+is at most 1/[(2N+1)*q^(2N+1)] <1/U; the last strict
+comparison is an explicit integer test. Use (q,N)=(5,40)
+and (239,20). Thus the scaled Machin sum pi0 has error
+at most (16*41+4*21)/U=740/U.
+The exact comparisons verify
+    P/S < pi < (P+1)/S,
+    P=3141592653589793238462643383279.
+For each tested ell set x=floor(2*P/ell), so x/S<1
+and |x/S-2*pi/ell|<3/S. Compute the scale-S exponential
+series for exp(i*x/S) through degree 32 by recurrence
+t_0=S, t_i=floor(t_(i-1)*x/(S*i)), assigning each term
+to its real/imaginary coordinate with the appropriate sign.
+The term error at scale S is at most 2 by induction
+(the first step is exact and for i>=2 the ratio is <=1/2).
+Thus total rounding error in complex modulus is <=64/S;
+the series tail is <=2/33!<1/S, and the angle perturbation
+is <3/S. The resulting complex rational w has
+    |w-exp(2*pi*i/ell)| <=70/S.
+Generate its powers starting at 1, each multiplication
+rounded toward zero coordinatewise at scale S. The complex
+rounding error is <2/S per step. If E_r is the distance
+to the exact r-th root power, then
+    E_(r+1) <= (1+70/S)*E_r+72/S, E_0=0.
+For r<=1296 this implies E_r<=150*r/S by direct induction:
+70*150*1296/S<78. In particular E_r<200000/S.
+Round coordinates toward zero to integer multiples of 1/T.
+Each scaled coordinate then has absolute error <2/T,
+since 200000/S<1/T.
+Let c_z be the exact histogram of f(x) mod ell for units x.
+The integer Fourier coordinate sums A,B use the scaled
+cosine/sine table at indices h*z mod ell. The true unnormalized
+coordinates are bounded in magnitude by
+    (|A|+2*(ell-1))/T, (|B|+2*(ell-1))/T.
+The exact strict inequality
+    ell*((|A|+2*(ell-1))^2+(|B|+2*(ell-1))^2)^2
+            < ((ell-1)*T)^4
+therefore certifies |S_(ell,1)(h)/phi(ell)|<ell^(-1/4).
+All 207 primes and 61997 representative frequencies passed.
+The largest certified upper ratio (left/right) was <0.653656229
+at ell=59,h=25; every ratio was <0.655. These ratios bound
+the FOURTH POWER of ell^(1/4)*|normalized Fourier sum|;
+they are not the Fourier amplitudes themselves.
+
+REPRODUCER (JavaScript BigInt; the exact verification executed):
+const S=10n**30n,U=10n**40n,T=1000000000;
+function atan(q,N){
+ let a=0n;
+ for(let i=0;i<N;i++){
+  const t=U/(BigInt(2*i+1)*BigInt(q)**BigInt(2*i+1));
+  a+=i%2?-t:t;
+ }
+ if(U>=BigInt(2*N+1)*BigInt(q)**BigInt(2*N+1))
+  throw Error("atan tail");
+ return a;
+}
+const pi=16n*atan(5,40)-4n*atan(239,20),P=pi/(U/S);
+if(P*(U/S)>=pi-740n||(P+1n)*(U/S)<=pi+740n)
+ throw Error("pi bounds");
+function roots(p){
+ const x=2n*P/BigInt(p);let t=S,a=S,b=0n;
+ if(x>=S)throw Error("angle");
+ for(let i=1;i<=32;i++){
+  t=t*x/(S*BigInt(i));
+  if(i%4===0)a+=t;if(i%4===1)b+=t;
+  if(i%4===2)a-=t;if(i%4===3)b-=t;
+ }
+ let re=S,im=0n,cos=[],sin=[];
+ for(let i=0;i<p;i++){
+  cos.push(Number(re*BigInt(T)/S));
+  sin.push(Number(im*BigInt(T)/S));
+  [re,im]=[(re*a-im*b)/S,(re*b+im*a)/S];
+ }
+ return {cos,sin};
+}
+let n=0,freq=0,best={p:0,h:0,num:0n,den:1n};
+for(let p=7;p<1296;p++){
+ let prime=true;
+ for(let q=2;q*q<=p;q++)if(p%q===0){prime=false;break}
+ if(!prime)continue;n++;
+ let hist=new Uint32Array(p),{cos,sin}=roots(p);
+ for(let x=1;x<p;x++){
+  let t=BigInt(x),P=BigInt(p);
+  hist[Number(t**5n*(t-1n)%P)]++;
+ }
+ let den=BigInt((p-1)*T)**4n;
+ for(let h=1;h<=Math.floor(p/2);h++){
+  let a=0,b=0;
+  for(let x=0;x<p;x++){
+   let z=h*x%p;a+=hist[x]*cos[z];b+=hist[x]*sin[z];
+  }
+  let aa=BigInt(Math.abs(a)+2*(p-1)),bb=BigInt(Math.abs(b)+2*(p-1));
+  let num=BigInt(p)*(aa*aa+bb*bb)**2n;
+  if(num>=den)throw Error("Fourier bound failed "+p+" "+h);
+  if(num*best.den>best.num*den)best={p,h,num,den};
+  freq++;
+ }
+}
+if(n!==207||freq!==61997||1000n*best.num>=655n*best.den)
+ throw Error("counts or margin");
+console.log({piFloor:P.toString(),primes:n,frequencies:freq,
+ largest:{p:best.p,h:best.h,
+ upperBillionths:(1000000000n*best.num/best.den+1n).toString()}});
+Number is used only for exactly representable integer arithmetic
+in the inner dot products: all indices/products h*x<p^2<1296^2,
+and sum of histogram weights is p-1, with each table magnitude
+<=T+2, so every partial sum has magnitude <=(p-1)*(T+2)<2^53.
+The final squared and fourth-power comparisons use BigInt.
+
+BX02-38 / GLOBAL CONDUCTOR-DECAY LAW FOR ZETA5 [!!]
+Fix k=2,j=5, g=5, L_1=120 and the normalized auxiliary phase
+of BX02-31. Let alpha=A/b be rational in lowest terms, and
+A_m its limiting Fourier coefficients. For m>=1 write
+d=b/gcd(b,m). The coefficient is the frequency-one average
+for the reduced rational parameter m*A/b with denominator d.
+Decompose d=d_R*d_U, with d_R supported on {2,3,5} and d_U
+coprime to 30. By CRT the unrestricted output law is a product
+of the local unit-input polynomial laws, independent of the
+weight-mixture level h. Its character factors have primitive
+frequency modulo each local prime power (CRT and division by
+L_1 supply only units there). BX02-36 bounds their product by
+d_U^(-1/4).
+For the restricted block at level h, the normalized outputs
+are uniform on the subgroup of multiples of gcd(d_R,R_h),
+where R_h=L_h/L_1, as in BX02-31. Its primitive character
+average is exactly 1 when d_R divides R_h, and 0 otherwise.
+Since R_h is a divisibility-increasing sequence, the mixed
+character average is zero if no level absorbs d_R, or T_s
+at the first absorbing level s. By BX02-32, T_s<=5^(-5*(s-1)),
+and R_s divides 5^(s-1). Thus T_s<=d_R^(-5).
+For d_R=1 the same bound is 1. Combining the blocks gives
+    |A_m|<=d_R^(-5)*d_U^(-1/4)<=d^(-1/4)
+          = (gcd(b,m)/b)^(1/4).
+This bounds individual Fourier frequencies, not only their
+Cesaro mean or the collision statistic. It is independent of
+the rational numerator. In the irrational case all A_m=0
+by the canonical phase-law theorem.
+
+BX02-39 / ACTUAL QUADRATIC-ENERGY BOUND [!!]
+Let C_norm^(3) be the X->infinity fixed-j=5 quadratic pair
+coefficient of the normalized phase. The Fourier identity
+BX02-16 applies to any phase probability measure, hence
+    C_norm^(3)-1/3=(4/pi^2)*sum_(m>=1) |A_m|^2/m^2.
+If alpha=A/b is rational, BX02-38 and gcd(b,m)<=m give
+    0 <= C_norm^(3)-1/3
+      <= (4/pi^2)*b^(-1/2)*sum_(m>=1) m^(-3/2)
+      = (4/pi^2)*zeta(3/2)*b^(-1/2)
+      < (4/3)*b^(-1/2).
+Here pi>3 and zeta(3/2)<1+integral_1^infty x^(-3/2)dx=3.
+In the irrational case the excess is exactly zero.
+By the exact denominator exclusion BX02-34, the ACTUAL
+alpha=zeta(5) if rational has b>10^600. Consequently in
+either arithmetic case we have the unconditional bound
+    0 <= C_norm^(3)-1/3 < (4/3)*10^(-300).
+For the original unnormalized harmonic phases at j=5,
+multiplication by 120 and constant phase translation
+preserve Fourier moduli up to the corresponding dilation.
+In the rational case their law is a translate of the
+normalized law for denominator d=b/gcd(b,120)>10^600/120.
+Thus for the actual canonical fixed-j inner limit
+    0 <= C_(2,5)^(3)-1/3
+       < (4/3)*sqrt(120)*10^(-300) < 1.5*10^(-299),
+using sqrt(120)<11. In the irrational case it is again zero.
+This is a numerical bound on an ACTUAL limiting coefficient,
+not just a simulated rational model or finite prime statistic.
+It does not establish exact equality or bound the outer-j
+canonical residue rho. The finite-field theorem input of
+BX02-36 is essential to this particular Fourier estimate.
+
+BX02-40 / IMPROVED ACTUAL COLLISION BOUND [!!]
+Independently of BX02-36..39, the exact prime-power collision
+formula BX02-21 gives, for a=5 and ell>=7,
+    H_ell(e)=
+     [N_1+(e-1)*(ell-1)]/[ell^(e-1)*(ell-1)^2],
+    N_1=2*ell-1-gcd(5,ell-1)-gcd(6,ell-1).
+We prove H_ell(e)<=ell^(-3*e/4).
+For ell>=17, replace N_1 by the upper bound 2*(ell-2),
+which follows from gcd(5,ell-1)+gcd(6,ell-1)>=3.
+At e=1 the resulting upper expression is
+2*(ell-2)/(ell-1)^2 <2/ell <=ell^(-3/4).
+For the upper expression multiplied by ell^(3e/4),
+the ratio at e+1 versus e is
+    (1+(ell-1)/[2*(ell-2)+(e-1)*(ell-1)]) / ell^(1/4)
+    < 2/ell^(1/4) <=1.
+Thus it decreases and the bound holds for every e.
+For ell=7,11,13 the exact N_1 values are 6,14,18.
+The inequality at e=1 and e=2 follows by the exact
+integer comparisons H_ell(e)^4*ell^(3e)<=1.
+For e>=2, since N_1>=ell-1, the ratio of successive
+H_ell(e)*ell^(3e/4) is at most (1+1/e)/ell^(1/4)
+<=1.5/7^(1/4)<1. This covers all remaining prime powers.
+As a separate check, all 1656 combinations of the 207
+primes from 7 to 1295 and e=1,...,8 passed the exact
+fourth-power comparisons. The largest tested ratio was
+<0.926557 at ell=17,e=1.
+
+The restricted-block bound of BX02-32 is unchanged:
+C_5/b_R, with C_5=(5^10-1)/(5^10-5)<1.000001.
+Consequently the normalized rational-model collision
+satisfies the strengthened estimate
+    1/b <= H_2,5(b) <= C_5/(b_R*b_U^(3/4))
+                       <= C_5*b^(-3/4).
+This does not require the Weil exponential-sum theorem.
+Applying BX02-34 to the actual zeta(5), considering both
+rational and irrational cases, gives
+    0 <= C_norm_collision < 1.000001*10^(-450).
+For the original fixed-j harmonic phase collision,
+    0 <= C_original_collision
+         < C_5*120^(3/4)*10^(-450) < 3.8*10^(-449).
+The integer comparison 37^4>120^3 certifies 120^(3/4)<37.
+This strengthens the collision upper bounds of BX02-35;
+it does not assert exact zero.
+
+Collision comparison reproducer (executed, integer arithmetic):
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+let checks=0,worst={n:0n,d:1n};
+for(let p=7;p<1296;p++){
+ let prime=true;
+ for(let q=2;q*q<=p;q++)if(p%q===0){prime=false;break}
+ if(!prime)continue;
+ let N1=2*p-1-gcd(5,p-1)-gcd(6,p-1);
+ for(let e=1;e<=8;e++){
+  let num=BigInt(N1+(e-1)*(p-1));
+  let den=BigInt(p)**BigInt(e-1)*BigInt(p-1)**2n;
+  let left=num**4n*BigInt(p)**BigInt(3*e),right=den**4n;
+  if(left>right)throw Error("collision bound "+p+" "+e);
+  if(left*worst.d>worst.n*right)worst={p,e,n:left,d:right};
+  checks++;
+ }
+}
+if(checks!==1656||37n**4n<=120n**3n)throw Error("count/constant");
+console.log({checks,p:worst.p,e:worst.e,
+ upperMillionths:(worst.n*1000000n/worst.d+1n).toString()});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; QUADRATIC PROGRESS)
+We now bound the actual fixed-j quadratic excess above 1/3
+by <(4/3)*10^(-300) normalized and <1.5*10^(-299) original.
+The actual collision upper bounds improve to <1.000001*10^(-450)
+normalized and <3.8*10^(-449) original. They are derived by
+a complete rational/irrational case split and exact finite
+denominator exclusion. No convergence rate in X is inferred.
+The open endpoint remains EXACT zero, or one of the equivalent
+earlier zeta(5) irrationality criteria. Since rational models
+with unbounded denominators approach the irrational detector,
+no strictly positive error tolerance suffices for closure.
+The canonical outer-j residue rho remains unbounded by these
+new fixed-j smallness estimates. No new WX or CX is introduced.
+The exponent choices, finite prime cap and rounding precision
+were independently selected; the small-prime exploratory
+floating-point diagnostic was superseded by exact certification.
+No external literature novelty verification, Lean verification
+or final certification. BX02-01..40 are paper endpoints
+awaiting Lean verification; arithmetic tests are separate
+finite evidence. AX02-01/02 remain source paper dependencies,
+with the established Weil bound explicitly added for the
+Fourier branch.
 Remaining WX endpoints: 1
