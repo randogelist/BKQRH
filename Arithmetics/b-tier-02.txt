@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.1
+VERSION: 2.2
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -3745,4 +3745,420 @@ denominator pool and test ranges were investigator-selected.
 No claim of literature novelty, Lean verification or final
 certification. BX02-01..61 are paper endpoints awaiting Lean
 verification, with separately evaluated exact arithmetic tests.
+Round 12 remaining WX endpoints: 1
+
+ROUND 13 / VERSION 2.2 / UNIVERSAL DENOMINATOR EXCLUSION AND FINITE DILATION DECODER
+=================================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary normalized readouts do not redefine canonical BKQRH.
+
+BX02-62 / UNIVERSAL FINITE DENOMINATOR EXCLUSION [!!]
+CORRECTION: It is unnecessary to bound the untested high-order
+tail of the soft residue separately at the earlier cutoff.
+Extend the exact BX02-51 denominator exclusion through the point
+where the elementary large-order inequality takes over.
+
+Keep J=4096, B=10^610 and the signed Euler weights and interval
+construction of BX02-51. This round executed the determinant-one
+enclosure test for all 513<=k<=1013. All 501 tests passed.
+Together with the 511 previous tests (2<=k<=512), this covers
+1012 odd orders 5,7,...,2027, each excluding every reduced
+positive denominator <=B. The new Euclidean recurrence processed
+147281 convergents in total, between 1 and 592 per order.
+Selected (k, order, active Euler terms, convergents processed):
+  513   1027  15   550
+  600   1201  10   466
+  768   1537   6   308
+  900   1801   4   129
+ 1000   2001   4    19
+ 1013   2027   4     1
+At k=1013 the lower adjacent rational endpoint is 1 and the
+upper endpoint is 1+1/B (denominator B itself has 611 digits).
+Their determinant is 1, their denominator sum is B+1, and
+the entire computed zeta interval lies strictly between them.
+
+For every rational zeta(2k+1)=A/b in reduced form, the integer
+A-b>=1, since zeta(2k+1)>1. Thus 1/b<=a_k.
+BX02-52 proves a_k<4^(-k) for every k>=1.
+For k>=1014 the single integer comparison 4^1014>10^610
+proves b>4^k>B without any computation of zeta.
+For k=1, Apery's theorem excludes rationality.
+Consequently the following universal arithmetic statement
+is unconditional, with the established Apery theorem and
+the exact finite enclosure computations as inputs:
+    For every k>=1, if zeta(2k+1)=A/b is rational in lowest
+    terms, then b>10^610.
+This is one fixed universal denominator cutoff, not an
+exclusion for every cutoff and not a proof of irrationality.
+
+Reproducer (JavaScript BigInt; executed exact extension of
+BX02-51; the earlier 511 certificates remain in round 11):
+const J=4096,K=1013,S=1n<<BigInt(J),B=10n**610n,E=BigInt(J+2)*S/2n;
+let w=[],choose=1n,remaining=S;
+for(let m=0;m<J;m++){
+ remaining-=choose;w.push(m%2?-remaining:remaining);
+ choose=choose*BigInt(J-m)/BigInt(m+1);
+}
+if(remaining!==1n||
+ w.reduce((v,x)=>v+(x<0n?-x:x),0n)!==BigInt(J)*S/2n)
+ throw Error("weights");
+let powers=Array.from({length:J},(_,m)=>BigInt(m+1)**1027n);
+const squares=Array.from({length:J},(_,m)=>BigInt(m+1)**2n);
+function cert(k,A){
+ let C=1n<<BigInt(2*k),Q=(C-1n)*S*S,L=C*(A-E),U=C*(A+E),M=C*A;
+ if(2n*B*B*C*E>=Q)throw Error("precision "+k);
+ let x=M,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+ while(y){
+  let t=x/y,p=t*p1+p0,q=t*q1+q0;
+  if(q>B)break;
+  [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+ }
+ if(q1<=0n||q1>B)throw Error("denom "+k);
+ let t=(B-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;
+ let lo=[p1,q1],hi=[p2,q2];
+ if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+ if(hi[0]*lo[1]-lo[0]*hi[1]!==1n||
+    lo[1]<=0n||hi[1]<=0n||lo[1]>B||hi[1]>B||
+    lo[1]+hi[1]<=B||lo[0]*Q>=L*lo[1]||U*hi[1]>=hi[0]*Q)
+    throw Error("Farey "+k);
+ return {n,t:t.toString(),lowerDigits:lo[1].toString().length,
+         upperDigits:hi[1].toString().length};
+}
+let min=Infinity,max=0,total=0,rows=[],checks=0,active=J;
+for(let k=513;k<=K;k++){
+ let A=0n;
+ while(active>0&&powers[active-1]>S)active--;
+ for(let m=0;m<active;m++)A+=w[m]*(S/powers[m]);
+ let r=cert(k,A);checks++;min=Math.min(min,r.n);
+ max=Math.max(max,r.n);total+=r.n;
+ if([513,600,768,900,1000,1013].includes(k))
+  rows.push({k,order:2*k+1,terms:active,...r});
+ for(let m=1;m<active;m++)powers[m]*=squares[m];
+}
+if(checks!==501||min!==1||max!==592||total!==147281||
+   4n**1014n<=B)throw Error("count/tail");
+console.log({J,K,B:"10^610",checks,steps:{min,max,total},rows});
+
+BX02-63 / POSITIVE DILATION DIVISOR TRANSFORM [!!]
+Let I, a_k, b_k, omega_b and rho have the definitions
+in BX02-56/57. The normalized phase laws from BX02-49
+are Haar for irrational indices and uniform b_k-grids
+for rational indices. For each integer m>=1, let
+ctilde_k^[m](3) denote the quadratic pair coefficient
+after multiplication by m on the circle, using the
+same limit order X->infinity first, then j->infinity.
+Dilation is continuous on the circle and preserves
+Haar probability, and sends a uniform b-grid to the
+uniform grid of size b/gcd(b,m). The formula in
+BX02-49 therefore gives
+    ctilde_k^[m](3)-1/3 = 0 for k not in I;
+    ctilde_k^[m](3)-1/3 = (2/3)*gcd(b_k,m)^2/b_k^2
+                         for k in I.
+Define the auxiliary nonnegative dilation readout
+    F(m)=(3/2)*sum_(k>=1) a_k*(ctilde_k^[m](3)-1/3).
+Absolute convergence and grouping follow from the
+bounded summands and sum a_k=1/4. The resulting exact
+identity is
+    F(m)=sum_(b>=1) omega_b*gcd(b,m)^2/b^2.
+In particular 0<=F(m)<=rho, and F(m) is nondecreasing
+under divisibility of m.
+Define
+    T_d=sum_(b:d|b) omega_b/b^2.
+These are different divisor sums from S_d of BX02-57
+(which have one power of b in the denominator).
+Use the Jordan totient J2(d)=d^2*prod_(p|d)(1-p^(-2)),
+with J2(1)=1. Its standard divisor identity
+sum_(d|n) J2(d)=n^2 follows by telescoping the prime
+power sums and multiplying. Hence
+    F(m)=sum_(d|m) J2(d)*T_d,
+    T_d=1/J2(d)*sum_(r|d) mu(d/r)*F(r).
+All sums in the inversion are finite.
+This obtains T_d from finitely many exact dilation
+coefficients without constructing the full moment
+measure or taking atom-boundary limits.
+
+For m=j!, gcd(b,j!) increases to b for each fixed b;
+indeed j>=b is sufficient. Monotone convergence
+therefore proves
+    F(j!) increases to rho, and sup_(m>=1) F(m)=rho.
+This restores the canonical hard residue from the
+denominator-sensitive family by divisibility rather
+than the analytic boundary at s=1.
+By BX02-62, every actual rational denominator exceeds B.
+Using rho<1/16 from the canonical paper continuation,
+    0<=F(m)<=m^2*rho/B^2 < (m^2/16)*10^(-1220).
+Also
+    0<=rhotilde=sum_b omega_b/b <=rho/B < (1/16)*10^(-610).
+Thus the GLOBAL soft residue improves to <6.25*10^(-612),
+and the global normalized outer quadratic excess obeys
+    0<=sum_k a_k*(ctilde_k(3)-1/3)=(2/3)*F(1)
+      < (1/24)*10^(-1220).
+These are actual aggregate bounds; no bound of this size
+on rho follows. The factor m^2 prevents uniformity over
+unbounded dilations.
+
+BX02-64 / FINITE LATTICE DECODER FOR AN EXACT DENOMINATOR [!!]
+CORRECTION: Although the unrestricted inverse in BX02-57
+uses infinitely many exact atoms, the actual arithmetic
+weights have an integer lattice which permits finite
+rounding recovery from the squared-denominator sums T_d.
+
+For fixed b, every index with rational denominator b
+has a_k=(A_k-b)/b>=1/b. Since sum a_k=1/4, that class
+contains finitely many indices. Hence
+    N_b=b*omega_b=sum_(k:b_k=b)(A_k-b)
+is a nonnegative integer (including zero for an empty class).
+This is an actual arithmetic integrality property, not
+a consequence of arbitrary synthetic superincreasing weights.
+In addition, a_k<4^(-k) shows that the class can only
+contain indices satisfying 4^k<b.
+
+The infinite exact inversion is
+    omega_b/b^2 = sum_(m>=1) mu(m)*T_(bm).
+Absolute convergence follows from
+    sum_m |mu(m)| T_(bm)
+      <=sum_(t>=1) tau(t)*omega_(bt)/(b*t)^2
+      <=rho/b^2,
+using tau(t)<=t. Interchange the sums and apply the
+divisor sum of mu to obtain the identity.
+For any integer M>=1 the truncation error satisfies
+    |N_b - b^3*sum_(m<=M) mu(m)*T_(bm)|
+      <= b*sum_(t>M) tau(t)*omega_(bt)/t^2
+      <= 2*b*rho/(M+1)^(3/2).
+In the first inequality only t>M occur, since the finite
+sum over m|t is complete for t<=M; alternatively bound
+the omitted m terms of the absolutely convergent inversion.
+For the second inequality, positive divisors of t pair
+across sqrt(t), giving tau(t)<=2*sqrt(t). Sum the
+remaining weights using their total <=rho.
+Choose M as the smallest positive integer with M^3>=b^2,
+equivalently ceil(b^(2/3)). Then the error is <1/8,
+by rho<1/16 (and (M+1)^(3/2)>b).
+Thus
+    N_b=round(b^3*sum_(m=1)^M mu(m)*T_(bm)).
+Round denotes the nearest integer; ties cannot occur.
+This formula recovers the actual weight omega_b=N_b/b
+exactly using only finitely many F(r), each with r<=b*M,
+by BX02-63. The superincreasing decoder BX02-01/02
+then recovers the individual indices with this denominator.
+Only the finitely many k with 4^k<b need to be considered.
+Those comparisons have the strict gap given by a_k/2
+versus the remaining tail <a_k/3, and the a_k themselves
+have computable rational enclosures from the zeta series.
+This is a finite conditional reconstruction theorem given
+the required exact or certified approximate F inputs.
+It does not provide those inputs or decide rationality
+without an a priori bound on which denominator to test.
+
+BX02-65 / CERTIFIED FINITE-PRECISION ROUNDING STABILITY
+It is sufficient to know each F(r) used in BX02-64 to
+absolute error at most eta_b=1/(100*b^2). No need for
+exact equality to a rational limiting coefficient.
+Let Fhat(r) be such approximations, and define That(d)
+using the same finite divisor inversion of BX02-63.
+Then |That(d)-T_d|<=eta_b*tau(d)/J2(d).
+We have J2(d)>=(1/2)*d^2: the finite product over prime
+divisors is bounded below by the product over all
+integers n>=2 of (1-1/n^2), whose telescoping value is 1/2.
+With tau(d)<=2*sqrt(d), it follows that
+    b^3*sum_(m<=M) |mu(m)|*|That(bm)-T_(bm)|
+      <=4*eta_b*b^(3/2)*sum_(m<=M) m^(-3/2)
+      <12*eta_b*b^(3/2)<=3/25.
+The strict comparison uses the integral bound
+sum_(m>=1) m^(-3/2)<3, and b>=1.
+Combining with the true truncation error <1/8,
+    |b^3*sum_(m<=M) mu(m)*That(bm)-N_b|
+        <1/8+3/25=49/200<1/4.
+Nearest-integer rounding is therefore robust and determines
+N_b exactly. In particular emptiness of a chosen denominator
+class admits a finite separated numerical test in these
+limiting coefficients. The theorem requires certified errors
+to the ACTUAL normalized outer limiting F values; finite
+prime samples without such a limit error do not qualify.
+
+BX02-66 / EXACT FINITE DECODER AND INEXACT-INPUT TESTS
+Test synthetic integer-lattice denominator models with
+nonnegative integers N_b and weights omega_b=N_b/b.
+Enforce total mass <1/16 in each model. These weights are
+not claimed to be actual a_k, or to have the original
+superincreasing property. This test targets the integer
+lattice inversion BX02-64/65.
+For each candidate b take M=ceil(b^(2/3)), evaluate exact
+F(r) from the gcd-squared identity, recover T_(bm) by
+the finite Jordan/Mobius formula and compare with its
+direct divisor sum. Independently round the F inputs
+down or up on the grid 1/(100*b^2) and execute the
+approximate inversion. Test the exact truncation error
+<1/8 and total perturbed error <1/4 by cross multiplication.
+Executed 24 models, including an empty model, a single
+denominator 17 model, overlapping denominator classes,
+and deterministic seeded selections subject to the mass bound.
+Results:
+    1410 candidate denominator reconstructions;
+    153 nonempty reconstructed classes;
+    18081 exact finite Jordan divisor-inversion comparisons;
+    427 genuinely nonzero truncation errors;
+    595 genuinely nonzero perturbed errors;
+    largest absolute exact truncation error <0.004987;
+    largest absolute perturbed reconstruction error <0.006667.
+All comparisons passed. Nonzero truncation cases explicitly
+test that recovery does not require an upper bound on the
+other denominators present in the model. The reported counts
+are finite synthetic evidence, not actual odd-zeta statuses.
+
+Reproducer (JavaScript BigInt; executed):
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function G(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
+function frac(n,d=1n){let c=G(n,d);return[n/c,d/c]}
+function add([a,b],[c,d]){return frac(a*d+c*b,b*d)}
+function abs(a){return a<0n?-a:a}
+let fcache=new Map();
+function factors(n){
+ if(fcache.has(n))return fcache.get(n);
+ let t=n,a=[];
+ for(let p=2;p*p<=t;p++)if(t%p===0){a.push(p);while(t%p===0)t/=p}
+ if(t>1)a.push(t);fcache.set(n,a);return a;
+}
+function mob(n){
+ let a=factors(n),z=n;
+ for(let p of a){z/=p;if(z%p===0)return 0}
+ return a.length%2?-1:1;
+}
+function squarefree(n){
+ let r=[[1,1]];
+ for(let p of factors(n)){let old=r.slice();for(const [d,mu] of old)r.push([d*p,-mu])}
+ return r;
+}
+function J2(n){
+ let z=BigInt(n)**2n;
+ for(let p of factors(n))z=z/BigInt(p*p)*BigInt(p*p-1);
+ return z;
+}
+function ceilTwoThirds(n){
+ let b=BigInt(n),m=1n;while(m**3n<b*b)m++;return Number(m);
+}
+let pool=[128,144,150,180,192,210,225,240,256,300,315,320,360,420,
+ 480,512,600,630,720,840,960,1000,1024,1200,1440,1680,1800,2048,2520,3072,4096];
+let state=1729;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+let models=0,cases=0,positive=0,nonzeroTrunc=0,nonzeroNoisy=0,divisorChecks=0,
+ largest={num:0n,den:1n},maxExact={num:0n,den:1n};
+for(let trial=0;trial<24;trial++){
+ let N=new Map();
+ if(trial===0){}else if(trial===1){N.set(17,1)}
+ else if(trial===2){N.set(60,1);N.set(180,2);N.set(720,5);N.set(1680,3)}
+ else{
+  for(let i=0;i<8;i++){
+   let b=pool[rng()%pool.length],n=1+rng()%3,old=N.get(b)||0;
+   N.set(b,old+n);
+   let a=[0n,1n];for(let [q,x] of N)a=add(a,frac(BigInt(x),BigInt(q)));
+   if(16n*a[0]>=a[1]){if(old)N.set(b,old);else N.delete(b);}
+  }
+ }
+ let mass=[0n,1n],Q=1n;
+ for(const [b,n] of N){
+  mass=add(mass,frac(BigInt(n),BigInt(b)));
+  let d=BigInt(b)**3n;Q=Q/G(Q,d)*d;
+ }
+ if(16n*mass[0]>=mass[1])throw Error("mass");
+ const weights=[...N].map(([b,n])=>[b,BigInt(n)*(Q/BigInt(b)**3n)]);
+ let cache=new Map();
+ function F(r){
+  if(!cache.has(r)){
+   let x=0n;for(const [b,w] of weights)x+=w*BigInt(gcd(b,r))**2n;
+   cache.set(r,x);
+  }
+  return cache.get(r);
+ }
+ const candidates=new Set([...Array.from({length:48},(_,i)=>i+1),
+                            60,120,240,480,960,...N.keys()]);
+ for(const b of candidates){
+  let B=BigInt(b),M=ceilTwoThirds(b),scale=100n*B*B,exact=0n,noisy=[0n,1n];
+  if(BigInt(M)**3n<B*B)throw Error("M");
+  for(let m=1;m<=M;m++){
+   let mu=mob(m);if(!mu)continue;
+   let d=b*m,J=J2(d),f=0n,g=0n;
+   if(2n*J<BigInt(d)**2n)throw Error("Jordan bound");
+   for(const [e,v] of squarefree(d)){
+    let r=d/e,value=F(r);f+=BigInt(v)*value;
+    let q=value*scale/Q;
+    if((r%2===0)&&value*scale%Q!==0n)q++;
+    if(abs(q*Q-value*scale)>Q)throw Error("input precision");
+    g+=BigInt(v)*q;
+   }
+   let direct=0n;for(const [q,w] of weights)if(q%d===0)direct+=w;
+   if(f!==J*direct)throw Error("divisor inverse");
+   divisorChecks++;
+   exact+=BigInt(mu)*direct;
+   noisy=add(noisy,frac(BigInt(mu)*g,J*scale));
+  }
+  let target=BigInt(N.get(b)||0),ex=abs(B**3n*exact-target*Q),
+      ne=abs(B**3n*noisy[0]-target*noisy[1]);
+  if(8n*ex>=Q||4n*ne>=noisy[1])throw Error("round "+trial+" "+b);
+  if(ex>0n)nonzeroTrunc++;
+  if(ne>0n)nonzeroNoisy++;
+  if(ex*maxExact.den>maxExact.num*Q)maxExact={num:ex,den:Q};
+  if(ne*largest.den>largest.num*noisy[1])largest={num:ne,den:noisy[1]};
+  if(target>0n)positive++;
+  cases++;
+ }
+ models++;
+}
+if(models!==24||cases!==1410||positive!==153||nonzeroTrunc!==427||
+   nonzeroNoisy!==595||divisorChecks!==18081)throw Error("count");
+console.log({models,cases,positive,nonzeroTrunc,nonzeroNoisy,divisorChecks,
+ maxExactErrorUpperMillionths:(maxExact.num*1000000n/maxExact.den+1n).toString(),
+ maxNoisyErrorUpperMillionths:(largest.num*1000000n/largest.den+1n).toString()});
+The arithmetic uses exact BigInt for all weights, fractions,
+errors and comparisons. Number operations here use small
+integer moduli, indices, and exact integer factorization;
+the seeded generator only selects synthetic cases.
+
+BX02-67 / FINITE POSITIVE RATIONALITY THRESHOLD FOR ZETA5
+Use the canonical hard residue and F(m) from BX02-63.
+If zeta(5) is irrational, Apery's theorem excludes k=1,
+and rho<=sum_(k>=3)a_k<sum_(k>=3)4^(-k)=1/48<1/32.
+Then F(m)<=rho<1/32 for every m.
+If zeta(5) is rational with denominator b_2, F(b_2)>=a_2
+since its summand has gcd(b_2,b_2)=b_2. The positive
+Dirichlet series gives a_2>2^(-5)=1/32. Thus
+    zeta(5) rational iff some m>=1 has F(m)>1/32
+                      iff some j>=1 has F(j!)>1/32.
+Equivalently irrationality is the universal statement that
+all these dilation coefficients stay below the threshold.
+In the rational case any factorial divisible by b_2
+satisfies the strict inequality. This is a finite positive
+certificate criterion for rationality conditional on
+certified limiting F enclosures; it is not an independent
+decision procedure for unknown odd-zeta values.
+The universal denominator exclusion ensures that low
+dilations give very small F even in the rational case.
+Therefore a fixed finite search that fails to find a
+positive witness cannot be used as evidence of exact zero.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED)
+The universal bound b>10^610 applies to every actual
+rational odd-zeta value. The global soft residue is
+now <6.25e-612; the exact dilation family determines rho
+by monotone factorial recovery and each denominator class
+by a finite, precision-stable lattice inversion.
+No independently certified values of the actual limiting
+dilation family at arbitrary m have been obtained; the
+rounding tests use synthetic integer-lattice models.
+No bound on all possible rational denominators from above,
+no unbounded denominator exclusion, and no uniform control
+of the factorial dilation limit has been proved.
+The local target remains exact vanishing of the actual
+zeta(5) detector or an independent equivalent proof.
+Canonical BKQRH remains unchanged. No new WX or CX.
+The arithmetic precision, cutoff and synthetic test ranges
+were investigator-selected. No claim of literature novelty,
+Lean verification or final certification.
+BX02-01..67 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
