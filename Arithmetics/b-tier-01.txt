@@ -769,6 +769,9 @@ REPRODUCTION OF ROUND 04 (Python 3 standard library only; equivalent
 to executed exact integer checks. Reuse prime_check(j,m) and P(p)
 from round 03. No Lean execution):
 from math import gcd, factorial
+import sys
+if hasattr(sys, 'set_int_max_str_digits'):
+    sys.set_int_max_str_digits(0)  # local reproduction: decimal length display only
 N=20000
 B=N+20
 U=1<<20
