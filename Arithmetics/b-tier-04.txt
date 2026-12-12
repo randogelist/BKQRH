@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.13 | 2026-12-12 | branch main
+Version 1.14 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -3969,4 +3969,441 @@ a genuine cofinal denominator exclusion, a vanishing bound on
 the limiting plateau, or an independent arithmetic theorem.
 No new CX assumptions, Lean verification or literature
 novelty assessment.
+
+ROUND 15 — 2026-12-12
+Meso unchanged. Joint odd-order phase law and the exact arithmetic
+subgroup projected out by convolution. This is an auxiliary extension
+of the scalar denominator readout, not a change of active WX.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests in this round were executed with exact BigInt
+modular arithmetic and exactly representable integer subgroup codes.
+No literature novelty claim. A new joint weighting is explicitly
+defined below; it does not replace the canonical scalar weights.
+
+BX-04.63 — BKQRH_JOINT_HAAR_RATIONAL_SPLITTING (!!)
+Let K={k_1,...,k_d} be any finite set of distinct positive integers.
+Write alpha_i=zeta(2k_i+1) for the actual parameters, or allow free
+real parameters in the polynomial-phase model of PROOF.md.
+Use a common fixed j chosen with j>=3*max(K)+1, j>=5, all bases
+2k_i+1 dividing M=j!, and all denominators of the polynomial
+corrections E_(k_i) in PROOF.md dividing M. Such j exists.
+On primes p==1 mod M use the joint phase vector
+ (t_(k_i)(p) mod 1)_i
+with common weight W(p)=product_i W_(k_i)(p).
+This is a new joint law; its rational marginals need not equal
+the separately weighted scalar laws. It has the same support
+progressions and irrational/rational dichotomy.
+
+Split K into I={i:alpha_i irrational} and R={i:alpha_i rational}.
+For the free model replace t by alpha_i*P_(k_i)(p)-E_(k_i)(p).
+For actual alpha_i=zeta(2k_i+1) the O(1/p) phase errors in
+PROOF.md vanish in the fixed-j limit, also for the vector.
+Each W_(k_i) is a positive convergent geometric indicator
+expansion in fixed progressions; the finite product has the
+same property by multiplying the expansions. For p==1 mod M
+it is bounded below by the positive constant
+ product_i(1-(2k_i+1)^(-5)).
+The fixed-progression PNT and summable expansion therefore
+give a well-defined positive normalized weighting and limits
+for all fixed residue classes.
+
+For i in R write alpha_i=A_i/B_i in lowest terms, put
+ g_i=gcd(B_i,M), r_i=B_i/g_i, c_i=A_i*M/g_i,
+ f_i(t)=t*(1+M*t)^(3k_i-1).
+Here gcd(c_i,r_i)=1. With p=1+M*t the rational phases are
+ c_i*f_i(t)/r_i-E_(k_i)(1) mod 1.
+Set Q=lcm_{i in R}(r_i), Q=1 for the empty set.
+Their vector values depend only on t mod Q and occur with
+positive limiting mass for precisely the admissible classes
+ T={t mod Q:gcd(1+M*t,Q)=1},
+in the sense that every such class has positive mass and
+the other classes have zero limiting mass. Indeed the
+condition is exactly the reduced-residue-class condition
+for p mod M*Q, and the weight has a positive lower bound.
+Different classes may yield the same rational phase vector.
+
+For any Fourier character with a nonzero frequency on I,
+first condition on one of the finitely many admissible
+rational classes. All rational-coordinate phases are then
+constant, and every E_(k_i)(p) is constant mod 1.
+The remaining polynomial has irrational leading coefficient:
+take the largest k_i with a nonzero frequency among I,
+using the distinct degrees 3k_i of the polynomials P_(k_i).
+Rhin's prime polynomial equidistribution theorem on a fixed
+progression (as used in PROOF.md) gives zero Fourier mean.
+It still applies after expanding the product weight into
+its fixed-progressions with summable coefficients; the
+positive normalization and uniform boundedness justify
+the termwise limits. If all I frequencies vanish, the
+Fourier mean is simply that of the finite rational vector
+law. Fourier characters determine measures on the compact
+torus. Therefore the exact limiting joint law is
+ mu_K = Haar_(T^I) tensor sigma_R.                         (R15.1)
+The second factor is the finite rational phase vector law
+described above. No rational linear independence between
+different irrational odd zeta values is assumed or proved.
+The use of distinct polynomial degrees is essential.
+
+Consequences: joint Haar measure on all coordinates holds
+iff every alpha_i is irrational. Any two irrational
+coordinates in this joint law are independently Haar even
+if their underlying values satisfy rational linear relations.
+The joint difference law has zero point masses as soon as
+ONE coordinate is irrational. Thus zero joint collision
+mass cannot certify irrationality of ALL coordinates.
+
+BX-04.64 — BKQRH_JOINT_CONVOLUTION_LATTICE_PROJECTION (!!)
+Retain the scope and notation of R15.1. Remove the common
+rational phase shift and identify the rational ambient
+grid with G=product_{i in R} Z/r_i Z.
+Define its finite subgroup
+ H=< (c_i*f_i(t) mod r_i)_(i in R) : t in T >.
+Because t=0 is admissible and yields the zero vector, this
+is also the subgroup generated by all differences of
+support points of the rational law. Let nu_K be the joint
+difference law mu_K*mu_K_reflected. For any character of G
+its Fourier coefficient on the rational difference factor
+is the squared modulus of a probability Fourier mean.
+It is 1 iff the character is constant on the rational
+support (triangle equality with positive support masses),
+equivalently iff it annihilates H. All other coefficients
+lie in [0,1). Raising to the m-th power projects onto
+the indicator of the annihilator of H. Finite Fourier
+inversion gives convergence in total variation of the
+rational convolution factor to uniform measure on H.
+The Haar coordinates in R15.1 stay Haar at every m.
+Thus
+ lim_{m->infinity} nu_K^{*m}
+        = Haar_(T^I) tensor Uniform(H),                  (R15.2)
+also in total variation, since the finite rational factor
+converges and the Haar factor is unchanged. For the empty
+rational set H is the trivial group. This extends the
+scalar R14.5 projection; it does NOT assert the scalar
+denominator-independent mixing rate R14.4 for joint grids.
+The marginal projection on any rational coordinate is
+the uniform residual-denominator grid, by the local
+generation proved next (or the scalar progression gcd).
+On an irrational coordinate it is Haar. The complete
+projected measure thus encodes each individual rationality
+bit via its marginal, even when the joint atom mass is zero.
+
+BX-04.65 — BKQRH_EXACT_JOINT_LOCAL_LATTICE_ALGORITHM (!!)
+For every prime ell|Q, put a_i=v_ell(r_i) and
+A=max_i a_i. Omit coordinates with a_i=0. The CRT
+splits the admissible t residues modulo Q into independent
+local choices; each choice can be combined with t=0 at
+the other primes, giving zero coordinates there. Hence
+H is the direct product of its local generated subgroups
+H_ell inside product_i Z/ell^a_i Z.
+Multiplication by the respective unit c_i is an ambient
+automorphism; it changes coordinates but not the index.
+
+(a) Exterior primes ell not dividing M:
+ all t mod ell^A with 1+M*t a unit are admissible.
+Mod ell, write x=1+M*t. Then f_i(t)=P_(k_i)(x)/M.
+A nonzero F_ell linear combination of these values
+cannot vanish for every unit x: it is a nonzero
+polynomial of degree <=D=3*max(K)<ell-1, by the
+distinct degrees and the choice of j. A polynomial
+of that degree has fewer than ell-1 roots.
+Consequently the vectors span the whole active
+coordinate vector space mod ell. A square submatrix
+of spanning generators has unit determinant mod ell;
+it is invertible mod ell^A. Choose lifts of those t
+values (all still admissible), obtaining the full
+module mod ell^A, hence the full group at the possibly
+unequal exponents a_i. Therefore
+ H_ell=product_i Z/ell^a_i Z for every exterior ell.      (R15.3)
+
+(b) Interior primes ell|M:
+ every t mod ell^A is admissible. Put f(t)=(f_i(t))_i.
+Its degree is <=D and f(0)=0. The exact integer Newton
+expansion is
+ f(t)=sum_{h=1}^D binom(t,h)*Delta^h f(0),
+ Delta^h f(0)=sum_{v=0}^h (-1)^(h-v)*binom(h,v)*f(v).
+The first identity is the usual polynomial finite
+difference formula, obtained from the binomial polynomial
+basis (or induction on the degree), and is integral on
+integer t. Thus the local module generated by ALL t is
+already generated by just D finite-difference vectors
+(reducing each coordinate mod its own ell^a_i).
+The reverse inclusion follows from the second identity;
+any integer v reduces to an admissible residue.
+An exact lattice-index algorithm: form the integer matrix
+whose columns are the scaled differences
+ (c_i*Delta^h f_i(0))_i, h=1,...,D,
+and the diagonal columns ell^a_i*e_i. Let d_ell be
+the gcd of its full-size minors (positive since the
+diagonal columns are included). By the elementary
+integer Smith normal form index formula this is the
+index of their integer span in Z^(number of active
+coordinates). Hence
+ |H_ell|=ell^(sum_i a_i)/d_ell.                           (R15.4)
+This finite algorithm works for arbitrary distinct orders
+and unequal rational denominators. It preserves the
+correlations at primes inside j!; replacing those factors
+by full product grids would in general give a wrong answer.
+Only the standard integer finite-difference identity
+and lattice index formula are added here.
+
+BX-04.66 — BKQRH_TWO_ORDER_EXACT_CORRELATION_INDEX (!!)
+For two distinct orders k_1<k_2, both hypothetically
+rational, let n=3*(k_2-k_1), keep the same common fixed j
+and M=j!, and put
+ D0=gcd(r_1,r_2,2*n*M)
+   =gcd(r_1,r_2,6*(k_2-k_1)*M).
+Then the entire rational convolution projection subgroup is
+ H={ (y_1,y_2) in Z/r_1 x Z/r_2 :
+     c_1*y_2 == c_2*(1+M)^n*y_1 mod D0 },              (R15.5)
+and
+ |H|=r_1*r_2/D0.                                        (R15.6)
+
+Proof: exterior primes give full local factors by R15.3.
+All prime factors of 2*n*M lie inside M in the chosen
+scope. Fix ell|M and first use equal modulus ell^A with
+A=max(v_ell(r_1),v_ell(r_2)); omit the unit scalings
+c_i until the end. Write u=(1+M)^n. Then
+ f_2(t)-u*f_1(t)
+ = t*(1+M*t)^(3k_1-1)*
+                       [(1+M*t)^n-(1+M)^n].
+For t!=0,1, the elementary lifting-the-exponent identity
+gives
+ v_ell(f_2(t)-u*f_1(t))
+ = v_ell(M*n)+v_ell(t*(t-1)).
+Indeed for odd ell the two bases are units congruent to
+1 mod ell; for ell=2 they are 1 mod 4 since 4|M.
+For these cases raising their ratio to an exponent
+prime to ell preserves the valuation of its difference
+from 1, by the geometric-sum factor; raising to ell
+increases it by one, by the binomial expansion. Iteration
+gives the claimed identity. The zero cases t=0,1 satisfy
+the same divisibility with infinite valuation.
+Since t*(t-1) is even, and t=2 attains the minimal
+valuation v_ell(2), the common divisibility is EXACTLY
+ell^e, e=v_ell(2*M*n).
+The vector f(1) has unit first coordinate and ratio u.
+Subtract its suitable multiple from f(2) to eliminate
+the first coordinate; the second has valuation exactly e.
+Thus f(1),f(2) generate precisely the subgroup
+ { (x,y) mod ell^A : y-u*x==0 mod ell^min(e,A) }.
+Every other admissible t lies in this subgroup. Projection
+to the unequal exponents a_1,a_2 gives the congruence
+mod ell^min(e,a_1,a_2) and no additional restriction:
+if the two residue representatives agree modulo this
+minimum, lift the coordinate with fewer prescribed
+digits to satisfy the congruence mod ell^min(e,A).
+Reinsert the unit multipliers c_1,c_2 and combine the
+local congruences by CRT. This proves R15.5. The displayed
+congruence imposes exactly D0 possibilities of a character
+quotient (one congruence surjecting onto Z/D0), so the
+group index is D0, proving R15.6.
+
+In particular the rational projection is the full product
+of its scalar grids iff D0=1. It can be highly correlated
+even though each individual grid is fully generated.
+When both rational, the joint zero atom after convolution
+is exactly D0/(r_1*r_2), not in general 1/(r_1*r_2).
+
+BX-04.67 — BKQRH_ZETA5_ZETA7_JOINT_PLATEAU_CERTIFICATE (!!)
+Take K={2,3}, j=10, M=10!=3628800. This satisfies the
+common progression and E polynomial denominator conditions
+in PROOF.md: E_2 uses denominators dividing 12 and E_3
+also uses denominators dividing 12. The two actual
+parameters are zeta(5), zeta(7). Use the joint product
+weight as defined in BX-04.63, not a claim about a
+canonical scalar marginal at j=5 or j=9.
+
+Let L_joint be the zero atom of the joint convolution
+limit in R15.2. If either parameter is irrational,
+the corresponding Haar factor gives L_joint=0.
+If both rational, R15.6 with n=3 gives
+ L_joint=gcd(r_1,r_2,6*M)/(r_1*r_2).
+The earlier actual finite arithmetic certificates give
+ B_1>5*10^1230 if zeta(5) rational (BX-04.57),
+ B_2>10^614 if zeta(7) rational (BX-04.36).
+Since r_i>=B_i/M, in that case
+ 0<L_joint<=6*M^3/(B_1*B_2)
+           <6*M^3/(5*10^1844).
+The exact integer comparison
+ 6*(3628800)^3*10^1824<5*10^1844
+was executed and passed. Therefore unconditionally
+ 0<=L_joint<10^(-1824).                                  (R15.7)
+This is a bound on a NEW joint invariant. It is not a
+sharpening of the individual zeta(5) plateau and is not
+a bound on the BKQRH residue rho. Even exact vanishing of
+this joint atom would prove only that at least one of
+the two values is irrational. To test all irrationality
+bits, one needs the coordinate marginal projections of
+R15.2, not their single joint atom.
+
+BX-04.68 — EXACT_JOINT_SUBGROUP_TEST (!)
+Executed direct enumeration of admissible t mod Q and
+finite subgroup generation (integer coordinate cosets)
+for the following two-order cases. Each row gives
+ (k1,k2,j,r1,r2,index,size) for the subgroup.
+ (1,2,7,128,128,32,512)
+ (1,2,7,256,128,32,1024)
+ (1,2,7,81,81,27,243)
+ (1,2,7,25,125,5,625)
+ (1,2,7,11,11,1,121)
+ (1,2,7,11,121,1,1331)
+ (1,2,7,55,275,5,3025)
+ (1,2,7,13,17,1,221)
+ (2,3,10,1024,1024,512,2048)
+ (2,3,10,2048,512,512,2048)
+ (2,3,10,729,729,243,2187)
+ (2,3,10,243,729,243,729)
+ (2,3,10,125,125,25,625)
+ (2,3,10,11,11,1,121)
+ (2,3,10,121,11,1,1331)
+ (2,3,10,77,77,7,847)
+ (2,3,10,143,11,1,1573)
+ (2,3,10,352,176,16,3872)
+ (2,4,13,512,512,512,512)
+ (2,4,13,81,243,81,243)
+ (2,4,13,125,25,25,125)
+ (2,4,13,17,17,1,289)
+ (2,4,13,17,19,1,323)
+ (3,5,16,512,256,256,512)
+ (3,5,16,81,81,81,81)
+ (3,5,16,17,17,1,289)
+ (3,5,16,19,19,1,361)
+All 27 subgroup cardinalities and all 8248 admissible
+residue relation checks agreed with R15.5--R15.6.
+Unit multipliers were chosen independently by taking the
+first integer coprime to r1 starting at 5 and to r2
+starting at 7.
+
+Also executed 19 local three-/four-order comparisons:
+12 inside-M Newton generator tests and 7 exterior full
+product tests, using all 13028 admissible local arguments.
+All subgroup cardinalities agreed with R15.3 and the
+finite-difference generation of R15.4.
+For instance at k=(1,2,3),j=10,p=2, with residual local
+moduli (512,1024,2048), the joint subgroup has size 4096,
+far smaller than the full product. For k=(2,3,4),j=13,
+p=17 and moduli (289,17,17) the subgroup is the full
+83521-element product. For k=(1,2,3,4),j=13,p=17 and
+all moduli 17 it is again the full 83521-element product.
+All tests are synthetic free-rational-parameter subgroup
+calculations. They do not assign rationality to any
+actual zeta value or verify a prime-cutoff convergence rate.
+The integer subgroup encoding is exact: all encoded
+integers in the tested cases are below 2^53.
+
+Reproduction (Python 3 integer equivalent to executed
+BigInt and exact integer subgroup calculations):
+from math import gcd,lcm,factorial,prod
+def unit_from(a,r):
+    while gcd(a,r)!=1: a+=1
+    return a
+def subgroup(rs,gens):
+    zero=tuple(0 for r in rs)
+    H={zero}
+    def add(a,b):
+        return tuple((x+y)%r for x,y,r in zip(a,b,rs))
+    for g in dict.fromkeys(gens):
+        if g in H: continue
+        base=list(H)
+        x=g
+        while x not in H:
+            H.update(add(x,y) for y in base)
+            x=add(x,g)
+    return H
+def fvalue(ks,M,rs,cs,t):
+    return tuple(c*t*pow(1+M*t,3*k-1,r)%r
+                 for k,r,c in zip(ks,rs,cs))
+pairs=[
+(1,2,7,128,128),(1,2,7,256,128),(1,2,7,81,81),
+(1,2,7,25,125),(1,2,7,11,11),(1,2,7,11,121),
+(1,2,7,55,275),(1,2,7,13,17),
+(2,3,10,1024,1024),(2,3,10,2048,512),(2,3,10,729,729),
+(2,3,10,243,729),(2,3,10,125,125),(2,3,10,11,11),
+(2,3,10,121,11),(2,3,10,77,77),(2,3,10,143,11),
+(2,3,10,352,176),
+(2,4,13,512,512),(2,4,13,81,243),(2,4,13,125,25),
+(2,4,13,17,17),(2,4,13,17,19),
+(3,5,16,512,256),(3,5,16,81,81),(3,5,16,17,17),
+(3,5,16,19,19)]
+checks=0
+for k,l,j,r,s in pairs:
+    M=factorial(j)
+    Q=lcm(r,s)
+    cs=(unit_from(5,r),unit_from(7,s))
+    D0=gcd(r,s,6*(l-k)*M)
+    u=pow(1+M,3*(l-k),D0)
+    vals=[]
+    for t in range(Q):
+        if gcd(1+M*t,Q)!=1: continue
+        a,b=fvalue((k,l),M,(r,s),cs,t)
+        assert (cs[0]*b-cs[1]*u*a)%D0==0
+        vals.append((a,b))
+        checks+=1
+    assert len(subgroup((r,s),vals))==r*s//D0
+assert len(pairs)==27 and checks==8248
+
+locals=[
+((1,2,3),10,2,(512,1024,2048)),
+((1,2,3),10,3,(81,243,729)),
+((1,2,3),10,5,(25,125,125)),
+((1,2,3),10,7,(7,49,49)),
+((1,2,3),10,11,(11,11,11)),
+((1,2,3),10,11,(121,11,11)),
+((2,3,4),13,2,(2048,2048,1024)),
+((2,3,4),13,3,(243,243,729)),
+((2,3,4),13,5,(125,125,25)),
+((2,3,4),13,17,(17,17,17)),
+((2,3,4),13,17,(289,17,17)),
+((1,3,5),16,2,(4096,2048,1024)),
+((1,3,5),16,3,(243,729,243)),
+((1,3,5),16,5,(125,625,125)),
+((1,3,5),16,19,(19,19,19)),
+((1,3,5),16,17,(17,17,17)),
+((1,2,3,4),13,2,(1024,1024,1024,1024)),
+((1,2,3,4),13,3,(81,243,81,243)),
+((1,2,3,4),13,17,(17,17,17,17))]
+inside=outside=total=0
+for ks,j,p,rs in locals:
+    M=factorial(j)
+    Q=max(rs)  # all local moduli are powers of p
+    cs=tuple(unit_from(2+i,r) for i,r in enumerate(rs))
+    vals=[fvalue(ks,M,rs,cs,t) for t in range(Q)
+          if (1+M*t)%p]
+    actual=len(subgroup(rs,vals))
+    total+=len(vals)
+    if M%p==0:
+        D=3*max(ks)
+        v=[fvalue(ks,M,rs,cs,t) for t in range(D+1)]
+        diff=[]
+        for h in range(1,D+1):
+            v=[tuple((y-x)%r for x,y,r in zip(a,b,rs))
+               for a,b in zip(v,v[1:])]
+            diff.append(v[0])
+        assert actual==len(subgroup(rs,diff))
+        inside+=1
+    else:
+        assert actual==prod(rs)
+        outside+=1
+assert (inside,outside,total)==(12,7,13028)
+assert 6*factorial(10)**3*10**1824<5*10**1844
+
+CORRECTION: Distinct polynomial degrees give joint Haar
+independence for irrational coordinates, but rational
+coordinates do NOT necessarily project to independent
+uniform grids. Interior prime powers produce the exact
+correlation lattice R15.5. Joint zero-atom vanishing
+does not certify every coordinate; the coordinate
+marginals remain the correct individual readouts.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. R15.7 is only a
+joint positive-width plateau bound. Neither the joint
+Haar-rational splitting nor the exact lattice computation
+excludes an actual hypothetical rational denominator.
+An independent exact vanishing argument or unbounded
+arithmetic exclusion for the individual value is still
+needed. No new CX assumptions, Lean verification or
+literature novelty assessment.
 Remaining WX endpoints: 1
