@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.0
+VERSION: 1.1
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -168,4 +168,252 @@ finite integer tests executed for the stated hypothetical configurations.
 No Lean verification, certification, actual rho enclosure or actual bit
 beyond Apery's theorem claimed. Novelty relative to the literature was
 not checked. No other dossier changed.
+Round 01 remaining WX endpoints: 1
+
+ROUND 02 / VERSION 1.1 / ACTUAL PRIME-PHASE CERTIFICATES
+======================================================
+2026-12-12. Preserve the target and all round-01 results.
+Provider main still 65bf1f1591988e0fb3b73260a2bee50ab815506d; active
+patch notes read again. No change of provider pin, no Lean execution,
+CI submission, polling, or new conjectural assumption.
+Round-01 numerical assertions independently reproduced in Python:
+the exact minimum prefix gap was 189378879913481950572863534892199/S
+with S=10^40, as previously recorded.
+
+BX02-07 / EXPLICIT ZETA5 HARMONIC PHASE ERROR
+Let alpha=zeta(5), P(p)=p^5(p-1), E(p)=(p^2+p)/4-1/12,
+t(p)=P(p)*sum_{m=1}^{p-1} m^(-5).
+Euler--Maclaurin through B4 at integer p>=2 gives
+    sum_{m>=p} m^(-5)
+      = 1/(4p^4)+1/(2p^5)+5/(12p^6)-7/(24p^8)+R,
+    |R| <= 7/(24p^8).
+Indeed |B4({x})|<=1/30, since B4(y)=y^2(1-y)^2-1/30
+on 0<=y<=1, and integral_p^infty |(x^(-5))^(4)| dx
+=210*p^(-8). Divide the product by 4!=24.
+Hence the tail differs from the first three displayed terms by a
+number in [-7/(12p^8),0]. Multiplying by P(p) and subtracting the
+tail from alpha yields
+    t(p)=alpha*P(p)-E(p)+delta_p,
+    5/(12p)<=delta_p<=5/(12p)+7*(p-1)/(12p^3)<=1/p.
+The last inequality follows already from p>=2.
+If p=1 mod 4, E(p)=5/12 mod 1.
+No irrationality input or RH is used.
+
+BX02-08 / ONE-PRIME EXACT DENOMINATOR EXCLUSION [!!]
+For any prime p=1 mod 20 put
+    D(p)=||t(p)+5/12|| (distance to nearest integer).
+The condition
+    D(p)>1/p
+is an exact rational inequality. If alpha=a/b with integers a,b and
+b>0 dividing P(p), then alpha*P(p) is an integer and
+    D(p)=||delta_p||<=delta_p<=1/p,
+contradiction. Thus a successful prime excludes all denominators
+dividing P(p), in particular all denominators dividing p-1.
+This includes all numerators for each such denominator and requires
+neither estimating alpha itself by floating point nor testing an
+assumed numerator. No claim is made for denominators not covered.
+
+BX02-09 / COFINAL PRIME-CERTIFICATE EQUIVALENCE [!!]
+Let Cert(j) mean existence of a prime p satisfying
+    p=1 mod lcm(20,j!),  D(p)>1/p.
+Then
+    zeta(5) irrational iff Cert(j) holds for every j>=1
+                        iff Cert(j) holds for unboundedly many j.
+Forward: for each fixed j, the polynomial alpha*P(p) has irrational
+leading coefficient. Rhin's prime equidistribution theorem and fixed
+progression restriction (as in canonical PROOF.md) give uniform
+distribution modulo 1 along those primes. Infinitely many such p have
+||alpha*P(p)||>1/4. Since delta_p tends to zero and
+E(p)=5/12 mod 1, for p>8 sufficiently large they satisfy D(p)>1/p.
+Reverse: if alpha=a/b, choose j>=b; b divides j!, hence divides p-1
+for every candidate p. BX02-08 prevents every certificate at that j
+and at all larger j.
+This is a finite-witness-per-level reformulation of the same open
+irrationality problem, not an unconditional proof of cofinality.
+
+BX02-10 / CERTIFIED FINITE PHASES AND PAIR STATISTICS [!]
+Use S=10^50 and exact prefix sums H(p)=sum_{m<p} floor(S/m^5).
+Put x_p=P(p)*H(p) mod S and e_p=P(p)*(p-1).
+Then circular distance between t(p) and x_p/S is <= e_p/S,
+because the unfloored harmonic sum lies in
+[H(p)/S,(H(p)+p-1)/S].
+For the denominator test put r=(12*x_p+5*S) mod (12*S),
+d=min(r,12*S-r). The integer comparison
+    p*(d-12*e_p)>12*S
+implies D(p)>1/p by the Lipschitz property of distance to Z.
+For pair coefficients use exactly scaled integer weights
+    w_p=V-V/5^(5*v5(p-1)), V=5^(5*max_p v5(p-1)).
+Restrict to positive weight primes p=1 mod j!.
+Let W=sum w_p and U=sum_{p<q} w_p*w_q*min(|x_p-x_q|,S-|x_p-x_q|).
+Then Ctilde=1-4*U/(S*W^2) is the exact scaled-phase approximation
+to the ordered-pair kernel mean C_{2,j}(X) at n=2.
+The kernel 1-2||x|| is 2-Lipschitz. Thus
+    |C_{2,j}(X)-Ctilde| <= 4*max_p e_p/S.
+To compute U, sort x_p and split the later entries for each p at
+x_p+S/2. Prefix sums of w and w*x give near and far weighted
+distance sums in O(M log M) time (M positive-weight primes).
+For M=0 the statistic is undefined; do not record a numerical value.
+
+EXECUTED PYTHON 3 REPRODUCER (round 02; exact arithmetic):
+from math import lcm,isqrt,factorial
+from bisect import bisect_right
+from fractions import Fraction
+S=10**50
+XMAX=1000000
+isprime=bytearray([1])*(XMAX+1)
+isprime[:2]=bytes([0,0])
+for p in range(2,isqrt(XMAX)+1):
+    if isprime[p]:
+        isprime[p*p::p]=bytes((XMAX-p*p)//p+1)
+phase={}
+H=0
+for p in range(1,XMAX+1):
+    if p>1 and p%5==1 and isprime[p]:
+        P=p**5*(p-1)
+        phase[p]=(P*H%S,P*(p-1))
+    H+=S//p**5
+def v5(x):
+    v=0
+    while x%5==0:
+        x//=5
+        v+=1
+    return v
+def pair(L,X):
+    entries=[(x,v5(p-1),e) for p,(x,e) in phase.items()
+             if p<=X and p%L==1]
+    if not entries: return (0,None,None)
+    V=5**(5*max(v for x,v,e in entries))
+    arr=sorted((x,V-V//5**(5*v)) for x,v,e in entries)
+    xs=[x for x,w in arr]
+    ws=[0]
+    wx=[0]
+    for x,w in arr:
+        ws.append(ws[-1]+w)
+        wx.append(wx[-1]+w*x)
+    U=0
+    for i,(x,w) in enumerate(arr):
+        j=bisect_right(xs,x+S//2,i+1)
+        U+=w*(wx[j]-wx[i+1]-x*(ws[j]-ws[i+1])
+              +(S+x)*(ws[-1]-ws[j])-(wx[-1]-wx[j]))
+    C=1-Fraction(4*U,S*ws[-1]**2)
+    err=Fraction(4*max(e for x,v,e in entries),S)
+    lo=(C-err)*10**6
+    hi=(C+err)*10**6
+    return (len(arr),lo.numerator//lo.denominator,
+            -(-hi.numerator//hi.denominator))
+expected={
+(6,10000):(152,500726,500727),
+(6,100000):(1189,500744,500745),
+(6,1000000):(9807,500104,500105),
+(24,10000):(35,502604,502605),
+(24,100000):(286,501003,501004),
+(24,1000000):(2426,500161,500163),
+(120,10000):(35,502604,502605),
+(120,100000):(286,501003,501004),
+(120,1000000):(2426,500161,500163),
+(720,10000):(3,791797,791798),
+(720,100000):(48,509293,509294),
+(720,1000000):(410,500915,500916),
+(5040,10000):(0,None,None),
+(5040,100000):(7,558631,558632),
+(5040,1000000):(69,503001,503003)}
+for args,result in expected.items():
+    assert pair(*args)==result
+witnesses={}
+for p,(x,e) in phase.items():
+    if p%20!=1: continue
+    r=(12*x+5*S)%(12*S)
+    d=min(r,12*S-r)
+    if p*(d-12*e)>12*S:
+        witnesses[p]=d
+found={}
+for b in range(1,2001):
+    L=lcm(20,b)
+    for p in range(L+1,XMAX+1,L):
+        if p in witnesses:
+            found[b]=p
+            break
+assert len(found)==2000
+assert len(set(found.values()))==848
+assert max(found.values())==612041
+assert found[1391]==612041
+for b,p in [(1,41),(3,61),(7,281),(101,8081),(997,159521),
+            (1999,439781),(2000,4001)]:
+    assert found[b]==p
+fac=[]
+for j in range(1,10):
+    L=lcm(20,factorial(j))
+    fac.append(next((p for p in range(L+1,XMAX+1,L)
+                     if p in witnesses),None))
+assert fac==[41,41,61,241,241,2161,15121,161281,None]
+print("2000 denominator certificates; 848 distinct witnesses",fac)
+
+OBSERVED RESULTS (integer comparisons, not asymptotic error bounds):
+2000/2000 denominators b=1,...,2000 excluded via first prime witness
+in p=1 mod lcm(20,b). 848 distinct primes; largest required witness
+p=612041 (b=1391). This is a finite bound and is not claimed to
+improve ordinary rational-approximation methods in the literature.
+At X=10^6, pair values (j, M, enclosing decimal interval):
+  3: 9807 [0.500104,0.500105]
+  4: 2426 [0.500161,0.500163]
+  5: 2426 [0.500161,0.500163]
+  6:  410 [0.500915,0.500916]
+  7:   69 [0.503001,0.503003]
+The j=4 and j=5 supports coincide because positive weights impose
+p=1 mod 5 and lcm(24,5)=120. Zero support at j=7,X=10^4 was
+handled as undefined on the completed test (initial script needed
+this guard). Bounds include the harmonic floor error, not the
+infinite prime-distribution error.
+First factorial witnesses for j=1,...,8:
+    41,41,61,241,241,2161,15121,161281.
+The j=8 witness excludes every denominator dividing 8!, not every
+integer <=8!. No j=9 witness was found within XMAX; no inference
+that Cert(9) fails.
+
+BX02-11 / FOURIER ENERGY AND FINITE-STATISTIC OBSTRUCTION
+Let A_h be the normalized weighted Fourier average of e(h*t(p)),
+where e(x)=exp(2*pi*i*x). The triangular kernel has the uniformly
+absolutely convergent Fourier series
+    1-2||x||=1/2+(4/pi^2)*sum_{h>=1, h odd} cos(2*pi*h*x)/h^2.
+This follows by integrating the linear kernel on [0,1/2] and
+[1/2,1], which yields constant coefficient 1/2 and complex
+coefficients (1-(-1)^h)/(pi^2*h^2) for h!=0.
+The ordered pair average of cos(h*(t(p)-t(q))) equals |A_h|^2.
+Consequently C_{2,j}(X)=1/2+(4/pi^2)*sum_{h odd}|A_h|^2/h^2.
+In particular C_{2,j}(X)>=1/2 for every nonempty support.
+The Fourier readout cannot itself convert finite sample values
+into an asymptotic bound.
+More precisely, keep the same sequence delta_p of BX02-07 fixed
+and define surrogate phases t_alpha'(p)=alpha'*P(p)-E(p)+delta_p
+for real alpha'. This is a mathematical perturbation family,
+not a new definition of the original harmonic phases.
+For fixed X,j with W>0, the pair kernel average is continuous and
+    |C(alpha')-C(alpha'')|<=2*P(floor(X))*|alpha'-alpha''|
+since |P(p)-P(q)|<=P(floor(X)) for the positive integers in scope.
+By the canonical prime-phase proof (delta_p->0), the final iterated
+limit in this family equals 1 for rational alpha' and 1/2 for
+irrational alpha'. Every neighborhood of any real parameter thus
+contains two parameters with different ultimate limits. Arbitrarily
+nearby rational parameters can reproduce any finite list of finite
+statistics within any positive tolerance. No uniform error-to-limit
+bound on a real interval tending to zero can follow from finite
+continuous sample maps alone. This is a precise obstruction to
+using the observed approach to 1/2 as an unconditional certificate;
+it does not exclude estimates exploiting additional arithmetic
+information specific to zeta(5).
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED, REFINED)
+Remaining task: prove cofinality of Cert(j) by an independent
+arithmetic argument, or produce an independent certified bound
+on actual rho or beta_B as in BX02-05. These are equivalent
+routes, not separate unresolved goals. A finite list of successful
+denominator witnesses, finite prime-pair values, or a conjectural
+rate cannot be substituted for cofinality. Rhin supplies the forward
+implication from irrationality, not an independent proof of it.
+The next objective is a uniform arithmetic construction of
+a successful prime for arbitrary j (or an equivalent new theorem).
+All paper endpoints BX02-01..11 remain awaiting Lean verification.
+No Lean or CI action, no proof-status promotion, no new CX.
+Numerical choices N, S, XMAX and B are investigator-selected test
+parameters; they do not alter the canonical definition.
 Remaining WX endpoints: 1
