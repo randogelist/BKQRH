@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.14 | 2026-12-12 | branch main
+Version 1.15 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -4406,4 +4406,427 @@ An independent exact vanishing argument or unbounded
 arithmetic exclusion for the individual value is still
 needed. No new CX assumptions, Lean verification or
 literature novelty assessment.
+
+ROUND 16 — 2026-12-12
+Meso unchanged. Closed determinantal index and Smith invariants for
+the joint rational phase lattice of ROUND 15, with arbitrary distinct
+orders and unequal residual denominators.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests in this round were executed in the assistant
+workspace with Python exact integers and SymPy 1.14.0 integer
+determinants/Smith normal forms over ZZ. These are arithmetic tests,
+not Lean verification. No hashing or new zeta digits were used.
+The chosen joint order sets and numerical certificates are auxiliary
+research within the existing goal, not new active irrationality goals.
+No literature novelty assessment.
+
+BX-04.69 — BKQRH_EXACT_INTERIOR_EVALUATION_DETERMINANT (!!)
+Use the fixed-j joint-model scope of BX-04.63--.65.
+Let K={k_1<...<k_d}, M=j!, j>=3*max(K)+1, and
+ f_k(t)=t*(1+M*t)^(3k-1).
+For any subset S of K put m=|S| and
+ D_S=m! * product_{k<l in S} [3*M*(l-k)],                (R16.1)
+ with D_empty=1.
+All prime factors of D_S divide M.
+
+Fix any interior prime p|M and write v=v_p, V=v_p(M)>0.
+Take a nonempty S, let e_i=3*k_i-1 for its ordered indices,
+and let t_1,...,t_m be distinct nonzero integers.
+Then the full determinant valuation is EXACT:
+ v(det[f_(k_i)(t_h)]_(i,h=1..m))
+ = binom(m,2)*V
+   +sum_{i<l}v(e_l-e_i)
+   +sum_h v(t_h)+sum_{h<u}v(t_u-t_h)
+   -sum_{h=0}^{m-1}v(h!).                               (R16.2)
+The valuation is applied to the absolute nonzero determinant.
+If any t is zero or two coincide, the determinant is zero.
+
+Proof (finite binomial expansion; no p-adic analytic assumption):
+Factor t_h from each column. Expand
+ (1+M*t_h)^e_i=sum_{n=0}^{E} binom(e_i,n) M^n t_h^n,
+ E=max_i e_i<j, with binom(e_i,n)=0 for n>e_i.
+Cauchy--Binet expresses the determinant after the column factors
+as the sum over 0<=n_1<...<n_m<=E of
+ M^(sum n_l)*det[binom(e_i,n_l)]*det[t_h^n_l].
+Each determinant of monic falling factorial polynomials
+det[(e_i)_(n_l)] is alternating in the e_i and divisible
+by their Vandermonde in the integer polynomial ring.
+Indeed each difference divides the alternating determinant
+and these distinct linear factors are relatively prime
+as irreducible factors. The monomial determinant in the
+t_h is likewise divisible by its Vandermonde. Thus every
+nonzero term has valuation at least
+ V*sum n_l + v(Vandermonde(e)) + v(Vandermonde(t))
+                      -sum_l v(n_l!).
+The unique minimal degree tuple n_l=l-1 has exact
+Vandermonde determinants (monic polynomials of consecutive
+degrees) and therefore attains this valuation bound.
+
+For each l, let a=n_l-(l-1)>=0. If a=0 its factorial
+valuation cost relative to the minimal tuple is zero.
+If a=1 that cost is v(l)<V: when p|l the two distinct
+multiples l and 2*l are both <=j since 2*m<=j, so
+v(j!)>v(l); when p does not divide l the cost is zero.
+If a>=2 the cost v(n_l!)-v((l-1)!) is <=V because n_l<j,
+whereas the extra power of M contributes a*V>V.
+Every nonminimal tuple therefore has strictly larger
+valuation than the minimal tuple, whose contribution
+cannot cancel. Reinsert the column factors t_h to obtain
+R16.2.
+
+The product prod_h t_h * prod_{h<u}(t_u-t_h) is the
+determinant of the consecutive powers of the t_h of
+degrees 1,...,m. Replace these monomials by falling
+factorials of degrees 1,...,m using an integral unit
+triangular row transformation. Every entry in row h
+is divisible by h!, since the binomial polynomial
+is integer-valued on all integers, including negative
+ones. Hence the determinant is divisible by prod_{h=1}^m h!.
+The choice t_h=h attains that product exactly (the
+falling-factorial evaluation matrix is triangular).
+Consequently the minimum p-valuation of any full
+m-column evaluation minor on rows S is
+ min_{t_1,...,t_m} v(det[f_k(t_h)]_(k in S))
+                   =v(D_S),                            (R16.3)
+and the SAME choice t_h=1,...,m attains the minimum
+for every subset S and every interior prime p.
+This also includes m=1; for m=0 use the empty determinant 1.
+
+BX-04.70 — BKQRH_JOINT_SUBSET_INDEX_FORMULA (!!)
+For every interior prime p, let a_i=v_p(r_i) be the local
+exponents of the residual rational denominators from R15.2.
+The ambient local product grid is G_p=prod_i Z/p^a_i Z;
+allow a_i=0, representing a trivial coordinate.
+Then the EXACT index of the generated subgroup is
+ v_p([G_p:H_p]) =
+  min_{S subset K} [sum_{k_i notin S}a_i + v_p(D_S)].
+                                                               (R16.4)
+There is no Smith matrix calculation in this formula.
+
+Proof: remove the invertible coordinate multipliers c_i,
+which preserve the index (a_i=0 coordinates have no effect).
+Work over the localization Z_(p), whose denominators
+are integers prime to p. At p|M every integer t is
+admissible locally. By R16.3 the determinant of the d
+evaluation columns f(1),...,f(d) has minimal possible
+p-valuation among all d-column choices, and is nonzero.
+Cramer's rule applied to any other f(t) gives coefficients
+whose denominators after reduction are prime to p:
+each replaced-column determinant has valuation at least
+that of the basis determinant. Hence all f(t) are in the
+Z_(p)-span of these d columns. Reduction modulo p^A,
+A=max_i a_i, and projection to the differing local
+exponents shows that just d evaluation generators suffice.
+This replaces the up-to-3*max(K) difference generators
+of BX-04.65 for each interior prime.
+
+The index of the span of these d columns together with
+the d diagonal columns p^a_i*e_i in Z_(p)^d is determined
+by the minimum valuation of its full-size minors
+(the integer Smith normal form index formula).
+If a minor uses the diagonal columns at the complement
+of S, its determinant, up to sign, is the product of those
+diagonal entries times an m-column evaluation minor on
+rows S. R16.3 bounds its valuation below by
+sum_{k_i notin S}a_i+v(D_S), and choosing the first m
+evaluation columns attains that bound. Minimization
+gives R16.4. The proof permits trivial coordinates.
+
+For exterior primes the index is one by R15.3.
+Consequently the global index and plateau, if ALL the
+parameters of K are rational, are
+ I_K=product_{p|M}p^min_{S subset K}
+                 [sum_{k_i notin S}v_p(r_i)+v_p(D_S)],
+ |H|=prod_i r_i/I_K,
+ L_K=I_K/prod_i r_i.                                   (R16.5)
+This is a finite subset formula even for arbitrarily large
+residual denominators and arbitrary distinct orders.
+Taking S=K in R16.4 gives
+ I_K divides D_K.
+In particular
+ 1/prod_i r_i <= L_K <= D_K/prod_i r_i.                  (R16.6)
+If every r_i is a multiple of D_K, the index is exactly
+D_K: every proper subset term in R16.4 has a complement
+exponent at least v_p(D_K), and S=K attains it.
+Thus the correlation index is bounded independently of
+the rational denominators, and its upper bound is sharp
+on that family. The plateau bound does not give a lower
+bound on the actual irrational/rational status of a value.
+
+For d=2, D_K=6*M*(k_2-k_1), and R16.4 reduces to
+min(a_1,a_2,v_p(D_K)), recovering the previous exact
+two-order correlation index of BX-04.66. The congruence
+description of that endpoint is unchanged.
+
+BX-04.71 — BKQRH_EXACT_SMITH_SPECTRUM (!!)
+For common local exponent a_i=A, consider the interior
+evaluation lattice before taking the quotient modulo p^A.
+Define its m-th determinantal divisor valuation by
+ s_m(p)=min_{S subset K, |S|=m} v_p(D_S),  s_0=0.
+By R16.3 each m-row minor has valuation >=v(D_S),
+and the first m evaluation columns attain equality.
+Thus these are exactly the Smith determinantal divisor
+valuations of the d-by-d matrix [f_k(h)]_(k in K, h=1..d).
+Its Smith invariant valuations are
+ lambda_m(p)=s_m(p)-s_(m-1)(p), m=1,...,d.               (R16.7)
+They are nonnegative and nondecreasing by the usual
+Smith divisibility property. Hence, abstractly,
+ H_p is isomorphic to
+ product_{m=1}^d Z/p^max(A-lambda_m(p),0) Z.              (R16.8)
+This determines the invariant factors for arbitrary
+distinct orders, not merely the cardinality.
+
+For an arithmetic progression of indices
+ k_i=k_0+(i-1)*s, i=1,...,d, s>=1,
+ put Lambda=3*s*M.
+For any m-subset, the Vandermonde in its distinct
+integer positions is divisible by prod_{h=1}^{m-1}h!,
+using the same monic falling-factorial determinant
+argument as above, now of degrees 0,...,m-1.
+Consecutive positions attain that product. From R16.1,
+ s_m(p)=binom(m,2)*v_p(Lambda)+sum_{h=1}^m v_p(h!).
+Taking differences gives the closed formula
+ lambda_m(p)=(m-1)*v_p(Lambda)+v_p(m!).                  (R16.9)
+If the residual denominators are all a common r, then
+combining R16.8 across interior primes with the full
+exterior groups gives the global isomorphism
+ H isomorphic to product_{m=1}^d
+              Z/( r/gcd(r,Lambda^(m-1)*m!) ) Z,
+ |H|= r^d/product_{m=1}^d gcd(r,Lambda^(m-1)*m!).        (R16.10)
+Every prime factor of Lambda and m! lies in M, so the
+same displayed formula includes the exterior primes.
+This is the promised explicit Smith spectrum for
+arithmetic progressions of odd-zeta orders. No
+assumption of actual rationality is made: the lattice
+identities describe the hypothetical all-rational family.
+
+Example: for K={2,3,4}, j=13, p=2, lambda=(0,11,21).
+With common residual modulus 2^25 the predicted subgroup
+is isomorphic to Z/2^25 x Z/2^14 x Z/2^4, of size 2^43.
+For a non-arithmetic-progression example,
+K={1,2,4,7}, j=22, p=3 gives lambda=(0,10,22,32)
+by the general subset formula. These valuations were
+checked by exact integer Smith computation.
+
+BX-04.72 — EXACT_DETERMINANT_AND_SMITH_TEST (!)
+Executed independent exact integer calculations for 21
+families of distinct indices, each at j=3*max(K)+1.
+The tests included arithmetic progressions and irregular
+sets of two through six orders. For every prime p<=j:
+ - computed the predicted Smith valuations R16.7;
+ - used a common exponent A=max(lambda)+3;
+ - computed the Smith invariants over ZZ of the d evaluation
+   columns at 1,...,d together with the diagonal modulus;
+ - independently computed the Smith invariants from the
+   full original finite-difference generator list through
+   degree 3*max(K), together with that diagonal modulus.
+All 173 local cases agreed, with 757 Smith invariant
+entries matching for EACH of the two generating methods.
+Of these, 335 entries also matched the explicit arithmetic-
+progression formula R16.9.
+For each local case three different unequal exponent
+patterns, including some zero exponents, were tested.
+All 519 exact index comparisons agreed with R16.4 for
+both independent generator lists.
+Separately, direct exact integer determinants were formed
+for the subsets of the first 13 families, using four
+different argument tuples (including negative arguments
+and arguments divisible by small primes). The predicted
+valuation in R16.2 matched all 3300/3300 comparisons.
+
+Selected verified Smith valuation tuples:
+ K               j    p   (lambda_m)
+ (2,3,4)         13   2   (0,11,21)
+ (2,3,4)         13   3   (0,6,13)
+ (1,2,4,7)       22   2   (0,20,39,60)
+ (1,2,4,7)       22   3   (0,10,22,32)
+ (1,2,3,4,5,6)   19   2   (0,17,33,51,67,84)
+ (2,3,8,11,15,17)52   2   (0,50,99,150,199,252)
+The large moduli in these tests were handled by exact
+integer matrix operations, not by enumerating their
+full product grids. These tests are synthetic arithmetic
+lattice checks, not tests of the unknown actual denominators.
+
+Reproduction (Python 3, SymPy 1.14.0; exact integers;
+equivalent to the executed checks, with isqrt for trial
+division and no file writes or Lean operations):
+from math import factorial,prod,isqrt
+from itertools import combinations
+from sympy import Matrix,ZZ
+from sympy.matrices.normalforms import smith_normal_form
+def vp(n,p):
+    n=abs(int(n))
+    assert n
+    v=0
+    while n%p==0:
+        n//=p
+        v+=1
+    return v
+def primes(j):
+    return [n for n in range(2,j+1)
+            if all(n%d for d in range(2,isqrt(n)+1))]
+def Dval(ks,M,p):
+    return vp(factorial(len(ks)),p)+sum(
+        vp(3*M*(b-a),p) for a,b in combinations(ks,2))
+def idx_formula(ks,M,p,exps):
+    d=len(ks)
+    return min(sum(exps[i] for i in range(d) if i not in s)
+               +Dval([ks[i] for i in s],M,p)
+               for m in range(d+1)
+               for s in combinations(range(d),m))
+def sv_formula(ks,M,p):
+    d=len(ks)
+    v=[min(Dval(s,M,p) for s in combinations(ks,m))
+       for m in range(d+1)]
+    return [v[m]-v[m-1] for m in range(1,d+1)]
+def fval(ks,M,t,mod=None):
+    if mod is None:
+        return [t*(1+M*t)**(3*k-1) for k in ks]
+    return [t*pow(1+M*t,3*k-1,mod)%mod for k in ks]
+def smith_vals(cols,p,d):
+    mat=Matrix(d,len(cols),lambda i,j:cols[j][i])
+    s=smith_normal_form(mat,domain=ZZ)
+    return [vp(s[i,i],p) for i in range(d)]
+def diagcols(mods):
+    return [[(r if i==h else 0) for i in range(len(mods))]
+            for h,r in enumerate(mods)]
+def finite_diffs(ks,M,mod):
+    v=[fval(ks,M,t,mod) for t in range(3*max(ks)+1)]
+    out=[]
+    while len(v)>1:
+        v=[[(y-x)%mod for x,y in zip(a,b)]
+           for a,b in zip(v,v[1:])]
+        out.append(v[0])
+    return out
+families=[
+(1,2),(2,3),(2,4),(1,2,3),(2,3,4),(1,3,5),(2,5,9),
+(1,2,4),(1,3,7),(1,2,3,4),(2,4,6,8),(1,2,4,7),
+(2,5,6,10),(1,2,3,4,5),(2,4,6,8,10),(1,3,4,8,11),
+(2,3,7,9,12),(1,2,3,4,5,6),(1,3,5,7,9,11),
+(1,2,4,5,9,13),(2,3,8,11,15,17)]
+count=smithchecks=apchecks=unequal=diffchecks=0
+for ks in families:
+    j=3*max(ks)+1
+    M=factorial(j)
+    d=len(ks)
+    for p in primes(j):
+        want=sv_formula(ks,M,p)
+        A=max(want)+3
+        mod=p**A
+        cols=[fval(ks,M,t,mod) for t in range(1,d+1)]
+        cols2=finite_diffs(ks,M,mod)
+        s=smith_vals(cols+diagcols([mod]*d),p,d)
+        s2=smith_vals(cols2+diagcols([mod]*d),p,d)
+        assert s==s2==want
+        count+=1
+        smithchecks+=d
+        diffchecks+=d
+        if len(set(b-a for a,b in zip(ks,ks[1:])))==1:
+            lam=3*(ks[1]-ks[0])*M
+            ap=[(m-1)*vp(lam,p)+vp(factorial(m),p)
+                for m in range(1,d+1)]
+            assert s==ap
+            apchecks+=d
+        for exps in [[(i*7+p)%(A+1) for i in range(d)],
+                     [max(0,A-3*i) for i in range(d)],
+                     [min(A,i+1) for i in range(d)]]:
+            mods=[p**a for a in exps]
+            got=sum(smith_vals(cols2+diagcols(mods),p,d))
+            pred=idx_formula(ks,M,p,exps)
+            short=sum(smith_vals(cols+diagcols(mods),p,d))
+            assert got==pred==short
+            unequal+=1
+assert (count,smithchecks,diffchecks,apchecks,unequal)==(
+    173,757,757,335,519)
+checks=0
+for ks in families[:13]:
+    j=3*max(ks)+1
+    M=factorial(j)
+    for m in range(1,len(ks)+1):
+        for sub in combinations(ks,m):
+            for args in [list(range(1,m+1)),
+                         list(range(2,2*m+1,2)),
+                         list(range(-m,0)),
+                         [i*i+2 for i in range(m)]]:
+                det=Matrix([fval(sub,M,t) for t in args]).det()
+                assert det!=0
+                Ve=prod(3*(b-a) for a,b in combinations(sub,2))
+                Vt=abs(prod(b-a for a,b in combinations(args,2)))
+                T=abs(prod(args))
+                for p in primes(j):
+                    expected=(vp(Ve,p)+vp(Vt,p)+vp(T,p)
+                             +(m*(m-1)//2)*vp(M,p)
+                             -sum(vp(factorial(h),p)
+                                  for h in range(m)))
+                    assert vp(det,p)==expected
+                    checks+=1
+assert checks==3300
+
+BX-04.73 — BKQRH_MULTI_ORDER_JOINT_PLATEAU_CERTIFICATES (!!)
+Use the ACTUAL joint limiting laws of BX-04.63 with product
+weights, not a change to the canonical scalar weights.
+If at least one coordinate alpha_i is irrational, the joint
+convolution plateau at zero vanishes by the Haar factor of
+R15.2. If all coordinates are rational, R16.6 and r_i>=B_i/M
+give
+ 0<L_K<= D_K*M^d/prod_i B_i.
+Reuse the existing reduced denominator exclusions:
+ B_5>5*10^1230 if zeta(5) rational (BX-04.57);
+ B_g>10^614 if zeta(g) rational for g=7,9,11 (BX-04.36).
+The notation B_g in these two lines labels zeta order g,
+not a new scalar residual denominator.
+
+For K={2,3,4}, j=13, M=13!, the correction denominator
+conditions follow from PROOF.md and BX-04.36.
+The exact constant is
+ D_K=78232274933645729215807488000000.
+For K={2,3,4,5}, j=16, M=16!, the corresponding constant is
+ D_K=17613172104132918257839852052248734376388599060424061501755168391168000000000000000000.
+The following strict integer comparisons were executed:
+  D_{2,3,4}*(13!)^3*10^2397 <5*10^2458;
+  D_{2,3,4,5}*(16!)^4*10^2934 <5*10^3072.
+Thus UNCONDITIONALLY the two new joint plateau bounds are
+ 0 <= L_{5,7,9;j=13} <10^(-2397),
+ 0 <= L_{5,7,9,11;j=16} <10^(-2934).                    (R16.11)
+No new zeta precision was needed. These are genuinely
+joint invariants; they do not improve the scalar zeta(5)
+plateau or bound the outer-j BKQRH residue.
+
+Reproduction (executed Python integer comparisons):
+from math import factorial,prod
+from itertools import combinations
+for ks,exponents,e in [
+    ((2,3,4),(1230,614,614),2397),
+    ((2,3,4,5),(1230,614,614,614),2934)]:
+    M=factorial(3*max(ks)+1)
+    D=factorial(len(ks))*prod(
+        3*M*(b-a) for a,b in combinations(ks,2))
+    assert D*M**len(ks)*10**e<5*10**sum(exponents)
+
+CORRECTION: The larger finite-difference generator matrix
+of ROUND 15 is unnecessary at interior primes. The first
+d evaluation vectors already generate the exact local
+lattice, and its minors reduce to the explicit subset
+constants R16.1. In particular arithmetic-progression
+orders have closed Smith invariants without running a
+Smith normal form routine. The computations in this round
+independently check the formulas rather than supply the
+proof. A vanishing joint plateau would prove only that
+at least one coordinate is irrational, not that every
+coordinate is irrational.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The new results describe
+the joint rational family completely at the level of its
+subgroup index and abstract Smith invariants (common
+residual modulus), including arbitrary unequal exponents
+for the index. They do not force the actual zeta(5)
+coordinate to have a vanishing scalar plateau. The new
+joint certificates are positive-width and auxiliary.
+An independent exact vanishing argument or genuinely
+unbounded individual denominator exclusion is still needed.
+No new CX assumptions, Lean verification or literature
+novelty assessment.
 Remaining WX endpoints: 1
