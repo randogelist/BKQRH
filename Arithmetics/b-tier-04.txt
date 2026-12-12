@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.3 | 2026-12-12 | branch main
+Version 1.4 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -740,4 +740,212 @@ not by assuming the irrational case of Rhin's theorem.
 Evidence: paper derivations, 14 synthetic exact residue tests,
 and three exact finite harmonic pair computations. No Lean
 verification, new CX, or literature novelty assessment.
+
+ROUND 05 — 2026-12-12
+Meso unchanged. Exact sorted-rank energy, larger actual harmonic
+tests, and finite arithmetic phase injectivity.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No adopted pin changed.
+No new CX or Lean/CI operation. Tests use exact BigInt arithmetic.
+
+BX-04.15 — BKQRH_SORTED_RANK_ENERGY_IDENTITY (!!)
+Let mu=sum_{i=1}^N w_i delta_{x_i}, with normalized positive
+weights sum_i w_i=1 and 0<=x_1<=...<=x_N<1. Combine ties if
+desired; treating consecutive tied jumps separately also works.
+Let A_i=sum_{l<i}w_l, b=1/2-sum_i w_i*x_i, and
+ R_i=A_i+w_i/2-x_i-b.
+The finite third coefficient is EXACTLY
+ C_mu(3)=1/3+(2/3)*sum_i w_i^3+8*sum_i w_i*R_i^2.       (R05.1)
+Proof: let G(t)=mu([0,t]) and D(t)=G(t)-t-b for t in [0,1),
+using periodic left/right limits and including the possible
+jump at 0. Integration gives integral_0^1 D(t)dt=0. The periodic
+distributional derivative D'=mu-dt implies the nonzero Fourier
+coefficient Dhat(h)=muhat(h)/(2*pi*i*h). Parseval together with
+BX-04.11 gives
+ C_mu(3)-1/3=8*integral_0^1 D(t)^2 dt.
+Between atoms D has slope -1. At atom i the before and after
+values are R_i-w_i/2 and R_i+w_i/2. Periodicity of D^3 and
+piecewise integration therefore give
+ integral_0^1 D(t)^2 dt
+ =sum_i [((R_i+w_i/2)^3-(R_i-w_i/2)^3)/3]
+ =sum_i (w_i*R_i^2+w_i^3/12).
+For ties the individual cubic differences telescope. This proves
+(R05.1) even with repeated input points.
+
+Corollaries:
+ C_mu(3)-1/3 >= (2/3)*sum_i w_i^3 >= 2/(3*N^2).
+The last inequality is Jensen's inequality, since sum_i w_i=1.
+For distinct support points the first bound is sharp for prescribed
+weights: equality iff R_i=0 for all i. Choose x_i=A_i+w_i/2,
+which gives sum_i w_i*x_i=1/2 by telescoping squares of prefix
+weights. Rotations on the circle also attain equality. For equal
+weights this is the uniform N-grid and C_mu(3)=1/3+2/(3*N^2).
+These are finite quantization bounds, not decay upper bounds.
+The exact identity evaluates the pair energy in O(N log N)
+comparisons plus O(N) arithmetic operations, replacing the O(N^2)
+ordered-pair sum (not a bit-complexity claim).
+
+BX-04.16 — BKQRH_FINITE_HARMONIC_PHASE_INJECTIVITY (!)
+For every k>=1 and distinct odd primes p<q,
+ t_k(p)-t_k(q) is NOT an integer. In particular all positive-weight
+canonical finite prime phases are distinct (p=2 has W_k(2)=0).
+Proof: write g=2k+1 and P_k(n)=n^(3k-1)(n-1).
+Choose a prime ell with q/2<ell<q and ell>=p: if p>q/2
+take ell=p, otherwise use Bertrand's postulate for n=(q-1)/2.
+Here q>=5; the Bertrand prime is > (q-1)/2, hence >q/2.
+Only the single denominator m=ell in sum_{m<q}1/m^g
+is divisible by ell. Its ell-adic valuation is -g, while all
+other summands are ell-integral. Since ell>q/2 and is odd,
+ell cannot divide the even integer q-1 (that would require
+q-1=ell), and ell does not divide q. Thus v_ell(P_k(q))=0,
+so v_ell(t_k(q))=-g. All denominators in t_k(p) are coprime
+to ell because ell>=p, and P_k(p) is an integer; hence
+v_ell(t_k(p))>=0 (or +infinity if zero).
+Consequently v_ell(t_k(q)-t_k(p))=-g exactly.
+In reduced form the phase difference denominator is divisible
+by ell^g, proving injectivity modulo 1. This uses only
+Bertrand's postulate and elementary valuations, no RH or
+unknown zeta irrationality. This is not a uniform metric
+separation: the denominator may have other large factors.
+Distinctness alone cannot imply Haar convergence; N distinct
+points i/N^2, 0<=i<N, with equal weights tend to a point mass.
+
+BX-04.17 — BKQRH_SORTED_INTEGER_EVALUATOR_AND_TEST (!)
+For k=2, j=5, use the actual harmonic phases t_2(p) for primes
+p==1 mod 120. Let Q=10^60 and H_p=sum_{m=1}^{p-1}floor(Q/m^5).
+Use surrogate x_p=(P(p)*H_p mod Q)/Q and integer weight
+a_p=5^(5V)-5^(5(V-v_5(p-1))) with V=max v_5(p-1).
+Put W=sum a_p, Y_p=Q*x_p, J=sum a_p*Y_p.
+After sorting by Y_p, let S_i=sum_{l<i}a_l,
+ Z_i=(2*S_i+a_i-W)*Q-2*W*Y_i+2*J.
+Then R_i=Z_i/(2*W*Q). By R05.1 the surrogate third coefficient
+is N0/D0, where
+ D0=3*W^3*Q^2,
+ N0=W^3*Q^2+2*Q^2*sum a_i^3+6*sum a_i*Z_i^2.
+The true finite coefficient differs by at most 8*E/Q with
+E=max P(p)*(p-1), from the directed harmonic rounding bounds
+of BX-04.14. Take E and V separately for each cutoff.
+The direct ordered-pair evaluation matched N0/D0 EXACTLY
+on the same surrogate data at the three original cutoffs.
+
+Actual executed exact-integer sieve, harmonic recurrence,
+sorting, and energy sums, rounded outwards at 10^(-15):
+ X          count   C_finite(3) interval
+ 10000      35      [0.339660146775514,0.339660146775515]
+ 50000      149     [0.334750880738147,0.334750880738148]
+ 100000     286     [0.334849633514714,0.334849633514715]
+ 250000     674     [0.334002466014100,0.334002466014101]
+ 500000     1281    [0.334011827466195,0.334011827466196]
+ 1000000    2426    [0.333632147074907,0.333632147074908]
+ 2000000    4616    [0.333436657585007,0.333436657585010]
+
+ X          count   C_finite(3)-1/3 interval
+ 10000      35      [0.006326813442181,0.006326813442182]
+ 50000      149     [0.001417547404814,0.001417547404815]
+ 100000     286     [0.001516300181381,0.001516300181382]
+ 250000     674     [0.000669132680767,0.000669132680768]
+ 500000     1281    [0.000678494132862,0.000678494132863]
+ 1000000    2426    [0.000298813741573,0.000298813741574]
+ 2000000    4616    [0.000103324251674,0.000103324251677]
+
+All seven surrogate samples had no collisions at this precision.
+The true phases' distinctness follows independently from BX-04.16.
+For the observed cutoffs, count*(C_finite(3)-1/3) lies between
+0.21 and 0.87; the largest-cutoff value lies in
+[0.476944745727725,0.476944745737169].
+The finite energy is not monotone across cutoffs. The data are
+consistent with 1/count-scale decay but do not establish that
+rate or bound the infinite limit. The cutoffs were selected
+for tractable exact computation; this is not a statistical test.
+
+Reproduction (Python 3 equivalent to executed exact BigInt test):
+from math import isqrt
+Q=10**60
+MAX=2000000
+F=10**15
+def ceildiv(n,d): return -((-n)//d)
+def v5(n):
+    v=0
+    while n%5==0:
+        n//=5
+        v+=1
+    return v
+comp=bytearray(MAX+1)
+for n in range(2,isqrt(MAX)+1):
+    if not comp[n]:
+        for u in range(n*n,MAX+1,n): comp[u]=1
+H=0
+ps=[]
+for p in range(2,MAX+1):
+    H+=Q//(p-1)**5
+    if not comp[p] and p%120==1:
+        P=p**5*(p-1)
+        ps.append((p,v5(p-1),P*H%Q,P*(p-1)))
+for X,count in [(10000,35),(50000,149),(100000,286),
+                (250000,674),(500000,1281),(1000000,2426),
+                (2000000,4616)]:
+    rows=[row for row in ps if row[0]<=X]
+    assert len(rows)==count
+    V=max(row[1] for row in rows)
+    E=max(row[3] for row in rows)
+    data=sorted((y,5**(5*V)-5**(5*(V-v))) for p,v,y,err in rows)
+    assert len(set(y for y,a in data))==count
+    W=sum(a for y,a in data)
+    J=sum(a*y for y,a in data)
+    pre,rank=0,0
+    for y,a in data:
+        z=(2*pre+a-W)*Q-2*W*y+2*J
+        rank+=a*z*z
+        pre+=a
+    den=3*W**3*Q**2
+    num=W**3*Q**2+2*Q**2*sum(a**3 for y,a in data)+6*rank
+    if X<=100000:
+        pair=sum(a*b*(Q-2*min(abs(y-z),Q-abs(y-z)))**2
+                 for y,a in data for z,b in data)
+        assert pair*3*W==num
+    margin=8*E*(den//Q)
+    lo=F*(num-margin)//den
+    hi=ceildiv(F*(num+margin),den)
+    glo=F*(3*(num-margin)-den)//(3*den)
+    ghi=ceildiv(F*(3*(num+margin)-den),3*den)
+    print(X,count,lo,hi,glo,ghi) # units of 10^-15
+
+BX-04.18 — BKQRH_COFINAL_RANK_CRITERION (!!)
+At fixed k,j, let w_i(X) be normalized weights on the sorted
+ACTUAL finite prime phases and R_i(X) their centered ranks
+as in BX-04.15. PNT in the fixed progression
+1 mod lcm(j!,2k+1), on which W_k>=1-(2k+1)^(-5),
+shows total weight Z_{k,j}(X)->infinity. Since W_k<=1,
+sum_i w_i(X)^3 <= (max_i w_i(X))^2 <= Z_{k,j}(X)^(-2)->0.
+The canonical inner coefficient C_{k,j}(3) exists by PROOF.md.
+Equation R05.1 and BX-04.11 therefore imply the exact equivalence
+ zeta(2k+1) irrational
+ iff liminf_{X->infinity} sum_i w_i(X)*R_i(X)^2=0.
+Equivalently it suffices to find a cofinal sequence X_l for
+which the centered weighted rank mean square tends to zero.
+This criterion removes the infinite Fourier sum, the pair
+enumeration, and the outer factorial limit from the target.
+It does NOT prove the necessary decay for the actual phases.
+In particular BX-04.16 and the positive lower bound in R05.1
+give no upper bound on rank mean square.
+For k=2,j=5, a sufficient, still unproved statement is
+ C_finite(3)-1/3 <= C/N(X)^delta along a cofinal sequence,
+ for fixed C<infinity and delta>0. Such a rate is not necessary
+and is not inferred from the seven observed cutoffs.
+
+CORRECTION: Explicit pair enumeration is unnecessary for the
+third coefficient; sorted ranks give an exact alternative,
+not a heuristic approximation. The computational reduction
+preserves the original harmonic phases and weights.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE, with the
+equivalent/sufficient fixed-level rank-decay interface for the
+first unresolved bit zeta(5). No estimate connecting finite
+cutoffs to the limit has been proved. A useful next direction
+is to derive a genuine cofinal rank upper bound from arithmetic
+of the harmonic phases or to expose precisely what additional
+input it would require. The arithmetic tests establish only
+finite statements. No new CX, Lean verification, or literature
+novelty assessment. Existing project paper dependencies remain
+at their recorded evidence status.
 Remaining WX endpoints: 1
