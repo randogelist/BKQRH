@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.25 | 2026-12-12 | branch main
+Version 1.26 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -8648,4 +8648,534 @@ unchanged. Neither eventual periodicity, the actual spectral
 finite part, nor any new individual irrationality statement
 is proved without the relevant assumption. No literature
 novelty claim.
+
+ROUND 25 — 2026-12-12
+Meso unchanged. Exact pole-row monoid, pure dyadic and prime
+dyadic pole ladders, a twin-prime-constant row-counting theorem,
+inverse recovery of periodic rationality tails, and relative
+natural-boundary rigidity. Continue the auxiliary spectral
+investigation of ROUND 24.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No Lean, Lake, CI or worker operation.
+All numerical tests stated below were executed in exact BigInt
+integer arithmetic, including rational comparisons and monic
+cyclotomic polynomial divisions. The finite cutoffs were selected
+for auxiliary testing; no new zeta digits, hashes, or literature
+novelty verification. Classical Euler product, Weierstrass
+polynomial approximation, finite Fourier inversion and the
+previous AX-04.07 are the established mathematical inputs.
+
+CX SCOPE: retain ROUND 22's explicit local BKQRH assumption for
+the specializations to I=N, not the proof of WX-04.01. In fact
+the new pole-row theorems below hold for any infinite eventually
+periodic I. The relative continuation statements hold for arbitrary
+pairs of index sets, with no CX. No twin-prime conjecture is used.
+The constant called the twin-prime constant is a convergent
+unconditional Euler product.
+
+BX-04.120 — BKQRH_FREE_PRIME_POLE_MONOID (!!)
+Use W_I and Z_I of R24.1 and the monoid Q of R24.2.
+Here I is infinite and eventually periodic, hence its
+natural density delta is positive (local BKQRH suffices).
+The exact monoid is
+ Q={2^j*prod_(p odd prime)(p/2)^(e_p):
+          j,e_p nonnegative integers, finitely supported e}.
+                                                               (R25.1)
+It is FREE COMMUTATIVE on 2 and the odd-prime half-ratios.
+Indeed for every generator m/2, m>=3, write
+ m=2^a*prod_(p odd prime)p^(e_p) and h=sum e_p.
+Then
+ m/2=2^(a+h-1)*prod_(p odd prime)(p/2)^(e_p),
+and a+h>=1. Conversely 2=4/2 and each p/2 is itself an
+original generator, so both monoids agree. The representation
+is unique: the odd-prime valuations recover e_p, and the
+2-adic valuation then recovers j. The empty representation
+is the unit 1.
+
+We now establish that ALL real-part rows of this monoid
+actually occur as poles of Z_I. The candidate row for L in Q
+has real part -2*log(L)/log4=-log_2 L, by R24.4.
+Since G_I has a pole at 1 with coefficient delta/(1-z),
+consider the subfamily of candidate points
+ s_(L,n)=-log_2 L+2*pi*i*n/log4, n in Z.
+As in BX-04.116 the only singular term at such a point has
+residue delta*2^(-s_(L,n))*P_L(s_(L,n))/(L*log4) in W_I.
+For EVERY L in Q the polynomial P_L is nonzero:
+take h maximal among the representation lengths of L;
+the highest-degree coefficient of P_L is N_h(L)/h!>0.
+Thus on the infinite row, at most deg(P_L) points are
+canceled by P_L. For L>1, the zeta factor in R24.1 has
+no zeros at the nonreal points in Re s<0, by the functional
+equation and nonvanishing in Re s>1; it can cancel at most
+the one real point on that row. For L=1, P_1=1 and zeta
+is nonzero on Re s=0. Consequently each row contains
+infinitely many genuine simple poles of Z_I. Conversely
+R24.2 has no poles outside the candidate rows, and the
+additional classical zeta pole at 1 lies outside Re s<=0.
+This proves the exact horizontal projection
+ { -Re s : s pole of Z_I, Re s<=0 } = log_2 Q.            (R25.2)
+The same holds for W_I without the possible trivial-zeta
+cancellation. At the points of the displayed subfamily,
+the number of cancellations is at most
+ floor(log L/log(3/2))+1, for L>1.
+No claim is made that every individual pole on every
+general row survives. The entire row set is nevertheless
+determined exactly.
+
+Let Xpole be the nonnegative set in R25.2, with addition
+as the monoid operation. Its nonzero indecomposable elements
+are precisely
+ {1} union {log_2 p-1 : p odd prime}.                    (R25.3)
+This follows immediately from the unique free generators
+in R25.1. Thus the odd primes can be recovered from the
+additive indecomposable horizontal coordinates x other
+than 1 via p=2^(x+1). The extra generator x=1 represents
+2 in Q, not an odd prime. The result is a structural inverse
+description of the poles of the auxiliary spectral zeta,
+not a new algorithm for certifying primality or a proof of
+any prime-distribution conjecture.
+
+BX-04.121 — BKQRH_EXACT_DYADIC_PRIME_POLE_LADDERS (!!)
+The polynomials P_L in the normal expansion of R24.2
+have a useful formal coefficient description on the free
+monoid. Let x mark the generator 2, and y_p mark p/2.
+Each original m/2 contributes the monomial
+ x^(Omega(m)-1)*prod_(p odd) y_p^(v_p(m)),
+where Omega(m) is the number of prime factors of m
+counted with multiplicity. Include the term m=2, which
+is the unit monomial. The sum of these monomials is a
+formal series F, with constant term one and all remaining
+terms of positive total degree. Restrict to finitely many
+odd-prime variables if needed. Expanding F^s by the formal
+binomial theorem gives exactly the P_L(s) as coefficients,
+because multiplication corresponds to multiplication in Q.
+Every coefficient uses only finitely many terms and lengths.
+In particular, retaining no odd-prime variable gives
+ F(x,0)=sum_(a>=1)x^(a-1)=1/(1-x).
+Retaining one prime p and only y_p degrees 0 and 1 gives
+ F(x,y_p)=(1+y_p)/(1-x) modulo y_p^2:
+the coefficient of y_p comes from m=2^a*p, a>=0.
+It follows that, for j>=0,
+ P_(2^j)(s)=(s)^(overline j)/j!,
+ P_((p/2)*2^j)(s)=s*(s)^(overline j)/j!,                (R25.4)
+where (s)^(overline j)=s*(s+1)*...*(s+j-1), and the
+empty product is one.
+
+Assume first local BKQRH, so I=N and q=1.
+For the pure dyadic row L=2^j, j>=1, the candidate points
+are s=-j+2*pi*i*n/log4. The polynomial in R25.4 is
+nonzero at every such point because its roots are among
+0,-1,...,-(j-1). At n=0 its value is exactly (-1)^j.
+Thus Z_I has genuine simple poles at EVERY such point
+except the real point s=-j for positive even j, where
+the simple trivial zeta zero cancels the simple W_I pole.
+The row L=1 has the poles described in BX-04.116.
+For the odd-prime dyadic ladder L=(p/2)*2^j, j>=0,
+the points are
+ s=1-j-log_2 p+2*pi*i*n/log4, n in Z.                    (R25.5)
+Their real parts are strictly less than -j. The polynomial
+in R25.4 cannot vanish there. They are never negative even
+integers, since an odd prime p is not a power of 2.
+Consequently EVERY point of R25.5 is a genuine simple
+pole of Z_I under BKQRH. Their residues are given by
+R24.8 with the exact polynomial R25.4.
+
+The analogous statements hold for any infinite eventually
+periodic I on the subfamily n in Z of BX-04.120, with
+residue multiplied by the natural density delta.
+More generally, on the finer periodic frequency grid
+of BX-04.123 below they hold whenever the relevant
+tail Fourier coefficient is nonzero. This is an exact
+extension of the previously identified odd-prime rows.
+
+BX-04.122 — BKQRH_TWIN_PRIME_CONSTANT_POLE_ROW_LAW (!!)
+Use the horizontal pole monoid Q of BX-04.120.
+Its own counting Dirichlet series (not Z_I) is
+ E(u)=sum_(L in Q)L^(-u)
+     =(1-2^(-u))^(-1)*prod_(p odd prime)
+                         (1-(2/p)^u)^(-1), Re u>1.      (R25.6)
+This follows from unique factorization in Q and absolute
+convergence of the prime-generator sum in Re u>1.
+For this auxiliary Euler product define the classical
+twin-prime constant
+ C2=prod_(p odd prime)(1-1/(p-1)^2)>0.
+Convergence and strict positivity follow from
+sum_(p>=3)(p-1)^(-2)<infinity. No assertion concerning
+infinitely many twin primes is required.
+
+For real u>1, or for complex u in the absolute-convergence
+half-plane using the Euler-product logarithms, write
+ log E(u)=2^u*log zeta(u)+B(u),
+ B(u)=(2^u-1)*log(1-2^(-u))
+      +sum_(p odd prime)sum_(h>=2)
+                         [(2^u)^h-2^u]/(h*p^(h*u)).
+The expression B is holomorphic in Re u>1/2:
+on each compact set therein the h>=2 sums are bounded
+in absolute value by a constant times p^(-2*sigma),
+sigma the minimum real part on the compact set.
+The 2-factor logarithm is defined by its convergent
+power series in 2^(-u). Evaluation at u=1 gives
+ exp B(1)=(1/2)*prod_(p odd prime)
+                      (1-1/p)^2/(1-2/p)=1/(2*C2).
+Since (u-1)*zeta(u) is holomorphic and nonzero near 1
+with value one, choose its logarithm with value zero
+at 1. With t=u-1 and a logarithm of t real on t>0,
+on a slit disk near t=0 we have
+ E(1+t)=A(1+t)*t^(-2^(1+t)),
+ A(u)=exp(B(u)+2^u*log((u-1)*zeta(u))),
+ A(1)=K=1/(2*C2).
+In particular, along positive real t,
+ E(1+t)=K*t^(-2)*
+             [1-2*log(2)*t*log(t)+O(t)].                (R25.7)
+To obtain the expansion use 2^(1+t)=2+2*log(2)*t+O(t^2),
+A(1+t)=K+O(t), and expand the remaining exponential
+of -2*log(2)*t*log t+O(t^2*log t).
+The O(t) remainder includes terms O(t^2*log^2 t)=o(t).
+
+CORRECTION to a possible interpretation of the leading
+singularity: E is NOT meromorphic at u=1. It has a
+logarithmic branch singularity with leading double-pole
+order along the real axis. Indeed if it were meromorphic,
+t^2*E(1+t) would extend holomorphically to t=0 with value K.
+Its difference from K would then be O(t). But R25.7 implies
+ lim_(t downarrow 0) [t^2*E(1+t)-K]/[t*log t]
+                    =-2*K*log 2 !=0.
+The logarithmic branch is also manifest in the local
+factor t^(-2^(1+t)). This does not contradict the global
+meromorphic continuation of the different function Z_I.
+
+There is an exact leading asymptotic for the reciprocal-
+weighted count of distinct horizontal pole rows:
+ sum_(L in Q,L<=X)1/L ~ (log X)^2/(4*C2), X->infinity.   (R25.8)
+Here each row is counted ONCE, not with its infinitely
+many individual poles or their residues.
+
+Proof without an additional Tauberian theorem: for T>0
+put the finite positive measure on [0,1]
+ nu_T=T^(-2)*sum_(L in Q)L^(-1-1/T)*delta_(L^(-1/T)).
+For each integer m>=0 its m-th moment is
+ T^(-2)*E(1+(m+1)/T) -> K/(m+1)^2
+by R25.7. The measure nu with density K*(-log y) dy on
+0<y<=1 has exactly these moments by elementary integration.
+Since the masses (m=0) are bounded and polynomials
+uniformly approximate continuous functions on [0,1],
+the moment convergence proves weak convergence nu_T -> nu.
+The function y^(-1)*1_(y>=exp(-1)) is bounded on its
+support and has only one discontinuity, at which nu has
+no atom. Approximating it above and below by continuous
+functions therefore passes its integrals to the limit.
+The left integral is T^(-2)*sum_(L<=exp T)1/L,
+and the limiting integral is
+ K*integral_(exp(-1))^1 (-log y)/y dy=K/2.
+Set T=log X and substitute K=1/(2*C2) to prove R25.8.
+Equivalently in terms of actual pole-row coordinates x,
+ sum_(x in Xpole, x<=T)2^(-x)
+        ~ (log 2)^2*T^2/(4*C2).
+This is a weighted pole-row counting theorem, not an
+unweighted asymptotic for the number of rows. The simpler
+unweighted exponent is one: Q includes every m/2>=3/2,
+giving a linear lower count, and E(1+epsilon)<infinity
+gives O(X^(1+epsilon)) for each epsilon>0.
+
+An exact finite Euler-product check using every odd prime
+p<=10000 (1228 factors) gave the directed enclosure
+ 0.66013528 <= C2 <= 0.66016830,
+ 0.37869131 <= 1/(4*C2) <= 0.37871026.
+For the missing factors, use
+ sum_(p>10000)(p-1)^(-2)
+ <= (1/4)*sum_(n>=5000)n^(-2)
+ <= (5001)/(100000000)
+and prod(1-v)>=1-sum v. All comparisons are rational.
+This is a connection between the BKQRH spectral pole
+geometry and a classical prime-correlation constant,
+not an assertion of the twin-prime conjecture or a
+novelty claim about generalized prime Euler products.
+
+BX-04.123 — BKQRH_PERIODIC_TAIL_SPECTRAL_INVERSION (!!)
+Suppose I has an eventually periodic indicator with least
+positive tail period q. Write its tail as epsilon_k,
+epsilon_(k+q)=epsilon_k for k>=1, choosing the indexing
+so it agrees with the actual indicator for all large k.
+Define
+ beta_m=(1/q)*sum_(r=1)^q epsilon_r*exp(-2*pi*i*m*r/q).
+These coefficients are periodic in m modulo q.
+The initial generating function differs from
+ [sum_(r=1)^q epsilon_r*z^r]/(1-z^q)
+by a polynomial (the finite prefix modifications).
+Let c=log4 and s_(L,m)=-log_2 L+2*pi*i*m/(q*c).
+At this point the argument of G_I in the L-term of
+R24.2 is a q-th root of unity. Expanding its denominator,
+the normalized residue of that G_I term is beta_m/c.
+No other L-term is singular at the same point.
+Hence the exact residue at EVERY candidate point is
+ Res_(s=s_(L,m)) Z_I(s)
+ = (4*pi)^(-s_(L,m))*zeta(s_(L,m))
+                    *P_L(s_(L,m))*beta_m/(L*c).         (R25.9)
+A removable point is assigned residue zero in this formula.
+There is no classical zeta pole at these points.
+For L=1, zeta is nonzero at all these imaginary-axis
+points and P_1=1. Thus the imaginary-axis pole locations
+and normalized residues alone recover every beta_m:
+ beta_m=c*(4*pi)^(s_(1,m))*Res Z_I(s_(1,m))
+                                      /zeta(s_(1,m)).
+Recovering q is also possible from the pole locations.
+It is the least positive integer q such that all imaginary
+pole frequencies Im(s)*c/(2*pi) belong to (1/q)*Z.
+Indeed the minimal period of a discrete periodic sequence
+equals
+ lcm { q/gcd(q,m) : beta_m!=0, 0<=m<q },
+with empty lcm one: by discrete Fourier inversion a
+translation by an integer t fixes the sequence iff
+exp(2*pi*i*m*t/q)=1 for every active frequency. The
+least such positive t is the displayed lcm. Since q
+was the least tail period, the denominator criterion
+recovers q exactly. The zero tail (finite I) is treated
+with q=1 and no poles.
+Finally Fourier inversion gives the entire tail pattern:
+ epsilon_r=sum_(m=0)^(q-1) beta_m*exp(2*pi*i*m*r/q).
+Thus the meromorphic spectral principal parts on Re s=0
+determine the periodic tail exactly, not only its density.
+Aperiodicity would instead be a natural boundary by
+BX-04.115. The formulas do not determine the actual I
+without analytic information about the actual spectral
+function. Under BKQRH the recovered tail is the constant
+one sequence, q=1, beta_0=1.
+
+The residue at s=1 independently recovers the finite
+prefix and indeed the WHOLE pattern, whether periodic
+or not. This is the earlier superincreasing residue code:
+Res_(s=1) Z_I=(sum_(k in I)a_k)/(2*pi).
+For two distinct index sets I,J with first differing
+index k, the separation is
+ |Res Z_I-Res Z_J| >= (a_k-sum_(l>k)a_l)/(2*pi)
+                                      > a_k/(3*pi).
+This includes the empty-set case, with residue zero if
+the pole is removable. The full residue, together with
+the known a_k, uniquely determines I. Exact equality
+of pole LOCATIONS by itself does not recover the prefix.
+The inverse result needs residues, not mere locations.
+
+BX-04.124 — BKQRH_RELATIVE_NATURAL_BOUNDARY_RIGIDITY (!!)
+The continuation dichotomy of BX-04.115 extends to
+differences of any two index patterns, even when neither
+individual spectral zeta extends through Re s=0.
+Let I,J be arbitrary subsets of N and d_k=1_(k in I)
+                                      -1_(k in J).
+Then W_I-W_J and Z_I-Z_J satisfy the signed versions
+of R24.2 and R24.5 by subtraction. In particular
+ W_I(s)-W_J(s)=2^(-s)*sum_(k>=1)d_k*4^(-k*s)+H(s),
+with H holomorphic on Re s> -eta.
+If infinitely many d_k are nonzero, the generating
+function sum d_k*z^k has integer coefficients and
+radius of convergence one. AX-04.07 applies. Its
+rational-function alternative is equivalent to eventual
+periodicity of the signed sequence d_k, by the same
+deterministic finite-recurrence-state argument (alphabet
+{-1,0,1}). If only finitely many d_k are nonzero the
+generating function is a polynomial and eventually zero.
+The normally convergent signed monoid expansion then
+gives the precise equivalences
+ Z_I-Z_J meromorphic across ANY point of Re s=0
+  iff d_k eventually periodic
+  iff Z_I-Z_J meromorphic on C.                         (R25.10)
+Otherwise the line is a natural boundary even for
+meromorphic continuation. Multiplying or dividing by
+the nonzero meromorphic zeta factor does not change
+this dichotomy, as in BX-04.115.
+
+We also have a stronger rigidity theorem:
+ Z_I-Z_J extends HOLOMORPHICALLY across EVERY point
+ of Re s=0 iff the symmetric difference I triangle J
+ is finite.                                             (R25.11)
+Indeed the forward implication of R25.10 first gives
+eventual periodicity of d_k. The signed version of
+R25.9 at L=1 gives its periodic tail Fourier coefficients.
+The zeta factor is nonzero on the imaginary axis; every
+residue must vanish by the assumed holomorphic extension.
+All Fourier coefficients are therefore zero and the
+tail is identically zero. The reverse implication follows
+from the finite exponential sum
+ W_I-W_J=sum_(k in I triangle J)d_k*a_k^s,
+which is entire. The zeta factor is holomorphic on
+Re s=0. For two eventually periodic patterns R25.11
+says equality of all imaginary-axis principal parts is
+exactly equality modulo finitely many indices.
+
+In particular, comparing the actual I with N:
+ Z_I-Z_N holomorphic across Re s=0 iff only finitely many
+ odd zeta values are rational. If additionally their
+ residues at s=1 agree, the superincreasing readout in
+BX-04.123 gives I=N. For I vs N, residue equality alone
+already gives I=N by positivity. More generally the
+separation in BX-04.123 proves equality of full patterns
+from residue equality. The spectral continuation rigidity
+gives independent structural information about the tail,
+not an independent proof of irrationality. None of the
+actual extension or equality hypotheses is established
+unconditionally.
+
+BX-04.125 — EXACT_FREE_MONOID_AND_INVERSE_SPECTRUM_TEST (!)
+Actual executed exact arithmetic checks:
+A. At L<=32, direct enumeration of all ordered products
+of m/2, m>=3, gave 1977 tuple visits (including the
+empty product) and 146 distinct monoid elements.
+Nondecreasing products of the free generators 2 and
+p/2 (p odd prime <=64) gave the same 146 elements,
+with no duplicate free products. Direct factor testing
+of every nonunit element found exactly the 18 stated
+indecomposable generators within this cutoff.
+B. Grouped tuple counts give P_L by binomial coefficients.
+At the same cutoff, for 5 pure dyadic rows and 36
+odd-prime dyadic rows, evaluated the grouped polynomial
+and R25.4 at every integer s=-8,...,8. All 697 exact
+polynomial-value comparisons passed.
+C. Using exact monic cyclotomic polynomial division,
+for all 2046 binary vectors with lengths q=1,...,10
+and all 3279 signed ternary vectors with lengths
+q=1,...,7, determined the vanishing/nonvanishing of
+every discrete Fourier frequency by divisibility by the
+cyclotomic polynomial of the relevant root order.
+There were 39758 exact frequency tests. In all 5325
+vectors, the lcm of the surviving character orders
+equaled the least period found directly by cyclic shifts.
+In all 5325 vectors, every frequency vanished iff the
+vector was identically zero. These test the exact
+finite Fourier algebra of BX-04.123--.124, not the
+unknown actual periodicity of I.
+D. The 1228-factor Euler product and its rational tail
+bound in BX-04.122 gave the recorded enclosures.
+The infinite asymptotic, continuation and pole results
+follow from the proofs above, not from these finite tests.
+
+Reproduction (Python exact integer/Fraction equivalent
+to the executed BigInt arithmetic):
+from math import gcd,lcm,isqrt,factorial,prod
+from fractions import Fraction as F
+from collections import Counter,defaultdict
+from itertools import product
+def prime(p):
+    return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+X=32
+counts=defaultdict(Counter)
+visits=0
+def visit(L,h):
+    global visits
+    visits+=1
+    counts[L][h]+=1
+    m=3
+    while L*F(m,2)<=X:
+        visit(L*F(m,2),h+1)
+        m+=1
+visit(F(1),0)
+gens=[F(2)]+[F(p,2) for p in range(3,2*X+1) if prime(p)]
+free=set()
+def gen(L,start):
+    assert L not in free
+    free.add(L)
+    for i in range(start,len(gens)):
+        if L*gens[i]<=X: gen(L*gens[i],i)
+gen(F(1),0)
+assert free==set(counts) and (len(free),visits)==(146,1977)
+atoms={L for L in free if L>1 and not any(
+       1<a<L and L/a in free for a in free)}
+assert atoms==set(gens) and len(atoms)==18
+def binom(s,h):
+    return prod(s-i for i in range(h))//factorial(h)
+def rise(s,j):
+    return prod(s+i for i in range(j))//factorial(j)
+dyadic=prime_rows=polychecks=0
+def checkpoly(L,formula):
+    global polychecks
+    for s in range(-8,9):
+        assert sum(v*binom(s,h) for h,v in counts[L].items())==formula(s)
+        polychecks+=1
+j=1
+while 2**j<=X:
+    checkpoly(F(2**j),lambda s:rise(s,j))
+    dyadic+=1;j+=1
+for p in range(3,2*X+1):
+    if not prime(p): continue
+    j=0
+    while F(p,2)*2**j<=X:
+        checkpoly(F(p,2)*2**j,lambda s:s*rise(s,j))
+        prime_rows+=1;j+=1
+assert (dyadic,prime_rows,polychecks)==(5,36,697)
+
+# Integer cyclotomic divisions. Polynomials in ascending powers.
+def trim(a):
+    while a and not a[-1]: a.pop()
+    return a
+def divpoly(a,b):
+    a=list(a)
+    out=[0]*max(0,len(a)-len(b)+1)
+    for i in range(len(a)-len(b),-1,-1):
+        u=a[i+len(b)-1]
+        out[i]=u
+        for j,v in enumerate(b): a[i+j]-=u*v
+    return trim(out),trim(a)
+cy={}
+for q in range(1,11):
+    p=[-1]+[0]*(q-1)+[1]
+    for d in range(1,q):
+        if q%d==0:
+            p,r=divpoly(p,cy[d])
+            assert not r
+    cy[q]=p
+binary=signed=frequencies=periodchecks=zerochecks=0
+for alphabet,maxq in [((0,1),10),((-1,0,1),7)]:
+    for q in range(1,maxq+1):
+        for a in product(alphabet,repeat=q):
+            possible=1; active=0
+            for m in range(q):
+                d=q//gcd(q,m)
+                if divpoly(a,cy[d])[1]:
+                    possible=lcm(possible,d)
+                    active+=1
+                frequencies+=1
+            least=next(t for t in range(1,q+1) if
+                      all(a[i]==a[(i+t)%q] for i in range(q)))
+            assert possible==least
+            assert (active==0)==all(x==0 for x in a)
+            periodchecks+=1;zerochecks+=1
+            if len(alphabet)==2: binary+=1
+            else: signed+=1
+assert (binary,signed,frequencies,periodchecks,zerochecks)==(
+       2046,3279,39758,5325,5325)
+
+ps=[p for p in range(3,10001) if prime(p)]
+assert len(ps)==1228
+cp=F(prod(p*(p-2) for p in ps),prod((p-1)**2 for p in ps))
+cl=cp*(1-F(5001,100000000)); cu=cp
+Q0=10**8
+assert F(66013528,Q0)<=cl<=cu<=F(66016830,Q0)
+assert F(37869131,Q0)<=1/(4*cu)<=1/(4*cl)<=F(37871026,Q0)
+
+SIGNIFICANCE / CORRECTION:
+The real-part projection of the auxiliary meromorphic
+spectral zeta's poles is now determined completely, not
+merely through guaranteed prime subfamilies. The exact
+free monoid gives inverse prime recovery and an auxiliary
+Euler product whose reciprocal-weighted counting law
+contains the classical twin-prime constant. Its own
+counting Dirichlet series has a logarithmic branch at 1,
+rather than being meromorphic there. The periodic-tail
+inversion distinguishes finite prefix effects from actual
+nonperiodic natural boundaries, and holds relatively even
+when two individual spectra cannot be continued.
+This is a plausible !!!-CANDIDATE for a combined
+structural research direction. It is not a claim of
+literature priority or proof of the twin-prime conjecture.
+The five mathematical endpoints are classified !! and
+the arithmetic tests !. Prior labels are unchanged.
+Updated totals: 125 BX, !:31, !!:94, !!!:0, !!!!:0.
+No CX beyond the explicit local conditional scope;
+no Lean verification or evidence promotion.
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The individual zeta(5) bit is unchanged. The new pole
+and counting results use eventual periodicity (in
+particular BKQRH) where specified, and the relative
+rigidity theorem gives equivalences, not new knowledge
+of the actual pattern. The canonical BKQRH goal has
+not been changed.
 Remaining WX endpoints: 1
