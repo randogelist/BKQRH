@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.9
+VERSION: 3.0
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -6806,4 +6806,346 @@ excluded from the final completed evidence as documented.
 No claim of literature novelty, Lean verification or final
 certification. BX02-01..105 are paper endpoints awaiting Lean
 verification, with separately evaluated exact finite arithmetic tests.
+Round 20 remaining WX endpoints: 1
+
+ROUND 21 / VERSION 3.0 / STRUCTURED DENOMINATOR BLOCKS AND PHASE MARGINS
+=======================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary divisibility-block certificates do not redefine canonical
+BKQRH. The zeta(5)-specific denominator cutoff of BX02-90 remains
+10^4900 for arbitrary denominators. This round excludes distinct
+structured families far beyond that cutoff.
+
+BX02-106 / UNIFORM PHASE MARGIN FROM ADJACENT RATIONAL ENCLOSURES [!]
+Let alpha be a real with certified rational enclosure [L/Q,U/Q],
+Q>0. Fix positive integers M,D, and subtract an integer h so
+beta=M*alpha-h lies in [l/Q,u/Q] within (0,1).
+Suppose the exact certificate finds fractions r/v<s/w with
+    v,w>0, v,w<=D, s*v-r*w=1, v+w>D,
+    r*Q<l*v, u*w<s*Q.
+As in BX02-51, no fraction of positive denominator <=D lies
+strictly between r/v and s/w: the determinant-one identity
+expresses its denominator as a sum of two positive integer
+multiples of v,w. Define the computable positive margin
+    delta=min((l*v-r*Q)/Q,(s*Q-u*w)/Q,1/D).
+Then every positive integer q<=D and every integer a satisfy
+    |q*beta-a|>=delta.
+Proof: if a/q equals either endpoint, the determinant-one
+condition ensures that endpoint is reduced. Thus q is a
+positive multiple of its denominator, and multiplication of
+the corresponding endpoint distance gives at least the first
+or second margin above. If a/q lies strictly outside the two
+endpoints, its distance from the nearer endpoint on that side
+is at least 1/(q*v) or 1/(q*w), by a nonzero integer cross
+determinant. Multiplying by q gives at least 1/D. These cases
+exhaust the possibilities. The integer shift h has no effect
+on distance to Z. Therefore
+    for every 1<=q<=D, ||q*M*alpha||_(R/Z)>=delta.
+This provides a uniform nonzero phase margin, not only
+exclusion of exact rational equality. The finite rational
+search for endpoints is not itself the proof: all displayed
+integer comparisons are checked independently.
+
+BX02-107 / FIVE ACTUAL STRUCTURED DENOMINATOR CERTIFICATES [!!]
+Use the exact zeta(5) enclosure of BX02-90, J=32768, and
+D=10^500. Take the five explicitly constructed moduli
+    M1=lcm(1,...,20000)
+       =prod_(p<=20000) p^floor(log_p(20000)),
+    M2=(prod_(p<=2000) p)^10,
+    M3=prod_(p<=31) p^floor(log_p(10^800)),
+    M4=10^8800,
+    M5=2^29000.
+All exponent floors are computed by repeated integer
+multiplication/comparison, without numerical logarithms.
+The prime enumeration gives 2262 primes <=20000 and
+303 primes <=2000. M3's exponent pairs (p,e):
+    (2,2657),(3,1676),(5,1144),(7,946),(11,768),
+    (13,718),(17,650),(19,625),(23,587),(29,547),(31,536).
+The signed Euler weighted-floor approximation to zeta(5)
+was recomputed, with exact weight normalization checked.
+For each M, multiply both zeta interval endpoints by M
+exactly, subtract the integer part of the lower endpoint,
+then certify the two rational bounding fractions. The
+interval-width guard (U-L)*M*D^2<Q passed in every case.
+All five determinant-one enclosure certificates passed.
+Results (M, decimal digits, Euclidean recurrence steps,
+final semiconvergent multiplier, floor(10^6*D*endpoint margin)):
+    M1   8676   966   3   602111
+    M2   8425   962   1   872197
+    M3   8796   966   2   558122
+    M4   8801   950   0   624369
+    M5   8730   992   2   260158
+The endpoint margin is the minimum of the two scaled
+endpoint distances in BX02-106 before taking min with 1/D.
+Both bounding denominators in all five certificates have
+500 decimal digits. The 4836 Euclidean steps are merely
+the endpoint search; positivity, determinant, strict
+containment and denominator sum were checked exactly.
+Every margin is strictly greater than 1/(4*D).
+Consequently the ACTUAL zeta(5) satisfies
+    for every M in {M1,M2,M3,M4,M5},
+    for every integer q in [1,10^500],
+        ||q*M*zeta(5)||_(R/Z) > (1/4)*10^(-500).
+This unconditional finite-block phase exclusion is valid
+in either rationality case. It does not assert a similar
+margin over all unbounded q or M.
+
+If zeta(5)=A/b is rational in lowest terms, the reduced
+denominator of M*zeta(5) is d=b/gcd(b,M). If d<=D, take q=d
+in the phase exclusion, giving a contradiction. Hence
+    b/gcd(b,M_j)>10^500, j=1,...,5.
+For M1 in particular, with v_p(b) the p-adic exponent,
+    prod_p p^max(v_p(b)-floor(log_p(20000)),0)>10^500.
+For M5, the exact comparison 2^1660<=10^500<2^1661
+excludes every power-of-two denominator 2^e with
+0<=e<=30660, using b/gcd(b,2^29000).
+All these are necessary arithmetic conditions on a possible
+rational denominator, not proof that no denominator exists.
+
+BX02-108 / EXACT RESIDUAL-DENOMINATOR CLASS COUNT
+For arbitrary positive integers M,D define
+    E(M,D)={b>=1 : b/gcd(b,M)<=D}.
+The identity
+    b|M*q iff b/gcd(b,M)|q
+follows by prime valuations, or cancelling gcd(b,M) and
+using coprimality. Thus E(M,D) is exactly the union of
+the sets of positive divisors of M*q for 1<=q<=D, and
+every element is <=M*D. This is the finite structured
+denominator block excluded by BX02-107 for each modulus.
+Write M=prod_(p|M) p^e_p. For fixed residual d,
+the condition b/gcd(b,M)=d is equivalent to:
+  if p divides d, v_p(b)=v_p(M)+v_p(d);
+  if p does not divide d, 0<=v_p(b)<=v_p(M).
+For p outside M this specifies v_p(b)=v_p(d).
+The number of possible b for this fixed d is exactly
+    product_(p|M, p not dividing d) (e_p+1).
+Distinct residuals give disjoint classes. Therefore
+    |E(M,D)|=sum_(d=1)^D product_(p|M,p not dividing d)(e_p+1).
+This finite divisor-product formula counts the whole block
+without double-counting denominators. It has not been
+evaluated for the enormous D=10^500; the explicit large
+subfamily below gives a certified lower count instead.
+
+BX02-109 / MORE THAN 10^508 NEW EXCLUDED DENOMINATORS
+Use M1=lcm(1,...,20000), the residual cutoff D=10^500
+and old arbitrary-denominator cutoff B=10^4900.
+Sort the full prime powers p^floor(log_p(20000)) by
+decreasing value. Multiply them until their product P
+first exceeds B. Let R=M1/P, the product of the
+remaining full prime powers; gcd(P,R)=1.
+Executed exact integer results:
+    M1 has 8676 decimal digits.
+    tau(M1) has 690 digits, leading 33838587511086245422.
+    P uses 1183 distinct prime powers and has 4903 digits.
+    R has 1079 distinct prime-power factors.
+    tau(R) has 329 digits, leading 22689461791383144397.
+Here tau(n)=product_(p^e||n)(e+1).
+The product identity P*R=M1 and the comparison P>B
+were checked. Every P*t for t|R is already an excluded
+denominator greater than B.
+
+A larger disjoint subfamily: choose q to be the product
+of exactly 108 distinct primes in (20000,40000].
+The exact sieve gives 1941 available primes, since
+pi(40000)=4203 and pi(20000)=2262.
+The integer comparison 40000^108<10^500 proves q<D.
+Each q is coprime to M1. Hence all integers
+    b=P*t*q, t|R,
+are in E(M1,D), since b|M1*q. They are all >B and all
+<=M1*D<10^9176. The factorization into the part supported
+on primes <=20000 and the part supported on primes
+>20000 is unique, so all pairs (t,q) give different b.
+The exact count of this subfamily is
+    tau(R)*binom(1941,108).
+The binomial coefficient has 180 decimal digits,
+leading 46482967123160051449.
+The product has 509 decimal digits, leading
+10546735064910588669, and its exact comparison with
+10^508 passed. Thus this single structured certificate
+excludes MORE THAN 10^508 distinct reduced-denominator
+candidates greater than the previously established
+10^4900 universal-in-b cutoff for zeta(5).
+The family may overlap other structured blocks; the count
+is within this one block and uses no addition across
+overlapping blocks. It does not establish exclusion of
+all denominators in the full range up to 10^9176.
+
+BX02-110 / CONSEQUENCES FOR THE ACTUAL BKQRH DILATION READOUT
+Define F^(5)(m) to be the index-2 term of the exact
+dilation sum F(m) of BX02-63, zero if zeta(5) is irrational,
+and a_2*gcd(b,m)^2/b^2 in the rational case.
+For a certified M and every integer q>=1, let
+d=b/gcd(b,M) in the rational case. The elementary identity
+    b/gcd(b,M*q)=d/gcd(d,q)
+follows by prime valuations. BX02-107 gives d>D, hence
+    0<=F^(5)(M*q)<a_2*(q/D)^2.
+The strict comparison includes the irrational case because
+a_2 and q are positive. For 1<=q<=10^250 it yields the
+uniform bound F^(5)(M*q)<a_2*10^(-500).
+All higher index terms in F total at most T2<3*a_2/10
+by BX02-91 and Apery's theorem; thus the actual aggregate
+satisfies F(M*q)<(3/10+10^(-500))*a_2 throughout that range.
+For all 1<=q<=D, b cannot divide M*q, giving the negative
+divisibility criterion of BX02-68 without any prime-limit
+convergence estimate.
+Equivalently, if A_(2,d)^(5) denotes only the index-2
+conductor contribution, its total mass on the union of
+the divisor sets of the five moduli is bounded by
+    sum_(d dividing at least one M_j) A_(2,d)^(5)
+       <=sum_(j=1)^5 F^(5)(M_j)<5*a_2*10^(-1000).
+This follows from the positive Jordan divisor identity,
+and is a structured low-conductor bound rather than a
+bound on the full index-2 mass, which equals a_2 in the
+rational case. No actual positive coefficient is certified.
+
+EXACT REPRODUCER AND MODEL TESTS
+The following JavaScript BigInt arithmetic reproduces the
+completed actual phase certificates, their uniform margins,
+and the exact large subfamily count. All rational comparisons,
+products, powers, and cardinalities use exact integers.
+Small sieve indices and exponent counters are exact Number
+integers. These are arithmetic tests, not Lean execution.
+
+const J=32768,S=1n<<BigInt(J),E=BigInt(J+2)*S/2n;
+const D=10n**500n,B=10n**4900n;
+let A=0n,ch=1n,rem=S,weightSum=0n;
+for(let m=0;m<J;m++){
+ rem-=ch;weightSum+=rem;
+ const v=rem*(S/(BigInt(m+1)**5n));A+=m%2?-v:v;
+ ch=ch*BigInt(J-m)/BigInt(m+1);
+}
+if(rem!==1n||weightSum!==BigInt(J)*S/2n)throw Error("weights");
+const Q=15n*S*S,L=16n*(A-E),U=16n*(A+E);
+const primes=[];
+for(let p=2;p<=20000;p++){
+ let ok=true;for(let q of primes){
+  if(q*q>p)break;if(p%q===0){ok=false;break}
+ }if(ok)primes.push(p);
+}
+let lcm=1n,rad=1n,box=1n,factors=[],boxExponents=[];
+for(let p of primes){
+ const P=BigInt(p);let x=P,e=1;
+ while(x*P<=20000n){x*=P;e++}
+ lcm*=x;factors.push({p,e,x});
+ if(p<=2000)rad*=P;
+ if(p<=31){
+  let y=P,e=1;while(y*P<=10n**800n){y*=P;e++}
+  box*=y;boxExponents.push([p,e]);
+ }
+}
+const mods=[["LCM_20000",lcm],["Primorial_2000_power10",rad**10n],
+ ["PrimePowerBox_31_800",box],["Decimal_8800",10n**8800n],
+ ["Binary_29000",1n<<29000n]];
+function cert(M){
+ const l=M*L,u=M*U;
+ if((u-l)*D*D>=Q)throw Error("precision");
+ const shift=l/Q,lo0=l-shift*Q,hi0=u-shift*Q;
+ if(lo0<=0n||hi0>=Q)throw Error("fractional interval");
+ let x=(lo0+hi0)/2n,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+ while(y){
+  let t=x/y,p=t*p1+p0,q=t*q1+q0;if(q>D)break;
+  [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+ }
+ if(q1<=0n||q1>D)throw Error("convergents");
+ const t=(D-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;
+ let lo=[p1,q1],hi=[p2,q2];
+ if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+ const left=lo0*lo[1]-lo[0]*Q,right=hi[0]*Q-hi0*hi[1];
+ if(hi[0]*lo[1]-lo[0]*hi[1]!==1n||lo[1]<=0n||
+    hi[1]<=0n||lo[1]>D||hi[1]>D||lo[1]+hi[1]<=D||
+    left<=0n||right<=0n)throw Error("Farey");
+ const margin=left<right?left:right;
+ if(4n*D*margin<=Q)throw Error("uniform phase margin");
+ return {steps:n,semiconv:t.toString(),
+  lowerDenPrefix:lo[1].toString().slice(0,20),
+  upperDenPrefix:hi[1].toString().slice(0,20),
+  marginMillionthsOfInvD:((margin*D*1000000n)/Q).toString()};
+}
+let rows=mods.map(([name,M])=>({name,digits:M.toString().length,...cert(M)}));
+factors.sort((a,b)=>a.x===b.x?a.p-b.p:a.x>b.x?-1:1);
+let fixed=1n,i=0;while(fixed<=B)fixed*=factors[i++].x;
+let total=1n,freeCount=1n,freePart=1n;
+for(let j=0;j<factors.length;j++){
+ total*=BigInt(factors[j].e+1);
+ if(j>=i){freeCount*=BigInt(factors[j].e+1);freePart*=factors[j].x;}
+}
+if(fixed*freePart!==lcm||fixed<=B||fixed/factors[i-1].x>B)
+ throw Error("subfamily");
+const lim=40000,mark=new Uint8Array(lim+1),ps=[];
+for(let p=2;p<=lim;p++)if(!mark[p]){
+ ps.push(p);for(let n=p*p;n<=lim;n+=p)mark[n]=1;
+}
+const n=ps.filter(p=>p>20000).length,k=108;
+let choose=1n;for(let j=1;j<=k;j++)choose=choose*BigInt(n-j+1)/BigInt(j);
+const combined=freeCount*choose;
+if(primes.length!==2262||ps.length!==4203||n!==1941||i!==1183||
+   40000n**BigInt(k)>=D||combined<=10n**508n||
+   (1n<<1660n)>D||(1n<<1661n)<=D)throw Error("count/cutoff");
+console.log({rows,boxExponents,fixedFactors:i,fixedDigits:fixed.toString().length,
+ freeFactors:factors.length-i,freeCountDigits:freeCount.toString().length,
+ freeCountPrefix:freeCount.toString().slice(0,20),
+ lcmtauDigits:total.toString().length,chooseDigits:choose.toString().length,
+ combinedDigits:combined.toString().length,
+ combinedPrefix:combined.toString().slice(0,20)});
+
+Independent finite class-count tests: for M=1,...,96 and
+D=1,...,32 compare the formula of BX02-108 with direct
+enumeration of all b<=M*D, also checking each residual
+class separately and b|M*d for d=b/gcd(b,M). Executed
+3072 models, 2458368 enumerated candidates, 50688 residual
+class comparisons, all passed. Maximum block count in
+these small models was 207. All calculations on small
+integers are exactly representable.
+
+Reproducer (JavaScript; exact small integers):
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function factor(n){
+ let out=[];for(let p=2;p*p<=n;p++)if(n%p===0){
+  let e=0;while(n%p===0){n/=p;e++}out.push([p,e]);
+ }if(n>1)out.push([n,1]);return out;
+}
+let cases=0,enumerated=0,residualChecks=0,maxCount=0;
+for(let m=1;m<=96;m++){
+ const fs=factor(m);
+ for(let D=1;D<=32;D++){
+  let actual=0,byResidual=Array(D+1).fill(0);
+  for(let b=1;b<=m*D;b++){
+   let d=b/gcd(b,m);enumerated++;
+   if(d<=D){actual++;byResidual[d]++;if(m*d%b!==0)throw Error("divides")}
+  }
+  let pred=0;
+  for(let d=1;d<=D;d++){
+   let n=1;for(let[p,e] of fs)if(d%p!==0)n*=e+1;
+   if(n!==byResidual[d])throw Error("residual count");
+   pred+=n;residualChecks++;
+  }
+  if(pred!==actual)throw Error("count");
+  maxCount=Math.max(maxCount,actual);cases++;
+ }
+}
+if(cases!==3072||enumerated!==2458368||residualChecks!==50688||
+   maxCount!==207)throw Error("count");
+console.log({cases,enumerated,residualChecks,maxCount});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; STRUCTURED BLOCK ROUTE)
+The five actual modulus certificates give a uniform nonzero
+phase margin for all 1<=q<=10^500. They exclude massive finite
+structured denominator families beyond the arbitrary-in-b
+cutoff 10^4900, including an exactly counted subfamily of
+more than 10^508 distinct denominators. They also bound
+the leading index-2 mass on the corresponding divisor blocks.
+No unbounded exclusion, global upper bound on the possible
+rational denominator, or actual positive coefficient has been
+obtained. The exact zero target remains open; the universal
+cutoff for the other odd orders remains 10^900. Canonical
+BKQRH remains unchanged. No new WX or CX. The chosen moduli,
+precision and test ranges were investigator-selected. No claim
+of literature novelty, Lean verification or final certification.
+BX02-01..110 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
