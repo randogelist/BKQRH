@@ -1,0 +1,55 @@
+BKQRH_EQUIVALENCE_ATLAS
+=======================
+DATE: 2026-12-12
+BRANCH: main
+MODE: A-Tier
+STATUS: SUBMITTED; NATIVE RESULT UNKNOWN
+
+SOURCE
+Repository: randogelist/attack-on-stokes
+Commit: 8daa59e93eb331cc6c5c39a718ff6dca74c32d1d
+Package: BKQRH_OZI
+Target: +BKQRH_OZI.RHRamanujan.OddZeta.Atlas.main:leanArts
+Worker: leaner-e-03
+
+SUBMISSION
+Scheduler: randogelist/test/main
+Request: bkqrh-equiv-atlas-8daa59e-e03-r1
+Request commit: 1e986dbd651cbf1f0ee95ea202d86aff1595dc9c
+
+FORMAL SCOPE
+The atlas is a propositional closure of the already native-work-passed
+conditional interfaces CanonicalBKQRData and CanonicalBKQROddData. It does not
+supply those structures or prove BKQRH, RH, OZI, Ramanujan, or universal
+odd-zeta irrationality unconditionally.
+
+PUBLIC CLAIMS
+1. OZI IFF AllOddIrrational.
+2. (RHZeta AND RAM_BKQR) IFF (RHZeta AND OZI).
+3. (RHZeta AND RAM_BKQR) IFF (RHZeta AND AllOddIrrational).
+4. (RHZeta AND OZI) IFF (RHZeta AND AllOddIrrational).
+5. BKQRH implies RHZeta, RAM_BKQR, OZI and AllOddIrrational simultaneously.
+6. Under RHZeta, BKQRH IFF RAM_BKQR.
+7. Under RHZeta, BKQRH IFF OZI.
+8. Under RHZeta, BKQRH IFF AllOddIrrational.
+9. Under RAM_BKQR, BKQRH IFF RHZeta.
+10. Under OZI, BKQRH IFF RHZeta.
+11. Under AllOddIrrational, BKQRH IFF RHZeta.
+12. NOT BKQRH IFF (NOT RHZeta OR NOT RAM_BKQR).
+13. NOT BKQRH IFF (NOT RHZeta OR NOT OZI).
+14. NOT BKQRH IFF (NOT RHZeta OR NOT AllOddIrrational).
+15. Under RHZeta, NOT BKQRH IFF NOT RAM_BKQR.
+16. Under RHZeta, NOT BKQRH IFF NOT OZI.
+17. Under RHZeta, NOT BKQRH IFF NOT AllOddIrrational.
+18. CanonicalBKQREquivalenceAtlas packages the six global equivalences.
+19. BKQRRHFiberAtlas packages the six pairwise equivalences on the RH fiber.
+
+MODULES
+BKQRH_OZI/RHRamanujan/OddZeta/Atlas/Spine/Equivalences.lean
+BKQRH_OZI/RHRamanujan/OddZeta/Atlas/main.lean
+
+EVIDENCE BOUNDARY
+The source and immutable request are published. A matching request-bound
+FINISHED receipt with compiler exit code and diagnostics is required before
+emitting conditional-formal-closure for this atlas. A native work pass would
+still not be final certification, database admission, or binary publication.
