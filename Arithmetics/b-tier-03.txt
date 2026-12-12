@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.1
+VERSION: 1.2
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -163,8 +163,104 @@ assert -((-lo.numerator)//lo.denominator)==hi.numerator//hi.denominator
 Evidence: exact rational arithmetic evaluated in assistant reasoning, not a native worker run. Previous seven threshold inequalities independently recalculated; all reported outward-rounded bounds matched. No project script, Lean, CI, or kernel execution was undertaken. Provider patch notes NOTE-0051 through NOTE-0053 read before this batch; no provider pin changed.
 CORRECTION: The denominator-divisibility criterion is stronger than merely q|j! being sufficient. For k=2 and j>=5 it is necessary as well. A finite set of noncollapse witnesses cannot be promoted to a uniform noncollapse statement.
 
-9. ACTIVE WX
+9. BX03-08 — FIXED-LEVEL POSITIVE FOURIER ENERGY
+For any fixed k>=1 and j>=1 let mu_{k,j} be the limiting weighted phase law from PROOF.md, and C_{k,j}(n) its inner prime-pair limit, before j->infinity. The inherited proof establishes existence of this law. With K(x)=(1-2||x||)^2, direct integration on [-1/2,1/2] gives Fourier coefficient Khat(0)=1/3 and Khat(h)=2/(pi^2*h^2) for every nonzero integer h. Indeed substituting y=2x gives integral_0^1 (1-y)^2 cos(pi*h*y)dy=2/(pi*h)^2 by two integrations by parts. The Fourier series converges absolutely and uniformly, and uniqueness of Fourier coefficients identifies it with K. Consequently
+  C_{k,j}(3)-1/3=(4/pi^2) sum_{h>=1}|muhat_{k,j}(h)|^2/h^2 >=0.
+Equality holds iff all nonconstant Fourier coefficients vanish, iff mu_{k,j} is Haar by density of trigonometric polynomials in continuous functions.
+For irrational zeta(2k+1), the inherited Rhin/Weyl argument gives Haar at EVERY fixed j. For rational zeta(2k+1), alpha P_k-E_k has rational coefficients and its phase modulo one has finite support (a common denominator of its coefficients suffices), even after weighting. The vanishing O(1/p) phase error disappears in the weak limit. A finitely supported probability is not Haar. Therefore for every fixed k,j,
+  zeta(2k+1) irrational iff C_{k,j}(3)=1/3.
+For fixed j define G_j=sum_{k>=1} a_k [C_{k,j}(3)-1/3]. Absolute convergence follows from sum a_k=1/4 and the bound 0<=C<=1. Positivity gives
+  0<=G_j<=(2/3)rho,
+  G_j=0 iff rho=0 iff all odd zeta values of order >=3 are irrational.
+In particular BKQRH iff classical RH AND G_j=0 for any ONE fixed j. This last assertion is an equivalence, not an assumption of RH. Neither RH nor BKQRH is used to establish the arithmetic energy equivalence.
+CORRECTION: the outer factorial limit is not necessary for the zero-energy characterization of the rationality bits. The third pair moment has strictly positive Fourier coefficients at every nonzero frequency, unlike the second pair moment. No finite precision test of G_j alone establishes exact vanishing.
+Dependencies: inherited phase law and standard Fourier uniqueness (paper-level input); no new CX.
+
+10. BX03-09 — RESIDUAL DENOMINATOR GAP AND EXACT SMOOTH CASE
+Specialize to k=2, L=j!, j>=5. In the hypothetical reduced rational case alpha=a/q, define D=q/gcd(q,L). Since E_2(p)=E_2(1) mod 1 and L|P_2(p) for selected primes, mu is supported in -E_2(1)+H_D, where H_D={r/D mod 1:0<=r<D}. For h a positive multiple of D, |muhat(h)|=1. Hence
+  C_j(3)>=1/3+(4/pi^2) sum_{m>=1}(mD)^(-2)=1/3+2/(3D^2).
+Equality holds exactly for the uniform distribution on the translated H_D: the other Fourier coefficients must vanish, and the finite cyclic Fourier transform then makes all grid masses equal.
+If a validated upper bound C_j(3)<=1/3+delta, delta>0, is established, it would imply D>=sqrt(2/(3delta)) in the rational case. This is a denominator exclusion, not irrationality unless delta=0.
+
+Now additionally suppose rad(q)|L, meaning all prime factors of the hypothetical denominator already divide L. Put v=v_5(L)>=1 and e=v_5(D). In each progression modulo L_h=lcm(L,5^(v+h)), h>=0, PNT gives uniform unit classes compatible with p=1 mod L_h, modulo lcm(q,L_h).
+At a prime ell|q, let ell^f be its power in q and ell^w its power in L_h. If w>=f the only class is 1. If 1<=w<f, P_2(x)=x^5(x-1) maps x=1 mod ell^w bijectively to y=0 mod ell^w modulo ell^f: P_2(1)=0, P_2'(x)=x^4(6x-5)=1 mod ell on this coset, and each lift x+t*ell^r changes P_2 by t*ell^r*P_2'(x) mod ell^(r+1), giving the unique next digit for r>=w. CRT gives uniform output on the subgroup of order D_h=D/5^min(h,e), and multiplication by a/gcd(a,q)=a (a unit mod q) preserves that subgroup. Translating by -E_2(1) gives the phase distribution of the level.
+For W=1-5^(-5*v_5(p-1)), decompose on p=1 mod L:
+  W=(1-5^(-5v))+sum_{h>=1}(1-5^(-5))*5^(-5(v+h-1))*1_{5^(v+h)|p-1}.
+Relative PNT density of the h-th progression is 5^(-h). The unnormalized mixture weights are
+  w_0=1-5^(-5v), w_h=(5^5-1)*5^(-5v-6h) for h>=1.
+Put Z=sum w_h, lambda_h=w_h/Z, R_m=sum_{h>=m}lambda_h. Then
+  R_1=[(5^5-1)*5^(-5v)/(5^6-1)]/Z <=5^(-6),
+  R_m=R_1*5^(-6(m-1)) for m>=1.
+The inequality follows by comparing the unnormalized tail to w_0, whose ratio is <=1/(5^6-1) since v>=1.
+Two independent draws from levels h,t give a uniform difference on H_{D_min(h,t)} since the groups are nested. For the uniform distribution on H_M, summing squares of the integer numerators M-2*min(r,M-r), r=0,...,M-1, separately for M even and odd gives
+  (1/M)sum K(r/M)=1/3+2/(3M^2)
+  (1/M)sum (1-2||r/M||)=1/2 if M even, 1/2+1/(2M^2) if M odd.
+The first identity also follows by the Fourier expansion above; the second follows by summing the arithmetic progression.
+Thus
+  C_j(3)=1/3+2/(3D^2)*(1+epsilon),
+  epsilon=24*sum_{m=1}^e 25^(m-1)*R_m^2
+         =24*R_1^2*(1-5^(-10e))/(1-5^(-10)),
+  0<=epsilon<=24*5^(-12)/(1-5^(-10))<10^(-7).
+For the mixture, this uses E[25^min(h,t,e)]=1+sum_{m=1}^e (25^m-25^(m-1))*Pr(h>=m,t>=m). If D is even every D_h is even, giving C_j(2)=1/2 exactly. Otherwise C_j(2)=1/2+(1+epsilon)/(2D^2).
+In the smooth-denominator case with D>=2, C_j(3)<=1/2 (D=2 gives equality, D>=3 follows from epsilon<10^-7). Thus the noncollapse gap from 1 is at least 1/2 in this case. No such sharp upper bound is asserted here for denominators with a prime not dividing L.
+The epsilon estimate gives a narrow interval for D in terms of C_j(3), not unique integer recovery at arbitrarily large D without further information.
+For fixed j, hypothetical rational phases with q=2^m and m>v_2(L) give even D=2^(m-v_2(L)) and epsilon=0. Their C_j(3) approaches 1/3 as m->infinity while every rationality indicator remains 1 in these models. Consequently no positive universal separation above 1/3 can follow merely from rationality of the polynomial leading coefficient at a fixed j. This is an obstruction to a naive finite-precision decision; it is not a statement that the actual zeta(5) equals any of those rationals.
+Significance: !! fixed-level third moment detects rationality and quantitatively detects the residual denominator. The exact weighted law identifies where C_j(2) loses the rationality bit.
+
+11. BX03-10 — EXACT GRID TESTS AND IMPROVED FACTORIAL EXCLUSION
+Ordinary exact BigInt arithmetic (not Lean) checked the finite uniform grid moment identity for all M=1,...,128 by summing the integer squares and verifying
+  3 sum_{r=0}^{M-1} (M-2*min(r,M-r))^2 = M*(M^2+2).
+Ten weighted grid models were independently evaluated by summing ordered pair integer masses times the kernel numerator, and comparing against both closed C_j(2), C_j(3) formulas. All passed:
+(D,v) | floor(10^12*C_j(2)) | floor(10^12*C_j(3))
+(2,1)   | 500000000000 | 500000000000
+(3,1)   | 555555555555 | 407407407407
+(5,1)   | 520000001966 | 360000002621
+(10,1)  | 500000000000 | 340000000655
+(25,1)  | 500800000078 | 334400000104
+(50,1)  | 500000000000 | 333600000026
+(125,1) | 500032000003 | 333376000004
+(5,2)   | 520000000000 | 360000000000
+(25,2)  | 500800000000 | 334400000000
+(125,2) | 500032000000 | 333376000000
+These are hypothetical rational-phase model tests, not measurements of the actual zeta(5) limiting law.
+
+The Euler enclosure of BX03-06 was independently extended from J=512 to J=1024, with all finite differences checked positive. Exact rational arithmetic gives
+  N+4407/10000 < 170!*A_1024 <= 170!*B_1024 < N+4839/10000,
+where
+N=7525415682123762144927816913262589178125186800461012036616450242951430068588362588627468042988633576135238257501525827102029517208480698114867261508835037000315730805696217249744289148500638908015140033614979662567623536383903638190735524969022058752362766906738651791757030755611215255768037320633676185521.
+In fact the floor of 10^6 times the lower fractional endpoint is 440743 and the ceiling of 10^6 times the upper endpoint is 483806. The scaled enclosure at j=171 contains seven integers (so it does not exclude collapse there); for every j<=170, j! divides 170! and therefore j!*zeta(5) cannot be an integer. In particular
+  for every 5<=j<=170 and n>=2, C_j(n)<1;
+  if zeta(5)=a/q reduced, q does not divide 170!.
+Reproduction: use the exact finite difference construction in BX03-07 with J=1024, and replace the final factorial assertions by:
+N=7525415682123762144927816913262589178125186800461012036616450242951430068588362588627468042988633576135238257501525827102029517208480698114867261508835037000315730805696217249744289148500638908015140033614979662567623536383903638190735524969022058752362766906738651791757030755611215255768037320633676185521
+assert N+F(4407,10000)<factorial(170)*A<=factorial(170)*B<N+F(4839,10000)
+lo=factorial(171)*A
+hi=factorial(171)*B
+assert hi.numerator//hi.denominator-(-((-lo.numerator)//lo.denominator))+1==7
+
+Weighted grid reproduction (ordinary arithmetic):
+from fractions import Fraction as F
+for D,v in [(2,1),(3,1),(5,1),(10,1),(25,1),(50,1),(125,1),(5,2),(25,2),(125,2)]:
+    e=0
+    while D%5**(e+1)==0: e+=1
+    w=[F(1)] if e==0 else [1-F(1,5**(5*v))]+[F(5**5-1,5**(5*v+6*h)) for h in range(1,e)]+[F(5**5-1,(5**6-1)*5**(5*v+6*(e-1)))]
+    Z=sum(w)
+    mu=[sum((w[h]*5**h for h in range(e+1) if r%5**h==0),F(0))/(D*Z) for r in range(D)]
+    assert sum(mu)==1
+    C2=C3=F(0)
+    for r in range(D):
+        for t in range(D):
+            K=1-F(2*min(abs(r-t),D-abs(r-t)),D)
+            C2+=mu[r]*mu[t]*K
+            C3+=mu[r]*mu[t]*K*K
+    eps=sum((24*25**(m-1)*(sum(w[m:])/Z)**2 for m in range(1,e+1)),F(0))
+    assert C3==F(1,3)+F(2,3*D*D)*(1+eps)
+    assert C2==F(1,2)+(F(0) if D%2==0 else F(1,2*D*D)*(1+eps))
+
+The earlier 512-term factorial and Farey checks and all seven outward-rounded disk threshold table bounds were independently recalculated and matched version 1.1. New checks used BigInt exact integer arithmetic, with no repository script execution, native worker assignment, Lean, or CI run. The reproduction Python above is a supplied equivalent procedure, not a claim that Python was executed in this batch. Provider active notes 0051--0053 read; no pin adopted.
+
+12. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-07 are independent partial progress.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-10 are independent partial progress. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
