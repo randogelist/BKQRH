@@ -1459,3 +1459,372 @@ BX-AR27..33 paper-derived; 35+108+17+13 finite tests executed.
 No Lean verification, actual residue enclosure, or literature
 novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 07 / VERSION 1.6 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+BX-AR34: EXACT FOURIER SUPPORT AND DENOMINATOR QUOTIENT READOUT [!!].
+Use the rational-case notation of AR29: alpha=a/b reduced, L=j!,
+j>=5, b=B*R, gcd(R,L)=1, B supported on primes dividing L,
+S=B/gcd(B,L), Q=S*R=b/gcd(b,L), d=v_5(S), S*=S/5^d.
+The notation S* in this round denotes an integer, not a convolution.
+Let mu be the canonical limiting weighted circle law at this fixed L.
+For every integer h, including 0,
+  muhat(h) != 0 iff S*|h;
+  |muhat(h)| = 1 iff Q|h.
+In particular the least positive frequency of nonzero coefficient is
+S*, and the least positive frequency of modulus one is Q.
+Also Q is the minimal positive period of |muhat(h)|^2: support on
+a translated Q-grid gives Q-periodicity, and any period T must
+satisfy |muhat(T)|=|muhat(0)|=1, so Q|T.
+PROOF: factor the law by AR29. The smooth component is a mixture
+of uniform grids of sizes S/5^i, 0<=i<=d, all with positive
+weights (when d=0 the single weight is 1). The Fourier transform
+of the grid of size M is 1_{M|h}. Thus the smooth coefficient
+is nonnegative, nonzero exactly when S*|h, and is one exactly
+when S|h (because the level-zero weight is strictly positive).
+For a rough prime-power ell^e||R, reduce its local unit sum at
+frequency h to conductor ell^m where m=max(0,e-v_ell(h)), with
+m=0 interpreted when ell^e|h. The frequency is otherwise a unit
+at that conductor, even after the CRT and reduced-numerator
+multipliers. When m=0 the normalized sum is one. When m>=2,
+AR31 proves its modulus is strictly positive. When m=1, the
+unit sum cannot vanish: its phase histogram has nonnegative
+integer entries n_0,...,n_(ell-1) summing to ell-1. If its
+polynomial vanished at a primitive ell-th root of unity, the
+cyclotomic minimal polynomial 1+X+...+X^(ell-1) would divide it.
+Its degree is at most ell-1, so all entries would be equal.
+Their sum ell-1 is not divisible by ell, a contradiction.
+For m>=1 the modulus is strictly less than one: the values
+at units x=1 and x=2 have different phases, as P(1)=0 and
+P(2)=32 is a unit modulo every rough ell>=7. Equality in the
+triangle inequality for an average of unit complex numbers
+would require every phase to agree. CRT and convolution
+multiply the local coefficients; the common shift contributes
+only a modulus-one factor. This proves both readouts.
+For irrational alpha the canonical law is Haar at fixed j,
+so all nonzero frequencies vanish. Consequently:
+ alpha rational iff some h>=1 has muhat(h)!=0
+                iff some h>=1 has |muhat(h)|=1.
+These are exact characterizations of the actual phase law,
+not effective evaluations of that law. Access to its exact
+Fourier coefficients is not supplied by finite samples.
+
+BX-AR35: EXACT GRID FILTER FOR BOTH KERNEL MOMENTS [!!].
+Use AR29, with nu=nu_R the rough probability law (unit
+multipliers included, nu_1 a point mass). Write E_n(eta) for
+the pair moment of any probability law eta minus 1/n, n=2,3.
+For uniform M-grid G_M, convolution, and multiplication of
+circle points by M (pushforward written M_*eta), AR06 gives
+ E_3(G_M*eta)=M^(-2)*E_3(M_*eta);
+ E_2(G_M*eta)=0 if M even, and
+ E_2(G_M*eta)=M^(-2)*E_2(M_*eta) if M odd.
+Indeed convolution by the grid restricts Fourier frequencies
+to multiples of M. Substitute h=M*l into the absolutely
+convergent series AR06; odd frequencies exist among these
+multiples only when M is odd, and then l must be odd.
+For the weighted law, let T_0=1, T_i=tau_r*5^(-6(i-1))
+for 1<=i<=d, and T_(d+1)=0. These are the tails of the
+collapsed grid level I in AR24. Let omega_i=T_i^2-T_(i+1)^2,
+0<=i<=d, and M_i=S/5^i. The difference of two independent
+smooth grid draws conditional on min(I,J)=i is uniform on
+G_(M_i); the probability of this event is omega_i.
+The rough draws are independent of these levels.
+Thus the same frequency-filter calculation for the pair
+difference law, or expansion of the squared smooth Fourier
+coefficient, gives exactly
+ C_{2,j}(3)-1/3 = sum_{i=0}^d omega_i/M_i^2 * E_3((M_i)_*nu).
+If S even, C_{2,j}(2)=1/2. If S odd,
+ C_{2,j}(2)-1/2 = sum_{i=0}^d omega_i/M_i^2 * E_2((M_i)_*nu).
+Moreover sum omega_i/M_i^2=G(r,d)/S^2 from AR25.
+Because gcd(S,R)=1, each pushforward M_i only changes the
+rough unit numerator multiplier. These formulas reduce exact
+moment evaluation to the rough residue distribution rather
+than enumerating the entire grid of Q points, and preserve
+the canonical weights. AR25 is the case R=1.
+
+CORRECTION / EXTENDED PARITY OBSTRUCTION:
+The even-grid blindness of the second moment (AR09/25)
+holds for ALL hypothetical denominators, not only smooth ones.
+Since R is odd, Q is even exactly when S is even. If Q odd,
+the Fourier term h=Q in AR06 is odd and has modulus one,
+so the excess is positive. Summing its odd multiples even gives
+ E_2(mu)>=1/(2Q^2).
+Thus, in the rational case, C_{2,j}(2)=1/2 iff
+v_2(b)>v_2(j!), and C_{2,j}(2)>1/2 iff v_2(b)<=v_2(j!).
+In the irrational case it is always 1/2. This does not use a
+new conjecture; it also does not decide the actual equality.
+
+BX-AR36: SHARPER ROUGH FOURIER MOMENT BOUND [!!].
+Work at j>=100. Every ell|R exceeds 100. For conductor ell^m,
+m>=1, the normalized local squared Fourier magnitude is
+at most 27/ell^m. For m=1, the classical established finite-field
+Weil estimate of AR31 gives
+ ((5*sqrt(ell)+1)/(ell-1))^2
+ <= (510/99)^2 / ell < 27/ell.
+For m>=2 AR31's exact Gauss sum gives
+ ell^(-m)/(1-1/ell)^2 <27*ell^(-m).
+At m=0 the squared magnitude is one.
+By CRT multiplication, for any unit twist u mod R and h>=1,
+ |((u_*nu)hat)(h)|^2 <= 27^omega(R)*gcd(h,R)/R,
+where omega(R) here means the number of distinct prime divisors.
+This bound also holds when R=1, with empty products.
+Using sum_{d|n} phi(d)=n and positive rearrangement,
+ sum_{h>=1} gcd(h,R)/h^2
+   = zeta(2)*sum_{d|R} phi(d)/d^2
+   = zeta(2)*product_{ell^e||R}
+         (1+(1-ell^(-e))/ell)
+   <= zeta(2)*product_{ell|R}(1+1/ell).
+The divisor-sum identity follows by summing
+gcd(h,R)=sum_{d|gcd(h,R)}phi(d); the final factors are finite
+geometric sums. Since 27*(1+1/ell)<28 for ell>100, AR06 and
+zeta(2)=pi^2/6 yield the uniform twisted rough excess bound
+ E_3(u_*nu) <= (2/3)*28^omega(R)/R.
+Combine with AR35:
+ 0<C_{2,j}(3)-1/3 <= (2/3)*G(r,d)/S^2 * 28^omega(R)/R
+in the rational case. The factor 28^omega(R) concerns distinct
+prime divisors, not multiplicities. This allows a substantially
+stronger finite global estimate without using a larger zeta
+enclosure.
+
+BX-AR37: EXPLICIT DISTINCT-PRIME PRODUCT CERTIFICATES [!!].
+Define the finite rational constant
+ K8=product_{ell prime, ell>100, ell^3<28^8} 28^8/ell^3.
+For any R supported on primes >100,
+ 28^omega(R)/R <= K8^(1/8)*R^(-5/8).
+Indeed for ell^e||R the local factor after multiplying by
+R^(5/8) is 28/ell^(3e/8), at most max(1,28/ell^(3/8)).
+Multiply over distinct primes and enlarge to all eligible
+primes, each factor >=1. The eligibility cutoff is <7300.
+Exact sieve and integer product comparisons gave:
+ 899 eligible primes, largest 7229;
+ K8 < 10^1224, hence K8^(1/8)<10^153.
+Since (2/3)*G(r,d)<1, S^(-2)<=S^(-5/8), AR36 implies
+ C_{2,j}(3)-1/3 < 10^153 * Q^(-5/8)
+in every rational case at j>=100.
+
+For the collision probability use the exact AR27/30 local
+factor H(ell,e). Set A_e=e*(ell-1)+ell-gcd(5,ell-1)-gcd(6,ell-1).
+Define
+ M_ell=max(1, max_{e=1,2,3}
+       A_e^13*ell^(13-e)/(ell-1)^26),
+ K13=product_{ell prime, 100<ell<8192} M_ell.
+To prove this suffices for arbitrary e, consider
+ V_e=H(ell,e)*ell^(12e/13)=A_e*ell^(1-e/13)/(ell-1)^2.
+For ell>100, A_e>=e*(ell-1), so
+ V_(e+1)/V_e <= ((e+1)/e)*ell^(-1/13).
+For e>=3 this ratio is <1, because 101*3^13>4^13.
+For ell>=8192=2^13 the ratio is <=1 already for e>=1.
+In that case V_1<2*ell^(-1/13)<=1, since
+ A_1<=2ell-4 and ell*(2ell-4)<2*(ell-1)^2.
+Here gcd(5,ell-1)+gcd(6,ell-1)>=3 as ell is odd.
+Consequently for every rough denominator R,
+ product_{ell^e||R} H(ell,e) <= K13^(1/13)*R^(-12/13).
+The exact finite integer test gave 998 factors M_ell>1
+(largest such ell=8147) and K13<10^468.
+Thus K13^(1/13)<10^36. AR30 gives the rational-case bound
+ D_j < 2*10^36*Q^(-12/13),
+using J(r,d)<2 and S^(-1)<=S^(-12/13).
+The finite constants K8 and K13 are upper bounds for ALL
+possible rough denominators, not samples or truncations of
+an unbounded product without error control.
+
+BX-AR38: IMPROVED UNCONDITIONAL ACTUAL MOMENT ENCLOSURES [!!].
+Use the previous actual quotient exclusion of AR23 at
+j=100, namely Q_100>10^2931 if zeta(5) were rational.
+In the irrational case, C_{2,100}(3)=1/3 and D_100=0.
+In the rational case, by AR37,
+ C_{2,100}(3)-1/3 < 10^153*10^(-2931*5/8)
+                         = 10^(-1678.875) < 10^-1678.
+Also
+ D_100^13 < 2^13*10^(468-12*2931)
+           =8192*10^(-34704) <10^(-34697).
+Since 34697=13*2669, this gives D_100<10^-2669.
+Hence unconditionally (within the inherited paper dependencies),
+  1/3 <= C_{2,100}(3) < 1/3+10^-1678;
+  0 <= D_100 < 10^-2669.
+These replace the weaker positive-width enclosures AR32
+(10^-732 and 10^-1465) without changing the 20,000-term
+zeta precision used in AR23. Neither equality is certified.
+In particular no conclusion about actual rho follows;
+the outer factorial limit has no effective control here.
+The established Weil estimate remains an AX dependency,
+not a new CX. Distinct-prime factor counting, not merely
+additional numerical precision, provides the improvement.
+
+BX-AR39: EXACT FINITE SPECTRAL AND MOMENT TESTS [!].
+26 hypothetical rational-denominator cases:
+ j=5, b in (7,49,77,112,175,875,1225,2800,385,343,231,
+            3150,120,25,1,16,32,144,2500,945,735,240,2401,242);
+ and (j,b)=(6,1925),(10,17875).
+Direct enumeration of the canonical collapsed weighted unit
+law mod b with exact rational weights. For each divisor m|Q,
+test the phase histogram folded mod m against the monic
+cyclotomic polynomial Phi_m by exact integer division.
+Vanishing at the primitive m-th root is equivalent to zero
+remainder (other primitive roots give the same result).
+This checked AR34 for all frequencies modulo Q, grouped by
+conductor: 109 conductor checks passed. Modulus-one condition
+checked exactly by counting nonempty folded histogram bins
+(one bin iff all unit phases coincide).
+All 26 parity comparisons and 26 moment-filter comparisons
+against direct ordered-pair kernel sums passed.
+Examples:
+ (j,b,Q,S*,C_2,C_3)
+ (5,49,49,1,529/1029,1087/3087)
+ (5,77,77,1,11593/23100,1828/5445)
+ (5,112,14,2,1/2,43/126)
+ (5,2800,70,2,1/2,256591796899/769042968750)
+ (5,945,63,9,851/1701,1703/5103)
+These finite rational tests concern hypothetical phase laws.
+K8, K13 and the inequalities of AR37/38 were checked using
+exact integer arithmetic, with no floating-point comparison.
+
+REPRODUCTION OF THE DISTINCT-PRIME PRODUCT CERTIFICATES
+(Python 3 standard library only; executed equivalent exact
+arithmetic in this round; no Lean):
+from math import gcd,isqrt
+def primes(n):
+    s=bytearray(b'\x01')*(n+1)
+    s[:2]=b'\x00\x00'
+    for i in range(2,isqrt(n)+1):
+        if s[i]: s[i*i::i]=b'\x00'*((n-i*i)//i+1)
+    return [i for i in range(2,n+1) if s[i]]
+def prod_tree(xs):
+    a=list(xs)
+    while len(a)>1:
+        a=[a[i]*a[i+1] if i+1<len(a) else a[i]
+           for i in range(0,len(a),2)]
+    return a[0] if a else 1
+assert 7300**3>28**8
+ps=[p for p in primes(7300) if p>100 and p**3<28**8]
+assert len(ps)==899 and max(ps)==7229
+assert 28**(8*len(ps)) < 10**1224*prod_tree(p**3 for p in ps)
+assert 101*3**13>4**13
+aa=[];bb=[];selected=[]
+for p in primes(8191):
+    if p<=100: continue
+    a,b=1,1
+    for e in range(1,4):
+        A=e*(p-1)+p-gcd(5,p-1)-gcd(6,p-1)
+        x,y=A**13*p**(13-e),(p-1)**26
+        if x*b>a*y: a,b=x,y
+    if a>b:
+        aa.append(a);bb.append(b);selected.append(p)
+assert len(selected)==998 and max(selected)==8147
+assert prod_tree(aa)<10**468*prod_tree(bb)
+assert 510**2<27*99**2
+assert 5*2931-8*153>8*1678
+assert 2**13<10**(12*2931-468-13*2669)
+print("ROUND07 EXACT DISTINCT-PRIME PRODUCT CHECKS PASS")
+
+REPRODUCTION OF FINITE SPECTRAL AND MOMENT TESTS
+(Python 3 standard library, reuse factor list factors(n), val(n,p),
+and P(x,q) from earlier rounds; factorial, Fraction as F,
+gcd,lcm, Counter available from AR33):
+from functools import lru_cache
+def divisors(n):
+    ds=[i for i in range(1,isqrt(n)+1) if n%i==0]
+    return sorted(set(ds+[n//i for i in ds]))
+def trim(a):
+    while a and a[-1]==0: a.pop()
+    return a
+def polydiv(a,b):
+    a=trim(list(a));q=[0]*max(0,len(a)-len(b)+1)
+    while len(a)>=len(b):
+        n=len(a)-len(b);v=a[-1];q[n]=v
+        for i,c in enumerate(b): a[n+i]-=v*c
+        trim(a)
+    return trim(q),a
+@lru_cache(None)
+def cyclo(n):
+    a=[-1]+[0]*(n-1)+[1]
+    for d in divisors(n)[:-1]:
+        a,r=polydiv(a,cyclo(d));assert not r
+    return tuple(a)
+def moments(c,N):
+    T=sum(c.values());a=b=0
+    for x,v in c.items():
+        for y,w in c.items():
+            z=N-2*min(abs(x-y),N-abs(x-y))
+            a+=v*w*z;b+=v*w*z*z
+    return F(a,T*T*N),F(b,T*T*N*N)
+cases=[(5,b) for b in (7,49,77,112,175,875,1225,2800,385,
+          343,231,3150,120,25,1,16,32,144,2500,945,735,240,2401,242)]
+cases += [(6,1925),(10,17875)]
+checks=0
+for j,b in cases:
+    L=factorial(j);B=1
+    for p in factors(b):
+        if L%p==0:B*=p**val(b,p)
+    R=b//B;g=gcd(B,L);S=B//g;Q=S*R
+    d=val(S,5);Sstar=S//5**d;r=val(L,5)
+    tau=F(781,3906*5**(5*r)-3125);t=F(1,5**6)
+    a=1 if b==1 else 2
+    while gcd(a,b)!=1:a+=1
+    def tails(h):
+        return F(1) if h==0 else (tau*t**(h-1) if h<=d else F(0))
+    law=[F(0)]*Q
+    for i in range(d+1):
+        gi=g*5**i;w=tails(i)-tails(i+1)
+        c=Counter(a*(P(x,b)//g)%Q for x in range(b)
+                  if gcd(x,b)==1 and (x-1)%gi==0)
+        n=sum(c.values());assert n>0
+        for x,v in c.items():law[x]+=w*F(v,n)
+    assert sum(law)==1
+    T=lcm(*(x.denominator for x in law))
+    c=Counter({i:x.numerator*(T//x.denominator)
+               for i,x in enumerate(law) if x})
+    for m in divisors(Q):
+        coeff=[0]*m
+        for x,v in c.items():coeff[x%m]+=v
+        assert (not polydiv(coeff,cyclo(m))[1])==((Q//m)%Sstar!=0)
+        assert (sum(x!=0 for x in coeff)==1)==(m==1)
+        checks+=1
+    c2,c3=moments(c,Q)
+    assert (c2==F(1,2))==(Q%2==0) and c3>F(1,3)
+    rough=Counter({0:1}) if R==1 else Counter(
+          a*pow(B,-1,R)*P(x,R)%R for x in range(R) if gcd(x,R)==1)
+    m2,m3=F(1,2),F(1,3)
+    for i in range(d+1):
+        v=tails(i)**2-tails(i+1)**2;M=S//5**i
+        hist=Counter()
+        for x,w in rough.items():hist[M*x%R]+=w
+        e2,e3=moments(hist,R)
+        m3+=v*(e3-F(1,3))/M**2
+        if S%2:m2+=v*(e2-F(1,2))/M**2
+    assert (c2,c3)==(m2,m3)
+assert len(cases)==26 and checks==109
+print("ROUND07 EXACT SPECTRAL AND MOMENT CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR38 narrows actual inner-limit quantities but
+does not certify zero excess or control the outer factorial
+limit. No actual rho enclosure obtained.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR34 gives exact denominator
+quotient recovery from the full inner-limit Fourier spectrum,
+AR35 filters both moments, and AR38 improves finite bounds.
+No independent computation of the relevant exact coefficients,
+proof of cofinality or unboundedness, or proof of irrationality
+is established. A possible next route: local-modulus variation
+of the collision spectrum to isolate denominator valuations,
+or an independent zero/positive-gap mechanism. Do not equate
+an arbitrarily small positive numerical bound with exact zero.
+CX: None introduced. AX: canonical phase-law calculation,
+AR06/23/25/27/29/31, cyclotomic minimal polynomial, Fourier
+uniqueness, elementary arithmetic divisor identities and
+established finite-field Weil estimate.
+BX-AR34..39 paper derivations; exact integer product tests,
+109 conductor checks and 26 each parity and moment checks
+executed. No Lean verification, actual residue enclosure,
+or literature novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
