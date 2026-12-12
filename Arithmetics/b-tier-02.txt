@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.3
+VERSION: 1.4
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -856,4 +856,309 @@ literature novelty verification, Lean verification, proof-status
 promotion or new CX. AX02-01/02 remain source paper dependencies;
 BX02-01..20 are paper endpoints awaiting Lean verification,
 with the specified finite integer tests separately evaluated.
+Round 04 remaining WX endpoints: 1
+
+ROUND 05 / VERSION 1.4 / PRIME-POWER COLLISION FACTORIZATION
+===========================================================
+2026-12-12. Preserve the canonical BKQRH and actual zeta(5) target.
+Provider main still 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active applicable patch notes inspected. No pin change or adoption,
+Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+This round studies the high-order kernel moments and rational
+surrogate phase laws of BX02-11/17/18, rather than only extending
+the factorial search. No change of the canonical definition.
+
+BX02-21 / PRIME-POWER POLYNOMIAL COLLISION FORMULA [!!]
+Let a>=1 be an integer, f(x)=x^a*(x-1), ell any prime, and e>=1.
+Let N_a,ell(e) count ordered unit pairs (x,y) modulo ell^e
+with f(x)=f(y) modulo ell^e. Put
+    chi=1 if ell does not divide a*(a+1), otherwise 0.
+Then
+    N_a,ell(e) = ell^(e-1) *
+      [2*ell-1-gcd(a,ell-1)-gcd(a+1,ell-1)
+       +chi*(e-1)*(ell-1)].
+In particular the formula applies to every BKQRH polynomial
+P_k with a=3k-1, not only P_2.
+
+Proof, finite-field base:
+Set y=t*x with t nonzero. The equality becomes
+    (1-t^(a+1))*x=1-t^a.
+For t=1 all ell-1 nonzero x work. If t!=1 and t^(a+1)=1,
+then t^a!=1 since consecutive exponents are coprime;
+there is no solution. If t!=1 and t^a=1 but t^(a+1)!=1,
+the only solution is x=0, disallowed. Otherwise there is
+one nonzero x and hence one nonzero y. The union of the
+a-th and (a+1)-th roots of unity has cardinality
+gcd(a,ell-1)+gcd(a+1,ell-1)-1 in the cyclic group F_ell^*.
+Therefore N_a,ell(1)=2*ell-1-gcd(a,ell-1)-gcd(a+1,ell-1).
+
+Proof, lifting:
+f'(x)=x^(a-1)*((a+1)*x-a). If chi=0, every unit is regular.
+Every ordered solution pair mod ell with at least one regular
+coordinate has exactly ell^(e-1) lifts: choose a lift of the
+other coordinate freely and uniquely lift the regular root
+by Hensel's lemma. If chi=0 this proves the formula.
+If chi=1 then ell is odd, and the sole critical unit class
+is c=a/(a+1) mod ell. The only pair with both coordinates
+critical is (c,c). Also f''(c)=(a+1)*c^(a-1) !=0 mod ell.
+Let H(x,y)=(f(x)-f(y))/(x-y) in Z[x,y], with H(y,y)=f'(y).
+For lifts x,y of c, let u=x-y mod ell^e. For each fixed
+u=0 mod ell, y -> H(y+u,y) sends the class c mod ell
+bijectively to the class 0 mod ell: mod ell its value is
+zero and its derivative in y is f''(c)!=0 (differentiate
+H(y,y)=f'(y)); Hensel uniquely solves for each prescribed
+multiple of ell mod ell^e. Thus the critical-critical pairs
+correspond bijectively to u,v in ell*Z/ell^e with uv=0.
+For u=0 there are ell^(e-1) choices of v. For each
+1<=r<e, u with valuation r has (ell-1)*ell^(e-r-1)
+choices, each allowing ell^r choices of v. The total is
+ell^(e-1)*[1+(e-1)*(ell-1)] (also valid at e=1).
+Adding (N_a,ell(1)-1)*ell^(e-1) regular-pair lifts
+proves the formula. No conjecture is used.
+The finite-field cyclicity and the elementary simple-root
+Hensel lifting are standard mathematical inputs; the exact
+formula above is derived here, not imported as a literature
+claim.
+
+BX02-22 / SPECIALIZATION AND EXACT MODULAR TESTS [!!]
+For a=5 and ell>=7, chi=1. In particular
+    N_5,7(e)=6*e*7^(e-1).
+For uniform unit inputs mod 7^e, the collision probability is
+    N_5,7(e)/phi(7^e)^2 = e/(6*7^(e-1)).
+Relative to uniform OUTPUT over all residues mod 7^e,
+the factor is 7*e/6, displaying the singular lifting excess.
+Executed exact histogram tests:
+  a in {1,2,3,4,5,8,11,14,17,20,23,26,29,32},
+  ell in {2,3,5,7,11,13,17,19,23,29,31},
+  1<=e<=5 with ell^e<=5000.
+504 prime-power instances; 325 with chi=1, 179 with chi=0,
+all equal to the closed formula.
+Separately a=5 for all 22 primes from 7 to 97 inclusive,
+all powers ell^e<=300000: 68 instances, all passed.
+For ell=7 and e=1,...,6, the exact counts were
+    6,84,882,8232,72030,605052.
+
+BX02-23 / FIXED-PROGRESSION COLLISION READOUT [!!]
+For any probability law mu on R/Z write
+    Q_n(mu)=int K(x-y)^(n-1) dmu(x)dmu(y), n>=2,
+    K(x)=1-2||x||.
+As n increases the integrand decreases pointwise to the
+indicator of x=y on the circle. Bounded convergence gives
+    lim_(n->infinity) Q_n(mu)=sum_x mu({x})^2.
+The sum ranges over the at most countable atom set; the
+non-atomic part contributes zero by Fubini.
+For the BKQRH fixed-j limiting phase law mu_k,j, the canonical
+proof makes mu Haar in the irrational case (Q_n=1/n),
+and finitely supported in the rational case (positive collision).
+Consequently for every fixed k,j,
+    zeta(2k+1) irrational iff lim_n C_k,j^(n)=0.
+Order: FIRST X->infinity at fixed j,n, THEN n->infinity;
+no diagonal limit or effective convergence in X claimed.
+If the rational law lies in a translate of a d-point grid,
+d>=2, and A=sum_x mu({x})^2, then for every n>=2,
+    A <= Q_n(mu) <= A+(1-A)*(1-2/d)^(n-1).
+Indeed each distinct pair has circular distance >=1/d;
+the diagonal has kernel exactly 1. At d=1 all moments are 1.
+Also A>=1/d by Cauchy-Schwarz, with equality iff the law
+is uniform on the full grid.
+This gives a second fixed-progression readout, distinct from
+the quadratic Fourier detector but equivalent in zero status.
+
+BX02-24 / EXACT RATIONAL-DENOMINATOR CRT FACTORIZATION [!!]
+Fix k=2, j=5, L=120. Let alpha=A0/b be a rational surrogate
+in lowest terms, b>=1. Let H(b) denote the collision probability
+of the X->infinity limiting surrogate phase law at this fixed
+j. It is independent of the numerator A0: E(p) is constant
+mod 1 on p=1 mod L, delta_p->0, and multiplying residues by
+the unit A0 mod b preserves equality.
+Write b=prod_ell ell^e_ell, and absent exponents as zero.
+The exact formula is
+    H(b)=2^(-max(e_2-3,0))*3^(-max(e_3-1,0))
+         *H5(max(e_5-1,0))
+         *prod_(ell|b, ell>=7) N_5,ell(e_ell)/phi(ell^e_ell)^2,
+where
+    H5(c)=5^(-c) * [1+4*sum_(i=1)^c 5^(i-1)*5^(-12*i)]
+         =5^(-c)*[1+4*5^(-12)*(1-5^(-11*c))/(1-5^(-11))].
+An empty sum is zero, so H5(0)=1.
+
+Proof:
+The prime-weight expansion restricts level r>=0 to
+p=1 mod L_r=120*5^r, with coefficient (1-5^(-5))*5^(-5*r).
+PNT in fixed progressions gives level mass proportional to
+this coefficient divided by phi(L_r). Since
+phi(L_r)=phi(120)*5^r, the normalized mixture weights are
+    lambda_r=(1-t)*t^r, t=5^(-6).
+For each r the distribution of p mod b is uniform on the
+reduced classes compatible with p=1 mod L_r, by PNT modulo
+lcm(b,L_r). The CRT identifies these classes with the product
+of their local allowed unit classes. Outside 5, each local
+input law is independent of r. Hence the mixture is still
+a product of these unchanged laws and the mixed 5-local law.
+The polynomial P(p)=p^5*(p-1) acts coordinatewise, so equality
+of two independent output residues modulo b factors into
+the product of the local collision probabilities.
+
+At ell=2,3 let t_ell=v_ell(120) (3,1 respectively).
+If e<=t_ell the output residue is identically zero.
+Otherwise p=1+ell^t_ell*m, and
+P(p)=ell^t_ell*m*(1+ell^t_ell*m)^5.
+The polynomial m*(1+ell^t_ell*m)^5=m+ell^t_ell*R(m)
+induces a bijection modulo ell^(e-t_ell) by the unit
+difference factor, as in BX02-18. The outputs are uniform
+on the subgroup of multiples of ell^t_ell. Their collision
+probability is ell^(-max(e-t_ell,0)).
+The same argument at 5 and level r gives a uniform subgroup
+of size 5^max(c-r,0), c=max(e_5-1,0). The groups are nested.
+For independent draws at levels r,s the coincidence
+probability is the reciprocal of the larger group size:
+5^(-c)*5^min(r,s,c). The independent level draws have
+P(min(r,s)>=i)=t^(2*i). The finite telescoping identity
+    5^min(r,s,c)=1+sum_(i=1)^c 4*5^(i-1)*1_{min(r,s)>=i}
+then gives the displayed formula for H5.
+For ell>=7 there is no local progression restriction:
+the input is uniform on all units mod ell^e. BX02-21
+counts the ordered collisions exactly. This completes
+the product proof, including b=1.
+This result is an explicit arithmetic model for every hypothetical
+rational denominator at j=5. It does not assert which denominator
+(if any) is realized by the actual zeta(5).
+
+BX02-25 / EXACT CRT PRODUCT TESTS
+The local formula was compared to direct construction of
+the weighted rational phase histogram for 241 distinct
+denominators. The infinite 5-level mixture was collapsed
+exactly after r=c=max(v5(b)-1,0), because the residue law
+then stabilizes and the remaining weight is t^c.
+For each level enumerate p=1+120*5^r*m, 0<=m<b/gcd(b,120*5^r),
+retaining gcd(p,b)=1. These give each compatible class once.
+Apply P(p) mod b, aggregate exact integer weights at each
+output residue, and divide the sum of squared weights by
+the square of their sum. All 241 exact rational comparisons
+with BX02-24 passed.
+Examples of reduced exact collision probabilities:
+    b=7       : 1/6
+    b=49      : 1/21
+    b=343     : 1/98
+    b=120     : 1
+    b=240     : 1/2
+    b=600     : 244140629/1220703125
+    b=3000    : 11920929150390629/298023223876953125
+    b=207480  : 5/2592
+The formula distinguishes local singular collisions and the
+small but nonzero effect of the 5-adic weights; the simple
+uniform-grid approximation would miss the latter.
+
+REPRODUCER (JavaScript BigInt; modular and weighted checks evaluated
+in this round, with the explicit closed formula independently compared).
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function bgcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function reduce(n,d){let g=bgcd(n,d);return [n/g,d/g]}
+function mul([a,b],[c,d]){return reduce(a*c,b*d)}
+function count(a,q,e){
+ const M=q**e,B=BigInt(M),hist=new Uint32Array(M);
+ for(let x=1;x<M;x++){
+   if(x%q===0)continue;
+   const t=BigInt(x);
+   hist[Number(t**BigInt(a)*(t-1n)%B)]++;
+ }
+ let n=0n;for(const h of hist)n+=BigInt(h)*BigInt(h);return n;
+}
+function expected(a,q,e){
+ const n1=2*q-1-gcd(a,q-1)-gcd(a+1,q-1);
+ const chi=a%q!==0&&(a+1)%q!==0;
+ return BigInt(q)**BigInt(e-1)*BigInt(n1+(chi?(e-1)*(q-1):0));
+}
+let checks=0,critical=0,regular=0;
+for(const a of [1,2,3,4,5,8,11,14,17,20,23,26,29,32])
+ for(const q of [2,3,5,7,11,13,17,19,23,29,31])
+  for(let e=1;q**e<=5000&&e<=5;e++){
+   if(count(a,q,e)!==expected(a,q,e))throw Error("local");
+   checks++;if(a%q!==0&&(a+1)%q!==0)critical++;else regular++;
+  }
+if(checks!==504||critical!==325||regular!==179)throw Error("counts");
+let extra=0;
+for(const q of [7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97])
+ for(let e=1;q**e<=300000;e++){
+   if(count(5,q,e)!==expected(5,q,e))throw Error("local 5");
+   extra++;
+ }
+if(extra!==68)throw Error("extra count");
+function fac(b){
+ let f=[];for(let q=2;q*q<=b;q++)if(b%q===0){
+   let e=0;while(b%q===0){b/=q;e++}f.push([q,e]);
+ }if(b>1)f.push([b,1]);return f;
+}
+const Q=5n**6n;
+function theory(b){
+ let out=[1n,1n];
+ for(let [q,e] of fac(b)){
+   if(q===2||q===3)
+    out=mul(out,[1n,BigInt(q)**BigInt(Math.max(0,e-(q===2?3:1)))]);
+   else if(q===5){
+    let c=Math.max(e-1,0),D=Q**BigInt(2*c),N=D;
+    for(let i=1;i<=c;i++)N+=4n*5n**BigInt(i-1)*Q**BigInt(2*(c-i));
+    out=mul(out,[N,D*5n**BigInt(c)]);
+   }else{
+    let n1=2*q-1-gcd(5,q-1)-gcd(6,q-1);
+    out=mul(out,[BigInt(n1+(e-1)*(q-1)),
+                 BigInt(q)**BigInt(e-1)*BigInt(q-1)**2n]);
+   }
+ }return out;
+}
+function direct(b){
+ let e=0,bb=b;while(bb%5===0){e++;bb/=5}
+ const c=Math.max(0,e-1);let sets=[],m0;
+ for(let r=0;r<=c;r++){
+   let L=120*5**r,d=b/gcd(b,L),arr=[];
+   for(let m=0;m<d;m++){
+    let p=1+L*m;if(gcd(p,b)!==1)continue;
+    let x=BigInt(p);arr.push(Number(x**5n*(x-1n)%BigInt(b)));
+   }
+   if(r===0)m0=BigInt(arr.length);
+   if(BigInt(arr.length)*5n**BigInt(r)!==m0)throw Error("count");
+   sets.push(arr);
+ }
+ const W=Q**BigInt(c)*m0,hist=new Map();
+ for(let r=0;r<=c;r++){
+  let num=r===c?1n:Q-1n,den=Q**BigInt(r===c?c:r+1)*BigInt(sets[r].length);
+  let w=W*num/den;if(w*den!==W*num)throw Error("round");
+  for(let x of sets[r])hist.set(x,(hist.get(x)||0n)+w);
+ }
+ let N=0n,sum=0n;
+ for(let w of hist.values()){sum+=w;N+=w*w}
+ if(sum!==W)throw Error("mass");
+ return reduce(N,W*W);
+}
+let tests=new Set([1,7,49,343,120,240,600,3000,15000,
+                   120*125*49,120*25*7*11,120*7*13*19]);
+for(let a of [1,8,16,32])for(let b of [1,3,9])
+ for(let c of [1,5,25,125])for(let d of [1,7,49,11,77]){
+  let n=a*b*c*d;if(n/gcd(n,120)<=10000)tests.add(n);
+ }
+for(let b of tests){
+ let x=direct(b),y=theory(b);
+ if(x[0]!==y[0]||x[1]!==y[1])throw Error("CRT "+b);
+}
+if(tests.size!==241)throw Error("CRT count");
+console.log({checks,critical,regular,extra,CRT:tests.size});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; COLLISION ROUTE)
+The fixed-j limit of the high-order moments is 0 precisely
+for irrational zeta(5), and otherwise exactly H(b)>0
+for its reduced denominator b. The numerator-independent
+product formula describes the rational obstruction completely.
+Nevertheless no uniform positive gap over all b exists:
+for b=120*2^r the exact collision is 2^(-r)->0.
+Neither the finite local tests nor the CRT identity evaluate
+the actual limiting phase law. The unresolved endpoint remains
+to prove zero collision, or one of the equivalent earlier
+criteria, for the ACTUAL zeta(5) parameter without assuming
+irrationality. No new WX or CX is introduced.
+Test modulus ranges and denominator samples were investigator-selected.
+Novelty relative to literature was not verified. No Lean verification
+or proof certification. AX02-01/02 remain source paper dependencies,
+BX02-01..25 are paper endpoints awaiting Lean verification, and
+the specified modular tests are separate finite arithmetic evidence.
 Remaining WX endpoints: 1
