@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.2
+VERSION: 1.3
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -618,4 +618,242 @@ No new CX. AX02-01/02 remain source paper dependencies.
 BX02-01..15 are paper results awaiting Lean verification, with
 the specified finite integer comparisons evaluated separately.
 Novelty relative to external literature has not been verified.
+Round 03 remaining WX endpoints: 1
+
+ROUND 04 / VERSION 1.3 / FIXED-PROGRESSION QUADRATIC DETECTOR
+============================================================
+2026-12-12. Preserve the canonical BKQRH and actual zeta(5) target.
+Provider main still 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active applicable patch notes inspected. No pin change or adoption,
+Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+CORRECTION: For the irrationality detection problem, replace the
+auxiliary n=2 fixed-progression test by n=3. The canonical BKQRH
+definition, order of limits, and all prior equivalences remain unchanged.
+
+BX02-16 / QUADRATIC KERNEL FOURIER IDENTITY [!!]
+Let K(x)=1-2||x|| for x in R/Z. Let mu be any probability measure
+on R/Z and A_h=int exp(2*pi*i*h*x) dmu(x).
+In addition to the linear identity of BX02-11, integration gives
+    K(x)^2 = 1/3 + (4/pi^2) sum_(h>=1) cos(2*pi*h*x)/h^2.
+Proof: its mean is 2*integral_0^(1/2) (1-2x)^2 dx=1/3.
+For h!=0, put w=2*pi*h and integrate twice by parts:
+    integral_0^(1/2) f(x)cos(wx) dx
+        = [f'(x)cos(wx)]_0^(1/2)/w^2
+          - integral_0^(1/2) f''(x)cos(wx) dx/w^2
+        = 4/w^2,
+where f(x)=(1-2x)^2, f'(0)=-4, f'(1/2)=0, f''=8,
+and the remaining cosine integral is zero.
+The complex Fourier coefficient is twice this integral, namely
+2/(pi^2*h^2). Absolute summability and Fourier uniqueness for
+continuous functions give the displayed identity everywhere.
+Taking the integral against mu(x)mu(y), and using the product of
+the Fourier coefficients of mu and its reflection, gives
+    Q_3(mu) := int K(x-y)^2 dmu(x)dmu(y)
+        = 1/3 + (4/pi^2) sum_(h>=1) |A_h|^2/h^2.
+Thus Q_3>=1/3, with equality iff all nonconstant Fourier
+coefficients of mu vanish, iff mu is Haar probability measure.
+This holds also for the finite weighted phase measure in BKQRH.
+
+BX02-17 / FIXED-PROGRESSION ODD ZETA IRRATIONALITY CRITERION [!!]
+Write C_{k,j}^{(n)}(X) for the finite ordered-pair average in README,
+and C_{k,j}^{(n)} for its limit as X->infinity at FIXED j.
+Use the canonical paper coefficient proof (PROOF.md, Steps 1-3):
+the phase law tends to Haar for irrational alpha=zeta(2k+1);
+for rational alpha it tends to a law supported on the finite
+rational grid of a common denominator D of the coefficients
+of alpha*P_k-E_k. This includes the weighted progression mixture,
+since all its levels share the same grid and the vanishing EM error.
+In the latter case A_{rD}=1 for every positive integer r; more
+generally a translate of the D-grid has |A_{rD}|=1. Hence
+    C_{k,j}^{(3)} >= 1/3 + (4/pi^2) sum_(r>=1) 1/(rD)^2
+                  = 1/3 + 2/(3D^2) > 1/3.
+In the irrational case Haar gives exactly 1/3. Therefore
+    for EVERY k>=1 and EVERY fixed j>=1,
+    zeta(2k+1) irrational iff C_{k,j}^{(3)}=1/3.
+The nonzero support for all sufficiently large X is as in README.
+No outer factorial limit is needed for this auxiliary detector.
+In particular the actual zeta(5) threshold is equivalent to
+C_{2,5}^{(3)}=1/3.
+Optional aggregate: for any fixed j, sum_{k>=1}
+a_k*(C_{k,j}^{(3)}-1/3) converges by 0<=C<=1 and sum a_k=1/4;
+it vanishes iff every odd zeta value is irrational. This is a new
+readout, not the canonical residue rho nor a change of definition.
+No conjecture is used beyond the source paper dependencies.
+No effective convergence rate or limit evaluation is supplied.
+
+BX02-18 / EXACT LINEAR-KERNEL BLIND SPOT [!!]
+Work with the rational surrogate alpha=a/b (reduced, b>0) of
+BX02-11, k=2, fixed j=5 and L=120. Let d=b/gcd(b,L).
+Every positive-weight prime is p=1 mod L, E(p)=5/12 mod 1.
+For p=1+L*m, P(p)=L*m*(1+L*m)^5. Thus the rational limiting
+phases lie on a translate of the d-grid; BX02-17 strengthens to
+    C^{(3)} >= 1/3 + 2/(3d^2).
+Suppose all prime factors of d belong to {2,3}, including d=1.
+The polynomial G(m)=m*(1+L*m)^5 is m+L*R(m), R in Z[m].
+For any m,n, G(m)-G(n)=(m-n)*(1+L*R_1(m,n)),
+where R_1 is an integer polynomial. The second factor is coprime
+to d, so G induces a bijection modulo d.
+At each positive weight level h, the prime condition is
+p=1 mod L_h=lcm(L,5^h). In this progression m is a multiple
+of L_h/L, which is coprime to d. Each m residue mod d defines
+a reduced residue class mod L_h*d: all prime factors of d
+already divide L, and p is 1 mod each such prime. The fixed-modulus
+PNT makes these d classes equally frequent. The geometric weight
+mixture preserves uniformity modulo d, by the same uniform tail
+argument as in canonical PROOF.md. Multiplication by
+a*L/gcd(b,L), a unit modulo d, and a common phase translation
+preserve the uniform d-grid law. The delta_p EM perturbation
+vanishes, so it does not affect the limit.
+For this uniform grid |A_h| is 1 when d|h and 0 otherwise.
+The exact kernel identities give
+    C^{(2)}=1/2                         for d even,
+    C^{(2)}=1/2+1/(2d^2)               for d odd,
+    C^{(3)}=1/3+2/(3d^2)               for all d.
+For n=2 the odd-harmonic sum is empty if d is even, and equals
+pi^2/(8*d^2) before multiplication by 4/pi^2 if d is odd.
+The n=3 sum is pi^2/(6*d^2) before that multiplication.
+These are exact hypothetical rational-parameter models, not
+assertions of rationality of zeta(5). E.g. alpha=1/240 gives d=2
+and C^{(2)}=1/2 exactly, despite alpha being rational.
+There is no uniform strictly positive rational-case gap in n=3
+over all rational denominators, since d=2^r tends to infinity.
+This is a concrete obstruction rather than only a continuity
+argument: an n=2 fixed-progression limit of 1/2 alone cannot
+be a universal irrationality detector.
+
+BX02-19 / EXACT MODULAR AND ACTUAL FINITE TESTS
+Executed modular test: L=120, all d<=4096 of form 2^u*3^v.
+For each m=0,...,d-1 evaluate G(m) mod d and
+v_m=d-2*min(m,d-m). Check bijection and both exact moment sums
+    2*sum v_m = d^2 + (d mod 2),
+    3*sum v_m^2 = d^3+2*d.
+All 56 grid sizes passed (48 even, 8 odd).
+Reproducer (JavaScript BigInt; executed):
+for(let d=1,count=0;d<=4096;d++){
+ let t=d;while(t%2===0)t/=2;while(t%3===0)t/=3;if(t!==1)continue;
+ const D=BigInt(d),L=120n,seen=new Set();let sum1=0n,sum2=0n;
+ for(let m=0;m<d;m++){
+   const M=BigInt(m);seen.add(Number(M*(1n+L*M)**5n%D));
+   const x=M<D-M?M:D-M,v=D-2n*x;sum1+=v;sum2+=v*v;
+ }
+ if(seen.size!==d||2n*sum1!==D*D+(d%2?1n:0n)
+    ||3n*sum2!==D**3n+2n*D)throw Error("bad grid "+d);
+ console.log(++count,d);
+}
+
+Actual zeta(5) finite pair test (same exact harmonic-floor construction
+as round 02, with S=10^50 and XMAX=10^6).
+Let U=sum_{p<q} w_p*w_q*d_pq, R=sum_{p<q} w_p*w_q*d_pq^2,
+d_pq=min(|x_p-x_q|,S-|x_p-x_q|), W=sum w_p.
+Expansion of the squared kernel, including diagonal terms, gives
+    Ctilde_3=1-8*U/(S*W^2)+8*R/(S^2*W^2).
+K^2 is 4-Lipschitz on the circle (0<=K<=1, K is 2-Lipschitz).
+If each harmonic phase has error at most e/S, the pair kernel
+has error at most 8*e/S. This supplies a certified finite interval.
+Prefix sums of w, w*x and w*x^2 on sorted phases, splitting the
+later entries at x+S/2, compute U,R in O(M log M) time or
+O(M) after sorting, without explicit pair enumeration.
+Executed results; brackets are integer endpoints in units of 10^-9:
+    j    X        M     C2 lower,upper        C3 lower,upper
+    5    10000    35    502604887,502604888   339660146,339660147
+    5    100000   286   501003272,501003273   334849633,334849634
+    5    1000000  2426  500161922,500162003   333632067,333632228
+    6    1000000  410   500915281,500915361   334355025,334355183
+    7    1000000  69    503001995,503002066   337358888,337359031
+The interval error is from the exact finite harmonic rounding,
+not an error estimate to the prime-distribution limit.
+At j=5,X=10^6 the excess over 1/3 is bounded by approximately
+[0.000298733,0.000298894] (outward values from unrounded bounds).
+The trend is consistent with irrationality but cannot prove it.
+
+Reproducer (JavaScript BigInt; same algorithm executed):
+const XMAX=1000000,S=10n**50n;
+const prime=new Uint8Array(XMAX+1);prime.fill(1,2);
+for(let p=2;p*p<=XMAX;p++)if(prime[p])
+  for(let q=p*p;q<=XMAX;q+=p)prime[q]=0;
+let H=0n,phase=[];
+for(let p=1;p<=XMAX;p++){
+  const n=BigInt(p);
+  if(p>1&&p%120===1&&prime[p]){
+    let v=0,h=p-1;while(h%5===0){v++;h/=5}
+    const P=n**5n*(n-1n);
+    phase.push({p,v,x:P*H%S,e:P*(n-1n)});
+  }
+  H+=S/(n**5n);
+}
+const cd=(n,d)=>(n+d-1n)/d;
+function pairs(X,L){
+ const es=phase.filter(a=>a.p<=X&&a.p%L===1);
+ if(!es.length)return null;
+ const maxV=Math.max(...es.map(a=>a.v));
+ const V=5n**BigInt(5*maxV);
+ const arr=es.map(a=>({...a,w:V-V/5n**BigInt(5*a.v)}))
+             .sort((a,b)=>a.x<b.x?-1:a.x>b.x?1:0);
+ let W=0n,e=0n,sw=[0n],sx=[0n],sq=[0n];
+ for(const a of arr){
+   W+=a.w;if(a.e>e)e=a.e;
+   sw.push(W);sx.push(sx.at(-1)+a.w*a.x);
+   sq.push(sq.at(-1)+a.w*a.x*a.x);
+ }
+ let U=0n,R=0n;
+ for(let i=0,j=0;i<arr.length;i++){
+   const {w,x}=arr[i];j=Math.max(j,i+1);
+   while(j<arr.length&&2n*(arr[j].x-x)<=S)j++;
+   for(const [a,b,y,sgn] of [[i+1,j,x,1n],[j,arr.length,S+x,-1n]]){
+     const W1=sw[b]-sw[a],A=sx[b]-sx[a],B=sq[b]-sq[a];
+     U+=w*sgn*(A-y*W1);R+=w*(B-2n*y*A+y*y*W1);
+   }
+ }
+ const D=S*S*W*W,N=D-8n*U*S+8n*R,er=8n*e*S*W*W;
+ const D2=S*W*W,N2=D2-4n*U,er2=4n*e*W*W;
+ return {X,L,M:arr.length,
+   C2:[((N2-er2)*1000000000n/D2).toString(),
+       cd((N2+er2)*1000000000n,D2).toString()],
+   C3:[((N-er)*1000000000n/D).toString(),
+       cd((N+er)*1000000000n,D).toString()]};
+}
+for(const X of [10000,100000,1000000])console.log(pairs(X,120));
+for(const L of [720,5040])console.log(pairs(1000000,L));
+
+BX02-20 / DYADIC RESOLUTION OF LINEAR-KERNEL BLIND SPOTS [!]
+For any probability phase law mu, define the dilated linear readout
+    Q_2(r)=int K(2^r*(x-y)) dmu(x)dmu(y), r>=0.
+From BX02-11, Q_2(r)-1/2=(4/pi^2) sum_{h odd>=1}
+|A_(2^r*h)|^2/h^2. Every positive integer uniquely factors as
+2^r times an odd positive integer. Grouping the nonnegative
+Fourier energy of BX02-16 by this factorization yields
+    Q_3(mu)-1/3 = sum_{r>=0} 4^(-r)*(Q_2(r)-1/2).
+Thus the single squared-kernel statistic packages the entire
+dyadic family of linear readouts into one scalar. All terms are
+nonnegative, so Q_3=1/3 iff every Q_2(r)=1/2.
+Truncation after r=R (inclusive) loses at most
+    (1/2)*sum_{r>R} 4^(-r) = (2/3)*4^(-R-1).
+This identity holds both for finite measures and the fixed-j
+limiting measures. In a uniform even d-grid the first linear
+readout is blind, but sufficiently many dyadic dilations remove
+the power of two in d and expose the rational phase law.
+No additional conjecture, prime limit estimate or irrationality
+claim follows from the grouping itself.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; SIMPLIFIED)
+The open endpoint now admits the equivalent fixed-j statement
+    lim_{X->infinity} C_{2,5}^{(3)}(X)=1/3.
+This removes the outer factorial limit from the auxiliary
+irrationality detector but does not remove the remaining
+prime-distribution/arithmetic obstacle. The rational-case gap
+2/(3d^2) is positive for each d but has infimum zero over
+unbounded d; finite approximations near 1/3, even with exact
+finite error bounds, are not a proof of equality of the limit.
+The actual rho<a_2, beta_B<3/5 and cofinal Cert(j) routes remain
+equivalent; no additional WX is introduced. To close this endpoint
+one needs a new independent bound forcing the Fourier energy
+to zero, or another independent proof of irrationality.
+The numerical cutoff, fixed test progression, grid cap and
+arithmetic precision are investigator-selected. No external
+literature novelty verification, Lean verification, proof-status
+promotion or new CX. AX02-01/02 remain source paper dependencies;
+BX02-01..20 are paper endpoints awaiting Lean verification,
+with the specified finite integer tests separately evaluated.
 Remaining WX endpoints: 1
