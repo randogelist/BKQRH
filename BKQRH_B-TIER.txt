@@ -1,0 +1,74 @@
+BKQRH
+=====
+VERSION: 1.0
+BRANCH: main
+MODE: B-Tier
+TARGET: BKQRH definition and conditional theorem
+STATUS: Open conjecture. The equivalence and zero lemma are derived
+on paper. No Lean check or certification is claimed.
+
+SCOPE
+The task here is to define BKQRH independently and derive its logical
+strength. Proving BKQRH is outside this definition package. The separate
+question of deriving the GGDMRH rows from URH remains open. Its status
+in the source project is unchanged.
+
+CANONICAL DEFINITION
+README.md defines the prime-pair coefficients, their order of limits,
+the Dirichlet series B and its continuation. The name BKQRH denotes
+the following full-strip conjecture, with B the continued function.
+
+    For every complex s, if 0 < Re s < 1 and B(s) = 0, then Re s = 1/2.
+
+Write O for the assertion that zeta(2k+1) is irrational for every
+integer k >= 1. Write RH_zeta for the classical Riemann hypothesis.
+The single-zero statement Re s_B = 1/2 is equivalent to O alone.
+
+AX INPUTS
+AX-01  Euler--Maclaurin summation and elementary geometric bounds.
+AX-02  Prime number theorem in fixed progressions, Rhin's theorem on
+       polynomials at primes, Weyl's criterion, weak convergence.
+AX-03  Meromorphic continuation and functional equation of Riemann
+       zeta, its residue 1 at 1, and Apery's irrationality of zeta(3).
+AX-04  Cauchy estimates, Rouche's theorem, local analytic inversion
+       and rational enclosures for the finite polynomial calculations.
+
+CONJECTURES AND DEPENDENCIES
+BKQRH is the project's proposed conjecture. It is the hypothesis of
+the forward conditional theorem. The converse assumes RH_zeta and O.
+The equivalence itself uses no conjectural input. There is no admission
+of BKQRH as an existing literature conjecture or an inference from
+classical RH alone. No conjecture is used to evaluate the coefficients.
+
+BX PAPER RESULTS
+BX-01  Prime-pair limit, from AX-01/02. For each k,n the limit c_k(n)
+       is 1/n for an irrational value and 1 for a rational value.
+       See PROOF.md, The prime-pair limits.
+BX-02  Meromorphic continuation, from BX-01 and AX-03. The residue rho
+       at 2 satisfies 0 <= rho < 1/16 and rho = 0 iff O.
+       See PROOF.md, Meromorphic continuation.
+BX-03  Uniform disk bounds, from AX-01/04. See DISK.md and verify_disk.py.
+       The integer check covers only the finite inequalities.
+BX-04  One simple zero and its motion, from BX-03 and AX-03/04.
+       For 0 <= u <= 1/4, the real part of the zero of
+       (1-u) zeta(s) + u zeta(s-1) in |s-(0.67+14.15i)| < 0.22
+       has derivative strictly between 20/19 and 20/11.
+BX-05  Single-zero criterion, from BX-02/04. Re s_B = 1/2 iff O,
+       where s_B is the zero at u = 4 rho. Its existence alone
+       does not give O.
+BX-06  Full equivalence, from BX-02/05. BKQRH iff RH_zeta and O.
+       In particular BKQRH implies irrationality of zeta(7).
+       See PROOF.md, The full critical-strip statement.
+
+SOURCE
+Adapted from GGDMRH_URH_JUNCTION_B-TIER.txt v1.12, sections 14,
+19--22 and 24, especially (107), (115)--(118) and (131)--(137).
+https://github.com/randogelist/attack-on-stokes/blob/5c374f0cac8a62ddf8e0c0c2b3d916f217d6af7b/attack-on-zeta-odd/GGDMRH/GGDMRH_URH_JUNCTION_B-TIER.txt
+
+EVIDENCE
+All BX entries refer to paper derivations awaiting Lean verification.
+The count below covers only the definition and conditional theorem.
+Neither the centrality of s_B nor BKQRH has been established.
+
+A-Tierability ready
+Remaining WX endpoints: 0
