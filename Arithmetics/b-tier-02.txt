@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 3.3
+VERSION: 3.4
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -8786,5 +8786,579 @@ The quantization and metric choices and model test ranges were
 investigator-selected. No external novelty verification, Lean
 verification or final certification is claimed.
 BX02-01..127 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
+Round 24 remaining WX endpoints: 1
+
+ROUND 25 / VERSION 3.4 / CLOSED SYMBOLIC COUNT AND VARIABLE RESOLUTION
+====================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or infrastructure
+pilot. Exact finite integer arithmetic only. Continue the auxiliary
+structural branch of rounds 22--24; unconditional WX02-01 remains
+active. Conditional results use CX-STR-01 (BKQRH), only through
+individual irrationality of the relevant odd-zeta value. The
+discrete Vandermonde product, Pfaffian algebra, and coding results
+are derived below; no claim of discovery priority for classical
+summation or toral dynamics is made. Literature novelty has not
+been independently verified. Resolution choices and finite test
+ranges were investigator-selected.
+
+BX02-128 / CLOSED DISCRETE VANDERMONDE PRODUCT [!!]
+CORRECTION: The subset sum of BX02-123 can be evaluated by a
+closed product, without enumerating time subsets. For integer
+D>=1 and n>=D write
+    S_D(n)=sum_(0<=h_1<...<h_D<n)
+              prod_(i<j)(h_j-h_i)/prod_(r=0)^(D-1) r!.
+Then
+    S_D(n)=prod_(1<=i<=j<=D)
+                 (n-D+i+j-1)/(i+j-1).                   (R25.1)
+The following algebraic proof also determines the polynomial
+extension of this sum, without a conjectural or numerical
+summation identity.
+
+Let b_r(x)=binom(x,r), r>=0, as a rational polynomial. For
+integer n>=0 let B be the n-by-D matrix with rows
+b(h)=(b_0(h),...,b_(D-1)(h)), h=0,...,n-1.
+The ordered D-row minors are the determinants of BX02-123,
+so S_D(n) is their sum, with zero sum when n<D.
+Define the D-by-D alternating matrix M(n), indexed from 0, by
+    M_rs(n)=sum_(0<=i<j<n) [b_r(i)*b_s(j)-b_s(i)*b_r(j)].
+Using the binomial summation identity
+sum_(i=0)^(j-1) b_r(i)=b_(r+1)(j), equivalently
+b_(r+1)(j+1)-b_(r+1)(j)=b_r(j), rewrite
+    M_rs(n)=sum_(j=0)^(n-1)
+           [b_(r+1)(j)*b_s(j)-b_r(j)*b_(s+1)(j)].
+If D is even put A_D(n)=M(n). If D is odd border M(n)
+by the column F(n)=(b_(r+1)(n))_(0<=r<D), its negative
+transpose, and a zero bottom-right entry.
+
+We first verify S_D(n)=Pf(A_D(n)) for all nonnegative n.
+The Pfaffian of a 2m-dimensional skew matrix is the
+coefficient of e_1 wedge ... wedge e_(2m) in the m-th
+exterior power divided by m! of its alternating two-form
+sum_(i<j) A_ij e_i wedge e_j. In particular it obeys
+Pf(T A T^T)=det(T)*Pf(A) for square T. For even D the
+two-form of M is sum_(i<j) b(i) wedge b(j). Expanding
+its exterior power and grouping by the chosen D distinct
+rows gives the determinant of those rows multiplied by
+the Pfaffian of the D-by-D matrix with every entry above
+the diagonal equal to one. This last Pfaffian equals
+one: expanding along the first row yields the alternating
+sum of D-1 copies of the smaller Pfaffian, and D-1 is
+odd; the base Pfaffian of the empty matrix is one.
+Thus the expansion gives exactly the ordered minor sum.
+For odd D append a last coordinate zero to each of the
+n original row vectors and append one final vector e_D
+in that new coordinate (indices 0,...,D). The resulting
+even-dimensional two-form has alternating matrix A_D(n).
+The same expansion applies, and the only nonzero full
+minors contain that final vector, with positive sign,
+reducing to the original D-row minors. This proves the
+Pfaffian identity in both parity cases.
+
+Each M_rs(n) extends to a rational polynomial in n of
+degree <=r+s+2: its summand is a polynomial in j of
+degree <=r+s+1, and summation raises degree by at most
+one. The latter fact follows by expressing a polynomial
+in the basis b_t(j) and summing to b_(t+1)(n).
+The border entry F_r(n) has degree r+1. Every term of
+the Pfaffian therefore has degree at most
+    L_D=sum_(r=0)^(D-1) r+D = D*(D+1)/2.
+For even D this uses D/2 paired entries, with two extra
+degrees per pair; for odd D one entry pairs with the
+border and contributes one extra degree, and the others
+pair as before.
+
+Next establish the forced polynomial roots, including
+their multiplicities. At integer n=m>=0, M(m) is a
+two-form supported on the span of m row vectors b(0),...,
+b(m-1), so its rank is <=m. At n=-m<0 the polynomial
+summation extends with the orientation
+    sum_(j=0)^(n-1) f(j) = -sum_(j=-m)^(-1) f(j).
+For polynomial f this identity follows from its discrete
+antiderivative, valid at every integer argument. Further
+b_(r+1)(j)=-sum_(i=j)^(-1) b_r(i) for j<0. Substituting
+shows
+    M(-m)=-sum_(-m<=i<j<=-1) b(i) wedge b(j)
+in two-form notation. Hence rank M(-m)<=m as well.
+The odd border adds only the single new direction e_D,
+since F(-m)=-sum_(i=-m)^(-1) b(i), and similarly at m>=0.
+The bordered matrix thus has rank at most m+1 at n=+/-m.
+
+Here is the multiplicity argument. For a polynomial
+skew matrix A(t) of even size N and rank r at t=t0,
+its Pfaffian has a zero of multiplicity at least
+(N-r)/2, interpreting multiplicity zero as no assertion.
+Choose a constant invertible congruence so that the last
+N-r coordinates form the kernel at t0. Such a congruence
+exists by choosing a basis for the radical and extending
+it. Every entry touching a kernel coordinate is divisible
+by t-t0. In each perfect-matching term of the Pfaffian
+at least (N-r)/2 factors touch such coordinates. The
+congruence changes the Pfaffian by only a nonzero constant
+factor. This proves the stated multiplicity lower bound.
+
+For integer n with |n|=m<D, skew rank is even, so
+    even D: rank <=2*floor(m/2);
+    odd D:  rank <=2*floor((m+1)/2), size N=D+1.
+In either case Pf(A_D(n)) is divisible by
+(n-n0)^floor((D+1-|n0|)/2) at every integer n0 with
+|n0|<D. These are precisely the zeros and multiplicities
+of the polynomial
+    prod_(1<=i<=j<=D) (n-D+i+j-1).
+Indeed the root n0=D+1-i-j occurs with that multiplicity
+by counting pairs of indices of given sum; the symmetry
+(i,j)->(D+1-j,D+1-i) gives equal counts at opposite roots.
+The total multiplicity is L_D, the established degree
+bound. The Pfaffian is not the zero polynomial since at
+n=D there is exactly one minor, the lower triangular
+binomial matrix with all diagonal entries one. Thus
+the forced product determines the entire polynomial
+up to a nonzero constant. Evaluation at n=D fixes the
+constant as 1/prod_(i<=j)(i+j-1), proving (R25.1).
+The polynomial extension also satisfies
+    S_D(-n)=(-1)^L_D*S_D(n)
+by symmetry of the roots.
+
+BX02-129 / CLOSED BKQRH WORD POLYNOMIAL AND EXTENSION RATIO [!!]
+Assume the single-order irrationality supplied by CX-STR-01,
+put D=3*k and use q>=2^D equal bins. The phase process is
+that of BX02-117 and the exact chamber count BX02-123.
+Combining with (R25.1) gives
+    W_(D,q)(n)=q^n                                  for n<=D,
+    W_(D,q)(n)=q^D*prod_(i<=j)
+                       (n-D+i+j-1)/(i+j-1)           for n>=D.
+Thus the exact positive-probability word count for n>=D
+is a polynomial in n of degree L_D, with leading term
+    q^D*n^L_D/prod_(i<=j)(i+j-1).
+This supplies the closed leading constant in BX02-124:
+the ordered Vandermonde integral divided by prod r!
+is exactly 1/prod_(i<=j)(i+j-1).
+Only D*(D+1)/2 rational factors are needed to evaluate
+the count; this is a count of arithmetic operations,
+not a bound on total bit complexity or on output size.
+
+For the actual conditional zeta(5) process use D=6, q=64.
+Exact integer word counts:
+    n=6:   68719476736
+    n=7:   4398046511104
+    n=20:  79265982435870271078400
+    n=100: 44867243492025734386237350535495680000.
+The last two were displayed in rounded scientific notation
+in the user-facing response. These are limiting support
+counts, not measurements of actual prime-word frequencies.
+
+For n>=D the ratio telescopes over j at each fixed i:
+    W_(D,q)(n+1)/W_(D,q)(n)
+       =prod_(i=1)^D (n+i)/(n-D+2*i-1).
+Indeed successive numerator factors at j+1 cancel the
+denominator factors at j+1. Since D is fixed,
+    ratio=1+L_D/n+O_D(n^(-2)),
+using the sum of numerator-minus-denominator differences
+sum_(i=1)^D (D+1-i)=L_D.
+
+For each positive-probability length-n word w let e(w)
+be its number of positive-probability one-symbol extensions.
+There is at least one such extension, since the finite
+next-label partition of the word has its positive total
+probability. There are at most 2^D: the last D bins and
+the top finite-difference recurrence restrict the next
+real phase to an interval of length <=(2^D-1)/q, which
+intersects at most 2^D bins up to endpoints of measure
+zero, as in BX02-124. Earlier observations can only
+further restrict this set. Let B_n=count of words for
+which e(w)>=2. Counting each length-(n+1) word by its
+unique length-n prefix gives
+    W(n+1)-W(n)=sum_w (e(w)-1),
+    [W(n+1)-W(n)]/(2^D-1) <= B_n <= W(n+1)-W(n).
+Therefore
+    B_n/W(n)=Theta_D(1/n)
+for fixed D and q>=2^D as n tends to infinity. The
+implicit constants may be taken to depend on D alone.
+This is the fraction under UNIFORM COUNTING of support
+words, not their probabilities under Haar. In particular,
+it does not by itself estimate the prediction error of
+a random observed word.
+
+BX02-130 / EXACT VARIABLE-RESOLUTION ARRANGEMENT LAW [!!]
+Retain the limiting model of BX02-117 with irrational
+c=D!*alpha. At time h use q_h>=2 equal half-open bins
+of the circle, where each q_h is an integer; these
+integers are prescribed independently of the state.
+For a block of length n require the local condition
+    sum_(r=0)^D binom(D,r)/q_(h+r) <=1
+for every integer h with 0<=h<=n-D-1.                (R25.2)
+The condition is vacuous for n<=D. It is sufficient,
+not claimed necessary, for a word--chamber bijection.
+It includes q_h>=2^D for all h but permits some lower
+resolutions if other terms in their windows compensate.
+
+For n<=D independence gives W_D(n;q)=prod_(h<n) q_h.
+For n>=D the exact count is
+    W_D(n;q)=sum_(0<=h_1<...<h_D<n)
+                  det(B_h)*prod_(i=1)^D q_(h_i),       (R25.3)
+where det(B_h)=prod_(i<j)(h_j-h_i)/prod_(r<D) r!.
+Proof: repeat the arrangement argument of BX02-123
+with q_h boundaries at time h. Each D-tuple of times
+has precisely det(B_h)*prod_i q_(h_i) vertices; no
+D+1 different time boundaries meet because their
+levels are rational and their Lagrange relation has
+nonzero integer coefficient of irrational c.
+The first D time coordinates still give a unimodular
+coordinate system. Their q_h-grids make every lifted
+chamber bounded, with closure in an initial box of
+side lengths 1/q_0,...,1/q_(D-1). The same generic
+linear functional establishes a bijection of chamber
+orbits and vertices. Every chamber gives a word.
+For two representatives of the same word, their
+differences e_h in their common real bin satisfy
+|e_h|<1/q_h in the interiors. Their D-th finite
+difference is an integer by the modular recurrence.
+By (R25.2) its absolute value is strictly less than
+one and so it is zero. Hence the differences come
+from a single degree-<D polynomial over the whole
+observed block. Straight-line interpolation of the
+first D representatives keeps all observed phases
+in their prescribed bins. Thus each interior word
+set is connected, and corresponds to precisely one
+chamber. Boundaries are Haar-null as before. This
+proves (R25.3). No finite-prime exact coding assertion
+or claim for arbitrary coarse resolutions is made.
+
+Example (auxiliary dimensions, not necessarily actual
+D=3*k):
+    D=2, q=(3,6,3,6,3): 324 words;
+    D=3, q=(4,12,12,4): 2304 words.
+Both have resolutions below 2^D and satisfy (R25.2)
+with equality in some windows. The word counts remain
+exact despite that equality because the individual
+interior differences are strictly below their bin widths.
+
+BX02-131 / WEIGHTED PFAFFIAN EVALUATION AND RESOLUTION-GROWTH LAW
+For any nonnegative integer weights w_h, h=0,...,n-1,
+the weighted determinant sum on the right of (R25.3)
+with w in place of q has an exact finite Pfaffian
+evaluation. In the proof of BX02-128 replace row b(h)
+by w_h*b(h). Then the two-form entries are
+    M_rs=sum_(j<n) [P_r(j)*w_j*b_s(j)
+                        -w_j*b_r(j)*P_s(j)],
+    P_r(j)=sum_(0<=i<j) w_i*b_r(i).
+For odd D the border entry is P_r(n).
+The same exterior-power expansion proves equality
+with the weighted determinant sum for every weight
+choice, with no fineness or positivity premise needed
+for the algebraic identity. Nonnegative weights are
+used for the counting interpretation only.
+All matrix entries can be accumulated in O(n*D^2)
+integer operations using the prefix vector. The
+Pfaffian can be computed by skew elimination in
+O(D^3) arithmetic operations over Q, choosing a
+nonzero pivot in the first remaining row or
+returning zero if that row vanishes. This operation
+count ignores bit lengths. The finite count proof
+does not require enumerating all D-tuples or words.
+The closed product of BX02-128 is a specialization
+to uniform weights; no general product for arbitrary
+weights is asserted.
+
+Suppose now that the prescribed resolutions satisfy
+(R25.2) at every window and
+    q_h ~ Q*(h+1)^gamma, gamma>=0, Q>0.
+For fixed D, the Riemann sum (R25.3) yields
+    W_D(n;q) ~ C_(D,gamma)*Q^D
+                  *n^[D(D+1)/2+D*gamma],
+where
+    C_(D,gamma)=1/prod_(r<D) r!
+      *integral_(0<u_1<...<u_D<1)
+               prod_i u_i^gamma *prod_(i<j)(u_j-u_i) du.
+For gamma=0 set u^0=1 at zero. The integral is finite
+and positive. To justify the Riemann limit, normalize
+the differences h_j-h_i by n and each weight by
+n^gamma. On any truncated region u_i>=epsilon>0
+the assumed sequence asymptotic is uniform for all
+h_i>=epsilon*n, since the lower index tends to infinity.
+Over the whole grid q_h<=C*(h+1)^gamma for a finite
+constant C, so all normalized factors are uniformly
+bounded. The discarded region with any h_i<epsilon*n
+has at most O_D(epsilon*n^D+n^(D-1)) grid tuples,
+and its normalized contribution tends to zero as
+epsilon decreases to zero. The same holds for the
+integral near that boundary. This proves the Riemann
+limit rigorously, including gamma=0. Consequently
+    lim_n log W_D(n;q)/log n = D(D+1)/2 + D*gamma.
+In particular for the conditional zeta(5) process
+the exponent is 21+6*gamma. This concerns prescribed
+time-dependent resolution, not stationarity of such
+a varying-symbol process. No additional Diophantine
+assumption about c is used beyond its irrationality.
+
+BX02-132 / QUANTIZED ONE-STEP PREDICTABILITY [!!]
+Return to FIXED q>=2^D and the stationary single-order
+limiting process under irrational c. Stationarity
+follows from its Haar initial law and the affine
+unimodular shift of the difference coordinates
+(BX02-119). Write Y_h for its bin label, H_n for
+Shannon entropy of Y_0,...,Y_(n-1), and
+    h_n=H(Y_n | Y_0,...,Y_(n-1)), n>=1,
+    h_0=H(Y_0).
+By stationarity and conditioning reducing entropy,
+h_(n+1)<=h_n. The chain rule gives H_n=sum_(i=0)^(n-1) h_i,
+so h_n<=H_n/n. From the exact word polynomial
+in BX02-129, H_n<=log W(n)=L_D*log n+O_(D,q)(1).
+Thus
+    h_n=O_(D,q)(log n/n).
+Define the optimal prediction of Y_n from its preceding
+n bin labels as choosing a most likely conditional
+label. Its mean probability of error is
+    E[1-max_j P(Y_n=j | preceding n labels)].
+For each finite conditional probability vector p, its
+entropy is >=-log(max_j p_j), so max_j p_j>=exp(-H(p)).
+By Jensen's inequality for the convex exponential
+exp(-x), the mean success probability is >=exp(-h_n).
+Consequently
+    P_error^opt(n)<=1-exp(-h_n)<=h_n
+                  =O_(D,q)(log n/n).
+These are statements about the exact limiting stationary
+law and its optimal conditional prediction, not a practical
+algorithm with a known effective prime cutoff or a claim
+of cryptographic randomness. They concern probability
+weighting, unlike the uniform support branching count
+of BX02-129. Finite-order exact independence (through
+D distinct times) is entirely consistent with asymptotic
+one-step predictability beyond that finite order.
+The conditional result uses individual irrationality,
+not the RH component of BKQRH. It is unconditional
+for k=1 by Apery's theorem.
+
+BX02-133 / EXACT ARITHMETIC CHECKS AND REPRODUCERS
+Three completed arithmetic batches, all passed:
+A. 900 exact Pfaffian/product comparisons, D=1,...,20,
+   n=-D-3,...,D+20 (including 400 forced-root and 270
+   polynomial reflection checks); 84 direct minor-sum
+   comparisons (39186 time subsets), and 820 extension
+   ratio comparisons. Large exact products evaluated
+   through D=150,n=1000 (S_D has 9887 decimal digits).
+B. 392 weighted Pfaffian/direct-sum comparisons with
+   51584 time subsets, including 115 zero-count cases.
+   Weights include zero in some synthetic arithmetic cases;
+   these are not quantization resolutions in those cases.
+C. Six mixed-resolution arrangements, 14 local-window
+   guards, 45 determinant checks, 53824 distinct vertices
+   and equally many distinct words with exact interior
+   witnesses. 266522 individual word-coordinate checks.
+   Results:
+     D    q_h                vertices = words
+     1    2,3,4,5,6             20
+     2    4,5,6,7               294
+     2    3,6,3,6,3             324
+     3    4,12,12,4             2304
+     3    8,9,10,8,11           27330
+     3    4,16,16,16,4          23552
+   As in BX02-127 these finite geometric tests use the
+   synthetic rational top phase c=1/1009; absence of
+   degenerate extra boundaries is checked vertex by vertex.
+   They do not prove irrationality of an actual zeta value
+   or constitute finite-prime statistical simulations.
+
+Reproducer A (JavaScript BigInt; exact executed core):
+function fact(n){let a=1n;for(let i=2;i<=n;i++)a*=BigInt(i);return a}
+function binom(n,j){
+ let v=1n;for(let i=1;i<=j;i++){const t=v*BigInt(n-i+1);
+ if(t%BigInt(i))throw Error("binom");v=t/BigInt(i)}return v;
+}
+function pf(A){
+ const n=A.length;let M=A.map(r=>r.slice()),den=1n,sgn=1n;
+ if(!n)return 1n;
+ for(let k=0;k<n-2;k+=2){
+  let j=k+1;while(j<n&&!M[k][j])j++;if(j===n)return 0n;
+  if(j!==k+1){[M[j],M[k+1]]=[M[k+1],M[j]];
+   for(let i=0;i<n;i++)[M[i][j],M[i][k+1]]=[M[i][k+1],M[i][j]];
+   sgn=-sgn}
+  let p=M[k][k+1];
+  for(let i=k+2;i<n;i++)for(let j=i+1;j<n;j++){
+   let t=p*M[i][j]-M[k][i]*M[k+1][j]+M[k][j]*M[k+1][i];
+   if(t%den)throw Error("nonexact pf division");
+   M[i][j]=t/den;M[j][i]=-M[i][j];
+  }den=p;
+ }
+ return sgn*M[n-2][n-1];
+}
+function matrix(D,n){
+ const N=D+D%2,M=Array.from({length:N},()=>Array(N).fill(0n));
+ for(let j=Math.min(0,n);j<Math.max(0,n);j++){
+  let b=Array.from({length:D+1},(_,r)=>binom(j,r)),sgn=n>=0?1n:-1n;
+  for(let r=0;r<D;r++)for(let s=r+1;s<D;s++)
+   M[r][s]+=sgn*(b[r+1]*b[s]-b[r]*b[s+1]);
+ }
+ if(D%2)for(let r=0;r<D;r++)M[r][D]=binom(n,r+1);
+ for(let r=0;r<N;r++)for(let s=r+1;s<N;s++)M[s][r]=-M[r][s];
+ return M;
+}
+function product(D,n){
+ let a=1n,b=1n;
+ for(let i=1;i<=D;i++)for(let j=i;j<=D;j++){
+  a*=BigInt(n-D+i+j-1);b*=BigInt(i+j-1)
+ }
+ if(a%b)throw Error("product noninteger");return a/b;
+}
+function vand(hs){
+ let a=1n,b=1n;
+ for(let i=0;i<hs.length;i++){b*=fact(i);for(let j=i+1;j<hs.length;j++)
+  a*=BigInt(hs[j]-hs[i])}
+ if(a%b)throw Error("vand");return a/b;
+}
+function direct(D,n,w=Array(n).fill(1n)){
+ let s=0n,count=0;
+ function rec(h,start,m){
+  if(h.length===D){s+=vand(h)*m;count++;return}
+  for(let i=start;i<=n-(D-h.length);i++){h.push(i);rec(h,i+1,m*w[i]);h.pop()}
+ }
+ rec([],0,1n);return {s,count};
+}
+let pfChecks=0,directChecks=0,tuples=0,ratioChecks=0,zeroChecks=0,
+ reflectionChecks=0,large=[];
+for(let D=1;D<=20;D++){
+ for(let n=-D-3;n<=D+20;n++){
+  let a=pf(matrix(D,n)),b=product(D,n);if(a!==b)throw Error("pf");
+  pfChecks++;if(Math.abs(n)<D){if(a!==0n)throw Error("root");zeroChecks++}
+  if(n<0){if(a!==((D*(D+1)/2)%2?-1n:1n)*product(D,-n))
+    throw Error("sym");reflectionChecks++}
+ }
+ for(let n=D;n<=D+40;n++){
+  let a=1n,b=1n;for(let i=1;i<=D;i++){a*=BigInt(n+i);b*=BigInt(n-D+2*i-1)}
+  if(product(D,n+1)*b!==product(D,n)*a)throw Error("ratio");ratioChecks++;
+ }
+}
+for(let D=1;D<=7;D++)for(let n=D;n<=15;n++){
+ let r=direct(D,n);if(r.s!==product(D,n))throw Error("direct");
+ directChecks++;tuples+=r.count;
+}
+for(let [D,n] of [[6,20],[6,100],[9,100],[15,1000],[30,1000],[150,1000]]){
+ let p=product(D,n);large.push({D,n,digits:p.toString().length,
+ prefix:p.toString().slice(0,30)});
+}
+if(pfChecks!==900||directChecks!==84||tuples!==39186||ratioChecks!==820||
+ zeroChecks!==400||reflectionChecks!==270)throw Error("counts");
+console.log({pfChecks,directChecks,tuples,ratioChecks,zeroChecks,reflectionChecks,large});
+
+Reproducer B (exact weighted test; reuse binom, pf, vand, direct from A):
+function weightedMatrix(D,w){
+ const N=D+D%2,M=Array.from({length:N},()=>Array(N).fill(0n)),
+ pre=Array(D).fill(0n);
+ for(let j=0;j<w.length;j++){
+  const b=Array.from({length:D},(_,r)=>w[j]*binom(j,r));
+  for(let r=0;r<D;r++)for(let s=r+1;s<D;s++)M[r][s]+=pre[r]*b[s]-b[r]*pre[s];
+  for(let r=0;r<D;r++)pre[r]+=b[r];
+ }
+ if(D%2)for(let r=0;r<D;r++)M[r][D]=pre[r];
+ for(let r=0;r<N;r++)for(let s=r+1;s<N;s++)M[s][r]=-M[r][s];return M;
+}
+let testsB=0,tuplesB=0,zeroB=0,stateB=24680;
+function rngB(){stateB=(Math.imul(stateB,1664525)+1013904223)>>>0;return stateB}
+for(let D=1;D<=7;D++)for(let n=0;n<=13;n++)for(let mode=0;mode<4;mode++){
+ let w=Array.from({length:n},(_,i)=>
+  BigInt(mode===0?1:mode===1?i+1:mode===2?rngB()%13:1+rngB()%17));
+ let x=pf(weightedMatrix(D,w)),y=direct(D,n,w);
+ if(x!==y.s||x<0n)throw Error("weighted");testsB++;tuplesB+=y.count;
+ if(x===0n)zeroB++;
+}
+if(testsB!==392||tuplesB!==51584||zeroB!==115)throw Error("counts");
+console.log({testsB,tuplesB,zeroB});
+console.log([6,7,20,100].map(n=>({n,exact:(64n**6n*product(6,n)).toString()})));
+
+Reproducer C (separate script; reuse det, adj, choose, dot, mul,
+mod, gcd from BX02-127 reproducer A, and binom from current A).
+Mixed-radix version of the exact rational vertex construction:
+function* tuplesMix(bounds){
+ let a=Array(bounds.length).fill(0n);for(;;){yield a.slice();
+ let i=a.length-1;while(i>=0&&++a[i]===bounds[i]){a[i]=0n;i--}
+ if(i<0)return}
+}
+let modelsC=0,localGuards=0,detChecksC=0,verticesAllC=0,wordChecks=0,
+ resultsC=[];const pC=1009n;
+for(let [D,qs] of [[1,[2,3,4,5,6]],[2,[4,5,6,7]],[2,[3,6,3,6,3]],
+ [3,[4,12,12,4]],[3,[8,9,10,8,11]],[3,[4,16,16,16,4]]]){
+ let n=qs.length,Q=qs.map(BigInt),L=Q.reduce((a,b)=>a/gcd(a,b)*b,1n),
+ maxQ=Q.reduce((a,b)=>a>b?a:b,1n);
+ for(let h=0;h+D<n;h++){
+  let s=0n;for(let r=0;r<=D;r++)s+=binom(D,r)*L/Q[h+r];
+  if(s>L)throw Error("fineness");localGuards++;
+ }
+ let B=Array.from({length:n},(_,h)=>Array.from({length:D},(_,r)=>binom(h,r))),
+ c=Array.from({length:n},(_,h)=>binom(h,D)),
+ w=Array.from({length:D},(_,j)=>100n**BigInt(j)),verts=new Set(),
+ words=new Set(),expected=0n;
+ for(let hs of choose(n,D)){
+  let M=hs.map(h=>B[h]),d=det(M),A=adj(M);
+  if(d<=0n||M.some((row,i)=>Array.from({length:D},(_,j)=>dot(row,A.map(r=>r[j])))
+   .some((z,j)=>z!==(i===j?d:0n))))throw Error("det");
+  expected+=d*hs.reduce((a,h)=>a*Q[h],1n);detChecksC++;
+  let ker=new Map();
+  for(let t of tuplesMix(Array(D).fill(d))){
+   let key=mul(A,t).map(z=>mod(z,d).toString()).join(",");
+   if(!ker.has(key))ker.set(key,t);
+  }
+  if(BigInt(ker.size)!==d)throw Error("kernel");
+  let signs=Array.from({length:D},(_,j)=>{let z=dot(w,A.map(row=>row[j]));
+   if(!z)throw Error("generic");return z>0n?1n:-1n});
+  let v=mul(A,signs),dv=B.map(row=>dot(row,v)),
+   V=dv.reduce((m,x)=>{x=x<0n?-x:x;return x>m?x:m},0n),
+   E=2n*maxQ*(V+1n),D0=d*L*pC;
+  for(let js of tuplesMix(hs.map(h=>Q[h])))for(let t of ker.values()){
+   let rhs=js.map((z,i)=>pC*z*(L/Q[hs[i]])-L*c[hs[i]]+L*pC*t[i]),
+    x=mul(A,rhs).map(z=>mod(z,D0));
+   let g=x.reduce((s,z)=>gcd(s,z),D0),
+    key=x.map(z=>z/g).join(",")+"/"+(D0/g);
+   if(verts.has(key))throw Error("duplicate vertex");verts.add(key);
+   let word=[];
+   for(let h=0;h<n;h++){
+    let val=dot(B[h],x)+c[h]*(D0/pC),
+     f=Q[h]*mod(val,D0),jj=hs.indexOf(h);
+    let at=f%D0===0n;if(at!==(jj>=0))throw Error("extra boundary");
+    let z=f/D0;if(at&&signs[jj]===-1n)z=mod(z-1n,Q[h]);
+    let f2=Q[h]*mod(E*val+dv[h],D0*E);
+    if(f2%(D0*E)===0n||f2/(D0*E)!==z)throw Error("interior");
+    word.push(z.toString());wordChecks++;
+   }
+   let label=word.join(",");if(words.has(label))throw Error("duplicate word");
+   words.add(label);
+  }
+ }
+ if(BigInt(verts.size)!==expected||verts.size!==words.size)throw Error("count");
+ modelsC++;verticesAllC+=verts.size;
+ resultsC.push({D,q:qs,vertices:verts.size,words:words.size});
+}
+if(modelsC!==6||localGuards!==14||detChecksC!==45||
+ verticesAllC!==53824||wordChecks!==266522)throw Error("counts");
+console.log({modelsC,localGuards,detChecksC,verticesAllC,wordChecks,resultsC});
+
+The reproducer snippets reuse exact helpers and rename
+some counters from the separately executed batches. The
+finite model tests do not establish the analytic
+predictability bound by simulation; that follows from
+the entropy inequality in BX02-132.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; CLOSED COMPLEXITY BRANCH)
+The earlier exact determinant word count now has a closed
+product evaluation, complete polynomial and extension ratio.
+The variable-resolution theorem gives an exact weighted
+count with a local recurrence-window condition and a
+graded resolution-growth exponent. Under individual odd-zeta
+irrationality the fixed-resolution limiting process has
+vanishing optimal conditional prediction error despite
+its exact finite-order independence. These are distinct
+structural properties of the auxiliary harmonic-phase law.
+No unconditional zeta(5) irrationality, unknown zeta rank,
+finite-prime convergence rate, or RH zero-statistics
+consequence is established. Canonical BKQRH and previously
+recorded denominator cutoffs remain unchanged. No additional
+CX or WX is admitted for the original target. The algebraic
+proofs and arithmetic checks are not Lean verification.
+The resolution choices, auxiliary constructions, and
+finite test ranges were investigator-selected. No external
+literature novelty verification or final certification.
+BX02-01..133 are paper endpoints awaiting Lean verification,
 with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
