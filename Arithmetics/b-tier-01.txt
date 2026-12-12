@@ -7764,3 +7764,591 @@ Five prior conditional certificate entries remain separate.
 No Lean verification, evidence promotion or goal change.
 Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 20 / VERSION 1.19 / BKQRH_URH_JUNCTION / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization
+zeta(5). This round extends the auxiliary junction from the
+Dedekind/finite-image Artin sector to the completed unitary
+cuspidal GL(n)/Q Rankin--Selberg sector. It does NOT identify
+that sector with the whole selected URH tagged family.
+Prior work retained verbatim. No new active target or WX endpoint.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission or Lean execution.
+No new conjectural input is admitted.
+
+ANALYTIC SCOPE / AX INPUTS
+Use a finite tuple pi_1,...,pi_r of unitary cuspidal
+automorphic representations of GL(n_i) over Q, allowing
+the trivial GL(1) character and repetitions. Write Pi for
+their isobaric sum (only its finite product of L-functions
+is used). For the selected Rankin--Selberg factors and their
+finite-order Dirichlet twists use the established classical
+analytic properties:
+* Euler products, unramified Satake parameter multiplication,
+  contragredient and unramified local twist compatibility,
+  absolute logarithmic derivative series in a sufficiently
+  far right half-plane;
+* completed meromorphic continuation and functional equations,
+  only finitely many poles, all on the boundary lines Re s=0,1,
+  with pole locations and orders given by the usual cuspidal
+  Rankin--Selberg pole criterion, and entire functions of
+  order at most one after clearing the exact pole divisors;
+* nonvanishing on and outside the boundary of the critical
+  strip, away from poles, for these completed factors.
+These are the standard Rankin--Selberg analytic inputs, not
+Ramanujan or GRH. For general abstract L-objects the
+construction applies only when the corresponding listed
+properties and the local twist identity are supplied.
+One can omit boundary nonvanishing as an AX if the conclusion
+is phrased as zero-freeness of the pole-cleared completed
+functions in the FULL right half-plane Re s>1/2 rather than
+the open-strip RH statement. We retain the precise full
+right-half-plane formulation of the analytic detector.
+No web verification of more recent literature or novelty
+is available. No assertion about unknown analytic properties
+of arbitrary motivic/automorphic tags is made.
+
+BX-AR126: POSITIVE RANKIN--SELBERG COLLECTIVE PRODUCT [!!].
+For the finite tuple define the uncompleted product
+ L_Pi(s)=product_(i,j) L(s,pi_i x contragredient(pi_j)),
+and write, initially in a sufficiently far right half-plane,
+ -L_Pi'(s)/L_Pi(s)=sum_(n>=2) b_Pi(n)*n^(-s).
+The coefficients are supported on prime powers. At a prime
+unramified for every pi_i, let alpha_(i,a)(p) be its Satake
+parameters. By unitarity the contragredient parameters are
+the complex conjugate multiset. The local Rankin--Selberg
+Euler factors therefore give
+ b_Pi(p^m)=log(p)*|sum_(i,a)alpha_(i,a)(p)^m|^2>=0.
+No upper bound of Ramanujan type is required. We do NOT
+silently apply this unramified formula at ramified primes:
+there use the actual local logarithmic-derivative coefficients.
+The complete product contains every ordered-pair factor.
+In particular choosing a tuple containing 1 and pi includes
+the standard L(s,pi) and its dual; choosing a tuple with
+pi and contragredient(pi') includes L(s,pi x pi').
+Completed factors have no poles in the open strip, so
+their product has a zero there whenever any factor does,
+with multiplicities added. There is no cancellation between
+different factors in this strip. This is the positive
+collective analogue of AR113/120 for this sector.
+We use prime POWERS throughout the automorphic construction;
+discarding those with m>=2 as an analytic error holomorphic
+on Re s>1/2 would require additional local coefficient
+bounds not supplied here. No such discarded error occurs.
+
+BX-AR127: CHARACTER-FREE PRIME-POWER PROJECTION AND
+CANONICAL WEIGHT INVERSION [!!].
+Fix L a positive multiple of 120, r_5=v_5(L)>=1.
+For each Dirichlet character chi modulo L let chi^* denote
+its primitive inducer. Form the finite uncompleted product
+ P_(Pi,L)(s)=product_(chi mod L) product_(i,j)
+      L(s,pi_i x (contragredient(pi_j) tensor chi^*)).
+Let b_(Pi,L)(n) be its logarithmic-derivative coefficients.
+For p not dividing L, the local unramified twist identity
+gives the exact coefficient relation
+ b_(Pi,L)(p^m)=b_Pi(p^m)*sum_(chi mod L)chi(p)^m
+             =phi(L)*b_Pi(p^m)*1_{p^m=1 mod L}.
+This holds also at a prime where pi_i is ramified but
+chi^* is unramified, by compatibility of local Euler
+factors with an unramified twist. The actual coefficients
+at primes p|L are kept explicitly. The character sum is
+equivalently the trace of the regular multiplication
+permutation R_(p^m) on units modulo L, by AR113.
+The projection is nonnegative at the fully unramified
+primes by AR126; no sign at bad primes is needed below.
+
+For real X>=1 use the twice-smoothed kernel
+ kappa_X(n)=(1-n/X)^2 if n<=X, zero otherwise.
+Define the prime-power weighted normalizers
+ Z_(Pi,M)(X)=sum_(n>=2,n=1 mod M) b_Pi(n)*W(n)*kappa_X(n),
+ W(n)=1-5^(-5*v_5(n-1)),
+for every M divisible by L. In this formula n is a prime
+power (the other coefficients are zero), and W(n) extends
+the original canonical zeta(5) weight to those powers
+without changing it at primes. The valuation is well
+defined since n>=2.
+Use the exact coefficients c_j of AR112 with r=r_5.
+For each n=1 mod L, W(n)*sum_(j=0)^v5(n-1)-r c_j=1.
+Hence the unweighted projected smoothed sum satisfies
+ T_(Pi,L)(X):=sum_(n>=2,n=1 mod L) b_Pi(n)*kappa_X(n)
+       =sum_(j>=0)c_j*Z_(Pi,L*5^j)(X).
+There are only finitely many nonempty summands for every X.
+The coefficient identity is valid for arbitrary complex
+b_Pi(n), so no unramified formula or positivity is being
+assumed where it is not justified.
+Let
+ S_bad(X)=sum_(p|L) sum_(m>=1) b_(Pi,L)(p^m)*kappa_X(p^m).
+These local coefficients are explicitly retained, not
+discarded by a Ramanujan-dependent estimate. We obtain
+ sum_(n>=2)b_(Pi,L)(n)*kappa_X(n)
+    =phi(L)*sum_(j>=0)c_j*Z_(Pi,L*5^j)(X)+S_bad(X).
+This is an exact canonical-weight inversion of the
+collective automorphic prime-power statistic. It uses
+a fixed base modulus L; it does not assert any
+uniform-in-conductor error estimate over the tower.
+
+BX-AR128: ARCHIMEDEAN-CORRECTED SMOOTHED MELLIN DETECTOR [!!].
+Complete the finite product P=P_(Pi,L) in its usual
+unitary normalization:
+ Lambda_P(s)=Q_P^(s/2)*product_nu Gamma_R(s+mu_nu)*P(s),
+where Gamma_R(s)=pi^(-s/2)*Gamma(s/2), Q_P>0, and
+the finite gamma shifts include multiplicities.
+Complex gamma factors can be written as pairs of real
+gamma factors, absorbing constants into the normalization.
+Let the exact finite pole divisor of Lambda_P be
+{(lambda,m_lambda)} and let
+ p_0(s)=product_lambda(s-lambda)^(m_lambda),
+ Xi_P(s)=p_0(s)*Lambda_P(s).
+This clears the actual poles (do not multiply by artificial
+extra factors creating zeros). The classical analytic inputs
+give an entire function of order at most one. Under the
+stated boundary properties its zeros are precisely the
+nontrivial completed zeros of the factors, with
+multiplicity. The following detector also works directly
+for the full zero set of Xi_P if these boundary properties
+are not assumed. No conjecture about its zeros is used
+in defining p_0 or the gamma poles.
+
+Put G(s)=product_nu Gamma_R(s+mu_nu), and let
+{(a,m_a)} denote the poles of G in Re s>1/2, with
+orders combined when poles coincide. This is a finite
+list, since each gamma factor has its poles at
+s=-mu_nu-2j for integers j>=0. A non-tempered
+archimedean parameter can contribute a pole in this
+region, which must not be mistaken for a nontrivial zero.
+For complex a with Re a>1/2 define the explicit function
+ J_a(X)=integral_1^X (1-t/X)^2*t^(a-1)dt
+       =2*X^a/[a(a+1)(a+2)]-1/a
+                           +2/[X(a+1)]-1/[X^2(a+2)].
+No denominators vanish in this range. Its Mellin transform,
+for Re s>Re a and Re s>0, is
+ integral_1^infinity J_a(X)*X^(-s-1)dX
+       = 2/[s(s+1)(s+2)(s-a)].
+This follows either by Fubini using the defining integral
+or by the displayed elementary formula.
+Define the actual corrected, twice-smoothed arithmetic error
+ E_(Pi,L)(X)=sum_(j>=0)c_j*Z_(Pi,L*5^j)(X)
+       +1/phi(L)*[S_bad(X)
+          -sum_(lambda:Re lambda>1/2) m_lambda*J_lambda(X)
+          +sum_(a:Re a>1/2) m_a*J_a(X)].
+All tower sums are finite at each X and all local and
+archimedean corrections are specified. The signs in the
+correction are essential: the completed pole terms are
+subtracted and the gamma-pole terms are added. This
+observable is auxiliary and not the original pair mean.
+It may be complex; its energy uses absolute squares.
+
+For Re s sufficiently large, Mellin transformation gives
+ M_(Pi,L)(s):=integral_1^infinity E_(Pi,L)(X)*X^(-s-1)dX
+  =2/[phi(L)*s(s+1)(s+2)]*
+     [-P'(s)/P(s)
+       -sum_(Re lambda>1/2) m_lambda/(s-lambda)
+       +sum_(Re a>1/2) m_a/(s-a)].
+Indeed the Mellin transform of kappa_X(n) is
+2*n^(-s)/[s(s+1)(s+2)], and AR127 supplies the
+complete prime-power sum. Absolute convergence justifies
+summation in this initial half-plane.
+
+The bracket has the exact meromorphic representation
+ -Xi_P'(s)/Xi_P(s)+H_P(s),
+where H_P is holomorphic on Re s>1/2. To see this,
+use
+ -P'/P= -Xi_P'/Xi_P+p_0'/p_0+(log Q_P)/2+G'/G.
+The subtracted pole sum cancels the portion of p_0'/p_0
+in this half-plane, and the added gamma sum cancels
+the negative-residue gamma poles there. The remaining
+poles of p_0'/p_0 and G'/G lie at Re s<=1/2.
+Thus at every zero omega of Xi_P with Re omega>1/2,
+the continued Mellin transform has exactly the
+noncancelling simple pole
+ Res_(s=omega) M_(Pi,L)(s)
+      =-2*mult_Xi(omega)/
+                   [phi(L)*omega*(omega+1)*(omega+2)].
+The holomorphic correction has zero residue there;
+the denominator is nonzero. This handles coincident
+factor zeros, boundary poles and gamma poles by
+construction. In the open critical strip the pole
+multiplicity is the collective completed zero
+multiplicity. No identification of uncompleted
+trivial zeros with nontrivial zeros is made.
+CORRECTION: unlike the completely-split Dedekind case,
+general automorphic coefficients require explicit
+prime-power and archimedean treatment. Omitting either
+can invalidate a critical-line energy criterion.
+
+BX-AR129: AUTOMORPHIC ENERGY / EXACT ZERO ABSCISSA [!!].
+For real sigma define the extended nonnegative energy
+ Aenergy_(Pi,L)(sigma)=
+ integral_2^infinity |E_(Pi,L)(X)|^2*X^(-2*sigma-1)dX.
+Let beta_P=max(1/2,sup{Re omega:Xi_P(omega)=0}), with
+sup of the empty set interpreted as -infinity.
+For the stated analytic scope beta_P<=1. We prove:
+ (i) Aenergy(sigma)<infinity for every sigma>beta_P;
+ (ii) Aenergy(sigma)=infinity for 1/2<sigma<beta_P;
+ (iii) if beta_P>1/2 is attained by a zero, then
+       Aenergy(beta_P)=infinity.
+In particular, for every fixed tuple and modulus,
+ Xi_P has no zeros in Re s>1/2
+ iff Aenergy(sigma)<infinity for every sigma>1/2.
+With the stated boundary/functional equation properties
+this is exactly collective Rankin--Selberg RH.
+
+REVERSE / POLE DETECTION: if the energy is finite
+at sigma>1/2, Cauchy--Schwarz gives a holomorphic
+Mellin integral in Re s>sigma, including the entire
+contribution on 1<=X<=2. The integral equals the
+meromorphic continuation in AR128 by uniqueness.
+Hence there are no zeros of Xi_P to the right of
+sigma. A zero omega with Re omega=sigma is also
+impossible: for t>0 Cauchy--Schwarz bounds the
+Mellin integral at omega+t by
+ O(1)+Aenergy(sigma)^(1/2)*(2t)^(-1/2),
+while the pole of AR128 grows as a positive constant
+times 1/t. This proves (ii), (iii), and in fact
+divergence at and below the real part of any zero
+with real part>1/2.
+
+FORWARD / HADAMARD AND SMOOTHING: this step needs no
+additional GRH prime number theorem. Take any fixed
+sigma>beta_P, and tau with beta_P<tau<sigma.
+Choose c>max(tau,1) sufficiently large for the
+absolute Dirichlet-series convergence in AR128.
+Hadamard factorization of the entire function Xi_P
+of order at most one yields
+ Xi_P'/Xi_P(s)=B+m/s+
+        sum_(omega!=0)[1/(s-omega)+1/omega].
+Here m is the order at zero, and a genus-one
+canonical product is used (finite-zero cases also
+satisfy this form). For every epsilon>0 its zero
+count in |omega|<=T is O_(Pi,L,epsilon)((1+T)^(1+epsilon)),
+by Jensen's theorem for finite-order entire functions.
+On the strip tau<=Re s<=c, every zero is a fixed
+positive horizontal distance at least tau-beta_P
+away. The sum over |omega|<=2|s| is therefore
+O((1+|s|)^(1+epsilon)), using the count and the
+positive minimum modulus of nonzero zeros. For
+|omega|>2|s| each summand is bounded by
+2*|s|/|omega|^2, so the tail is O((1+|s|)^epsilon)
+for any fixed 0<epsilon<1 by dyadic summation.
+This proves the required uniform vertical-strip
+growth bound for the logarithmic derivative.
+The holomorphic correction H_P(s) has
+O_(Pi,L,tau,c)(1+log(2+|Im s|)) growth on this strip:
+use Stirling's bound for the gamma logarithmic
+derivatives at large imaginary parts and the
+finite rational corrections, then compactness for
+bounded heights after the poles are removed.
+Thus M_(Pi,L)(s)=O((1+|Im s|)^(-2+epsilon))
+uniformly on the strip for any fixed 0<epsilon<1.
+The twice-smoothing factor of AR128 ensures absolute
+vertical integrability.
+
+Mellin inversion at c is valid for the continuous
+smoothed sum and corrections. For completeness,
+the inverse kernel of 2/[s(s+1)(s+2)] at y>0 is
+(1-y^-1)^2 if y>=1, zero for y<1, by elementary
+residue inversion (or Mellin inversion of the
+continuous integrable kernel on a positive vertical
+line). At c the absolutely convergent Dirichlet
+sum can be interchanged with this integrable kernel;
+the same inversion for J_a follows by Fubini.
+Equivalently one can apply ordinary Fourier inversion
+in log X, since both transforms are integrable
+on this initial line. Hence
+ E_(Pi,L)(X)=(1/(2*pi*i))*integral_(c-i infinity)^(c+i infinity)
+                                 M_(Pi,L)(s)*X^s ds.
+There are no poles on or between the lines tau and c.
+The horizontal integrals vanish as their height tends
+to infinity by the uniform decay just proved.
+Shift the contour to tau to obtain
+ |E_(Pi,L)(X)| <= C_(Pi,L,tau)*X^tau, X>=1.
+Squaring and integrating gives (i) since tau<sigma.
+This proves the claimed exact abscissa criterion.
+All constants may depend on the fixed tuple and
+modulus; no uniformity across growing automorphic
+conductors, degrees or tuple sizes is asserted.
+A countable sequence sigma=1/2+1/m suffices for
+the RH criterion by monotonicity on X>=2.
+No finiteness of the actual energy at all such
+sigma has been deduced from BKQRH.
+
+BX-AR130: QUANTITATIVE ENERGY RESIDUE BARRIER [!!].
+This is a general strengthening of the boundary
+argument, applicable also to AR114/120 and their
+Mellin normalizers. Suppose an actual meromorphic
+Mellin transform M(s) of E(X) has a simple pole
+at omega, with real part beta>1/2 and nonzero
+residue R. Assume E is locally integrable, the
+integral over 1<=X<=2 is entire, and finite
+energy at sigma implies the Mellin representation
+in Re s>sigma by the same Cauchy--Schwarz argument.
+For delta>0 put sigma=beta+delta and evaluate at
+s=omega+2delta. If the energy is infinite the
+lower bound below is automatic; otherwise
+ |M(s)-integral_1^2 E(X)*X^(-s-1)dX|
+  <= Energy(beta+delta)^(1/2)*2^(-delta)/sqrt(2delta).
+By the Laurent expansion the left side equals
+|R|/(2delta)+O(1). Since the pole is isolated
+this expansion holds for all sufficiently small
+positive delta (other poles outside the small
+disk do not enter it). It follows that
+ liminf_(delta downarrow 0) delta*Energy(beta+delta)
+       >= |R|^2/2.
+For AR128 the exact lower bound on the right is
+ 2*mult_Xi(omega)^2/
+    [phi(L)^2*|omega*(omega+1)*(omega+2)|^2].
+Thus a hypothetical off-line automorphic zero
+would force a quantified energy blow-up from the
+right, not merely divergence at its real part.
+If additional zeros lie farther right the energy
+can already be infinite, which is consistent.
+For the unweighted Dedekind e_F of AR120 one
+gets mult_F(omega)^2/(2*n_F^2*|omega|^2);
+for its tower energy use the inverse norm
+constant in AR121 to get the corresponding
+lower bound divided by 5*5^(5j) at field K_j.
+This residue estimate is a theorem about the
+energy obstruction, not a way to locate actual
+off-line zeros or an independent upper bound.
+
+BX-AR131: FIXED-MODULUS RANKIN--SELBERG BKQRH JUNCTION [!!].
+Fix just L=120. Let RSRH_Q denote critical-line alignment
+for every completed unitary cuspidal Rankin--Selberg
+L-function over Q, with standard L-functions included
+by pairing with the trivial GL(1) representation.
+The stated boundary properties convert this to absence
+of completed zeros in Re s>1/2 (use the functional
+equations and include the dual pairs).
+Then, exactly,
+ RSRH_Q iff
+   for every finite tuple Pi and every sigma>1/2,
+                    Aenergy_(Pi,120)(sigma)<infinity.
+Indeed if RSRH_Q holds, each factor in P_(Pi,120)
+is a Rankin--Selberg product of unitary cuspidal
+representations, since a finite-order character
+twist preserves unitarity and cuspidality. Hence
+every completed factor aligns, and AR129 proves
+the energy bounds for the product.
+Conversely take any pair pi,pi'; a tuple containing
+pi and contragredient(pi') includes their target
+L-function in its collective product with the
+principal-character twist. Other completed factors
+cannot cancel its zeros in the open strip.
+Energy finiteness and AR129 put that product's
+zeros on the line (the product is stable under
+the duality involution; alternatively apply the
+same criterion to all dual factors). Hence every
+target factor satisfies its RH. Only one fixed
+base modulus is necessary for this equivalence;
+the 5-power tower in the arithmetic observable
+is an exact inversion, not an added GRH quantifier
+over larger moduli or a uniform-conductor theorem.
+This treats a major explicit automorphic sector,
+not arbitrary selected URH objects. Generalization
+to number fields can be made with ideal norms
+and norm-pullback Dirichlet twists when the listed
+analytic and local properties are supplied; it
+is not claimed or used to cover those tags here.
+
+For a factor L_M(s)=sum_n A_M(n)*n^-s in this
+sector, define the canonical coefficient deformation
+ B_M(s)=sum_n A_M(n)*b(n)*n^(1-s)
+        =(1/4-rho)*L_M(s)+rho*L_M(s-1),
+with b(n)=sum_k a_k*c_k(n) as in AR113/123.
+This identity holds first in a sufficiently far
+right half-plane of absolute convergence and then
+meromorphically. Under CX-BKQRH, rho=0 and thus
+4*B_M(s)=L_M(s) exactly. No Euler product for the
+general rho-deformation is asserted.
+Define sector BKQRH to require critical-line
+alignment of the completed objects formed from
+4*B_M, and separately require canonical BKQRH;
+under the latter their completions are precisely
+the corresponding completed L_M. Equivalently,
+the explicit junction normal form is
+ BKQRH AND RSRH_Q
+  iff rho=0 AND
+      (for every Pi, sigma>1/2, Aenergy_(Pi,120)(sigma)<infinity).
+For the reverse use the energy equivalence above,
+ordinary RH as its trivial-pair sector, and
+canonical PROOF.md's equivalence. There is no
+need to define a new completion of the deformed
+sum at nonzero rho for this normal form.
+
+The substantive OPEN transport is therefore
+ BKQRH => for every Pi, sigma>1/2,
+                   Aenergy_(Pi,120)(sigma)<infinity.
+AR126--130 are exact detectors and reductions;
+none implies this finiteness solely from rho=0
+or from normalized phase equidistribution.
+The standard and Rankin--Selberg coefficients are
+genuinely additional arithmetic data. The normalized
+phase reweighting obstruction AR117 remains relevant.
+Full selected URH also requires a justified realization/
+zero-preserving transport for any remaining represented
+objects outside these sectors. Neither the forward
+junction nor URH=>BKQRH is claimed closed.
+
+BX-AR132: EXACT PRIME-POWER AND SMOOTHING CHECKS [!].
+Finite tests use actual S3 Frobenius permutation
+representations of the splitting fields of T^3-a for
+a in (2,3,5), at primes p not dividing 3a.
+Their three-dimensional permutation representation
+is 1 plus the two-dimensional standard representation.
+At p=2 mod 3 Frobenius is a transposition; at p=1
+mod 3 it is the identity if a^((p-1)/3)=1 mod p,
+otherwise a 3-cycle. This follows from the radical
+root action used in AR125. For p<=2000 compare
+the type against direct enumeration of roots mod p.
+All 904 root tests passed.
+Sieve primes and enumerate every such unramified
+prime power p^m<=10^6 for the three fields.
+For a group element g of the resulting power type,
+let t=number of fixed points on the three roots,
+std=t-1, and sign the sign character. Verify
+ t^2=2+sign+3*std,
+the trace identity for the tensor square of this
+permutation representation. All 236139 prime-power
+trace identities passed. This uses actual finite-image
+Artin data as an exact finite algebraic model of
+the positive tensor coefficient; it is NOT a
+numerical computation of automorphic Satake parameters
+or a test of RS zero positions. Ramified primes of
+these examples are excluded from these finite tests
+and are handled algebraically by AR127 in the theorem.
+
+For each of those three fields, and L in
+(120,240,360,600,840,3000), compare the exact trace
+of multiplication by p^m on all units mod L against
+phi(L)*1_{p^m=1 mod L} for p^m<=4000, p coprime to L.
+All 10176 projection comparisons passed.
+For X in (10^4,10^5,10^6), replace the scalar log p
+by the integer tests 1,p,m and use the exact
+integer numerator (X-p^m)^2 of the twice-smoothed
+kernel. At each field/modulus/cutoff/test, compare
+the exact weighted tower inverse and the positive
+weight expansion against direct finite arithmetic.
+All 162 inversion and 162 positive expansion checks
+passed. For example at X=10^6,L=120 the number
+of unramified eligible prime powers is 2512 for
+each of the three fields; the nonzero squared
+trace counts are 865,865,847 respectively.
+The inversion theorem applies to log p itself
+by the exact pointwise multiplier identity;
+these tests do not approximate logarithms.
+
+Finally verify the Mellin identity for J_a by
+its closed elementary formula at integers
+a=1,...,12 and s=a+1,...,a+20. The exact rational
+identity checked is
+ 2/[a(a+1)(a+2)(s-a)]-1/(a*s)
+       +2/[(a+1)(s+1)]-1/[(a+2)(s+2)]
+   =2/[s(s+1)(s+2)(s-a)].
+All 240 comparisons passed. The general complex
+identity is proved by the integration in AR128,
+not inferred from these samples.
+No analytic energy finiteness, GRH, or actual
+off-line pole location was tested or established.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic this round; no Lean).
+Reuse phi, v5, W and coeff(r,j) from round 18.
+from fractions import Fraction as F
+from math import gcd,isqrt
+N=10**6
+prime=bytearray(b'\x01')*(N+1)
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(N)+1):
+    if prime[p]:prime[p*p::p]=b'\x00'*((N-p*p)//p+1)
+ps=[p for p in range(2,N+1) if prime[p]]
+roots=traces=projection=inverse=expansion=0
+for a in (2,3,5):
+    rows=[]
+    for p in ps:
+        if gcd(p,3*a)!=1:continue
+        typ=2 if p%3==2 else (1 if pow(a,(p-1)//3,p)==1 else 3)
+        if p<=2000:
+            assert sum(pow(x,3,p)==a%p for x in range(p))==(
+                      3 if typ==1 else 1 if typ==2 else 0)
+            roots+=1
+        n=p;m=1
+        while n<=N:
+            o=1 if m%typ==0 else typ
+            t=3 if o==1 else 1 if o==2 else 0
+            std=t-1;sgn=-1 if o==2 else 1
+            assert t*t==2+sgn+3*std
+            traces+=1
+            rows.append((n,p,m,t*t))
+            n*=p;m+=1
+    for L in (120,240,360,600,840,3000):
+        r=v5(L)
+        U=[x for x in range(L) if gcd(x,L)==1]
+        for n,p,m,b in rows:
+            if n>4000 or gcd(p,L)!=1:continue
+            assert sum(n*u%L==u for u in U)==(
+                        len(U) if n%L==1 else 0)
+            projection+=1
+        for X in (10000,100000,1000000):
+            rr=[t for t in rows if t[0]<=X and t[0]%L==1]
+            H=max([0]+[v5(t[0]-1)-r for t in rr])
+            V=r+H
+            for kind in (0,1,2):
+                def f(t):
+                    n,p,m,b=t
+                    return b*(1 if kind==0 else p if kind==1 else m)*(X-n)**2
+                direct=sum(f(t) for t in rr)
+                ww=sum(coeff(r,j)*sum(W(v5(t[0]-1))*f(t)
+                            for t in rr if v5(t[0]-1)>=r+j)
+                         for j in range(H+1))
+                assert ww==direct;inverse+=1
+                ww=sum(W(v5(t[0]-1))*f(t) for t in rr)
+                pp=sum(F(3124,5**(5*(i+1)))*
+                       sum(f(t) for t in rr if (t[0]-1)%5**(i+1)==0)
+                       for i in range(V))
+                assert pp==ww;expansion+=1
+assert (roots,traces,projection,inverse,expansion)==(
+    904,236139,10176,162,162)
+n=0
+for a in range(1,13):
+    for s in range(a+1,a+21):
+        assert (F(2,a*(a+1)*(a+2)*(s-a))-F(1,a*s)
+          +F(2,(a+1)*(s+1))-F(1,(a+2)*(s+2)))==F(2,s*(s+1)*(s+2)*(s-a))
+        n+=1
+assert n==240
+print("ROUND20 EXACT AUTOMORPHIC DETECTOR ARITHMETIC CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently establish the actual canonical residue
+threshold or an equivalent zeta(5) criterion without BKQRH.
+WX-AR02: independently establish cofinal/unbounded arithmetic
+denominator exclusion without BKQRH.
+Both remain open. No actual rho upper bound or unconditional
+irrationality proof obtained.
+Auxiliary junction gap (not adopted as a new active WX target):
+derive actual Dedekind and automorphic energy finiteness from
+BKQRH without assuming the missing RH hypotheses. AR126--131
+supply an exact automorphic energy detector with local and gamma
+corrections and quantitative pole obstruction. This does not
+prove the necessary energy estimates or cover every selected
+URH tag. Reverse transport URH=>BKQRH also remains open.
+CX: BKQRH only in the stated conditional coefficient specialization
+and proposed transport. Rankin--Selberg RH is used only as a
+hypothesis in the forward half of its biconditional; no new
+conjectural input, Artin holomorphy or Ramanujan assumption.
+AX: canonical PROOF.md, AR112--125, established Rankin--Selberg
+analytic and local twist properties with precise scope above,
+Hadamard factorization, Jensen zero count, gamma logarithmic
+derivative and Stirling, elementary Mellin inversion and
+contour shifting, finite character orthogonality and exact
+integer arithmetic. Web search unavailable; literature
+novelty and more recent analytic inputs not independently
+verified. BX-AR126..131 [!!] and AR132 [!] paper derivations
+and exact finite checks as specified. Cumulative arithmetic
+endpoints:132 (104 rated !!,28 rated !; no !!! or !!!!).
+Five prior conditional certificate entries remain separate.
+No Lean verification, evidence promotion or goal change.
+Only this dossier updated.
+Remaining WX endpoints: 2
