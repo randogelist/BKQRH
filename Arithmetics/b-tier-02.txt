@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.2
+VERSION: 2.3
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -4161,4 +4161,479 @@ were investigator-selected. No claim of literature novelty,
 Lean verification or final certification.
 BX02-01..67 are paper endpoints awaiting Lean verification,
 with separately evaluated exact finite arithmetic tests.
+Round 13 remaining WX endpoints: 1
+
+ROUND 14 / VERSION 2.3 / EXACT DIVISIBILITY AND DILATION SPECTRUM
+================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary dilation readouts do not redefine canonical BKQRH.
+
+BX02-68 / POINTWISE ZETA5 DIVISIBILITY GAP [!!]
+Use the actual dilation family F(m) of BX02-63, with rational
+indices I, weights a_k=zeta(2k+1)-1, and reduced denominators
+b_k for k in I. Apery's theorem excludes k=1.
+CORRECTION: For zeta(5), the previous existential threshold
+BX02-67 admits a stronger pointwise identity; no full
+denominator-class lattice inversion is needed if a positive
+limiting witness is already certified.
+
+For m>=1, set E(m)=1 if 2 is in I and b_2|m, and 0 otherwise.
+If E(m)=0 then the index-2 term is absent or at most a_2/4,
+because a proper divisor of b_2 is at most b_2/2. Every
+higher-index contribution is bounded by its a_k. By BX02-01,
+sum_(k>=3) a_k<a_2/3. The elementary integral bound from
+BX02-52 at k=2 gives a_2<2^(-5)*(1+1/2)=3/64.
+Thus
+    E(m)=0 => F(m)<(1/4+1/3)*a_2<7/256.
+If E(m)=1, the index-2 term equals a_2, and the positive
+Dirichlet series gives
+    F(m)>=a_2>1/32+1/243>1/32+1/256.
+The strict comparison 1/243>1/256 is elementary.
+Consequently
+    F(m)>1/32 iff zeta(5) is rational AND b_2 divides m.
+If a certified approximation Fhat(m) has absolute error
+<=1/256 to the ACTUAL limiting F(m), the threshold test
+Fhat(m)>1/32 gives exactly the same Boolean result.
+Both sides have a strict gap, so no ambiguity at equality.
+
+If a positive witness m0 is known, it is divisible by b_2.
+Factor m0 (only as a mathematical finite procedure, no
+claim of computational feasibility for large m0). Strip
+one copy of a prime p whenever the quotient still passes
+the threshold. After considering all prime divisors, the
+remaining integer is exactly b_2: each successful removal
+preserves divisibility by b_2, and at termination no prime
+valuation exceeds the corresponding valuation in b_2.
+This recovers b_2 using finitely many certified limiting
+threshold evaluations and does not require the inversion
+of all denominator classes. A positive actual witness is
+not presently available.
+
+BX02-69 / EXACT CERTIFICATE DENSITY AND GENERAL ORDER GAP [!!]
+Define N_5(X)=# {integers m:1<=m<=X, F(m)>1/32},
+for real X>=1. By BX02-68,
+    N_5(X)=0 if zeta(5) is irrational,
+    N_5(X)=floor(X/b_2) if zeta(5) is rational.
+The natural density is therefore r_2, with
+    |N_5(X)/X-r_2|<1/X,
+where r_2=0 in the irrational case or 1/b_2 otherwise.
+The estimate is uniform over all denominators.
+BX02-62 implies 0<=r_2<10^(-610), an actual bound on
+the density of positive limiting rationality certificates.
+A search that finds no witness does not decide irrationality.
+
+For general k>=1, define the tail-only dilation family
+    F_ge_k(m)=sum_(i>=k, i in I) a_i*gcd(b_i,m)^2/b_i^2.
+If k not in I or b_k does not divide m, then
+    F_ge_k(m)<(1/4+1/3)*a_k=7*a_k/12
+by the same proper-divisor and weight-tail inequalities.
+If k in I and b_k|m, then F_ge_k(m)>=a_k. Therefore
+    F_ge_k(m)>2*a_k/3 iff k in I and b_k|m.
+Approximation to absolute error <=a_k/12 preserves
+this threshold when a_k is exact; strict margins are
+also available to propagate weight-enclosure errors.
+For actual k>2, the tail family can be obtained from
+F by subtracting the earlier rational contributions if
+their statuses and denominators are known; no procedure
+for deciding all those earlier unknown statuses is
+asserted. Its threshold density equals r_k, with the
+same uniform 1/X counting error.
+
+There is an auxiliary threshold Dirichlet readout for
+each k, defined initially on Re(s)>1:
+    D_k(s)=sum_(m>=1) 1_{F_ge_k(m)>2*a_k/3} * m^(-s).
+Then D_k is 0 for an irrational index or b_k^(-s)*zeta(s)
+for a rational index. Thus the quotient D_k/zeta extends
+to the entire function which is 0 or exp(-s*log b_k).
+At s=0 its value is the binary rationality bit, and
+in the rational case its derivative at 0 is -log b_k.
+For k=2 the fixed threshold of BX02-68 gives the same
+D_2. This is another exact encoding, not an independent
+evaluation of the threshold family or its analytic quotient.
+
+BX02-70 / UNIFORM CESARO AND PROGRESSION MEANS [!!]
+Use the nonnegative coefficients
+    A_d=J2(d)*T_d, T_d=sum_(b:d|b) omega_b/b^2
+from BX02-63. The Jordan divisor identity and Tonelli give
+    sum_(d>=1) A_d=sum_b omega_b=rho,
+    F(m)=sum_(d>=1) A_d*1_{d|m}.
+The latter extends to all integers, using d|0, so F(0)=rho.
+The convergence is uniform in m because sum A_d is finite.
+For integers N>=1 the finite mean is exactly
+    (1/N)*sum_(m=1)^N F(m)
+       =sum_d A_d*floor(N/d)/N.
+It follows that the mean exists with a uniform error:
+    Fbar=sum_d A_d/d,
+    0<=Fbar-(1/N)*sum_(m=1)^N F(m)<=rho/N.
+No bound on any individual unknown denominator is
+needed for this limit. For integers q>=1 and r, use the
+progression m=q*n+r, n=0,...,N-1. Let g=gcd(q,d).
+The congruence q*n+r=0 mod d has no solution unless
+g divides r, and otherwise is one residue class modulo
+d/g. Its count in any N consecutive integers differs
+from N*g/d by at most 1. Thus
+    lim_N (1/N)*sum_(n=0)^(N-1) F(q*n+r)
+       =sum_(d:gcd(q,d)|r) A_d*gcd(q,d)/d,
+with absolute finite-N error <=rho/N.
+These are rates in the dilation variable AFTER the
+weighted prime-phase and progression limits; they supply
+no error estimate in the original prime cutoff X.
+
+For the ordinary mean, exchange the nonnegative sums:
+    Fbar=sum_b (omega_b/b^2)*sum_(d|b) J2(d)/d
+        =sum_b (omega_b/b)*
+              prod_(p^e||b) (1+1/p-1/p^(e+1)).
+The second identity follows by summing
+J2(p^r)/p^r=(1-p^(-2))*p^r over 1<=r<=e and
+including the r=0 term, then using multiplicativity.
+Every local factor is >=1 and <=1+1/p. The product
+of the latter factors is at most sum_(d|b) 1/d<=1+log b.
+Consequently
+    rhotilde<=Fbar<=sum_b omega_b*(1+log b)/b.
+With B=10^610, BX02-62 excludes b<=B and
+(1+log t)/t is decreasing for t>1. Since rho<1/16,
+    0<=Fbar< (1+610*log(10))*10^(-610)/16
+             <1.15*10^(-608).
+For the displayed elementary constant, log(10)<3 since
+exp(3)>1+3+9/2+27/6>10. Thus (1+1830)/16<115.
+This bounds the ACTUAL mean of F over all integer dilations
+without establishing its exact value. Even a very small
+mean does not bound the supremum rho by the same quantity.
+
+BX02-71 / ABSOLUTELY CONVERGENT RATIONAL-FREQUENCY SPECTRUM [!!]
+For each q>=1 set
+    C_q=sum_(d:q|d) A_d/d.
+These are nonnegative finite sums or convergent series,
+with C_1=Fbar. The finite character identity
+    1_{d|m}=(1/d)*sum_(r=0)^(d-1) exp(2*pi*i*r*m/d)
+follows from the geometric series, including m=0.
+Substitute into the absolutely convergent expansion of F
+in BX02-70 and group by reduced frequency r/q mod 1.
+The total mass of all summands before grouping is rho;
+therefore the resulting series is absolutely uniformly
+convergent on the integers:
+    F(m)=sum_(q>=1) C_q*
+              sum_(0<=r<q,gcd(r,q)=1) exp(2*pi*i*r*m/q).
+For q=1 include the single frequency zero. The inner
+character sum is the Ramanujan sum. Tonelli gives
+    sum_(q>=1) phi(q)*C_q
+     =sum_d (A_d/d)*sum_(q|d) phi(q)=rho.
+Thus the measure on the circle assigning mass C_q to
+each reduced rational frequency of denominator q is
+finite and positive, and F(m) is its Fourier transform.
+In particular F is positive definite on the integers:
+for any finite complex vector z_i and integer m_i,
+sum_(i,j) z_i*conj(z_j)*F(m_i-m_j) is the integral
+of |sum_i z_i exp(2*pi*i*m_i*x)|^2 and is nonnegative.
+
+The frequency coefficients are recoverable as Cesaro
+Fourier averages. For reduced r/q,
+    lim_N (1/N)*sum_(m=1)^N F(m)*exp(-2*pi*i*r*m/q)=C_q.
+Termwise, for d|m the geometric series on the multiples
+of d gives limit 1/d if q|d and zero otherwise. The
+absolute finite-N error for each term is <=q/N:
+if q|d only the floor-count error occurs; otherwise
+blocks of q terms cancel and at most q remain.
+Summing A_d proves an error bound q*rho/N. For irrational
+frequency x the same limit is zero by the finite
+geometric-sum formula at each d and dominated convergence
+over d. Thus there is no irrational-frequency component.
+The sequence C_q is a new dilation spectrum, distinct
+from the Hausdorff measure and its S_d in round 12.
+
+Also
+    C_q>0 iff some actual rational denominator is divisible by q,
+because A_d>0 iff T_d>0 iff some such denominator is
+divisible by d; use d=q for the reverse implication.
+The inverse is
+    A_d=d*sum_(m>=1) mu(m)*C_(dm).
+The interchange is legitimate since
+    sum_m |mu(m)| C_(dm)
+       <=sum_(n:d|n) tau(n/d)*A_n/n<=rho/d.
+Applying the divisor sum of mu leaves A_d/d.
+All C_q<=C_1=Fbar. As a result the actual pure point
+spectrum has tiny individual coefficients, but its sum
+rho is not thereby tiny. The identity
+sum_q phi(q)*C_q=rho uses all denominators, not only
+a finite truncation.
+
+BX02-72 / POSITIVE CONDUCTOR DIRICHLET SERIES AND FINITENESS CRITERION
+Define the auxiliary conductor series
+    L(s)=sum_(d>=1) A_d*d^(-s)
+and the dilation Dirichlet series D(s)=sum_(m>=1) F(m)*m^(-s)
+(initially Re(s)>1). Then L is absolutely convergent on
+Re(s)>=0, holomorphic on Re(s)>0, and continuous on the
+closed half-plane by uniform majorization by sum A_d.
+Absolute rearrangement on Re(s)>1 yields
+    D(s)=zeta(s)*L(s), L(0)=rho, L(1)=Fbar.
+For any real t>=0, allow divergent nonnegative series:
+    L(-t)=sum_b (omega_b/b^2)*sum_(d|b) J2(d)*d^t.
+Since J2(b)>=b^2/2 by BX02-65, the d=b term gives
+    (1/2)*sum_b omega_b*b^t <= L(-t)
+                              <=sum_b omega_b*b^t.
+The upper bound follows from d^t<=b^t and
+sum_(d|b) J2(d)=b^2.
+For an actual fixed denominator b, the class contains
+finitely many indices and N_b=b*omega_b is an integer,
+as in BX02-64. Hence infinitely many rational indices
+imply infinitely many nonzero N_b, and L(-1)=+infinity
+in the nonnegative series representation. If the set
+of rational indices is finite, L is a finite Dirichlet
+polynomial and entire.
+
+In fact the following exact criterion holds:
+    The actual rational-index set I is finite
+    iff L has holomorphic continuation from Re(s)>0
+        to an open neighborhood of the real interval [-1,0]
+        (agreeing with the defining function on the overlap).
+For the nontrivial direction assume I infinite. Let sigma_c
+be the real abscissa of convergence of the nonnegative
+Dirichlet series L; the preceding bounds give
+-1<=sigma_c<=0. The defining series is holomorphic on
+Re(s)>sigma_c, since absolute convergence at each real
+sigma>sigma_c gives normal convergence on farther-right
+compact sets. Suppose there were holomorphic continuation
+at sigma_c along the real axis. Choose a sufficiently
+small disk about sigma_c on which that continuation
+agrees with L on the right, and choose s0>sigma_c in
+the disk so close to sigma_c that the Taylor disk
+centered at s0 contains a real point s0-r<sigma_c.
+For each n>=0, termwise differentiation at s0 gives
+    (-1)^n L^(n)(s0)
+       =sum_d A_d*(log d)^n*d^(-s0)>=0.
+The differentiation follows by majorizing log powers
+with a smaller positive power of d, using convergence
+strictly to the left of s0. Taylor convergence at
+s0-r and Tonelli then give
+    sum_n (-r)^n L^(n)(s0)/n!
+       =sum_d A_d*d^(-s0)*exp(r*log d)
+       =sum_d A_d*d^(-(s0-r))<infinity,
+contrary to the abscissa. This proves the positive-series
+boundary obstruction directly. A continuation across
+the whole interval would include that forbidden point.
+This concerns holomorphic continuation, not arbitrary
+meromorphic continuation, and is distinct from the
+Cauchy-transform criterion in BX02-60.
+No independent continuation across [-1,0], nor finiteness
+or emptiness of I, has been established.
+
+BX02-73 / EXACT THRESHOLD AND SPECTRAL MODEL CHECKS
+Test A: 40 synthetic denominator assignments to 10 weights
+w_i=37/(1000*4^i), i=0,...,9. The first weight is chosen
+to have the zeta(5) threshold separation; the subsequent
+weights have strict finite tail <w_i/3. A zero denominator
+marker is an irrational-status surrogate. These are
+synthetic weights, NOT actual zeta values or integrality
+evidence for the actual rational classes.
+For m=1,...,512 plus selected multiples, proper divisors
+and nearby nonmultiples of the chosen denominators, compare
+aggregate F(m)>1/32 and every tail F_ge_i(m)>2*w_i/3
+with exact divisibility. Perturb each aggregate input by
++/-1/256 and each tail input by +/-w_i/12. Verify positive
+witness stripping and the exact floor-count law.
+Executed counts:
+  40 models, 20575 aggregate threshold comparisons,
+  1597 positive and 18978 negative comparisons;
+  205750 general-order tail threshold comparisons;
+  452650 perturbed-input comparisons;
+  40 exact floor counts, 152 successful factor removals;
+  337 local Cesaro product checks against full periods;
+  1685 local finite mean error checks.
+All passed. The local mean checks use the exact finite
+sum over gcd(b,m)^2 and the divisor/product formula.
+No actual limiting F values were inferred.
+
+Reproducer A (JavaScript BigInt; uses bgcd, frac, add,
+mul, cmp, fac from round 06 and gcd from the same round):
+function divisors(n){
+ let ds=[1];for(const [p,e] of fac(n)){
+  let old=ds.slice();for(let i=1;i<=e;i++)ds.push(...old.map(x=>x*p**i));
+ }return ds;
+}
+function J2(n){
+ let v=BigInt(n)**2n;
+ for(const [p] of fac(n))v=v/BigInt(p*p)*BigInt(p*p-1);
+ return v;
+}
+const K=10,pool=[2,3,4,5,6,7,8,9,10,12,15,16,18,20,21,24,25,27,28,
+ 30,32,36,42,45,48,60,63,70,72,84,90,105,120,125,126,180,210,225,252,315,420];
+let state=1729;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+let models=0,threshold=0,tailTests=0,perturbed=0,positive=0,negative=0,
+ counts=0,strip=0,meanChecks=0,avgChecks=0;
+for(let trial=0;trial<40;trial++){
+ let den=Array.from({length:K},(_,i)=>trial===0?0:trial===1?60:
+  trial===2?[12,18,24,36,72,120][i%6]:rng()%4===0?0:pool[rng()%pool.length]);
+ let L=1n;for(let b of den)if(b)L=L/bgcd(L,BigInt(b))*BigInt(b);
+ const S=1000n*4n**BigInt(K-1)*L*L,W=den.map((_,i)=>37n*4n**BigInt(K-1-i)*L*L);
+ function values(m){
+  let x=0n,tail=Array(K).fill(0n);
+  for(let i=K-1;i>=0;i--){
+   let b=den[i];if(b)x+=W[i]*BigInt(gcd(b,m))**2n/BigInt(b)**2n;
+   tail[i]=x;
+  }return tail;
+ }
+ const ms=new Set(Array.from({length:512},(_,i)=>i+1));
+ for(let b of den)if(b){
+  ms.add(b);ms.add(2*b);ms.add(6*b);ms.add(b+1);if(b%2===0)ms.add(b/2);
+ }
+ let npos=0;
+ for(let m of ms){
+  let xs=values(m),f=xs[0],expected=den[0]>0&&m%den[0]===0;
+  if((32n*f>S)!==expected)throw Error("global threshold");
+  if(expected){
+   if(256n*(32n*f-S)<=32n*S)throw Error("positive margin");positive++;
+  }else{
+   if(256n*f>=7n*S)throw Error("negative gap");negative++;
+  }
+  if((32n*(256n*f+S)>256n*S)!==expected||
+     (32n*(256n*f-S)>256n*S)!==expected)throw Error("global perturbation");
+  threshold++;perturbed+=2;if(m<=512&&expected)npos++;
+  for(let i=0;i<K;i++){
+   let exp=den[i]>0&&m%den[i]===0;
+   if((3n*xs[i]>2n*W[i])!==exp)throw Error("tail threshold");
+   if(exp?xs[i]<W[i]:12n*xs[i]>=7n*W[i])throw Error("tail gap");
+   for(let sign of [-1n,1n]){
+    if((3n*(12n*xs[i]+sign*W[i])>24n*W[i])!==exp)throw Error("tail perturbation");
+    perturbed++;
+   }tailTests++;
+  }
+ }
+ if(npos!==(den[0]?Math.floor(512/den[0]):0))throw Error("density");counts++;
+ if(den[0]){
+  let m=60*den[0];
+  for(let [p] of fac(m)){
+   while(m%p===0&&32n*values(m/p)[0]>S){m/=p;strip++;}
+  }if(m!==den[0])throw Error("factor stripping");
+ }
+ for(let b of new Set(den.filter(Boolean))){
+  let sum=0n;for(let m=1;m<=b;m++)sum+=BigInt(gcd(b,m))**2n;
+  let direct=frac(sum,BigInt(b)**3n),div=[0n,1n],prod=[1n,BigInt(b)];
+  for(let d of divisors(b))div=add(div,frac(J2(d),BigInt(d)*BigInt(b)**2n));
+  for(let [p,e] of fac(b)){
+   let P=BigInt(p),Q=P**BigInt(e+1);prod=mul(prod,frac(Q+Q/P-1n,Q));
+  }
+  if(cmp(direct,div)!==0n||cmp(direct,prod)!==0n)throw Error("mean");meanChecks++;
+  for(let M of [1,5,37,128,512]){
+   let z=0n;for(let m=1;m<=M;m++)z+=BigInt(gcd(b,m))**2n;
+   let finite=frac(z,BigInt(M)*BigInt(b)**2n),err=add(direct,[-finite[0],finite[1]]);
+   if(err[0]<0n||BigInt(M)*err[0]>=err[1])throw Error("mean error");avgChecks++;
+  }
+ }
+ models++;
+}
+if(models!==40||threshold!==20575||tailTests!==205750||perturbed!==452650||
+ positive!==1597||negative!==18978||counts!==40||strip!==152||
+ meanChecks!==337||avgChecks!==1685)throw Error("count");
+console.log({models,threshold,tailTests,perturbed,positive,negative,counts,strip,meanChecks,avgChecks});
+
+Test B: 32 synthetic assignments to eight geometric weights
+w_i=1/(16*4^i), i=0,...,7, with the same denominator pool.
+Construct the coefficients A_d by the exact Jordan formula.
+Independently enumerate each component's rational character
+locations and add their exact masses; compare the resulting
+mass at each reduced frequency with C_q from the divisor
+sum. Test the total spectral mass and inverse formula.
+For q in {1,2,3,5,6,12,24}, every residue r mod q, and
+N in {1,17,100}, compare the finite progression mean
+with the exact limiting progression formula and its
+rho/N error bound.
+Executed counts:
+    32 models, 644016 rational-frequency mass comparisons,
+    7357 inverse comparisons, 5088 progression mean comparisons,
+    786 positive denominator coefficients counted across models,
+    12604 distinct positive-mass frequency positions counted
+           across models (including positions of denominator 1).
+All passed. This is finite rational-model arithmetic,
+not numerical evidence about the actual spectral masses.
+
+Reproducer B (separate script; uses gcd, frac, add, mul,
+cmp, fac from round 06; divisors,J2 and pool from Test A):
+function phi(n){let z=n;for(let [p] of fac(n))z=z/p*(p-1);return z}
+function mob(n){let a=fac(n);return a.some(x=>x[1]>1)?0:a.length%2?-1:1}
+function key(r,d){let g=gcd(r,d);return r/g+"/"+d/g}
+let stateB=2718;
+function rngB(){stateB=(Math.imul(stateB,1664525)+1013904223)>>>0;return stateB}
+let modelsB=0,coeff=0,inversions=0,progression=0,positiveB=0,totalAtoms=0;
+for(let trial=0;trial<32;trial++){
+ let den=Array.from({length:8},(_,i)=>trial===0?0:trial===1?60:
+  trial===2?[12,18,24,36,72,120][i%6]:rngB()%4===0?0:pool[rngB()%pool.length]);
+ let a=new Map(),atom=new Map(),rho=[0n,1n],zero=[0n,1n],max=Math.max(2,...den);
+ for(let i=0;i<den.length;i++){
+  const b=den[i];if(!b)continue;const w=frac(1n,16n*4n**BigInt(i));rho=add(rho,w);
+  for(let d of divisors(b)){
+   let u=mul(w,frac(J2(d),BigInt(b)**2n));a.set(d,add(a.get(d)||zero,u));
+  }
+  for(let d of divisors(b)){
+   let u=mul(w,frac(J2(d),BigInt(b)**2n*BigInt(d)));
+   for(let r=0;r<d;r++){let k=key(r,d);atom.set(k,add(atom.get(k)||zero,u))}
+  }
+ }
+ let count=[0n,1n],C=Array(max+1).fill(null);
+ for(let q=1;q<=max;q++){
+  let v=zero;for(let [d,w] of a)if(d%q===0)v=add(v,mul(w,frac(1n,BigInt(d))));
+  C[q]=v;if(v[0]>0n)positiveB++;
+  count=add(count,mul(v,frac(BigInt(phi(q)),1n)));
+  for(let r=0;r<q;r++)if(gcd(r,q)===1){
+   if(cmp(atom.get(key(r,q))||zero,v)!==0n)throw Error("coeff");coeff++;
+  }
+ }
+ if(cmp(count,rho)!==0n||cmp([...atom.values()].reduce(add,zero),rho)!==0n)
+  throw Error("mass");
+ for(let d=1;d<=max;d++){
+  let z=zero;
+  for(let m=1;m*d<=max;m++)z=add(z,mul(C[m*d],frac(BigInt(mob(m)),1n)));
+  if(cmp(mul(z,frac(BigInt(d),1n)),a.get(d)||zero)!==0n)throw Error("inverse");
+  inversions++;
+ }
+ for(let q of [1,2,3,5,6,12,24])for(let r=0;r<q;r++){
+  let v=zero;
+  for(let [d,w] of a){
+   let g=gcd(q,d);if(r%g===0)v=add(v,mul(w,frac(BigInt(g),BigInt(d))));
+  }
+  for(let N of [1,17,100]){
+   let z=zero;
+   for(let n=0;n<N;n++)for(let [d,w] of a)if((q*n+r)%d===0)z=add(z,w);
+   z=mul(z,frac(1n,BigInt(N)));
+   let err=add(z,[-v[0],v[1]]);if(err[0]<0n)err[0]=-err[0];
+   if(err[0]*BigInt(N)*rho[1]>rho[0]*err[1])throw Error("progression");
+   progression++;
+  }
+ }
+ totalAtoms+=atom.size;modelsB++;
+}
+if(modelsB!==32||coeff!==644016||inversions!==7357||positiveB!==786||
+ progression!==5088||totalAtoms!==12604)throw Error("count");
+console.log({modelsB,coeff,inversions,positiveB,progression,totalAtoms});
+All mathematical weights, products and comparisons use
+exact integers/rationals. The small-index Number operations
+are exact integers. The seeded generator selects test cases,
+not probabilistic proof inputs.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; POINTWISE ROUTE)
+The actual limiting dilation threshold now detects precisely
+the multiples of the reduced zeta(5) denominator, if any.
+Its positive-certificate density is r_2<10^(-610), and a
+single positive limiting witness permits finite denominator
+recovery with fixed error tolerance. The global dilation
+mean is <1.15*10^(-608), and its rational-frequency spectrum
+has total mass rho. The new conductor Dirichlet series
+recovers rho at zero and has a positive-series holomorphic
+continuation obstruction in the infinite-rational-index case.
+These statements do not supply independent limiting F
+values at arbitrary m, a positive witness, an upper bound
+on possible rational denominators, or an exact zero proof.
+The local target remains exact vanishing of the actual
+zeta(5) detector or an independent equivalent proof.
+Canonical BKQRH remains unchanged. No new WX or CX.
+The auxiliary threshold and spectral constructions,
+synthetic weights, and test ranges were investigator-selected.
+No claim of literature novelty, Lean verification or final
+certification. BX02-01..73 are paper endpoints awaiting Lean
+verification, with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
