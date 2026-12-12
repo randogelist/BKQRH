@@ -1,0 +1,102 @@
+BKQRH / ARITHMETICS / B-TIER-03
+================================
+VERSION: 1.0
+DATE: 2026-12-12
+BRANCH: main
+MODE: B-Tier
+TARGET: Arithmetic separation and finite threshold certificates for odd-zeta rationality indicators.
+STATUS: Paper derivations and exact rational tests; no Lean execution or certification.
+SOURCE: README.md, PROOF.md, DISK.md, BKQRH_B-TIER.txt in randogelist/BKQRH main.
+WORKFLOW: Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d; no consumer pin observed in BKQRH root, no pin adopted. CI contract read; no CI submission or Lean work. Only this new arithmetic dossier is changed.
+
+0. NOTATION / DEPENDENCIES
+b_k = 1 if zeta(2k+1) is rational, and 0 otherwise.
+a_k = zeta(2k+1)-1 = sum_{m>=2} m^(-2k-1).
+rho = sum_{k>=2} b_k a_k. Apéry gives b_1=0.
+T_k = sum_{j>k} a_j.
+B(s)=(1/4-rho)zeta(s)+rho zeta(s-1).
+s(u) is the unique simple zero of (1-u)zeta(s)+u zeta(s-1) in the repository's fixed disk, for 0<=u<=1/4.
+beta(u)=Re s(u), beta(0)=1/2, s_B=s(4rho).
+20/19 < beta'(u) < 20/11 (DISK.md).
+These are inherited paper-level dependencies, not newly Lean-verified here.
+
+AX03-01: Positive convergent zeta series and geometric summation.
+AX03-02: Integral-test rational enclosures for positive decreasing functions.
+BX03-D01 (inherited): BKQRH_B-TIER BX-01/02 (rho representation).
+BX03-D02 (inherited): BKQRH_B-TIER BX-03/04 (disk existence and derivative bounds).
+CX03: No new conjectural input. In particular neither classical RH nor BKQRH is assumed.
+
+1. BX03-01 — STRICT TAIL DOMINATION
+By Tonelli and geometric summation,
+T_k=sum_{m>=2} m^(-2k-1)/(m^2-1).
+For m>=2, 1/(m^2-1)<=1/3, strictly for m>=3.
+Thus 0<T_k<a_k/3. Also a_k>=2^(-2k-1).
+If two binary sequences first differ at k, their residues differ in absolute value by at least a_k-T_k>2a_k/3. Hence the residue map is injective. For any two different prefixes through index K, their full-extension residue sets are separated by >2a_K/3 since a_k decreases.
+Significance: !! arithmetic encoding with stable finite-prefix recovery.
+
+2. BX03-02 — PURE RESIDUE DECODER
+For k>=2 let d_k=2^(-2k-1), S_{k-1}=sum_{2<=j<k} b_j a_j, r_k=rho-S_{k-1}.
+We have r_k=b_k a_k+sum_{j>k} b_j a_j.
+The decreasing-function integral bound yields
+a_k <= d_k+3^(-2k-1)+3^(-2k)/(2k)
+     <= d_k*[1+(2/3)^5*(1+3/4)]
+     = d_k*(299/243).
+Therefore if b_k=0, 0<=r_k<=T_k<a_k/3<= (299/729)d_k<d_k/2.
+If b_k=1, r_k>=a_k>=d_k>d_k/2.
+Exact equivalence: b_k=1 iff r_k>d_k/2.
+The separation is uniform in all later indicators. Inductively, certified arbitrary-precision enclosures of the actual rho suffice to decide any finite prefix, using rational enclosures of earlier a_j. The existence of such an effective enclosure algorithm for the actual rho is NOT established. Arbitrarily precise access to a hypothetical parameter does not compute the actual residue.
+
+3. BX03-03 — UNIFORM ZERO-DISPLACEMENT DECODER
+Let u0=4 S_{k-1}, and Delta_k=beta(4rho)-beta(u0). Both parameters belong to [0,1/4) because all prefix weights are nonnegative and their total for k>=2 is <1/16.
+Integrating the inherited derivative bounds yields
+(80/19)r_k <= Delta_k <= (80/11)r_k,
+strict when r_k>0 (equality at zero).
+If b_k=0, Delta_k < (80/33)a_k <= (23920/8019)d_k < 3d_k.
+If b_k=1, Delta_k >= (80/19)d_k > 3d_k.
+Thus, without imposing any value on later indicators,
+  zeta(2k+1) rational iff Delta_k > 3/2^(2k+1).
+This applies after subtracting the calibrated prefix zero displacement even when earlier indicators are rational. If all earlier odd zeta values are irrational, u0=0 and Delta_k=Re s_B-1/2.
+Uniform threshold margins: below at least (137/8019)d_k and above at least (23/19)d_k. Strict inequalities permit finite certificates from sufficiently tight validated zero-location intervals; if only numerical estimates without certified enclosure are available they cannot certify a bit.
+In particular, because b_1=0, at k=2:
+  zeta(5) irrational iff Re s_B < 19/32;
+  zeta(5) rational iff Re s_B > 19/32.
+Equality is impossible by the arithmetic separation and disk bounds.
+This is an unconditional equivalence based on inherited paper results, not an unconditional decision of zeta(5).
+
+4. BX03-04 — EXACT FINITE RATIONAL TESTS
+For M>=2 define A=sum_{m=2}^M m^(-2k-1),
+U=A+1/(2k*M^(2k)),
+L=sum_{m=2}^M m^(-2k-1)/(m^2-1),
+V=L+4/[3(2k+2)M^(2k+2)].
+Then A<=a_k<=U and L<=T_k<=V. The upper tail for T_k uses 1/(m^2-1)<=(4/3)m^(-2) and the decreasing integral bound.
+With M=64, Python Fraction exact rational arithmetic verified for k=2,...,8:
+  (80/11)V < 3d_k < (80/19)A.
+Outward-rounded decimals for upper bound (80/11)V on Delta_k if b_k=0, threshold 3d_k (exact), and lower bound (80/19)A on Delta_k if b_k=1:
+k | upper (b=0)   | threshold        | lower (b=1)
+2 | 0.080111575986 | 0.09375          | 0.155485224007
+3 | 0.019389558656 | 0.0234375        | 0.035154852124
+4 | 0.004783065375 | 0.005859375      | 0.008456390846
+5 | 0.001188966436 | 0.00146484375    | 0.002080794122
+6 | 0.000296505727 | 0.0003662109375  | 0.000516687779
+7 | 0.000074045826 | 0.000091552734375| 0.000128792573
+8 | 0.000018502571 | 0.00002288818359375 | 0.000032156621
+For k=2 this improves the explicit forbidden interval for Re s_B: if b_2=0, Re s_B<=0.580111575986; if b_2=1, Re s_B>=0.655485224007. The intervening open interval is impossible. The first decimal is rounded up and the second down.
+Reproducible exact test (ordinary arithmetic, not Lean):
+from fractions import Fraction as F
+M=64
+for k in range(2,9):
+    A=sum((F(1,m**(2*k+1)) for m in range(2,M+1)),F(0))
+    L=sum((F(1,m**(2*k+1)*(m*m-1)) for m in range(2,M+1)),F(0))
+    V=L+F(4,3*(2*k+2)*M**(2*k+2))
+    theta=F(3,2**(2*k+1))
+    assert F(80,11)*V<theta<F(80,19)*A
+All seven comparisons passed. No computation of the actual rho or actual s_B was made.
+
+5. CORRECTION / SCOPE
+A finite interval for a hypothetical mixture parameter, or a zero computed after choosing rho, cannot decide the actual odd-zeta indicators. The actual residue is defined by a double limiting prime-pair process. Its evaluation is not supplied by the analytic continuation formula because that formula contains the unknown indicators. No inference from finite prime-pair moments to their infinite-limit values is justified without a certified modulus of convergence. No change to BKQRH's canonical definition or evidence classification.
+
+6. ACTIVE WX
+WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
+WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
+No new CX is used. Neither WX is closed.
+Remaining WX endpoints: 2
