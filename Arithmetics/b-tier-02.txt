@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.9
+VERSION: 2.0
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -3001,4 +3001,366 @@ investigator-selected. No claim of literature novelty,
 Lean verification or final certification.
 BX02-01..50 are paper endpoints awaiting Lean verification,
 with separately evaluated finite arithmetic tests.
+Round 10 remaining WX endpoints: 1
+
+ROUND 11 / VERSION 2.0 / GLOBAL SOFT RESIDUE AND HARD BOUNDARY READOUT
+====================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary normalized readouts do not redefine canonical BKQRH.
+
+BX02-51 / LINEAR-TIME WEIGHTED EULER EVALUATOR AND MULTIORDER CERTIFICATES [!!]
+CORRECTION: Instead of repeating the full forward-difference table
+of BX02-12 for each odd zeta order, precompute its signed integer
+weights once. The result is algebraically identical, with O(J)
+weighted summands per order after the O(J) weight recurrence.
+For integer s>=2 put d_r(s)=sum_(m=0)^r (-1)^m binom(r,m)/(m+1)^s.
+Using the integral of x^m*(-log x)^(s-1)/(s-1)! over [0,1],
+we have 0<=d_r(s)<=1. The Euler transform
+eta(s)=sum_(r>=0) d_r(s)/2^(r+1) follows as in BX02-12;
+the geometric tail after J terms is <=2^(-J).
+Put S=2^J and
+    w_m=sum_(r=m)^(J-1) 2^(J-r-1)*binom(r,m), 0<=m<J.
+The generating polynomial is
+    sum_m w_m*t^m = sum_(r=0)^(J-1) 2^(J-r-1)*(1+t)^r
+                   = [2^J-(1+t)^J]/(1-t).
+Comparison of coefficients proves
+    w_m=2^J-sum_(i=0)^m binom(J,i).
+All w_m are positive integers and sum_m w_m=J*S/2,
+by evaluating the finite geometric-sum expression at t=1.
+Use the exact integer
+    A_s=sum_(m=0)^(J-1) (-1)^m*w_m*floor(S/(m+1)^s).
+Swapping the finite sums identifies this with the earlier
+forward-difference algorithm. The weighted rounding error is
+at most (sum_m w_m)/S^2=J/(2*S). Including the geometric
+tail,
+    |eta(s)-A_s/S^2|<=(J+2)/(2*S).
+For s=2k+1, C=2^(2k), E=(J+2)*S/2, set
+    Q=(C-1)*S^2, L=C*(A_s-E), U=C*(A_s+E).
+Then zeta(s) belongs to the certified interval [L/Q,U/Q].
+The evaluator can stop summing when (m+1)^s>S, since all
+remaining floor terms are zero; as k increases the active
+prefix only shrinks. Powers for the next order are obtained
+by multiplication by (m+1)^2, and the binomial weights are
+unchanged. This is a linear number of weighted summands per
+order, not a claim of linear bit complexity.
+
+Exact multiorder test:
+J=4096, B=10^610, k=2,...,512 inclusive (511 odd orders,
+5,7,...,1025). Each interval was compared with adjacent
+rational bounds r/u<v/w found by the Euclidean recurrence
+of BX02-34, allowing the last semiconvergent. For every k
+the exact comparisons verified
+    v*u-r*w=1, 0<u,w<=B, u+w>B,
+    r*Q<L*u, U*w<v*Q.
+Any fraction a/b strictly between these endpoints satisfies
+b=w*(a*u-r*b)+u*(v*b-a*w)>=u+w>B, since both integer
+terms in parentheses are positive. Therefore
+    zeta(2k+1)=a/b in lowest terms => b>10^610
+for EVERY 2<=k<=512.
+This uses only the explicit interval and determinant-one
+checks, not any continued-fraction approximation theorem.
+The recurrence is merely a way to find the rational bounds.
+All 511 certificates passed. Euclidean recurrence iterations
+across the orders: 452048 (minimum 551, maximum 1230 per order).
+Selected rows (k, order, nonzero-floor prefix length,
+convergents processed, final semiconvergent multiplier):
+    2     5      4096  1190   4
+    3     7      4096  1164   1
+    7     15     4096  1200   1
+    32    65     4096  1103   0
+    64    129    4096  1094   6
+    128   257    4096   995   5
+    256   513     253   890   1
+    512   1025     15   569   7
+Both bounding denominators in these selected rows have 610
+decimal digits. The selected rows are not a replacement for
+the reproducible exact comparisons. No assertion about
+unbounded denominator exclusion or literature records.
+
+Reproducer (JavaScript BigInt; exact multiorder test executed):
+const J=4096,K=512,S=1n<<BigInt(J),B=10n**610n,E=BigInt(J+2)*S/2n;
+let w=[],choose=1n,remaining=S;
+for(let m=0;m<J;m++){
+ remaining-=choose;w.push(m%2?-remaining:remaining);
+ choose=choose*BigInt(J-m)/BigInt(m+1);
+}
+if(remaining!==1n||
+ w.reduce((v,x)=>v+(x<0n?-x:x),0n)!==BigInt(J)*S/2n)
+ throw Error("weights");
+let powers=Array.from({length:J},(_,m)=>BigInt(m+1)**5n);
+const squares=Array.from({length:J},(_,m)=>BigInt(m+1)**2n);
+function cert(k,A){
+ let C=1n<<BigInt(2*k),Q=(C-1n)*S*S,L=C*(A-E),U=C*(A+E),M=C*A;
+ if(2n*B*B*C*E>=Q)throw Error("precision "+k);
+ let x=M,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+ while(y){
+  let t=x/y,p=t*p1+p0,q=t*q1+q0;
+  if(q>B)break;
+  [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+ }
+ if(q1<=0n||q1>B)throw Error("denom "+k);
+ let t=(B-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;
+ let lo=[p1,q1],hi=[p2,q2];
+ if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+ if(hi[0]*lo[1]-lo[0]*hi[1]!==1n||
+    lo[1]<=0n||hi[1]<=0n||lo[1]>B||hi[1]>B||
+    lo[1]+hi[1]<=B||lo[0]*Q>=L*lo[1]||U*hi[1]>=hi[0]*Q)
+    throw Error("Farey "+k);
+ return {n,t:t.toString(),lowerDigits:lo[1].toString().length,
+         upperDigits:hi[1].toString().length};
+}
+let min=Infinity,max=0,total=0,rows=[],checks=0,active=J;
+for(let k=2;k<=K;k++){
+ let A=0n;
+ while(active>0&&powers[active-1]>S)active--;
+ for(let m=0;m<active;m++)A+=w[m]*(S/powers[m]);
+ let r=cert(k,A);checks++;min=Math.min(min,r.n);
+ max=Math.max(max,r.n);total+=r.n;
+ if([2,3,7,32,64,128,256,512].includes(k))
+  rows.push({k,order:2*k+1,terms:active,...r});
+ for(let m=1;m<active;m++)powers[m]*=squares[m];
+}
+if(checks!==511||min!==551||max!==1230||total!==452048)
+ throw Error("count");
+if(15n*16n**513n<=16n*10n**617n)throw Error("tail");
+console.log({J,K,B:"10^610",checks,steps:{min,max,total},rows});
+A further exact cross-check against the original difference-table
+algorithm was executed for J in {8,17,64,127} and s in
+{3,5,7,15,33,65}: all 24 integer A values agreed.
+
+BX02-52 / GLOBAL ACTUAL SOFT-RESIDUE BOUND [!!]
+Use the normalized outer law and soft residue of BX02-49/50:
+    r_k=0 if zeta(2k+1) irrational;
+    r_k=1/b_k if rational in lowest terms with denominator b_k;
+    rhotilde=sum_(k>=1) a_k*r_k, a_k=zeta(2k+1)-1.
+For rational zeta(2k+1)=A_k/b_k>1 the integer A_k-b_k>=1,
+so r_k<=a_k. The inequality also holds for irrational values.
+By the integral test for the strictly decreasing positive summands,
+    a_k<2^(-2k-1)+integral_2^infty x^(-2k-1)dx
+       =2^(-2k-1)*(1+1/k)<=4^(-k).
+The strict first comparison holds because the series tail
+from m=3 is strictly smaller than the integral from 2.
+In particular 1<zeta(2k+1)<2, so any rational denominator
+b_k is >=2.
+By Apery's theorem r_1=0. BX02-51 gives r_k<10^(-610)
+for each 2<=k<=512, allowing r_k=0. Thus the finite prefix
+of rhotilde is < (1/4)*10^(-610), since sum_k a_k=1/4.
+The infinite tail obeys
+    sum_(k>512) a_k*r_k <=sum_(k>512) a_k^2
+       <sum_(k>512) 16^(-k)=(16/15)*16^(-513)<10^(-617).
+The final strict inequality was checked by the integer
+comparison 15*16^513>16*10^617.
+Adding gives the GLOBAL unconditional bound
+    0<=rhotilde<2.500001*10^(-611).
+This concerns the complete normalized denominator-sensitive
+residue, including every untested odd order. It does NOT bound
+the canonical binary residue rho by the same quantity and
+does not determine whether rhotilde=0.
+As a direct zeta(5) consequence the normalized outer excess
+of BX02-49 now satisfies
+    0<=ctilde_2(3)-1/3 < (2/3)*10^(-1220).
+
+BX02-53 / UNIFORM ANALYTIC CLOSENESS OF THE REGULARIZED SOFT SERIES [!!]
+The normalized outer coefficients of BX02-49 obey
+    1/n <= ctilde_k(n) <= 1/n+r_k, n>=1.
+For irrational values this is equality on the lower side.
+For a rational denominator b, the upper inequality is
+BX02-50. For the lower inequality at n>=2, the function
+f(x)=|1-2*x|^(n-1) on [0,1] is convex (absolute value
+followed by a nondecreasing convex power). Integrate its
+linear chord bound on each of the b equal subintervals.
+The composite trapezoidal sum equals the uniform-grid
+moment Q_n(U_b) because f(0)=f(1)=1, and is at least the
+integral of f, namely 1/n. At n=1 both moments are 1.
+Consequently
+    D_(k,n)=1/n-(ctilde_k(n)-r_k)
+satisfies
+    0<=D_(k,n)<=min(r_k,1/n).
+The second upper bound follows from ctilde_k(n)>=r_k,
+already proved in BX02-50.
+
+Let Btilde(s) be the auxiliary Dirichlet series of BX02-50,
+and its regular part on Re(s)>1 be
+    G(s)=Btilde(s)-rhotilde*zeta(s-1)
+        =sum_k a_k*sum_n n^(1-s)*(ctilde_k(n)-r_k).
+Here subtraction at s=2 means the holomorphic extension G.
+The absolutely convergent Dirichlet series
+    zeta(s)/4-G(s)=sum_k a_k*sum_n n^(1-s)*D_(k,n)
+has nonnegative real coefficients. For Re(s)>=3/2,
+its modulus is bounded by sum_k a_k*sum_n n^(-1/2)*D_(k,n).
+Irrational k contribute zero. For rational k, r_k=1/b,
+split the inner upper bound at b:
+    sum_(n<=b) n^(-1/2)/b <=2/sqrt(b),
+    sum_(n>b) n^(-3/2) <=2/sqrt(b)
+by integrals from 0 to b and from b to infinity respectively.
+Hence by Cauchy-Schwarz, with sum_k a_k=1/4,
+    |G(s)-zeta(s)/4|
+        <=4*sum_k a_k*sqrt(r_k)
+        <=4*sqrt((sum_k a_k)*(sum_k a_k*r_k))
+        =2*sqrt(rhotilde).
+Using BX02-52 gives the explicit uniform bound
+    |G(s)-zeta(s)/4| < 1.000001*10^(-305), Re(s)>=3/2.
+The last numerical comparison was checked by
+1000001^2>4*2500001*100000.
+This is a bound for the regularized auxiliary function in
+a whole complex half-plane, not a bound for canonical B
+or a continuation/zero theorem in the critical strip.
+More generally, for 0<t<=1 and Re(s)>=sigma>1+t,
+min(r,1/n)<=r^t*n^(-(1-t)), so
+    |G(s)-zeta(s)/4|
+        <=zeta(sigma-t)*(1/4)^(1-t)*rhotilde^t.
+For the last inequality use concavity of x^t with normalized
+weights 4*a_k (or Jensen's inequality).
+For fixed sigma>1 this yields smallness with any
+0<t<min(1,sigma-1), and t=1 is allowed if sigma>2.
+There is no uniform smallness assertion as sigma decreases
+to 1, where a different boundary phenomenon occurs.
+
+BX02-54 / CANONICAL HARD RESIDUE RECOVERED AT SOFT BOUNDARY [!!]
+Let I be the set of rational odd-zeta indices and put
+rho=sum_(k in I) a_k (canonical rho from source PROOF.md).
+For integer b>=2 set
+    F_b(s)=sum_(n>=1) n^(1-s)*(Q_n(U_b)-1/b).
+This function is entire: it equals the finite sum
+    (1/b)*sum_(r=1)^(b-1) sum_(n>=1) n^(1-s)*q_r^(n-1),
+    q_r=1-2*min(r,b-r)/b, 0<=q_r<1,
+with q_r^0=1, even when q_r=0. Each inner series converges
+normally on every compact complex set by exponential
+decay (for q_r=0 it consists only of n=1).
+For Re(s)>1, the coefficient bound of BX02-50 gives
+    G(s)=(1/4-rho)*zeta(s)+R(s),
+    R(s)=sum_(k in I) a_k*F_(b_k)(s).
+For real sigma>1 each 0<=F_b(sigma)<=zeta(sigma).
+As sigma decreases to 1, for each fixed b the entire
+function F_b stays finite, so F_b(sigma)/zeta(sigma)->0.
+The ratios are dominated by 1. Dominated convergence
+over k, since sum_k a_k=1/4, gives R(sigma)/zeta(sigma)->0.
+Since (sigma-1)*zeta(sigma)->1,
+    lim_(sigma downarrow 1) (sigma-1)*G(sigma)=1/4-rho.
+The pole term rhotilde*zeta(sigma-1) is bounded near
+sigma=1, since zeta is holomorphic near zero. Therefore
+    rho=1/4-lim_(sigma downarrow 1)
+                      (sigma-1)*Btilde(sigma).
+Equivalently the real boundary readout of the nonnegative
+deficit Dirichlet series of BX02-53 is
+    lim_(sigma downarrow 1) (sigma-1)*
+                        [zeta(sigma)/4-G(sigma)]=rho.
+The soft residue at 2 preserves denominator weights,
+whereas this one-sided boundary coefficient at 1 recovers
+the canonical binary rationality weight EXACTLY.
+Do not label the one-sided limit as a meromorphic residue
+at 1 without establishing continuation near that point.
+It does not evaluate rho, nor prove zero, by itself.
+
+BX02-55 / LOG-DENOMINATOR AND FINITENESS MOMENTS
+Using the finite sum for F_b of BX02-54, geometric
+summation gives exact special values. Define
+m=floor((b-1)/2) and H_m^(r)=sum_(i=1)^m 1/i^r,
+with empty sum zero. Then
+    F_b(1)=H_m^(1)+1_{2|b}/b,
+    F_b(0)=(b/2)*H_m^(2)+1_{2|b}/b.
+Indeed the inner n-sum at 1 is 1/(1-q_r), and at
+0 is 1/(1-q_r)^2. Opposite grid points have the same
+q_r, and each r<b/2 has 1-q_r=2*r/b. Pairing these
+points yields the harmonic formulas; the even midpoint
+contributes 1/b in both formulas.
+For b>=2, comparison with integrals of 1/x gives
+    log(b)-log(2)<=F_b(1)<=1+log(b).
+For b>=3 this follows from H_m>=log(m+1), m+1>=b/2,
+and H_m<=1+log(m), m<=b/2; for b=2 check directly.
+Thus, by monotone convergence of the nonnegative terms,
+the one-sided limit lim_(sigma downarrow 1) R(sigma)
+is finite iff
+    sum_(k in I) a_k*log(b_k)<infinity.
+Neither direction asserts meromorphic continuation at 1.
+
+Similarly, b/4<=F_b(0)<=2*b for all b>=2: for b>=3
+the harmonic-square sum is at least 1 and at most
+1+integral_1^infty x^(-2)dx=2; for b=2 the value is 1/2.
+For each actual rational index, a_k*b_k=A_k-b_k>=1.
+Consequently the nonnegative series sum_(k in I)
+a_k*F_(b_k)(0) converges iff I is finite. If infinitely
+many rational odd-zeta values exist, every one contributes
+at least 1/4 to that series and it diverges to +infinity.
+If I is finite, R is a finite sum of entire functions.
+The assertion concerns convergence of the stated
+nonnegative representation at zero; it is not an
+obstruction to analytic continuation by other methods
+and is not a determination of the number of rational
+odd-zeta values.
+
+Exact auxiliary tests executed for b=1,...,512:
+1024 direct rational special-value comparisons (both
+F_b(1) and F_b(0)), including the b>=2 lower bound for
+F_b(0); 4608 uniform-grid moment inequalities for
+n in {1,2,3,4,5,8,16,32,64}. All passed.
+Reproducer (JavaScript BigInt; uses bgcd, frac, add, mul
+from round 06):
+let moments=0,grid=0,acc=0;
+for(let b=1;b<=512;b++){
+ const B=BigInt(b),m=Math.floor((b-1)/2);
+ let f1=[0n,1n],f0=[0n,1n],h1=[0n,1n],h2=[0n,1n];
+ for(let r=1;r<b;r++){
+  let q=BigInt(Math.min(r,b-r));
+  f1=add(f1,frac(1n,2n*q));f0=add(f0,frac(B,4n*q*q));
+ }
+ for(let r=1;r<=m;r++){
+  let R=BigInt(r);h1=add(h1,frac(1n,R));h2=add(h2,frac(1n,R*R));
+ }
+ let mid=frac(b%2===0?1n:0n,B),a=add(h1,mid),
+     z=add(mul(frac(B,2n),h2),mid);
+ if(f1[0]*a[1]!==a[0]*f1[1]||f0[0]*z[1]!==z[0]*f0[1])
+  throw Error("moment "+b);
+ if(b>=2&&4n*f0[0]<B*f0[1])throw Error("moment lower");
+ moments+=2;
+ for(let n of [1,2,3,4,5,8,16,32,64]){
+  let N=BigInt(n),v=0n;
+  for(let r=0;r<b;r++)
+   v+=BigInt(b-2*Math.min(r,b-r))**(N-1n);
+  let D=B**N;
+  if(N*v<D||(N*v-D)*B>N*D)throw Error("grid "+b+" "+n);
+  grid++;
+ }
+}
+for(let J of [8,17,64,127])for(let s of [3,5,7,15,33,65]){
+ let S=1n<<BigInt(J),w=[],ch=1n,rem=S,
+     vec=Array.from({length:J},(_,m)=>S/(BigInt(m+1)**BigInt(s)));
+ let A=0n;
+ for(let m=0;m<J;m++){
+  rem-=ch;w.push(m%2?-rem:rem);ch=ch*BigInt(J-m)/BigInt(m+1);
+ }
+ for(let m=0;m<J;m++)A+=w[m]*vec[m];
+ let D=0n;
+ for(let r=0;r<J;r++){
+  D+=vec[0]<<BigInt(J-r-1);
+  for(let m=0;m<J-r-1;m++)vec[m]-=vec[m+1];
+ }
+ if(A!==D)throw Error("accelerator");acc++;
+}
+if(moments!==1024||grid!==4608||acc!==24||
+   15n*16n**513n<=16n*10n**617n||
+   1000001n**2n<=4n*2500001n*100000n)throw Error("check");
+console.log({moments,grid,acc});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED)
+The GLOBAL denominator-sensitive residue is now bounded by
+2.500001*10^(-611), and the regularized auxiliary function
+G is within 1.000001*10^(-305) of zeta(s)/4 uniformly on
+Re(s)>=3/2. The canonical binary residue is recovered as
+a distinct one-sided boundary coefficient at 1; this
+boundary limit remains unevaluated. No transfer of the
+small soft residue to a small hard residue is justified.
+The actual zeta(5) normalized outer excess is less than
+(2/3)*10^(-1220), but the open task remains exact zero,
+or another independent equivalent proof. No new WX or CX.
+No proof of unbounded denominator exclusion has been found.
+All order/precision/cutoff choices were investigator-selected.
+No claim of literature novelty, Lean verification or final
+certification. BX02-01..55 are paper endpoints awaiting Lean
+verification, with separately evaluated exact arithmetic tests.
 Remaining WX endpoints: 1
