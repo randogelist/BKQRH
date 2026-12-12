@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.8 | 2026-12-12 | branch main
+Version 1.9 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -2123,4 +2123,399 @@ energy, and the averaged formula supplies no information
 about a particular hypothetical numerator. A new pointwise
 arithmetic exclusion or exact vanishing mechanism is needed.
 No new CX, Lean verification, or literature novelty assessment.
+
+ROUND 10 — 2026-12-12
+Meso unchanged. Exact collision mass, full difference support,
+Hankel rank and an independent bound on the large-moment limit.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption,
+new CX, Lean, CI, or worker operation.
+Arithmetic checks used exact integer-valued JS and BigInt, and
+standalone Python integer/Fraction arithmetic. A broad JS
+constant scan timed out; its relevant comparisons were rerun
+successfully in Python. No timed-out calculation is evidence.
+All tests and auxiliary invariants are within the existing goal.
+
+BX-04.37 — BKQRH_COLLISION_MASS_AND_LIMIT_ORDER (!!)
+Fix k,j and write mu for the limiting weighted phase law of
+PROOF.md, C(n)=C_(k,j)(n) for the inner prime limit.
+For n>=2 the kernel K_n(x)=(1-2||x||)^(n-1) decreases
+pointwise to the indicator of x=0 on the circle. Dominated
+convergence gives the exact collision mass
+ Kappa_(k,j)=lim_{n->infinity} C(n)
+           =(mu x mu){(x,y):x=y}
+           =sum_x mu({x})^2.                             (R10.1)
+If alpha=zeta(2k+1) is irrational then mu is Haar by the
+canonical Rhin/Weyl argument and Kappa=0.
+If rational, mu has finite support and Kappa>0.
+Thus Kappa=0 is an equivalent criterion at ANY fixed j.
+For the free-parameter rational model at sufficiently large j
+as in BX-04.29, or k=2,j=5, write r=B/gcd(B,j!) for the
+residual denominator. The difference support is contained
+in the r-grid, so for r>=2 and n>=2
+ 0<=C(n)-Kappa<=(1-Kappa)*(1-2/r)^(n-1).
+For r=1, C(n)=Kappa=1 identically.
+This is a conditional rate in MOMENT ORDER n, not in prime
+cutoff X, and depends on the unknown denominator.
+
+Compare the opposite order of limits for the actual finite
+harmonic phases: by BX-04.16 their positive-weight support
+has distinct phases. At every fixed cutoff with Z>0,
+ lim_n C_finite(n)=sum_p w_p(X)^2<=1/Z(X).
+The PNT in the fixed progression gives Z(X)->infinity.
+Therefore
+ lim_X lim_n C_finite(n)=0,
+ lim_n lim_X C_finite(n)=Kappa.
+These two iterated limits commute iff the corresponding
+odd zeta value is irrational. Finite phase injectivity
+does NOT justify exchanging them. This explicitly locates
+the missing uniformity in a possible arithmetic closure.
+
+BX-04.38 — BKQRH_EXACT_PRIME_POWER_COLLISION_COUNT (!!)
+For d=3k, P_k=x^(d-1)*(x-1), let N_(k,ell,a) count ordered
+unit pairs modulo ell^a with equal P_k value modulo ell^a.
+For all primes ell and a>=1,
+ N_(k,ell,a)=ell^(a-1)*[
+     N_(k,ell,1)+(a-1)*(ell-1)*I_(ell not dividing d*(d-1))],
+ N_(k,ell,1)=2*ell-1-gcd(d,ell-1)-gcd(d-1,ell-1).       (R10.2)
+The exponent-one count is BX-04.32. For higher powers, put
+q=ell^a and use additive Parseval:
+ N_(k,ell,a)/phi(q)^2=(1/q)*sum_{h mod q}
+           |S_(k,q)(h)/phi(q)|^2.
+Group characters by conductor ell^t. Reduction of units
+from q to ell^t has equal fibers, so their normalized
+sums are unchanged. The contribution from conductor 1 and
+ell (t=0,1 together) is ell*N_(k,ell,1)/(ell-1)^2.
+For each t>=2 the primitive-character contribution, by
+R08.1, is ell/(ell-1) in the good case and zero otherwise.
+Multiplying by phi(q)^2/q proves R10.2, including ell=2.
+For exterior primes ell>j in the scope of BX-04.29 all
+are good and consequently
+ ell^a*N_(k,ell,a)/phi(ell^a)^2
+ <=ell*(a+1)/(ell-1),                                   (R10.3)
+using N_(k,ell,1)<=2*(ell-1).
+
+BX-04.39 — BKQRH_EXACT_WEIGHTED_COLLISION_EULER_LAW (!!)
+Use the fixed-j rational-model scope of BX-04.29 or k=2,j=5.
+For alpha=A/B in lowest terms, put M=j!, r=B/gcd(B,M).
+Factor r=s*b with s supported on primes dividing M and
+gcd(b,M)=1. Use the layer law of BX-04.29:
+ g=2k+1, v=v_g(M), L_0=1,
+ L_n=g^(v+n)/gcd(g^(v+n),M) for n>=1,
+ c_0=1-g^(-5v), c_n=(1-g^(-5))*g^(-5*(v+n-1)).
+Let Z0=sum_{n>=0}c_n/L_n, and let D be the layer index with
+probability c_n/(L_n*Z0). The sequence L_n is nested by
+divisibility and sum c_n=1. For d|s define
+ u_d=Pr(d|L_D).
+Then the exact numerator-INDEPENDENT collision formula is
+ Kappa_(k,j)(A/B) =
+ [ (1/s)*sum_{d|s}phi(d)*u_d^2 ]
+ *prod_{ell^a||b} N_(k,ell,a)/phi(ell^a)^2.              (R10.4)
+Proof: for each layer, CRT/PNT gives an inside-M subgroup
+law (uniform on multiples of gcd(s,L_n) mod s) and the
+same exterior independent polynomial pushforward of units.
+The map f(t)=t*(1+M*t)^(3k-1) permutes each inside subgroup
+as in BX-04.29. The invertible numerator and common phase
+shift do not affect collisions. The exterior factors are
+unchanged across layers, hence independent of the inside
+mixture. For independent indices D1,D2, the difference
+of the inside subgroup variables is uniform on the larger
+subgroup, of size s/gcd(s,L_min(D1,D2)). Thus its zero mass
+is gcd(s,L_min(D1,D2))/s. Expand gcd(s,L)=sum_{d|s,d|L}phi(d);
+nested divisibility and independent indices give the square
+u_d^2. The exterior collision probabilities multiply by
+CRT and (R10.2). This proves R10.4.
+All these probabilities are rational: for large n the
+valuation of g^(v+n) exceeds that of M and of M times r
+at every prime dividing g. Thereafter L_(n+1)=g*L_n,
+the subgroup mod r is constant, and the layer probability
+before normalization has geometric ratio g^(-6).
+Thus the finite phase masses and all fixed moments C(n)
+are rational in the rational-parameter case.
+This treats composite bases with correlated valuations,
+without imposing independence of the inside primes.
+
+A useful uniform bound is
+ Kappa <= (2/r)*prod_{ell^a||b} [ell*(a+1)/(ell-1)].
+                                                               (R10.5)
+Indeed the inside collision factor is at most E[L_D]/s
+=1/(s*Z0)<=1/[s*(1-g^(-5v))]<2/s; use R10.3 outside.
+The lower bound Kappa>=1/r follows from Cauchy--Schwarz
+for at most r support points. At k=2,j=5 the inside
+factor simplifies to
+ (1/s)*(1+4*eta^2*sum_{i=0}^{e-1}5^(-11*i)),
+ e=v_5(s), eta=781/(3906*5^5-3125),
+by the earlier geometric layer-tail law. In particular
+this invariant is independent of every reduced numerator,
+unlike the pointwise third energy.
+
+BX-04.40 — BKQRH_FULL_DIFFERENCE_SUPPORT_AND_HANKEL_RANK (!!)
+In the same fixed-j scope, for every reduced rational A/B
+the difference law has positive mass at EVERY point of the
+r-grid (r=B/gcd(B,M)).
+Proof: for each exterior prime ell, the image of P_k on
+units mod ell has size at least
+ (ell-1)^2/N_(k,ell,1)>ell/2,
+by Cauchy--Schwarz and N_(k,ell,1)<=2*ell-4 (one of d,d-1
+is even and ell is odd, so their two gcds sum to at least 3).
+Any two subsets of F_ell each of size >ell/2 intersect.
+Apply this to the image and its translate: every difference
+mod ell occurs. A nonzero difference has a representing
+pair x,y not both critical, since there is just one
+critical unit. For the zero difference choose x=y=1,
+where P_k'(1)=1. In either case at least one derivative is
+a unit. Keeping the other variable fixed, lift the simple
+root of the difference equation one power of ell at a
+time by the linear Taylor congruence. This represents
+every prescribed difference mod ell^a by a unit pair.
+For primes dividing M the base layer t mod s is uniform
+and f permutes it. CRT combines all exterior and inside
+representations. The normalized base layer probability
+c_0/Z0 is positive, so each difference represented in its
+law has positive mass also in the full pair law. Multiplying
+by the invertible numerator preserves this full support.
+This proof includes r=1, with its single difference.
+
+Let lambda_d=1-2*d/r for d=0,...,floor(r/2).
+The distribution of K_2(x-y) therefore has exactly
+ L=floor(r/2)+1 distinct support values, all with positive
+masses v_d. Since C(n)=sum_d v_d*lambda_d^(n-1), n>=1
+(with 0^0=1), the N-by-N Hankel matrix
+ H_N=(C(i+j+1))_(0<=i,j<N)
+is a positive weighted Vandermonde Gram matrix:
+ rank H_N=min(N,L).
+It is positive definite iff N<=L. In the irrational case
+C(n)=1/n, H_N is the Hilbert Gram matrix of 1,t,...,t^(N-1)
+in L^2([0,1]) and is positive definite for every N.
+Thus the exact infinite Hankel rank is
+ infinity, if alpha irrational;
+ floor(r/2)+1, if alpha=A/B rational.                   (R10.6)
+Finite Hankel nonsingularity alone, regardless of how large
+N is, does not exclude larger rational denominators.
+For the ACTUAL zeta(5), j=5, the existing certificate
+B>10^1230 if rational implies, in both arithmetic cases,
+ H_N positive definite for every
+ 1<=N<=floor(10^1230/240)+1.
+This is an enormous unconditional finite-rank certificate
+by derivation; these matrices are not explicitly enumerated.
+
+Equivalently the moment generating function on |z|<1 is
+ G(z)=sum_{n>=1}C(n) z^(n-1).
+For irrational alpha it equals -log(1-z)/z with G(0)=1.
+For rational alpha it is the rational function over Q
+ sum_d v_d/(1-lambda_d*z).
+The poles for lambda_d>0 are exactly z=1/lambda_d (no
+cancellation because every mass is positive); when r even,
+lambda_(r/2)=0 contributes a constant. For r>=3 the first
+pole beyond z=1 is z=r/(r-2), determining r exactly.
+For r=1,2 only the pole z=1 occurs; a constant term with
+positive mass distinguishes r=2 from r=1.
+Hence rationality of the generating function, finite
+Hankel rank, positive collision mass, and rationality of
+alpha are equivalent in the stated scope. No rationality
+of the actual alpha is assumed.
+
+BX-04.41 — EXACT_COLLISION_AND_SUPPORT_TEST (!)
+Executed unit histograms for k=1,...,8, and for each k,
+(ell,a) in [(2,2),(2,3),(3,2),(3,3),(5,2),(5,3),
+ (7,2),(7,3),(11,2),(11,3),(13,2),(17,2),(19,2)].
+All 104 direct sum-of-squares histogram counts matched
+R10.2. In the 25 cases with ell>3k and ell>=7, all
+difference residues occurred, verified by cyclic histograms.
+Also tested 15 mixed/base-progression residue laws using
+t modulo r with 1+M*t admissible and f(t) as in BX-04.29:
+ (k,j,r)=(2,5,1),(2,5,2),(2,5,5),(2,5,25),(2,5,49),
+ (2,5,70),(2,5,175),(2,5,539),(3,9,77),(3,9,121),
+ (4,12,117),(4,12,169),(5,15,289),(5,15,323),(5,15,385).
+All 15 difference-support checks returned all r residues.
+The computed moment support sizes are floor(r/2)+1.
+These JS histogram counts are exact integer operations
+below 2^53 in the tested cases.
+
+An independent Python Fraction computation checked R10.4
+against direct weighted residue histograms for the same
+15 mixed/base cases plus (4,12,243),(7,21,75),(7,21,135),
+(7,21,375),(7,21,5175). The base g=15 tests include
+correlated weights at 3 and 5. All 20 comparisons passed.
+Selected exact rational collision masses:
+ (k,j,r)       Kappa
+ (2,5,1)       1
+ (2,5,2)       1/2
+ (2,5,5)       244140629/1220703125
+ (2,5,49)      1/21
+ (2,5,70)      244140629/14648437500
+ (2,5,539)     1/150
+ (3,9,121)     7/275
+ (4,12,169)    1/78
+ (5,15,289)    23/2176
+ (5,15,323)    5/432
+
+Reproduction (Python 3 exact integer/Fraction arithmetic).
+All tests concern synthetic rational parameters, except
+the explicit certificate deductions in BX-04.40 and .42.
+from fractions import Fraction as F
+from math import gcd,factorial,prod,isqrt
+def factors(n):
+    out=[]
+    p=2
+    while p*p<=n:
+        a=0
+        while n%p==0: n//=p; a+=1
+        if a: out.append((p,a))
+        p+=1
+    if n>1: out.append((n,1))
+    return out
+def val(n,p):
+    a=0
+    while n%p==0: n//=p; a+=1
+    return a
+def collision(k,p,a):
+    d=3*k
+    n=2*p-1-gcd(d,p-1)-gcd(d-1,p-1)
+    return p**(a-1)*(n+((a-1)*(p-1)
+                         if gcd(p,d*(d-1))==1 else 0))
+def full(H):
+    q=len(H)
+    nz=[i for i,n in enumerate(H) if n]
+    return len({(x-y)%q for x in nz for y in nz})==q
+checks=ext=0
+for k in range(1,9):
+    for p,a in [(2,2),(2,3),(3,2),(3,3),(5,2),(5,3),
+                (7,2),(7,3),(11,2),(11,3),(13,2),(17,2),(19,2)]:
+        q=p**a
+        H=[0]*q
+        for x in range(1,q):
+            if x%p: H[pow(x,3*k-1,q)*(x-1)%q]+=1
+        assert sum(n*n for n in H)==collision(k,p,a)
+        checks+=1
+        if p>3*k and p>=7:
+            assert full(H)
+            ext+=1
+assert (checks,ext)==(104,25)
+cases=[(2,5,1),(2,5,2),(2,5,5),(2,5,25),(2,5,49),
+       (2,5,70),(2,5,175),(2,5,539),(3,9,77),(3,9,121),
+       (4,12,117),(4,12,169),(5,15,289),(5,15,323),(5,15,385)]
+for k,j,r in cases:
+    M=factorial(j)
+    H=[0]*r
+    for t in range(r):
+        if all((1+M*t)%p for p,a in factors(r) if M%p):
+            H[t*pow(1+M*t,3*k-1,r)%r]+=1
+    assert full(H)
+for k,j,r in cases+[(4,12,243),(7,21,75),(7,21,135),
+                    (7,21,375),(7,21,5175)]:
+    M=factorial(j)
+    g=2*k+1
+    gf=factors(g)
+    v=min(val(M,p)//a for p,a in gf)
+    end=max(1,max((val(M,p)+val(r,p)+a-1)//a-v for p,a in gf))
+    layers=[(1,1-F(1,g**(5*v)))]
+    for n in range(1,end+1):
+        gn=g**(v+n)
+        L=gn//gcd(M,gn)
+        c=(1-F(1,g**5))*F(1,g**(5*(v+n-1)))
+        mass=c/L
+        if n==end: mass/=1-F(1,g**6)
+        layers.append((L,mass))
+    Z=sum(m for L,m in layers)
+    H=[F(0)]*r
+    valid=[t for t in range(r)
+           if all((1+M*t)%p for p,a in factors(r) if M%p)]
+    for t in valid:
+        wt=sum(m*gcd(L,r) for L,m in layers if t%gcd(L,r)==0)
+        H[t*pow(1+M*t,3*k-1,r)%r]+=wt
+    W=sum(H)
+    assert W==len(valid)*Z
+    actual=sum(x*x for x in H)/(W*W)
+    s=prod(p**a for p,a in factors(r) if M%p==0)
+    inside=sum(m*n*gcd(s,gcd(L,K))
+             for L,m in layers for K,n in layers)/(s*Z*Z)
+    outside=prod(F(collision(k,p,a),((p-1)*p**(a-1))**2)
+                 for p,a in factors(r) if M%p)
+    assert actual==inside*outside
+    print(k,j,r,actual)
+
+BX-04.42 — BKQRH_ZETA5_ACTUAL_COLLISION_ENCLOSURE (!!)
+No increased zeta precision. Use the existing B>10^1230
+certificate of BX-04.26 for the rational case, with
+R=floor(10^1230/120), hence r>R.
+For a positive integer t, define a finite rational constant
+ J_t=product_{ell>=7 prime} max(1,max_{a>=1}
+       ell^t*(a+1)^t/[(ell-1)^t*ell^a]).
+Only finitely many factors exceed 1, since a+1<=2^a
+and ell/(ell-1)<=7/6. Indeed if ell>=(7/3)^t then
+ell^a >= (2*ell/(ell-1))^(t*a), bounding each ratio by 1.
+For a fixed smaller prime, the ratio of successive terms
+in a is ((a+2)/(a+1))^t/ell, strictly decreasing.
+The maximum over a>=1 is found by starting at a=1 and
+increasing a while (a+2)^t>ell*(a+1)^t.
+Then R10.5 implies
+ Kappa_(2,5)(A/B)<=2*J_t^(1/t)*r^(-1+1/t).
+Exact Python integer product comparisons, no floating powers,
+gave the following strict decimal exponent bounds for
+2*J_t^(1/t)*R^(-1+1/t):
+ t      exponent
+ 3      818
+ 4      920
+ 5      981
+ 6      1021
+ 7      1050
+ 8      1070
+ 9      1085
+ 10     1095
+ 11     1100
+At t=11 the enumeration cutoff is ceil((7/3)^11)=11163.
+307 prime factors of J_11 exceed 1, and the maximum
+selected exponent a is 5. The exact product comparison
+is 2^11*J_11*10^12100<R^10.
+Hence for the actual zeta(5), in the irrational case
+Kappa=0 and in the rational case the strict bound applies:
+ 0 <= Kappa_(2,5) < 10^(-1100).                           (R10.7)
+This is the actual large-moment limit AFTER the fixed-j
+infinite-prime limit. It is not the third-coefficient
+energy bound <10^(-610), nor an estimate on rho.
+This proof requires no new CX and no prime-cutoff rate.
+
+Reproduction (Python 3 exact integer arithmetic):
+from math import isqrt
+def prime(p):
+    return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+R=10**1230//120
+for t,e in [(3,818),(4,920),(5,981),(6,1021),(7,1050),
+            (8,1070),(9,1085),(10,1095),(11,1100)]:
+    Jn=Jd=1
+    used=amax=0
+    limit=(7**t+3**t-1)//3**t
+    for p in range(7,limit):
+        if not prime(p) or (2*p)**t<=p*(p-1)**t: continue
+        a=1
+        while (a+2)**t>p*(a+1)**t: a+=1
+        n=p**t*(a+1)**t
+        d=(p-1)**t*p**a
+        if n>d:
+            Jn*=n
+            Jd*=d
+            used+=1
+            amax=max(amax,a)
+    assert 2**t*Jn*10**(t*e)<Jd*R**(t-1)
+    if t==11: assert (limit,used,amax)==(11163,307,5)
+
+CORRECTION: Arithmetic phase injectivity at finite cutoffs
+does not transfer to non-atomicity of the limiting phase law.
+The two limit orders differ precisely in the rational case.
+The Hankel and collision laws provide exact alternative
+interfaces, and R10.7 bounds a numerator-independent invariant
+more tightly than the previous energy bound, but neither a
+finite rank certificate nor positive-width collision enclosure
+implies infinite rank or exact non-atomicity.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. Sufficient equivalent
+interfaces now include Kappa_(2,5)=0, commutation of the two
+iterated limits in R10.1, and infinite Hankel rank in R10.6.
+These are equivalences, not new independent proofs of the
+unresolved bit. A uniform high-moment decay estimate after
+the prime limit, a genuine unbounded rank/denominator
+obstruction, or another independent argument is still needed.
+No new CX, Lean verification or literature novelty claim.
 Remaining WX endpoints: 1
