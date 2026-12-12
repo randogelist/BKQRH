@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 3.1
+VERSION: 3.2
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -7626,4 +7626,574 @@ literature novelty verification, Lean verification, or final
 certification is claimed. BX02-01..116 are paper endpoints
 awaiting Lean verification, with separately evaluated exact
 finite arithmetic tests.
+Round 22 remaining WX endpoints: 1
+
+ROUND 23 / VERSION 3.2 / EXACT SHIFT CAPACITY AND SKEW-SHIFT NORMAL FORM
+======================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or infrastructure
+pilot. Exact finite polynomial and matrix arithmetic only.
+Continuation of the structural branch in round 22; the original
+unconditional WX02-01 remains active. All conditional consequences
+use CX-STR-01 (BKQRH), solely through individual odd-zeta irrationality.
+The unconditional structural classifications below leave the actual
+rational ranks unknown. No additional conjectural input is used.
+The dynamical systems are classical toral skew shifts. The new
+content here is their exact embedding and graded rank decomposition
+for the BKQRH harmonic-phase construction, not a novelty claim for
+classical skew-shift dynamics or an exhaustive literature priority claim.
+
+BX02-117 / EXACT SINGLE-ORDER SHIFT PROCESS AND CHARACTER LAW [!!]
+Retain D=3*k, alpha=zeta(2*k+1), Q_k(n)=alpha*P_k(n)-E_k(n),
+P_k(x)=x^D-x^(D-1), deg E_k<=k<D, from source PROOF.md.
+For every fixed integer shift h, the actual harmonic phase
+t_k(p+h) equals Q_k(p+h)+O_(k,h)(1/p), discarding finitely
+many p when necessary to have positive arguments.
+Assume alpha irrational; CX-STR-01 supplies this for every k.
+For any fixed reduced prime progression the D initial
+difference coordinates
+    x_r(p)=Delta^r t_k(p) mod 1, 0<=r<D,
+converge jointly to Haar(T^D): either apply BX02-111 to the
+D shifts 0,...,D-1 at one order, then use the integer
+unipotent difference change of coordinates, or apply Weyl
+directly to the distinct leading degrees D-r. The same
+holds with the admissible finite common weights of BX02-111.
+The polynomial top difference is exactly c=D!*alpha.
+The Newton finite-difference identity for polynomials gives
+    Q_k(p+h)=sum_(r=0)^(D-1) binom(h,r)*Delta^r Q_k(p)
+               +binom(h,D)*c
+for every integer h, including negative h with generalized
+integer binomial coefficients. This identity follows by the
+binomial basis of polynomials in h, or by iterating the
+difference recurrence. The finite errors in any fixed set
+of t-coordinates vanish as p tends to infinity.
+Thus the complete limiting scalar time process is the
+pushforward of x=(x_0,...,x_(D-1)) uniform on T^D by
+    X_h(x)=sum_(r=0)^(D-1) binom(h,r)*x_r
+              +binom(h,D)*c mod 1, h in Z.
+It is a probability law on the compact countable product
+T^Z. Finite-coordinate convergence and compactness give
+weak convergence of empirical laws; at finitely many
+undefined negative arguments for each fixed p one may set
+the corresponding coordinates to zero without changing
+any limiting finite-coordinate law.
+
+For any finite distinct integer shifts h_1,...,h_m and
+integer character frequencies v_1,...,v_m, the exact
+limiting Fourier moment is
+    E exp(2*pi*i*sum_j v_j*X_(h_j))
+       = exp(2*pi*i*c*sum_j v_j*binom(h_j,D))
+           if sum_j v_j*binom(h_j,r)=0 for all 0<=r<D,
+         = 0 otherwise.
+This follows directly by integrating each independent
+initial circle variable. The integer matrix with rows
+(binom(h_j,r))_(0<=r<D) has rational rank min(m,D):
+the binomial polynomials of degrees 0,...,D-1 form a
+basis of that degree range, and evaluation at distinct
+h_j has the usual Vandermonde rank. Its induced torus
+homomorphism therefore has connected image of dimension
+min(m,D). The joint law is translated Haar measure on
+that image, with translation (binom(h_j,D)*c)_j.
+In particular EVERY selection of at most D distinct
+shifts has independent Haar circle coordinates, and
+EVERY selection of more than D shifts is supported on
+a proper translated D-dimensional subtorus. Thus D=3k
+is the exact maximum cardinality of an independent
+selection of distinct shift coordinates, not only a
+sufficient bound for consecutive shifts.
+The exact recurrence of the limiting process is
+    Delta^D X_h = D!*alpha mod 1 for every h in Z.
+The actual finite harmonic expression satisfies
+Delta^D t_k(p+h)=D!*alpha+O_(k,h)(1/p) in the reals.
+No assertion of exact recurrence at finite p is made.
+
+For an explicit relation at any D+1 distinct shifts,
+choose L a positive common multiple of the absolute
+products prod_(j!=i)(h_i-h_j) and set
+    v_i=L/prod_(j!=i)(h_i-h_j).
+The leading-coefficient identity in Lagrange interpolation
+gives sum_i v_i*h_i^r=0 for r<D and =L for r=D.
+Thus sum_i v_i*Q_k(p+h_i)=L*alpha, and the limiting
+character relation has that constant modulo one.
+These integer relations give a direct certificate of
+the failure of full joint Haar beyond D shifts.
+The construction uses no RH zero statistics or rational
+linear independence between different alpha_k.
+
+BX02-118 / GRADED IRRATIONAL BASIS AND FINITE TORUS COVER [!!]
+Use the entire first K orders and let alpha_k=zeta(2*k+1).
+This structural theorem does not assume the actual ranks
+are known. Put D_k=3*k. In the Q-vector space R/Q scan
+bar_alpha_K,...,bar_alpha_1 in that order, retaining the
+index when its coset is not in the span of retained
+cosets. Write the retained indices in increasing order
+as k_1<...<k_R, where
+    R=dim_Q span_Q(1,alpha_1,...,alpha_K)-1.
+For every k, greedy construction expresses
+    alpha_k=q_k+sum_(i:k_i>=k) c_(k,i)*alpha_(k_i),
+where q_k,c_(k,i) are rational; for pivot k=k_i use
+c_(k_i,i)=1, all other coefficients zero, q_(k_i)=0.
+Clear denominators of the finitely many c_(k,i) by a
+positive integer L and put beta_i=alpha_(k_i)/L,
+n_(k,i)=L*c_(k,i), taking n_(k,i)=0 for k>k_i.
+Then 1,beta_1,...,beta_R are rationally linearly
+independent and
+    alpha_k=q_k+sum_i n_(k,i)*beta_i.
+The greedy pivot set is determined by the rank profile;
+the clearing denominator L and representatives are
+not claimed unique. For R=0 interpret empty products
+as a point and empty sums as zero.
+
+Define the covering torus
+    Y=prod_(i=1)^R T^(D_(k_i)).
+At an integer n use its orbit coordinates
+    Y_(i,j)(n)=beta_i*binom(n,j) mod 1,
+    1<=j<=D_(k_i).
+Let S be the product skew shift, with linear part U:
+    (S y)_(i,1)=y_(i,1)+beta_i,
+    (S y)_(i,j)=y_(i,j)+y_(i,j-1), j>=2.
+Pascal's identity gives Y(n+1)=S Y(n), Y(0)=0.
+For any nonzero integer character of Y(n), take the
+highest active degree j. Its leading coefficient is
+    (1/j!)*sum_i h_(i,j)*beta_i,
+which is irrational by rational independence with 1.
+Thus Y(p) is jointly Haar-distributed at every fixed
+reduced prime progression by AX-STR-01, and Y(n)
+is jointly Haar-distributed on every fixed integer
+progression by the ordinary polynomial Weyl theorem.
+The same reasoning applies to products of fixed
+canonical weights, by the already established
+summable level expansion. These are qualitative
+limits, not uniformity in growing K or moduli.
+
+Write the rational polynomial R_k(x)=q_k*P_k(x)-E_k(x).
+Choose a positive integer M divisible by the denominators
+of all its coefficients for k<=K. Then R_k(n+M)-R_k(n)
+is an integer for all integer n by binomial expansion.
+The same holds for all its finite differences.
+For each residue a mod M define the fixed translation
+c_a with coordinates 0<=r<D_k by
+    (c_a)_(k,r)=Delta^r R_k(a)
+             +sum_i n_(k,i)*beta_i*Delta^r P_k(0) mod 1.
+Define the integer matrix C with row (k,r), column (i,j):
+    C_((k,r),(i,j))=n_(k,i)*Delta^(r+j)P_k(0),
+where differences above the degree are zero. By the
+Newton identity for Delta^r P_k, on n=a mod M,
+    (Delta^r Q_k(n) mod 1)_(k,r) = c_a+C*Y(n).
+Thus the single-prime full difference-coordinate vector
+at a fixed reduced residue a has exact weak limiting law
+    translated Haar on c_a+H, H=image(C:Y->T^N),
+    N=3*K*(K+1)/2.
+For all primes without conditioning on a, the law is the
+mixture over reduced a mod M with equal mass 1/phi(M)
+by fixed-progression PNT. More strongly the Y factor
+is independent of the residue in this limiting law.
+At actual harmonic phases the O(1/p) errors vanish.
+
+The integer matrix C has full column rank. To see it,
+use the rows of the pivot blocks k=k_i. For each such
+block only its own i contributes and its square matrix
+has entries L*Delta^(r+j)P_(k_i)(0). This is
+anti-triangular: zero for r+j>D_(k_i), and equal to
+L*(D_(k_i)!) on r+j=D_(k_i). Its determinant has absolute
+value (L*D_(k_i)!)^D_(k_i). Therefore the full torus
+map has finite kernel K0 and is onto H. The kernel
+order divides the product of those pivot determinant
+magnitudes: K0 is a subgroup of the kernel of the
+square pivot matrix, whose order equals its determinant
+magnitude by integer Smith normal form. No equality
+of these orders is presumed.
+The annihilator of H is ker(C^T) in Z^N. By rational
+independence of the beta_i and uniqueness of Newton
+coefficients, this is precisely Lambda_K in BX02-112:
+the frequencies with all nonconstant polynomial
+coefficients rational. Hence H is exactly the earlier
+connected limiting pair-difference subtorus, not
+another torus of accidentally equal dimension.
+
+Since r_ell(K) counts the pivots k_i>=ell,
+    dim Y=dim H=sum_i D_(k_i)
+           =3*sum_i k_i=3*sum_(ell=1)^K r_ell(K).
+This recovers the graded rank dimension with an explicit
+integer homomorphism, and identifies the block lengths
+as well. The affine skew shift below acts on each
+single-phase translated coset under the indicated
+integer-time steps. The simultaneous pair differences
+have a linear action, not the affine single-phase action.
+
+BX02-119 / INTERTWINING, TOTAL UNIQUE ERGODICITY AND ZERO ENTROPY
+On the original full tower define the affine update
+    (T x)_(k,r)=x_(k,r)+x_(k,r+1), 0<=r<D_k-1,
+    (T x)_(k,D_k-1)=x_(k,D_k-1)+D_k!*alpha_k.
+Let V be its linear part. The polynomial orbit obeys
+T x(n)=x(n+1), exactly, by the definition of Delta and
+the constant top difference. This time variable is
+the integer argument shift, NOT the map from a prime
+to the next prime. The original harmonic phase tower
+obeys the same finite-step relation with errors
+tending to zero along primes.
+
+The matrix identity C U=V C follows directly from
+the entries of C: the additional term on either
+side is n_(k,i)*Delta^(r+j+1)P_k(0), including the
+boundary zero where the degree is exceeded.
+Writing Phi_a(y)=c_a+C*y, the full affine identity is
+    T Phi_a(y)=Phi_(a+1 mod M)(S y).
+It holds on Y(n) at all integers n=a mod M by the
+polynomial identities. The integer progression
+orbit Y(n) is dense by the Weyl law proved above,
+so continuity extends it to every y. In particular
+    T^M Phi_a(y)=Phi_a(S^M y).
+This makes the fixed-residue single-phase coset a
+finite-to-one factor of the skew-shift product for
+the time step M, even when some of the original
+zeta orders have rational relations. The mixture
+over prime-unit residues need NOT be invariant under
+the unit integer shift if residues change. We claim
+stationarity for this fixed-residue step M. For an
+individual irrational order, the single-order Haar
+law itself is independent of the residue and is
+invariant under the unit shift.
+
+For any initial y, S^n y in block i has coordinates
+    (S^n y)_(i,j)=sum_(l=0)^(j-1) binom(n,l)*y_(i,j-l)
+                 +binom(n,j)*beta_i mod 1.
+For each nonzero character, the highest active degree
+again has irrational leading coefficient independent
+of y. Along every positive step q the leading
+coefficient is multiplied by q^j, still irrational.
+Weyl's theorem therefore implies that every initial
+orbit under S^q has limiting empirical Haar measure.
+Haar is invariant since the update is an invertible
+affine torus map. Integrating the orbit averages
+against any invariant probability shows it must equal
+Haar, by bounded convergence for continuous tests.
+Thus S^q is uniquely ergodic for every positive q.
+The same holds for the factor T^(M*q) on each c_a+H:
+lift any initial point, pass its equidistributed
+orbit through Phi_a, and integrate against invariant
+measures as before. This is total unique ergodicity
+of the residue-preserving step, with no prime-gap
+assumption.
+
+Both systems have zero topological entropy and zero
+entropy with respect to their invariant Haar laws.
+Indeed their linear parts are integer unipotent
+matrices with block lengths <=3K. Iterates through
+time n have norm bounded by a fixed polynomial of
+degree <=3K-1 in n (binomial expansion of I plus the
+nilpotent part). In a compatible quotient sup metric,
+covering by boxes of diameter O(epsilon/n^(3K-1))
+therefore controls every orbit segment of length n
+within epsilon. Their number is polynomial in n,
+for fixed epsilon and dimension. Consequently the
+logarithmic covering growth divided by n tends to
+zero. This proves zero topological entropy; the
+standard inequality of measure entropy by topological
+entropy gives the measure claim. The finite residue
+factor or the finite covering cannot create positive
+entropy; the same direct unipotent estimate also
+applies on the original cosets.
+This is a qualitative dynamical result, not a rate
+of prime equidistribution.
+
+BX02-120 / EXACT PURE-POINT RANK AND CONTINUOUS SPECTRUM [!!]
+Consider the Koopman operator f -> f composed with S^M
+on L2 of Y with its Haar probability. Torus characters
+form an orthonormal basis. The character of integer
+frequency h is sent to a unimodular constant times the
+character with frequency (U^M)^T h. Because U is
+unipotent, the only finite orbits of this dual action
+are its fixed points. In fact if a frequency has any
+nonzero component of level j>=2, choose the highest
+such j in a block. Under a nonzero power of the
+transpose, its component at level j-1 changes by
+a nonzero multiple of the level-j component, giving
+an infinite orbit. Thus the fixed frequency lattice
+consists exactly of the R first-level coordinates.
+On that lattice the eigenvalues are
+    exp(2*pi*i*M*sum_i h_(i,1)*beta_i).
+They are distinct for distinct fixed h, by rational
+independence with 1. This is a rank-R group of
+eigenvalues, abstractly isomorphic to Z^R.
+On the span of every infinite dual orbit the operator
+is a weighted bilateral shift on l2(Z), with
+unimodular weights. Rescaling the orbit's basis
+recursively by unit complex numbers removes the
+weights. Fourier transformation on l2(Z) identifies
+each resulting shift with multiplication by the circle
+coordinate on L2 of circle Haar measure. This proves
+the decomposition into pure-point and a countable
+direct sum of Lebesgue spectral components. It does
+not claim simplicity of the continuous spectrum.
+
+For the original fixed-residue single-phase coset,
+pullback by Phi_a identifies its L2 with the closed
+span of characters in the lattice
+    L0=C^T Z^N subset Z^(dim Y).
+This is the annihilator of the finite kernel K0
+in BX02-118, by elementary duality or Smith normal
+form, and has finite index in the full character
+lattice. It is invariant under U^T and its inverse
+by C U=V C and unimodularity of V. The fixed lattice
+    L1=L0 intersect {h_(i,j)=0 for every j>=2}
+has rank exactly R, since L0 has finite index and
+the unrestricted first-level lattice has rank R.
+The preceding orbit decomposition restricted to L0
+therefore gives precisely the same type of spectral
+split, with eigenvalue group indexed by L1:
+    {exp(2*pi*i*M*sum_i h_(i,1)*beta_i): h in L1}.
+The closed span of these eigenfunctions is the
+L2-space of a torus rotation factor of dimension R
+(the dual of the free rank-R lattice L1). This is the
+entire pure-point factor: on an infinite dual orbit
+an eigenfunction would need constant coefficient
+modulus along infinitely many characters, impossible
+for a nonzero square-summable vector. Equivalently
+the maximal discrete-spectrum factor is exactly this
+rotation. R is the ordinary Q-linear zeta rank modulo
+Q, whereas the whole state dimension is the graded
+sum of all tail ranks. The two quantities need not
+coincide.
+
+Under CX-STR-01, R>=1 for every nonempty chosen order
+family, so the single-phase dynamics is not mixing
+despite its finite-order independent phase marginals.
+For a single irrational order k the explicit observable
+    Z_h=exp(2*pi*i*Delta^(D_k-1) X_h)
+has uniform circle marginal (its exponent is one
+of the Haar initial coordinates) and satisfies
+    Z_(h+1)=exp(2*pi*i*D_k!*alpha_k)*Z_h.
+Consequently E[Z_(h+m)*conj(Z_h)]=exp(2*pi*i*m*D_k!*alpha_k)
+for every integer m; its modulus is 1 and E[Z_h]=0.
+This gives a direct nonmixing witness built from D_k
+consecutive observed phases. All scalar pairs at
+distinct times nevertheless have independent Haar
+law by BX02-117. No contradiction: mixing concerns
+all measurable state observables, including these
+multi-time observables.
+
+For simultaneous pair differences the affine increment
+cancels: T x-T y=V(x-y). Its law on H is Haar and its
+evolution is the linear map V (or V^M). The same
+character lattice L0 and linear orbit argument gives
+an invariant lattice L1 of rank R, now with eigenvalue
+1 rather than the irrational rotation eigenvalues.
+If R>0 this linear pair-difference system is not even
+ergodic, unlike the totally uniquely ergodic
+single-phase residue-preserving dynamics. This
+distinction is necessary when interpreting the
+pair-difference limit of BX02-112.
+
+BX02-121 / POLYNOMIAL SYMBOLIC BLOCK COMPLEXITY
+For a single irrational order with D=3k, partition
+the circle into q>=2 equal half-open intervals,
+and observe the quantized phases X_0,...,X_(n-1)
+in the limiting process of BX02-117.
+For each h between 0 and n-1 its interval label
+changes on the affine hyperplanes in [0,1)^D
+    sum_(r=0)^(D-1) binom(h,r)*x_r+binom(h,D)*c = j/q,
+with integer j and real representatives of c,x.
+The number of such hyperplanes meeting the cube
+is at most q*sum_(r=0)^(D-1) binom(h,r)+2,
+by bounding the range of the linear form.
+Summing h gives at most
+    H_n=q*sum_(r=1)^D binom(n,r)+2*n
+hyperplanes, using sum_(h=0)^(n-1) binom(h,r)
+=binom(n,r+1). The number of regions of H_n
+affine hyperplanes in D dimensions is at most
+sum_(r=0)^D binom(H_n,r); this standard bound
+follows by induction adding a hyperplane, which
+splits at most the number of regions induced
+by the previous hyperplanes on that hyperplane.
+Intersecting with the convex cube cannot increase
+the number of regions. Every cell interior gives
+a single quantized word; all boundaries have Haar
+measure zero because each defining linear form
+has nonzero coefficient at x_0. Thus the number
+of positive-probability words is at most
+    sum_(r=0)^D binom(H_n,r)
+      <= (D+1)*(1+q*D*n^D+2*n)^D.
+Their Shannon block entropy in natural logarithms
+is at most the logarithm of this bound. For n<=D,
+BX02-117 gives exact entropy n*log q; for n>=D
+it is at least D*log q by projecting onto the
+first D labels. Hence for fixed k and q the
+quantized process has at most polynomial word
+complexity and zero entropy rate despite its
+perfect finite-order independence through D.
+No assertion is made that quantized words beyond D
+always fail independence at every resolution;
+the exact maximum D is for the unquantized phases.
+
+BX02-122 / EXACT POLYNOMIAL, MATRIX AND SHIFT TESTS
+Two independent exact integer batches were executed.
+Batch A:
+  224 Newton/binomial polynomial reconstruction checks;
+  8 top difference factorial checks;
+  224 full recurrence checks;
+  48 synthetic adapted-pivot models with K=1,...,8;
+  48 full-column-rank and basis-coefficient checks;
+  48 exact C U=V C intertwining checks;
+  18729 pivot anti-triangular entry checks;
+  192 fixed dual dimension checks for step 1,2,5,11;
+  8640 direct difference/Newton lift comparisons.
+Batch B:
+  48 arbitrary distinct-shift matrix rank checks;
+  216 lower-moment Lagrange relation checks
+      (also 16 leading-moment checks);
+  64 polynomial constant-relation evaluations;
+  9396 generalized integer binomial checks,
+      including negative shifts.
+All completed comparisons passed. These tests use
+formal integer polynomial coefficients and synthetic
+basis-coefficient models, not actual zeta-rank claims
+or finite-prime statistical evidence. In particular
+the unknown rank of the actual zeta family is not
+evaluated by the matrix tests. No Lean execution.
+
+Reproducer A (JavaScript BigInt; executed exact arithmetic):
+function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a}
+function fact(n){let a=1n;for(let i=2;i<=n;i++)a*=BigInt(i);return a}
+function binom(n,j){
+ if(j<0||j>n)return 0n;let c=1n;
+ for(let i=1;i<=j;i++)c=c*BigInt(n-i+1)/BigInt(i);return c;
+}
+function matmul(A,B){return A.map(row=>B[0].map((_,j)=>row.reduce((s,x,i)=>s+x*B[i][j],0n)))}
+function eq(A,B){return A.length===B.length&&A.every((r,i)=>r.length===B[i].length&&r.every((x,j)=>x===B[i][j]))}
+function rank(rows){
+ if(!rows.length)return 0;
+ let M=rows.map(r=>r.slice()),R=0,n=M[0].length;
+ for(let j=0;j<n&&R<M.length;j++){
+  let t=R;while(t<M.length&&!M[t][j])t++;if(t===M.length)continue;
+  [M[R],M[t]]=[M[t],M[R]];let p=M[R][j];
+  for(let i=R+1;i<M.length;i++)if(M[i][j]){
+   let b=M[i][j],g=gcd(p,b);
+   for(let k=j;k<n;k++)M[i][k]=p/g*M[i][k]-b/g*M[R][k];
+   let h=0n;for(let k=j+1;k<n;k++)h=gcd(h,M[i][k]);
+   if(h>1n)for(let k=j+1;k<n;k++)M[i][k]/=h;
+  }R++;
+ }return R;
+}
+function P(k,n){return n**BigInt(3*k)-n**BigInt(3*k-1)}
+function coeff(k){
+ let a=Array.from({length:3*k+1},(_,n)=>P(k,BigInt(n))),c=[];
+ while(a.length){c.push(a[0]);a=a.slice(1).map((x,i)=>x-a[i])}return c;
+}
+let ps=Array.from({length:8},(_,k)=>coeff(k+1)),binomChecks=0,topChecks=0,recurrenceChecks=0;
+for(let k=1;k<=8;k++){
+ const D=3*k;if(ps[k-1][D]!==fact(D))throw Error("top");topChecks++;
+ for(let n=0;n<=2*D;n++){
+  let b=ps[k-1].reduce((s,c,j)=>s+c*binom(n,j),0n);
+  if(b!==P(k,BigInt(n)))throw Error("Newton");binomChecks++;
+  let q=0n;
+  for(let r=0;r<=D;r++)q+=((D-r)%2?-1n:1n)*binom(D,r)*P(k,BigInt(n+r));
+  if(q!==fact(D))throw Error("recurrence");recurrenceChecks++;
+ }
+}
+let models=0,rankChecks=0,intertwine=0,pivotChecks=0,eigenChecks=0,finiteDifferenceChecks=0;
+let state=314159;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+for(let K=1;K<=8;K++)for(let mode=0;mode<6;mode++){
+ let piv=[];for(let k=1;k<=K;k++)if(mode===0?k===K:mode===1?true:(rng()%3===0||k===K))piv.push(k);
+ let m=piv.length,D=piv.reduce((a,k)=>a+3*k,0);
+ const cols=piv.flatMap((k,i)=>Array.from({length:3*k},(_,j)=>[i,j+1]));
+ const rows=Array.from({length:K},(_,i)=>i+1).flatMap(k=>Array.from({length:3*k},(_,r)=>[k,r]));
+ let L=BigInt(mode+1),B=Array.from({length:K},(_,k)=>piv.map((i,j)=>{
+  const at=piv.indexOf(k+1);return at>=0?(j===at?L:0n):i<k+1?0n:BigInt(rng()%9)-4n;
+ }));
+ const C=rows.map(([k,r])=>cols.map(([i,j])=>B[k-1][i]*(ps[k-1][r+j]||0n)));
+ const Up=cols.map(([i,j])=>cols.map(([v,u])=>BigInt(i===v&&(j===u||j===u+1))));
+ const V=rows.map(([k,r])=>rows.map(([v,u])=>BigInt(k===v&&(r===u||u===r+1))));
+ if(!eq(matmul(C,Up),matmul(V,C)))throw Error("intertwining");intertwine++;
+ if(rank(C)!==D||rank(B)!==m)throw Error("rank");rankChecks++;
+ for(let i=0;i<m;i++){
+  const k=piv[i],p=3*k;
+  let rowid=3*k*(k-1)/2,colid=piv.slice(0,i).reduce((s,k)=>s+3*k,0);
+  for(let r=0;r<p;r++)for(let j=0;j<p;j++){
+   let x=C[rowid+r][colid+j];
+   if(r+j+1>p&&x!==0n||r+j+1===p&&x!==L*fact(p))throw Error("anti triangular");pivotChecks++;
+  }
+ }
+ for(let q of [1,2,5,11]){
+  let I=cols.map(([i,j],a)=>cols.map(([v,u],b)=>a===b?0n:i===v&&j>u?binom(q,j-u):0n));
+  if(D-rank(I)!==m)throw Error("eigen rank");eigenChecks++;
+ }
+ for(let n of [0,1,7,23])for(let [k,r] of rows){
+  let direct=0n;
+  for(let h=0;h<=r;h++)direct+=((r-h)%2?-1n:1n)*binom(r,h)*P(k,BigInt(n+h));
+  let lift=ps[k-1][r]||0n;
+  for(let j=1;j<=3*k-r;j++)lift+=(ps[k-1][r+j]||0n)*binom(n,j);
+  if(direct!==lift)throw Error("difference lift");finiteDifferenceChecks++;
+ }
+ models++;
+}
+if(binomChecks!==224||topChecks!==8||recurrenceChecks!==224||
+ models!==48||rankChecks!==48||intertwine!==48||pivotChecks!==18729||
+ eigenChecks!==192||finiteDifferenceChecks!==8640)throw Error("count");
+console.log({binomChecks,topChecks,recurrenceChecks,models,rankChecks,intertwine,pivotChecks,eigenChecks,finiteDifferenceChecks});
+
+Reproducer B (separate script; reuse gcd and rank from A;
+generalized binom is intentionally different):
+function genbinom(n,j){
+ let v=1n;for(let i=1;i<=j;i++)v=v*(BigInt(n)-BigInt(i-1))/BigInt(i);
+ return v;
+}
+let stateB=271828;
+function rngB(){stateB=(Math.imul(stateB,1664525)+1013904223)>>>0;return stateB}
+let ranks=0,relations=0,constantChecks=0,integrality=0;
+for(let k=1;k<=8;k++){
+ let D=3*k;
+ for(let m of [1,2,D-1,D,D+1,D+4]){
+  let hs=[];while(hs.length<m){let h=Number(rngB()%97)-48;if(!hs.includes(h))hs.push(h)}
+  let A=hs.map(h=>Array.from({length:D},(_,j)=>genbinom(h,j)));
+  if(rank(A)!==Math.min(m,D))throw Error("shift rank");ranks++;
+  if(m>=D+1){
+   let H=hs.slice(0,D+1).map(BigInt);
+   let den=H.map((h,i)=>H.reduce((a,x,j)=>i===j?a:a*(h-x),1n)),L=1n;
+   for(let d of den){let a=d<0n?-d:d;L=L/gcd(L,a)*a}
+   let v=den.map(d=>L/d);
+   for(let r=0;r<D;r++){
+    if(v.reduce((a,x,i)=>a+x*H[i]**BigInt(r),0n)!==0n)throw Error("relation");relations++;
+   }
+   if(v.reduce((a,x,i)=>a+x*H[i]**BigInt(D),0n)!==L)throw Error("top");
+   for(let n of [-11,0,17,100]){
+    let z=v.reduce((a,x,i)=>{let y=BigInt(n)+H[i];return a+x*(y**BigInt(D)-y**BigInt(D-1))},0n);
+    if(z!==L)throw Error("constant");constantChecks++;
+   }
+  }
+ }
+ for(let h=-40;h<=40;h++)for(let j=0;j<=D;j++){
+  let f=1n,g=1n;
+  for(let i=1;i<=j;i++){f*=BigInt(h-i+1);g*=BigInt(i)}
+  if(f%g!==0n||f/g!==genbinom(h,j))throw Error("integer binomial");integrality++;
+ }
+}
+if(ranks!==48||relations!==216||constantChecks!==64||integrality!==9396)throw Error("count");
+console.log({ranks,relations,constantChecks,integrality});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; STRUCTURAL DYNAMICS)
+The new conditional results establish exact 3k-wise shift
+independence, deterministic higher-difference recurrence,
+and polynomial quantized block complexity for each order.
+The full tower has an unconditional structural finite
+torus covering, with block sizes determined by the greedy
+rational basis and an exact rank-R pure-point factor for
+single-phase residue-preserving evolution. The affine
+single-phase dynamics must be distinguished from linear
+pair-difference evolution. The actual rational ranks are
+not established. These deductions do not prove any new
+unconditional odd-zeta irrationality, rational-linear
+independence, positive entropy, or RH zero-statistics
+statement. Canonical BKQRH remains unchanged. CX-STR-01
+remains explicitly scoped to the conditional branch.
+No new CX or WX has been admitted for the active goal.
+The chosen integer-time dynamics, denominator clearing,
+and synthetic test ranges were investigator-selected.
+No independent literature novelty verification, Lean
+verification or final certification is claimed.
+BX02-01..122 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
