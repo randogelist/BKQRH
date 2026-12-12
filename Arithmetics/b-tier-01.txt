@@ -179,3 +179,226 @@ single-zero threshold, new within this arithmetic dossier (no claim of
 literature novelty). ! AR03/04/05 demonstrate exact finite tests and
 their limitations. No Lean compilation or final certification claimed.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 02 / VERSION 1.1 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior round retained verbatim (the earlier WX count is historical).
+Other Arithmetics dossiers 02--04 inspected for overlap; this round
+focuses instead on a fixed-progression Fourier and rational-grid detector.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin adoption, CI request, Lean execution, or
+evidence promotion. Exact integer arithmetic tests were performed in
+this research round, independently of any Lean compiler.
+
+DEFINITIONS
+Let C_{k,j}(n) denote the inner X->infinity limit of the canonical
+pair average with L=j!, before taking j->infinity. Let mu_{k,j} be
+its limiting weighted phase law (existence and rational/irrational
+description: PROOF.md, Steps 1--2). Then
+ C_{k,j}(n)=integral integral K_n(x-y) dmu(x)dmu(y),
+ K_n(x)=(1-2||x||)^(n-1).
+Use muhat(h)=integral exp(2pi i h x) dmu(x).
+In auxiliary rational surrogate tests below, replace alpha=zeta(2k+1)
+by a specified rational alpha in the polynomial phase alpha P_k-E_k.
+These are tests of the exact limiting polynomial-phase mechanism,
+NOT substitutions for the actual canonical harmonic sums.
+
+BX-AR06: THIRD-MOMENT FOURIER DETECTOR [!!].
+On [-1/2,1/2], K_2=1-2|x| and K_3=(1-2|x|)^2.
+Direct integration gives mean 1/2 and 1/3, respectively.
+For nonzero integer h, their Fourier coefficients are
+  K2hat(h)=(1-(-1)^h)/(pi^2 h^2),
+  K3hat(h)=2/(pi^2 h^2).
+Indeed integrate 2*integral_0^(1/2) K_n(x)cos(2pi h x) dx
+twice by parts; for K2 the endpoint derivatives are both -2,
+for K3 they are -4 at zero and 0 at 1/2, and the remaining constant
+second derivative integrates against cos to zero.
+Both expansions converge absolutely and uniformly by the h^(-2) bound;
+Fourier uniqueness identifies the continuous kernels. Termwise
+integration against the product law is therefore justified, giving
+ C_2(mu)=1/2+(4/pi^2)sum_{h>=1 odd}|muhat(h)|^2/h^2,
+ C_3(mu)=1/3+(4/pi^2)sum_{h>=1}|muhat(h)|^2/h^2.
+Thus C_3(mu)=1/3 iff all nonzero Fourier coefficients vanish iff
+mu is Haar probability measure (trigonometric polynomial density).
+In contrast C_2 detects only odd frequencies. No CX.
+
+BX-AR07: REMOVE OUTER FACTORIAL LIMIT FOR THE ZERO TEST [!!].
+For every fixed k,j, the proof in PROOF.md gives a uniform limiting
+law if zeta(2k+1) is irrational, and a finite-support law if rational:
+in the rational case alpha P_k-E_k has rational coefficients and
+takes only finitely many phases modulo 1; the O_k(1/p) error vanishes.
+The weighted law cannot be Haar if supported on a finite set.
+By AR06, for every k>=1, j>=1,
+ zeta(2k+1) irrational <=> C_{k,j}(3)=1/3,
+ zeta(2k+1) rational   <=> C_{k,j}(3)>1/3.
+These are paper-level identities given the canonical phase-law proof.
+An aggregate with j=1 is
+ D_3=sum_{k>=1}a_k (C_{k,1}(3)-1/3) >=0.
+Convergence follows from 0<=C_{k,1}(3)-1/3<=2/3 and sum a_k=1/4.
+ D_3=0 <=> all odd zeta values of order >=3 irrational.
+Thus the arithmetic zero test can be expressed using only fixed
+progressions and an ordinary X limit (dominated summation also
+permits the weighted k sum of finite averages where normalized;
+for absent positive weights at finite X one may set that term to 1/3).
+This is a new auxiliary test, not a change to BKQRH's canonical B.
+It does not supply a certified value of D_3 or an effective rate.
+
+BX-AR08: EXACT RATIONAL GRID GAP AND FACTORIAL LOCKING (ZETA5) [!!].
+For k=2, P(x)=x^5(x-1), E(x)=(x^2+x)/4-1/12, as follows
+from the Euler--Maclaurin coefficients 1/4,1/2,5/12.
+For j>=5, L=j! is divisible by 4 and 5, so E(p)=E(1) mod 1
+on p=1 mod L and all selected primes have W>=1-5^(-5)>0.
+If alpha=a/b in lowest terms, set Q=b/gcd(b,L).
+P(p) is a multiple of L, hence the limiting phase law is supported
+on a translate of the Q-grid (multiples of 1/Q).
+Then |muhat(mQ)|=1 for all positive integers m. AR06 and
+sum m^(-2)=pi^2/6 give
+ C_{2,j}(3) >= 1/3 + 2/(3Q^2).
+Equality holds exactly for the uniform law on that Q-grid:
+the other Fourier coefficients must vanish, and the grid DFT
+(or Fourier uniqueness) identifies the uniform grid law.
+Furthermore C_{2,j}(3)=1 iff b|L in the rational case.
+If b|L, Q=1 gives a point mass. If b does not divide L,
+choose a prime power ell^e||b with r=v_ell(gcd(b,L))<e.
+For r>=1 take x=1+ell^r mod ell^e; for r=0 take x=2 mod ell^e
+(ell is odd since 2|L). On the other prime powers take x=1.
+By CRT x is a unit mod b, compatible with p=1 mod L but x!=1 mod b.
+There is an admissible prime class modulo lcm(b,L) for x and another
+for 1; each has positive limiting mass by PNT in progressions and
+the uniform lower bound on W. Since x is a unit, b does not divide
+P(x)=x^5(x-1); the two phases differ. K_3<1 for nonzero differences,
+so the pair integral is strictly less than 1.
+For the irrational case C_{2,j}(3)=1/3 by AR07.
+Hence exact fixed-progression trichotomy:
+  C=1/3: irrational;
+  1/3<C<1: rational with denominator not dividing j!;
+  C=1: rational with denominator dividing j!.
+Here C refers to the true inner limit, not a finite sample.
+
+BX-AR09: UNIFORM GRID REGIME AND N=2 BLINDNESS [!!].
+Assume a rational alpha=a/b, rad(b)|L, v_5(b)<=v_5(L), j>=5.
+The weighted distribution of p mod b among admissible classes is uniform.
+To see this use the weight expansion in PROOF.md: at each level h the
+extra constraint p=1 mod 5^h gives modulus lcm(L,5^h). For every
+admissible class mod b it is compatible, since the 5-part of b
+already divides L. Each combined class has identical prime density
+1/phi(lcm(L,5^h,b)); summing the geometrically weighted levels gives
+the same limiting mass for every admissible class.
+For ell^e||b, put r=min(e,v_ell(L))>=1. On the residue subgroup
+x=1 mod ell^r, P is a bijection onto the additive multiples of ell^r:
+P(x)-P(y)=(x-y)R(x,y), where R(x,y)=P'(1)=1 mod ell.
+Thus multiplication by R preserves ell-adic divisibility and
+the map is injective mod ell^e; its image lies in the target,
+which has the same size ell^(e-r). CRT proves the global bijection
+onto multiples of gcd(b,L) mod b. Multiplication by a (a unit mod b)
+permutes the resulting Q-grid; subtracting E(1) translates it.
+The phase law is therefore exactly uniform on a translated Q-grid.
+For such a law, muhat(h) vanishes unless Q|h and has modulus one
+when Q|h. Substitute into AR06 (odd square reciprocal sum pi^2/8):
+ C_{2,j}(2)=1/2 if Q even; 1/2+1/(2Q^2) if Q odd.
+ C_{2,j}(3)=1/3+2/(3Q^2) for every Q>=1.
+In particular an even-grid rational phase gives the EXACT SAME
+second moment as an irrational uniform phase, at that fixed j.
+CORRECTION: This invalidates an attempt to use C_{2,j}(2)=1/2
+at a fixed j as an irrationality criterion. The canonical iterated
+limit in README.md remains valid and is not modified.
+The third moment avoids exact blindness, but its rational gap tends
+to zero with Q. In the uniform grid regime the denominator quotient
+can be recovered from exact C as Q=sqrt(2/(3(C-1/3))).
+
+BX-AR10: EXACT FINITE TESTS AND ENCLOSED RATIONAL SURROGATE [!!].
+Take j=5, L=120 and hypothetical reduced alpha=a/b with b=120 Q,
+Q drawn from the set {1,2,3,4,6,8,9,16,32,64,81}.
+These denominators have rad(b)|120 and v_5(b)=1. Enumerate
+x=1 mod 120 in [0,b), verify gcd(x,b)=1 and that
+P(x)/120 mod Q runs through 0,...,Q-1 exactly once.
+Compute both kernel moments by integer summation of Q-2min(i,Q-i).
+All 11 enumerations and exact moment comparisons passed:
+ Q     C_2          C_3
+ 1     1            1
+ 2     1/2          1/2
+ 3     5/9          11/27
+ 4     1/2          3/8
+ 6     1/2          19/54
+ 8     1/2          11/32
+ 9     41/81        83/243
+ 16    1/2          43/128
+ 32    1/2          171/512
+ 64    1/2          683/2048
+ 81    3281/6561    6563/19683
+More importantly, reconstruct the exact harmonic enclosure (L_1021,
+U_1021) from AR03 and choose
+ b=120*2^180=183899464903906663003001643258037102034248694662032261120
+ a=190690459314874879532894683237585894923989801496342317807.
+Exact integer checks: gcd(a,b)=1 and L_1021<a/b<U_1021.
+Construction: start at floor(b L_1021)+1, increase until coprime to b.
+The rational surrogate a/b has Q=2^180 and satisfies
+ C_{2,5}(2)=1/2 exactly;
+ C_{2,5}(3)-1/3 = 2/(3*2^360) approximately 2.83863989334e-109.
+These are exact theoretical surrogate moments from AR09, not
+enumeration of a 2^180-point grid or measurements of actual zeta(5).
+The example proves that even the prior tight finite zeta enclosure
+does not exclude rational phases with exactly the irrational-looking
+second moment and a third-moment gap much smaller than its width.
+
+REPRODUCTION OF ROUND 02 (Python 3; equivalent to executed exact
+integer checks; use H, P, enclosure from round 01 above):
+from fractions import Fraction as F
+from math import gcd
+for Q in [1,2,3,4,6,8,9,16,32,64,81]:
+    b=120*Q
+    xs=list(range(1,b,120))
+    assert all(gcd(x,b)==1 for x in xs)
+    v=[(P(x)//120)%Q for x in xs]
+    assert sorted(v)==list(range(Q))
+    z=[Q-2*min(i,Q-i) for i in v]
+    assert F(sum(z),Q**2)==(F(1,2) if Q%2==0 else F(Q*Q+1,2*Q*Q))
+    assert F(sum(w*w for w in z),Q**3)==F(Q*Q+2,3*Q*Q)
+l,u=enclosure(1021)
+b=120*2**180
+a=(b*l.numerator)//l.denominator+1
+while gcd(a,b)!=1:
+    a+=1
+assert a==190690459314874879532894683237585894923989801496342317807
+assert gcd(a,b)==1 and l<F(a,b)<u
+
+BX-AR11: NONUNIFORMITY OF FIXED-PROGRESSION NUMERIC SEPARATION [!].
+For any real alpha0, choose reduced dyadic rationals a_m/2^m
+with odd a_m approaching alpha0 (nearest odd numerator, error<=2^-m).
+For each fixed finite set of j>=5, eventually m>v_2(j!) for all j.
+AR09 applies with Q_j=2^(m-v_2(j!)), even and tending to infinity.
+All their n=2 limiting moments equal 1/2 exactly and all n=3 limiting
+moments tend to 1/3 from above. This is a counterexample to any
+uniform positive gap between rational and irrational polynomial
+phases using these fixed finitely many progression moments.
+It is not a counterexample to the canonical outer limit for each
+fixed rational alpha; that limit still locks when j! absorbs b.
+If an independent certified upper bound C_{2,j}(3)<=1/3+delta
+with delta>0 is obtained for the true phase law, AR08 implies
+for any hypothetical reduced rational alpha that
+ Q>=sqrt(2/(3 delta)), hence b>=sqrt(2/(3 delta)).
+This may improve finite denominator exclusion, but only delta=0
+or a genuinely unbounded sequence of exclusions would prove irrationality.
+
+CX: None introduced; no RH, BKQRH, or conjectural irrationality used.
+AX dependencies: inherited canonical phase-law calculation, Fourier
+uniqueness, fixed-modulus PNT, elementary CRT and the Basel identity.
+BX-AR06..11 paper-derived; AR10 exact finite comparisons executed.
+No Lean verification. No novelty claim relative to literature.
+
+ACTIVE WX (unchanged):
+WX-AR01: Obtain independently certified actual rho<1/32, or
+Re s_B<3/5. AR07 gives a fixed-progression zero detector but no
+effective computation of its exact zero; no bound on actual rho yet.
+WX-AR02: Obtain unbounded reduced denominator exclusion for zeta(5).
+AR08 gives a conditional quantitative exclusion via a certified
+third-moment upper bound, but AR11 proves a fixed finite precision
+cannot yield a universal separation by this method alone.
+Next direction: analyze a growing-progression bound or an arithmetic
+identity that forces the entire positive Fourier energy to vanish
+without assuming the target irrationality. Preserve nested limit
+scope and distinguish actual phase law from rational surrogates.
+Remaining WX endpoints: 2
