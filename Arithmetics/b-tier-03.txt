@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.5
+VERSION: 1.6
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -528,7 +528,7 @@ The local collision factor is c_{p,e}=A_{p,e}/p^e. Since the two groups of roots
   e*(p-1)<=B_{p,e}<=(e+1)*(p-1),
   A_{p,e}<=p*(e+1)/(p-1),
   A_{p,e+1}/A_{p,e}<=1+1/e.
-For every prime p>=23, (2p/(p-1))^4<=p: this holds at 23 by the exact integer inequality (2*23)^4<=23*22^4 and the left side decreases as p increases. Moreover ((e+2)/(e+1))^4<= (3/2)^4<23 for e>=1. Induction therefore gives A_{p,e}^4<=p^e. For p in {7,11,13,17,19}, exact integer comparisons verify A_{p,e}^4<=p^e for e=1,2. For e>=2, the growth ratio satisfies (A_{p,e+1}/A_{p,e})^4<=(3/2)^4<7<=p, proving the same bound at every larger e. Thus c_{p,e}^4<=p^(-3e).
+For every prime p>=23, (2p/(p-1))^4<=p: this holds at 23 by the exact integer inequality (2*23)^4<=23*22^4 and the left side decreases as p increases. Moreover (A_{p,e+1}/A_{p,e})^4<=2^4<23 for e>=1 (corrected in v1.6). Induction therefore gives A_{p,e}^4<=p^e. For p in {7,11,13,17,19}, exact integer comparisons verify A_{p,e}^4<=p^e for e=1,2. For e>=2, the growth ratio satisfies (A_{p,e+1}/A_{p,e})^4<=(3/2)^4<7<=p, proving the same bound at every larger e. Thus c_{p,e}^4<=p^(-3e).
 
 At smooth primes other than 5, the collision factor is exactly the reciprocal of the residual prime power, so it satisfies the same estimate. At 5, the local factor is 5^(-e5)*(1+eta_j) with eta_j<2*10^(-8) and eta_j=0 for e5=0. When e5>=1, (1+eta_j)^4<5<=5^e5, so the estimate again holds. Multiplying proves c_j<=D^(-3/4).
 
@@ -624,8 +624,145 @@ for j,b in [(5,267),(10,263),(20,253),(50,213),(100,131),(150,38)]:
 
 Evidence status: paper derivations and exact finite integer checks only. The inherited J=2048 denominator lower bound is the dependency for the actual residue estimate. No new CX. No changes to the canonical target, provider pin or evidence classification. Provider patch notes NOTE-0051 through NOTE-0053 read prior to this batch. The focus is actual fixed-level bounds and finite-observation limitations rather than extending the previous factorial exclusion to higher j.
 
-25. ACTIVE WX
+25. BX03-23 — ANCHORED SINGLE-PHASE RESIDUE AND EXACT TOTIENT LAW
+Fix k=2, j>=5, L=j!, v=v_5(L), and let mu_{2,j} be the limiting weighted phase law of the original BKQRH definition at this fixed level. The rational correction polynomial is E_2(x)=(x-1)(x/4+1/2)+5/12. Its value mod 1 at every integer x=1 mod L is E_2(1)=5/12. Define the anchored atom mass
+  A_j=mu_{2,j}({-5/12 mod 1}).
+In the irrational case mu is Haar by the inherited fixed-progression polynomial equidistribution argument, so A_j=0.
+In the hypothetical reduced rational case alpha=zeta(5)=a/q, every compatible unit residue r modulo lcm(q,L) has positive mass. Its limiting phase is a*P_2(r)/q-E_2(1) mod 1. Thus the anchor condition is precisely
+  q|a*r^5*(r-1) iff q|(r-1),
+since gcd(a,q)=gcd(r,q)=1. This is a linear congruence, not the pair-collision polynomial equation. The O(1/p) phase error in the original finite harmonic phases disappears in the weak limit; an atom is taken in that limiting law, not by counting exact equality of the finite harmonic phases to the anchor.
+
+For any progression p=1 mod M with v_5(M)=u>=1, the unweighted conditional limiting tail probability of v_5(p-1)-u>=h equals 5^(-h), h>=0, by the PNT in the fixed modulus M*5^h. Accordingly the probability mass of H=h equals (4/5)*5^(-h). The bounded weight W=1-5^(-5*v_5(p-1)) has conditional limiting average
+  w(u)=1-5^(-5u)*(4/5)*sum_{h>=0}5^(-6h)
+      =1-(3125/3906)*5^(-5u).
+This follows also by uniformly convergent weight expansion, so passage from the finite progression averages is justified. In particular w(1)=3905/3906 and w is strictly increasing to 1.
+The anchor event restricts the rational-model prime residues from p=1 mod L to p=1 mod lcm(q,L), with all finitely many exceptional primes dividing q irrelevant in the limit. The quotient of weighted limiting densities is
+  A_j=phi(L)/phi(lcm(q,L)) * w(max(v,v_5(q)))/w(v)
+     =phi(gcd(q,L))/phi(q) * w(max(v,v_5(q)))/w(v).
+The totient identity follows at each prime power, including exponent zero. It covers q=1 as well. This gives an exact multiplicative arithmetic evaluation of the anchored atom in the rational case, independent of numerator a. In particular A_j>0 in that case, and A_j=0 iff zeta(5) is irrational.
+
+To express A_j analytically without an atom in the defining formula, introduce continuous single-phase kernels K_n(x)=(1-2||x||)^(n-1) with K_1=1 and
+  U_j(n)=integral K_n(x+5/12) dmu_{2,j}(x),
+  T_j(s)=sum_{n>=1} n^(1-s) U_j(n), Re(s)>2.
+Each U_j(n) equals the X->infinity limit of the original normalized weighted prime average with K_n(t_2(p)+5/12), by weak convergence and continuity. The decreasing kernels converge pointwise to the indicator of the anchor; bounded convergence gives lim_n U_j(n)=A_j. In the irrational case U_j(n)=1/n, so T_j=zeta(s). In the rational case the phase law has finitely many atoms. Its anchor contributes A_j*zeta(s-1); each other atom gives an entire series because its kernel base is in [0,1), by the same locally uniform exponential domination argument as BX03-13. Thus in both cases T_j has meromorphic continuation and
+  Res_{s=2} T_j(s)=A_j.
+This is a new auxiliary single-phase series, not the canonical B(s) or the pair-collision series A_{2,j}(s). The notation A_j here denotes an atom mass, not the Euler enclosure A_J of BX03-06.
+Dependencies: inherited phase law and fixed-progression PNT, BX03-05, elementary totient and geometric identities. No new CX.
+
+26. BX03-24 — MONOTONICITY AND UNIFORM COLLAPSE GAP
+In the rational case A(L) is the formula in BX03-23 for any L divisible by 120. It is nondecreasing under divisibility of L.
+At each prime ell!=5, increasing the exponent of ell in L increases or preserves the corresponding totient factor, since phi(ell^m) is nondecreasing for m>=0. For the coordinate 5 write f=v_5(q), v=v_5(L)>=1. If v>=f, its complete local factor is 1. If v<f, the local factor is 5^(v-f)*w(f)/w(v), and increasing v by one up to f multiplies it by
+  5*w(v)/w(v+1)>=5*(3905/3906)>1.
+Thus each step is nondecreasing, including the step v=f-1 to v=f. The formula is identically zero at every L in the irrational case. Consequently, unconditionally for the actual alpha=zeta(5),
+  0<=A_j<=A_{j+1}<=1 for all j>=5,
+  lim_{j->infinity} A_j=1_{alpha rational}.
+Indeed every fixed denominator q divides a sufficiently large factorial; the anchor then has all the mass. Also A_j=1 iff j!*alpha is integral. If q does not divide L, a residual prime ell!=5 supplies a factor at most 1/2: a prime already dividing L contributes an inverse prime power, and a prime not dividing L is >=7 and contributes at most 1/(ell-1). If only 5 remains, the factor is <=(3906/3905)/5<1/2. Hence A_j lies in [0,1/2] union {1}, also including the irrational case. 
+For the earlier counterexample q=7^7, the anchored masses are A_6=1/705894 and A_7=1/117649, so they increase by factor 6 while the pair-collision residue decreases by factor 6/7. This is a hypothetical model, not an observation of zeta(5).
+Significance: !! A monotone factorial statistic for the native rationality bit, repairing the pair-collision monotonicity obstruction by changing the auxiliary detector rather than changing the canonical conjecture. The supremum over j remains an infinite operation. Bounding A_j at one or finitely many levels gives no upper bound on this supremum.
+
+27. BX03-25 — UNCONDITIONAL ACTUAL ANCHOR BOUND VIA PRIMORIAL CERTIFICATE
+Use the explicit reduced denominator lower bound q>=Q in BX03-14, where Q is the displayed 309-digit integer from the exact J=2048 enclosure. If alpha is irrational the actual A_5=0. In the rational case we bound 1/phi(q) uniformly for q>=Q without an asymptotic estimate for the totient.
+Let p_i denote the ith prime, P_r=product_{i<=r} p_i, R_r=product_{i<=r} p_i/(p_i-1).
+Exact integer arithmetic verifies
+  p_131=739, p_132=743,
+  P_131<=Q<=742*P_131<743*P_131=P_132,
+  11.832550<=R_131<11.832551.
+If q has r<=131 distinct prime factors, ordering them increasingly shows q/phi(q)<=R_r<=R_131, since x/(x-1) decreases on x>1, and q>=Q. Thus 1/phi(q)<=R_131/Q.
+If q has r>=132 distinct prime factors, phi(q) is at least the product of p_i-1 over i<=132 (each additional prime or higher prime power cannot decrease this product). Therefore 1/phi(q)<=R_131/(742*P_131)<=R_131/Q. Both exhaustive cases yield the same bound.
+Since phi(gcd(q,120))<=phi(120)=32 and w(1)=3905/3906, BX03-23 gives
+  A_5 <= (32*3906/3905)*R_131/Q
+      < 2*10^(-306).
+The strict last comparison was independently checked by rational cross multiplication. This bound is unconditional for the ACTUAL A_5 (zero or positive), and is substantially smaller than the earlier 10^(-267) upper bound for the different pair-collision residue. It is not a bound on the canonical rho and does not decide the sign of A_5.
+In the rational case the stronger inequality implies that the weighted conditional density of primes in the anchor progression, among primes p=1 mod 120, is <2*10^(-306). No finite prime counting range of the original harmonic phases is claimed to approximate this density with such precision.
+
+28. BX03-26 — UNIVERSAL MONOTONE REPRESENTATION OF CANONICAL RHO
+For every k>=1, let d_k be any positive integer clearing the rational coefficients of E_k in PROOF.md, and g=2k+1. Define L_{k,j}=lcm(d_k,g,j!), j>=1. Let nu_{k,j} be the UNWEIGHTED limiting phase law of t_k(p) over primes p=1 mod L_{k,j}, and let
+  V_{k,j}=nu_{k,j}({-E_k(1) mod 1}).
+This is an auxiliary law. It is obtained directly by removing the weights, or by dividing each positive original weight and renormalizing the prime average on this progression (g divides L, so the weights are bounded away from zero). For each fixed k and all sufficiently large j, L_{k,j}=j!. Existence of the unweighted limit follows from the same inherited polynomial phase reduction and PNT/Rhin/Weyl arguments as the weighted limit: in the irrational case it is Haar, in the rational case it is supported on compatible unit classes modulo lcm(q,L_{k,j}). This uses no conjectural assumption.
+Since E_k(r)=E_k(1) mod 1 on r=1 mod L_{k,j}, and P_k(r)=r^(3k-1)*(r-1), the anchor criterion in the rational case again is r=1 mod q (coprimality with q). Consequently
+  V_{k,j}=0 if zeta(2k+1) is irrational;
+  V_{k,j}=phi(gcd(q,L_{k,j}))/phi(q) if zeta(2k+1)=a/q reduced.
+As L_{k,j} divides L_{k,j+1}, the totient ratio is nondecreasing. The factorial is cofinal in divisibility, giving
+  V_{k,j} increasing to b_k=1_{zeta(2k+1) rational}.
+With a_k=zeta(2k+1)-1 as in the canonical definition, put
+  R_j^*=sum_{k>=1} a_k*V_{k,j}.
+The positive sum converges absolutely because sum a_k=1/4, and each summand is nondecreasing in j. Monotone convergence for counting measure gives the exact representation
+  0<=R_j^*<=R_{j+1}^*<=rho,
+  rho=sup_{j>=1} R_j^*=lim_{j->infinity}R_j^*.
+Equivalently, if desired, enumerate finite prefixes sum_{k<=j} a_k*V_{k,j}; these are also nondecreasing and have the same limit, since every fixed k eventually appears and each summand tends to a_k*b_k.
+For each fixed k the anchor mass has a single-phase moment representation as in BX03-23 with shift E_k(1) and unweighted prime average. The weighted universal law for composite g is NOT asserted to have the special w(v) formula derived for g=5; the removal of weights is an explicit design decision preserving the limit of rationality indicators. No new uniform meromorphic continuation of a series over k is asserted.
+This representation is of the canonical residue rho itself, but does not compute it. Exact finite-prefix anchor masses have not been independently evaluated. Monotonicity alone gives neither an effective rate in j nor computability of rho. In particular the previously exhibited rational dyadic models can satisfy any prescribed small finite-level bounds yet eventually reach full anchor mass. No inference of irrationality from finite small anchor masses is made.
+Significance: !! Exact monotone reconstruction of the canonical BKQRH residue, using single-phase arithmetic rather than the nonmonotone pair-collision laws.
+
+29. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch executed exact BigInt arithmetic. No Python execution, Lean, native workers, CI or repository-script execution. Provider active notes 0051--0053 read prior to this batch; no provider pin adopted.
+- 29 rational denominator models q, j=5,...,16 (348 model pairs), evaluated by the exact totient formula. Direct compatible unit-class enumeration was also performed for the 339 pairs with residual grid size D<=20000, using each weight-mixture level and counting anchor hits before taking the weighted quotient. All 339 comparisons passed. Nine larger grids were not enumerated; no direct enumeration is claimed for them.
+- 319 comparisons of adjacent factorial levels from the exact formula passed, including q=7^7, q with powers of 5, and mixed smooth/nonsmooth denominators.
+- The primorial cutoff and the final unconditional upper bound were checked by exact integer/rational comparisons. The previously certified Q is an inherited dependency, not a new denominator enclosure in this batch.
+Equivalent reproducible Python:
+from math import gcd, factorial, isqrt
+from fractions import Fraction as F
+def primes_upto(n):
+    return [p for p in range(2,n+1) if all(p%d for d in range(2,isqrt(p)+1))]
+def phi(q):
+    r=q
+    p=2
+    while p*p<=q:
+        if q%p==0:
+            r=r//p*(p-1)
+            while q%p==0: q//=p
+        p+=1
+    if q>1: r=r//q*(q-1)
+    return r
+def val(q,p):
+    v=0
+    while q%p==0: q//=p; v+=1
+    return v
+def w(v): return 1-F(3125,3906*5**(5*v))
+Q=227049641410037679036735155547968188720709855797676746947538025116294361815940891580826699960287440581653637934390804838892487804596788075533190240531678471702063533027719858470517758527885471415519434499681704240000278989598281955161291090013480872079748055985652050822834361349967544032058028312319539742432
+P=1; R=F(1)
+ps=primes_upto(743)
+assert len(ps)==132 and ps[-2:]==[739,743]
+for p in ps[:-1]:
+    P*=p; R*=F(p,p-1)
+assert P<=Q<=742*P<743*P
+assert F(11832550,10**6)<=R<F(11832551,10**6)
+assert w(1)==F(3905,3906)
+assert F(32,1)/w(1)*R/Q<F(2,10**306)
+qs=[1,2,7,11,13,16,25,32,49,77,121,125,175,250,280,385,400,625,1225,1575,2695,6875,2450,3500,11200,19600,22295,50000,823543]
+direct=adj=0
+for q in qs:
+    prev=None
+    for j in range(5,17):
+        L=factorial(j); g=gcd(q,L); D=q//g
+        v=val(L,5); e=max(0,val(q,5)-v)
+        predicted=F(phi(g),phi(q))*w(v+e)/w(v)
+        assert (predicted==1)==(D==1)
+        if prev is not None:
+            assert prev<=predicted
+            adj+=1
+        prev=predicted
+        if D>20000: continue
+        ws=[F(1)] if e==0 else [1-F(1,5**(5*v))]+[F(5**5-1,5**(5*v+6*h)) for h in range(1,e)]+[F(5**5-1,(5**6-1)*5**(5*v+6*(e-1)))]
+        Z=sum(ws); actual=F(0)
+        for h,wh in enumerate(ws):
+            B=L*5**h; count=hits=0
+            for t in range(q//gcd(q,B)):
+                x=(1+B*t)%q
+                if gcd(x,q)==1:
+                    count+=1
+                    if pow(x,5,q)*(x-1)%q==0: hits+=1
+            actual+=wh*F(hits,count)/Z
+        assert actual==predicted
+        direct+=1
+assert (direct,adj)==(339,319)
+All new arithmetic tests are finite model or bound checks; they do not evaluate the actual A_j or the actual canonical rho. No CX assumptions are introduced. This batch chooses the monotone anchor direction rather than further increasing the 2048-term enclosure.
+
+CORRECTION / AUDIT OF VERSION 1.5
+In BX03-19 for p>=23, the induction must use the already proved general ratio bound A_{p,e+1}/A_{p,e}<=1+1/e<=2, hence its fourth power <=16<23. The expression ((e+2)/(e+1))^4 in the previous wording was not a justified upper bound for the actual ratio at every e. The stated induction conclusion holds with this corrected simpler bound. For p in {7,11,13,17,19}, the existing two checked base cases and ratio <=3/2 for e>=2 remain valid. No previous quantitative conclusion or evidence status changes.
+
+30. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-22 are partial progress. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-26 are partial progress. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
