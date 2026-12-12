@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.10 | 2026-12-12 | branch main
+Version 1.11 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -2847,4 +2847,374 @@ at a fixed positive error, but not with error tending to zero
 as n->infinity. A mechanism supplying THAT decay, rather than
 more finite precision, is still needed. No new CX, Lean
 verification, or literature novelty assessment.
+
+ROUND 12 — 2026-12-12
+Meso unchanged. Arc discrepancy, all-scale concentration and
+sharpness of the arithmetic decay exponents.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, CI, or worker operation. Exact arithmetic checks
+were executed with BigInt and Python integers/Fractions in this
+round; no floating-point comparison is used for the certificates.
+All new test parameters and scales were selected within the
+existing arithmetic research scope. No literature novelty claim.
+
+BX-04.48 — BKQRH_UNIFORM_ARC_DISCREPANCY (!!)
+Use the fixed-j rational-model scope of BX-04.29 or k=2,j=5.
+For alpha=A/B in lowest terms let r=B/gcd(B,j!).
+Let mu denote the limiting phase law and nu=mu*mu_reflected its
+difference law on the circle. Their Fourier magnitudes obey
+ |muhat(h)|^2=nuhat(h)<=m(h)=sum_{d|r,d|h}lambda_d,
+with nonnegative lambda_d summing to one, by R11.2. Put
+ U=sum_{d|r}lambda_d/d,
+ H_N=sum_{h=1}^N 1/h (H_0=0),
+ S=sum_{d|r}(lambda_d/d)*H_floor(r/(2*d)),
+ T=H_floor(r/2).
+These are finite rational expressions in the arithmetic majorant.
+For a probability law sigma on the circle, define
+ D(sigma)=sup over connected arcs I of |sigma(I)-length(I)|,
+including any choice of endpoints (and singleton arcs).
+All lengths are normalized to a circle of circumference one.
+This discrepancy is invariant under translation.
+
+The rational mu lies on a translate of the r-grid; the rational
+nu lies on the unshifted grid. Translate mu to the unshifted
+grid without changing its discrepancy or Fourier magnitudes.
+For any arc I, the grid residues in I form a cyclic consecutive
+set of size L; |L/r-length(I)|<=1/r, including endpoint choices.
+For 1<=h<=r-1 its normalized discrete indicator Fourier
+coefficient is at most 1/[r*|sin(pi*h/r)|] in magnitude,
+by summation of a finite geometric progression. The latter is
+<=1/[2*min(h,r-h)] by concavity of sine on [0,pi/2].
+If the grid intersection is empty or the whole grid the
+nonzero coefficients vanish and the bound still applies.
+Discrete Fourier inversion, pairing h and r-h, gives
+ D(nu)<=1/r+sum_{h=1}^{floor(r/2)}m(h)/h = 1/r+S;
+ D(mu)<=1/r+sum_{h=1}^{floor(r/2)}sqrt(m(h))/h
+      <=1/r+sqrt(S*T).                                 (R12.1)
+The second inequality is Cauchy--Schwarz. The equality defining
+S follows by inserting the divisor decomposition and writing
+h=d*i. The middle frequency when r is even is overcounted
+harmlessly by the paired upper bound. For r=1 the formulas
+hold directly with S=T=0.
+Since S<=U*T, T<=1+log r and U>=1/r, we conclude
+ D(nu)<=(2+log r)*U,
+ D(mu)<=(2+log r)*sqrt(U).                               (R12.2)
+The estimates are two-sided, hold for every location/length of
+arc, and are uniform over all reduced numerators A.
+This is stronger in scope than bounding a prescribed sequence
+of continuous moment kernels, not a prime-cutoff error bound.
+
+By R11.4--R11.6, for every eps>0 we have
+ U <<_(k,j,eps) r^(-1+eps).
+Absorbing log r into an arbitrarily small extra exponent gives
+ D(nu) <<_(k,j,eps) B^(-1+eps),
+ D(mu) <<_(k,j,eps) B^(-1/2+eps).                        (R12.3)
+In the irrational case mu and nu are Haar and both discrepancies
+are zero, by the project polynomial equidistribution argument.
+The general statement includes composite weight bases via the
+joint inside-M majorant of BX-04.29.
+No uniformity across growing progression levels is asserted.
+
+BX-04.49 — BKQRH_ACTUAL_ARC_DISCREPANCY_ENCLOSURES (!!)
+Specialize to the actual zeta(5), k=2,j=5.
+Reuse the existing certificate B>10^1230 if rational, and set
+ R=floor(10^1230/120), so r>R.
+Reuse the same arithmetic J from BX-04.46:
+ G_p(a)=1+(1-1/p)*min(p,30)+(a-1)*p/(p-1),
+ J=prod_{p>=7 prime} max(1,max_{a>=1}G_p(a)^7/p^(3*a)).
+That endpoint's derivation bounds the divisor average U itself,
+not only the moments:
+ U <= 2*J^(1/7)*r^(-4/7).
+We independently recomputed its 429 nontrivial local factors
+and confirmed the earlier 10^(-612) moment comparison.
+For theta=4/7 and theta=2/7 the function
+ (2+log x)*x^(-theta)
+is decreasing for x>=R, as follows by differentiation
+(the derivative has sign of 1-theta*(2+log x)).
+Since log(10)<3, put L=2+3*1230=3692>2+log R.
+The exact rational product comparisons verified here are
+ L^7*2^7*J*10^(7*608) < R^4,
+ L^14*2^7*J*10^(14*302) < R^4.
+Thus (R12.2) yields unconditional bounds on the actual
+limiting zeta(5) phase law and its difference law:
+ D(nu_(2,5)) < 10^(-608),
+ D(mu_(2,5)) < 10^(-302).                              (R12.4)
+If irrational they are zero; if rational the above envelope
+proves the same strict bounds. No new zeta precision is used.
+These control arbitrary arcs, including arcs with atoms at
+endpoints, not merely the finite sample moments or a selected
+kernel. Neither bounds the outer-j BKQRH residue.
+
+BX-04.50 — BKQRH_MICROSCALE_CONCENTRATION_ENCLOSURE (!!)
+Let delta=10^(-2100) and T0=10^2100. At k=2,j=5,
+unconditionally for the actual limiting laws,
+  mu(I) < 10^(-550)  whenever length(I)<=delta,
+  nu(I) < 10^(-1100) whenever length(I)<=delta,
+  nu({x:||x||<=delta}) < 10^(-1100).                    (R12.5)
+All arcs and endpoint conventions as in BX-04.48.
+Proof: in the irrational case Haar gives the bounds.
+In the rational case split according to r<T0 or r>=T0.
+
+For r<T0 any arc of length <=delta intersects the translated
+or unshifted r-grid in at most one point. The largest atom of
+mu has mass <=sqrt(kappa), where kappa=sum mu({x})^2, since
+its square is one of the summands. Every atom of nu has
+mass <=kappa, by Cauchy--Schwarz applied to mu and its
+translate. Also the centered closed difference ball of radius
+delta contains only the zero residue, so its mass is exactly
+kappa. Rechecked the strict collision certificate R10.7,
+kappa<10^(-1100), by its exact t=11 product comparison.
+
+For r>=T0 use R12.2 and U<=2*J^(1/7)*r^(-4/7).
+Both (2+log r)*r^(-theta) envelopes decrease on this range.
+With L0=2+3*2100=6302>2+log T0, the following exact
+rational comparisons were verified:
+ (4*L0)^7*J*10^7700 < 10^8400,
+ (8*L0^2)^7*J*10^7700 < 10^8400.
+The first implies D(nu)<(1/2)*10^(-1100) on this case,
+and the second D(mu)<(1/2)*10^(-550).
+The length contributions are <=2*delta for the difference
+ball and <=delta for either individual arc, in each case
+smaller than the remaining half bound. This proves R12.5.
+For every smaller positive delta the same estimates follow
+by monotonicity of the concentration functions.
+The numerical threshold is a conservative test-design choice,
+not a minimal possible scale.
+
+The conclusions concern the limit in prime cutoff X at fixed
+j. Even though they apply at every scale below delta, the
+errors 10^(-550),10^(-1100) do not tend to zero with delta.
+No non-atomicity or interchange of limits is established.
+
+Reproduction of BX-04.49--.50 (Python 3 integer equivalent
+to the executed exact BigInt product comparisons):
+from math import isqrt
+def prime(p):
+    return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+R=10**1230//120
+Jn=Jd=1
+used=0
+assert 3018**3<31**7<=3019**3
+for p in range(7,3019):
+    if not prime(p): continue
+    d=p*(p-1)
+    n=d+(p-1)**2*min(p,30)
+    assert (n+p*p)**7<=p**3*n**7
+    a,b=n**7,d**7*p**3
+    if a>b:
+        Jn*=a
+        Jd*=b
+        used+=1
+assert used==429
+assert 2**7*Jn*10**(7*612)<Jd*R**4
+L=3692
+assert L**7*2**7*Jn*10**(7*608)<Jd*R**4
+assert L**14*2**7*Jn*10**(14*302)<Jd*R**4
+L0=6302
+assert (4*L0)**7*Jn*10**7700<Jd*10**8400
+assert (8*L0*L0)**7*Jn*10**7700<Jd*10**8400
+# Independent recheck of the collision-only certificate.
+t=11
+Jn2=Jd2=1
+used=amax=0
+cutoff=(7**t+3**t-1)//3**t
+for p in range(7,cutoff):
+    if not prime(p) or (2*p)**t<=p*(p-1)**t: continue
+    a=1
+    while (a+2)**t>p*(a+1)**t: a+=1
+    n=(p*(a+1))**t
+    d=(p-1)**t*p**a
+    if n>d:
+        Jn2*=n
+        Jd2*=d
+        used+=1
+        amax=max(amax,a)
+assert (cutoff,used,amax)==(11163,307,5)
+assert 2**t*Jn2*10**(1100*t)<Jd2*R**(t-1)
+
+BX-04.51 — BKQRH_DISCREPANCY_SHARP_EXPONENTS (!!)
+The exponents in R12.3 cannot be replaced by uniform endpoint
+O(B^(-1/2)) and O(B^(-1)) bounds respectively.
+Fix k,j in the scope of BX-04.29 or k=2,j=5.
+Let q be a product of squares of distinct exterior primes
+p>j (hence good for P_k), and take alpha=A/q reduced.
+The weighting cancels at these exterior moduli, so the phase
+law is the uniform pushforward of units modulo q by A*P_k,
+up to the common phase shift. For p^2 the critical unit
+x*=(3k-1)/(3k) mod p^2 satisfies P_k'(x*)=0 mod p^2.
+All p residues x*+p*t, t mod p, have the same polynomial
+value modulo p^2 by Taylor expansion and are units.
+CRT combines these fibers, so an atom of mu has mass
+ >= prod_{p|q} p/phi(p^2) = prod_{p|q}1/(p-1).
+As singleton arcs are allowed,
+ q^(1/2)*D(mu) >= prod_{p|q}p/(p-1).
+This diverges along the products of all exterior prime squares
+up to a growing prime cutoff, by divergence of the elementary
+Euler product for the harmonic series (omitting finitely many
+primes does not change divergence).
+
+For the difference law, D(nu)>=kappa. By R10.2,
+ N_(k,p,2)=p*(N_(k,p,1)+p-1)>=2*p*(p-1).
+Hence for the same prime-square products
+ q*D(nu)>=q*kappa
+       =prod_{p|q} p^2*N_(k,p,2)/phi(p^2)^2
+       >=prod_{p|q} 2*p/(p-1).
+This too diverges. Both lower bounds are independent of
+the reduced numerator A. In particular no larger uniform
+power-decay exponent is possible. Together with R12.3,
+the exponents 1/2 and 1 are optimal as supremal exponents,
+although the endpoints themselves are not uniform big-O
+bounds. This is sharpness of the free rational-parameter
+family, not a property deduced for an actual zeta numerator.
+
+BX-04.52 — EXACT_ARC_AND_CRITICAL_FIBER_TEST (!)
+For an integer grid histogram h_0,...,h_(r-1) with total W>0,
+let P_i=sum_{t<i}h_t. Its exact arc discrepancy is
+ [ max_i(r*(P_i+h_i)-i*W) - min_i(r*P_i-i*W) ]/(r*W).
+Proof: the centered cumulative function on the circle
+increases by the atom mass at a grid point and decreases
+linearly with slope -1 between points. Its range is the
+maximum possible absolute arc mass-minus-length difference,
+by taking the appropriate left/right endpoint values.
+The extrema occur at the before/after values of the jumps.
+This also gives the correct range for the one-point grid.
+
+Executed the same 20 weighted rational histogram cases of
+BX-04.41, including composite-base cases g=9 and g=15.
+For each r tested the distinct invertible multipliers chosen
+from {1,min(7,r-1),r-1,min(11,r-1)} (use {1} at r=1).
+For each multiplied histogram and its cyclic difference
+histogram compute the exact discrepancy by the range formula.
+All 62 multiplier cases, hence 124 bound comparisons with
+R12.1, passed using Fraction arithmetic (square the nonnegative
+individual-phase excess over 1/r to avoid square roots).
+For r<=25 also independently enumerate all arcs whose
+endpoints lie on the grid, with all four open/closed choices
+and singleton arcs; all 16 range formula checks passed.
+Selected exact discrepancies for multiplier 1:
+ (k,j,r)      D(mu)          D(nu)
+ (2,5,5)      15629/78125     244140629/1220703125
+ (2,5,49)     9/49           1/21
+ (3,9,121)    15/121         7/275
+ (4,12,169)   15/169         1/78
+ (5,15,323)   407/5814       2903/209304
+These are synthetic rational model tests, not estimates of
+the actual zeta phase distribution from finite prime samples.
+
+Reproduction (executed Python 3 exact integer/Fraction test).
+Use the weighted-histogram loop of BX-04.41 and b_local
+from BX-04.47; insert after H has been formed, without
+the r<=600 restriction of the old moment tests.
+Initialize checks=brute=0 before the loop.
+from math import lcm
+def discrepancy(H):
+    r=len(H)
+    W=sum(H)
+    pre=lo=hi=0
+    for i,w in enumerate(H):
+        lo=min(lo,pre*r-i*W)
+        pre+=w
+        hi=max(hi,pre*r-i*W)
+    return F(hi-lo,W*r)
+# Insert this block into the existing 20-case loop:
+den=lcm(*(x.denominator for x in H))
+hist=[int(x*den) for x in H]
+W=sum(hist)
+nz=[(i,x) for i,x in enumerate(hist) if x]
+A=[0]*r
+for x,w in nz:
+    for y,z in nz:
+        A[(x-y)%r]+=w*z
+assert sum(A)==W*W
+lam={1:F(1)}
+for p,a in factors(r):
+    bs=[b_local(k,M,p,t) for t in range(a+1)]
+    ws=[bs[a]]+[bs[a-i]-bs[a-i+1] for i in range(1,a+1)]
+    assert all(w>=0 for w in ws) and sum(ws)==1
+    lam={d*p**i:z*w for d,z in lam.items()
+                       for i,w in enumerate(ws)}
+harm=[F(0)]
+for h in range(1,r//2+1):
+    harm.append(harm[-1]+F(1,h))
+S=sum(w*harm[r//(2*d)]/d for d,w in lam.items())
+T=harm[r//2]
+U=sum(w/d for d,w in lam.items())
+assert S<=U*T
+units=({1} if r==1 else {1,min(7,r-1),r-1,min(11,r-1)})
+for c in sorted(units):
+    if gcd(c,r)!=1: continue
+    mu=[0]*r
+    nu=[0]*r
+    for i in range(r):
+        mu[c*i%r]=hist[i]
+        nu[c*i%r]=A[i]
+    Dm,Dn=discrepancy(mu),discrepancy(nu)
+    assert Dn<=F(1,r)+S
+    assert max(0,Dm-F(1,r))**2<=S*T
+    assert Dn>=F(nu[0],sum(nu))
+    assert Dm>=F(max(mu),sum(mu))
+    checks+=1
+    if r<=25:
+        for HH,D in [(mu,Dm),(nu,Dn)]:
+            WW=sum(HH)
+            maxgap=max(F(w,WW) for w in HH)
+            for i in range(r):
+                mass=0
+                for length in range(1,r):
+                    e=(i+length)%r
+                    vals=[mass,mass+HH[i],mass+HH[e],
+                          mass+HH[i]+HH[e]]
+                    maxgap=max(maxgap,*(abs(F(v,WW)-F(length,r))
+                                          for v in vals))
+                    mass+=HH[e]
+            assert maxgap==D
+            brute+=1
+# After the loop:
+# assert (checks,brute)==(62,16)
+
+Also executed a separate critical-square fiber test for
+k=1,...,8, all primes max(7,3k+1)<=p<=47.
+All 75 modulus cases and 2283 explicit critical-fiber
+congruences passed; each checked collision count satisfied
+the R12.51 lower bound 2*p*(p-1).
+from math import isqrt
+pcases=fibers=0
+for k in range(1,9):
+    d=3*k
+    for p in range(max(7,d+1),48):
+        if any(p%v==0 for v in range(2,isqrt(p)+1)): continue
+        q=p*p
+        x=(d-1)*pow(d,-1,q)%q
+        target=pow(x,d-1,q)*(x-1)%q
+        for t in range(p):
+            y=(x+p*t)%q
+            assert y%p and pow(y,d-1,q)*(y-1)%q==target
+            fibers+=1
+        H=[0]*q
+        for y in range(1,q):
+            if y%p: H[pow(y,d-1,q)*(y-1)%q]+=1
+        assert H[target]>=p
+        assert sum(w*w for w in H)>=2*p*(p-1)
+        pcases+=1
+assert (pcases,fibers)==(75,2283)
+
+CORRECTION: A bound for the full moment profile alone does
+not supply a vanishing small-ball estimate. The arc estimate
+and microscopic-scale argument extend the scope to arbitrary
+windows but still give a positive plateau. Prime-square
+examples rigorously prevent strengthening the uniform rational
+discrepancy exponents to their endpoint big-O bounds.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. For the actual limiting
+law, D(mu)=0 iff D(nu)=0 iff irrationality, since the rational
+law has positive atoms. Likewise a bound
+ nu({||x||<=delta})=O(delta) as delta->0 would suffice,
+and in the irrational case holds exactly as 2*delta for
+0<=delta<=1/2. Such a bound is not proved here. The certified
+small-ball plateau does not yield it. No independent proof of
+exact vanishing or unbounded denominator exclusion has been
+obtained. No new CX, Lean verification, or literature novelty
+assessment.
 Remaining WX endpoints: 1
