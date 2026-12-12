@@ -1,0 +1,55 @@
+RAMANUJAN_IFF_ALL_ODD_ZETA
+===========================
+DATE: 2026-12-12
+BRANCH: main
+MODE: A-Tier
+STATUS: SUBMITTED; NATIVE RESULT UNKNOWN
+
+TARGETS
+  RAM_BKQR IFF AllOddIrrational
+  BKQRH IFF RHZeta AND AllOddIrrational
+
+FORMAL SOURCE
+Repository: randogelist/attack-on-stokes
+Commit: 9cfe38fd9ff87cfefaf0724bf033abf20433e8fb
+Package: BKQRH_OZI
+Module target: +BKQRH_OZI.RHRamanujan.OddZeta.main:leanArts
+Worker assignment: leaner-e-03
+
+MODULES
+  BKQRH_OZI/RHRamanujan/OddZeta/Spine/Definitions.lean
+  BKQRH_OZI/RHRamanujan/OddZeta/Spine/Residue.lean
+  BKQRH_OZI/RHRamanujan/OddZeta/Spine/Capstone.lean
+  BKQRH_OZI/RHRamanujan/OddZeta/main.lean
+
+SUBMISSION
+Scheduler repository: randogelist/test
+Request: bkqrh-ram-odd-9cfe38f-e03-r1
+Request commit: aad4dcde2e5e8be4761b1a5f8dac126549db77a5
+Workflow run: 49000290974
+Observed validation job: 150715137011
+
+FORMAL SCOPE
+The module reuses the previously checked parent theorem
+  BKQRH IFF RHZeta AND RAM_BKQR
+and the checked algebraic endpoint
+  RAM_BKQR IFF rho=0.
+It reuses the existing theorem OZI -> AllOddIrrational and introduces
+CanonicalBKQROddData as an explicit theorem-input structure extending
+CanonicalBKQRData by exactly one paper-closed field:
+  allOdd_to_rho_zero : AllOddIrrational -> rho=0.
+No PrimePolynomialWeyl premise and no unresolved URH-to-Ramanujan transport
+are consumed by this target.
+
+PUBLIC DECLARATIONS
+  RAM_BKQR_IFF_ALL_ODD_IRRATIONAL
+  BKQRH_IFF_RH_AND_ALL_ODD_IRRATIONAL
+  RH_AND_ALL_ODD_IRRATIONAL_IFF_BKQRH
+
+EVIDENCE BOUNDARY
+Source publication and immutable request publication are complete. At the
+single request-state observation, scheduler validation was still in progress;
+no matching native Leaner-03 terminal receipt, compiler exit code, diagnostics,
+or axioms audit was yet observed. Missing evidence remains UNKNOWN.
+No conditional-formal-closure sign, final certification, database admission,
+or binary publication is claimed.
