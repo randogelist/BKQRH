@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.4 | 2026-12-12 | branch main
+Version 1.5 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -948,4 +948,236 @@ input it would require. The arithmetic tests establish only
 finite statements. No new CX, Lean verification, or literature
 novelty assessment. Existing project paper dependencies remain
 at their recorded evidence status.
+
+ROUND 06 — 2026-12-12
+Meso unchanged. Obtain an unconditional upper bound on the actual
+fixed-level limiting third energy, rather than extrapolating finite
+samples. Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No Lean, CI, worker operation, or new conjectural assumption.
+
+AX-04.04 (additional established classical input, not CX)
+Prime-field Weil additive-character estimate: for a nontrivial
+additive character of F_ell and a polynomial of degree d with
+1<=d<ell, the complete sum over F_ell has modulus <=(d-1)*sqrt(ell).
+Only degree 6 at primes ell>=7 is used below. This is the classical
+finite-field theorem, not a hypothesis of classical RH or GRH.
+It has not been Lean-verified in this project. External literature
+and novelty verification are unavailable in this turn.
+
+BX-04.19 — BKQRH_LOCAL_RATIONAL_FOURIER_DECAY (!!)
+Fix k=2,j=5,M=120 and the real parameter alpha=A/B rational
+in lowest terms. Use r=B/gcd(B,M). Write c=A*M/gcd(B,M), so
+gcd(c,r)=1, and f(t)=t*(1+M*t)^5. On p=1+M*t the polynomial
+phase is c*f(t)/r-5/12. By PROOF.md the true finite harmonic
+phase has the same limiting law as the polynomial phase.
+For the h-th Fourier mean let r_h=r/gcd(r,h).
+For every prime power ell^a exactly dividing r_h the associated
+additive character is primitive modulo ell^a. CRT and PNT in
+fixed progressions factor the unweighted limiting phase law into
+independent local laws; t mod ell^a is uniform among the residues
+with 1+M*t a unit modulo ell, with no restriction when ell|M.
+This follows directly by counting the admissible reduced classes
+of p modulo M*r_h; the same reasoning applies to larger moduli
+when further 5-adic weight levels are imposed.
+The canonical weight is the expansion of BX-04.12 at v=1:
+the base law plus restrictions 5^d|t for d>=1. These restrictions
+affect only the 5-local law, by CRT/PNT. The normalized mixture
+has level tail Pr(D>=d)=eta*5^(-6(d-1)), d>=1, where
+eta=781/(3906*5^5-3125)<1/5. Thus the local laws for ell!=5
+factor out of the mixture, and the 5-local Fourier factor is
+the mixture of the subgroup Fourier factors. Geometric
+convergence justifies interchange with the fixed-progression
+prime limit.
+
+For ell=2 or 3 the map f is a permutation modulo ell^a:
+f(t)-f(u)=(t-u)*(1+M*integer). The unrestricted local Fourier
+factor for a primitive character is therefore zero.
+For ell=5 the same permutation preserves 5-adic divisibility.
+On the d-th weight level the local law is uniform on the
+subgroup 5^min(d,a) Z/5^a Z. A primitive character averages to
+zero unless d>=a. The absolute weighted factor is
+Pr(D>=a)=eta*5^(-6(a-1)) <= 5^(-a/6).
+If ell does not divide r_h there is no nontrivial local factor.
+
+For ell>=7, M is a unit modulo ell^a, so change variable
+x=1+M*t. The local factor is the normalized primitive complete
+sum of exp(2*pi*i*u*P(x)/ell^a) over units, with gcd(u,ell)=1
+and P(x)=x^5(x-1). The constant u absorbs the CRT multipliers.
+If a=1, AX-04.04 and removal of x=0 give
+ |S_ell| <= min(1,(5*sqrt(ell)+1)/(ell-1))
+          <= min(1,7/sqrt(ell)).
+The last inequality follows from 2*ell-7>=sqrt(ell) for ell>=7.
+If a>=2, let b=ceil(a/2), d=floor(a/2) and write
+x=x0+ell^b*y with x0 a unit modulo ell^b and y modulo ell^d.
+The terms of Taylor order >=2 vanish modulo ell^a. The sum
+over y vanishes unless ell^d divides P'(x0). Since
+ P'(x)=x^4*(6*x-5),
+there is exactly one derivative-zero class among units mod ell^d
+for ell>=7. It has ell^(b-d) lifts mod ell^b. Bounding the
+surviving sums trivially and dividing by phi(ell^a) gives
+ |S_(ell^a)| <= ell^(-d)/(1-1/ell)
+               <= (7/6)*ell^(-d) <= ell^(-a/6).
+For the final step d-a/6>=1/2 for all a>=2 and ell>=7.
+
+Set K=product of the primes ell with 7<=ell<343.
+For a=1 and ell>=343, 7/sqrt(ell)<=ell^(-1/6).
+For a=1 and ell<343, absorb the factor ell^(1/6) into K^(1/6).
+Each such prime occurs at most once in this product of constants.
+Together with the 2,3,5 estimates and CRT factorization,
+ |F_5(h;A/B)| <= min(1,(K/r_h)^(1/6)).
+Here F_5(h;alpha) means F_j(h;alpha) at j=5, k=2, not zeta
+of a new order. This bound is uniform in the reduced numerator A.
+
+BX-04.20 — BKQRH_LIMIT_ENERGY_DENOMINATOR_ENVELOPE (!!)
+Let Delta(alpha)=C_{2,5}(3;alpha)-1/3, for the free-parameter
+polynomial phase family. For the actual alpha=zeta(5) it is
+the canonical fixed-level harmonic limit by PROOF.md.
+BX-04.11 supplies the positive Fourier energy identity.
+If alpha is irrational Delta=0 by the existing Rhin/Weyl
+argument. For rational alpha=A/B, combine BX-04.19 and
+r_h>=r/h to obtain
+ 0 < 2/(3*r^2) <= Delta(alpha)
+   <= (4/pi^2)*(K/r)^(1/3)*sum_{h>=1}h^(-5/3)
+   <= (10/9)*(K/r)^(1/3)
+   < 2*(120*K/B)^(1/3).
+The strict positivity follows from BX-04.08 and .11.
+The middle bound uses pi>3 and the integral comparison
+sum h^(-5/3)<=1+integral_1^infinity x^(-5/3)dx=5/2.
+The last step uses r>=B/120.
+This is a uniform arithmetic UPPER envelope for the actual
+infinite-limit energy if rationality were to hold; it does not
+require uniform convergence of the finite prime averages.
+
+Topological consequence: Delta is continuous at every irrational
+parameter and discontinuous at every rational parameter. At an
+irrational point, for any target error choose a denominator cutoff
+so the envelope is small; only finitely many rationals with
+smaller denominator lie in a bounded neighborhood, so a smaller
+neighborhood excludes them all. At a rational point its strictly
+positive Delta disagrees with nearby irrational values zero.
+This is a Thomae-type limit law for the FIXED progression third
+energy. It does not contradict BX-04.06 for the outer-limit
+rational/irrational indicator.
+
+BX-04.21 — BKQRH_FAST_EULER_FAREY_DENOMINATOR_CERTIFICATE (!)
+To strengthen the finite denominator exclusion sufficiently for
+BX-04.20, use the standard positive Euler transform of eta(5).
+For n>=0 let
+ d_n=sum_{m=0}^n (-1)^m*binom(n,m)/(m+1)^5.
+The integral representation
+ d_n=(1/24)*integral_0^1 (1-x)^n*(-log x)^4 dx
+gives 0<=d_n<=1. Expanding 1/(1+x) geometrically in (1-x)/2
+inside the eta integral yields
+ alpha=zeta(5)=(16/15)*sum_{n>=0}d_n/2^(n+1).
+The tail after n=N-1 lies in [0,(16/15)*2^(-N)].
+Combine the finite coefficients into a linear-size integer sum:
+ C_m=sum_{l=m+1}^N binom(N,l)
+     =sum_{n=m}^{N-1}2^(N-1-n)*binom(n,m).
+The equality follows by Pascal's recurrence: both sides
+at N+1 equal twice the value at N plus binom(N,m), with
+base N=m+1 giving 1.
+Set S=sum_{m=0}^{N-1} floor((-1)^m*C_m/(m+1)^5).
+Each directed rounding costs at most one integer unit, even
+for negative terms. Consequently
+ 16*S/(15*2^N) <= alpha <= 16*(S+N+1)/(15*2^N).
+Compute the C_m by subtracting consecutive binomial coefficients
+from C_0=2^N-1. No floating-point zeta evaluation is used.
+
+N=4096 was chosen for this test. Executed exact BigInt Farey
+bracketing on the enclosure for alpha-1 found adjacent strict
+outer fractions a/b<c/d with bc-ad=1, hence
+ if alpha=A/B in lowest terms, B>=b+d>10^614.
+The computed b+d has 615 decimal digits, leading digits
+47655081877188633506160875879257804873044967003544169354.
+The accelerated Stern--Brocot loop terminated in 1197 steps,
+counting the final strict-bracket check. This proves an
+unconditional finite denominator exclusion, not irrationality.
+The enclosure algorithm and exact assertions below reproduce
+the certificate without recording thousands of digits.
+
+Reproduction (Python 3 equivalent to executed exact BigInt code):
+from math import isqrt, prod
+N=4096
+T=2**N
+tail=T-1
+c0=1
+S=0
+for m in range(N):
+    S+=((-1)**m*tail)//(m+1)**5
+    c0=c0*(N-m)//(m+1)
+    tail-=c0
+assert tail==0
+den=15*T
+L=16*S-den
+U=16*(S+N+1)-den
+assert 0<L<=U<den
+a,b,c,d=0,1,1,1
+for steps in range(1,100001):
+    x,y=a+c,b+d
+    if x*den<L*y:
+        k=(L*b-den*a-1)//(den*c-L*d)
+        assert k>=1
+        a,b=a+k*c,b+k*d
+    elif x*den>U*y:
+        k=(den*c-U*d-1)//(U*b-den*a)
+        assert k>=1
+        c,d=c+k*a,d+k*b
+    else:
+        break
+else:
+    raise ArithmeticError("no bracket")
+assert steps==1197
+assert b*c-a*d==1
+assert a*den<L*b and U*d<c*den
+assert b+d>10**614
+assert len(str(b+d))==615
+assert str(b+d).startswith(
+    "47655081877188633506160875879257804873044967003544169354")
+def prime(n):
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+ps=[p for p in range(7,343) if prime(p)]
+K=prod(ps)
+assert len(ps)==65
+assert K==71990153187008490713858235017779212275359941332984007431647864547281399494013276913890906146814228255090377117066819958633465472881793
+assert 8*120*K*10**477<10**614<b+d
+
+BX-04.22 — BKQRH_ZETA5_ACTUAL_LIMIT_ENCLOSURE (!!)
+No rationality hypothesis is needed for the following result
+about the ACTUAL fixed-j limiting coefficient:
+ 0 <= C_{2,5}(3)-1/3 < 10^(-159).
+Proof: if zeta(5) is irrational, BX-04.11 gives equality to
+zero. Otherwise BX-04.21 gives B>10^614. The exact product
+comparison 8*120*K*10^477<10^614 and BX-04.20 imply
+ 2*(120*K/B)^(1/3)<10^(-159).
+Both cases establish the same strict upper bound. This uses
+the established finite-field Weil estimate, not BKQRH, classical
+RH, GRH, a convergence-rate assumption, or assumed irrationality.
+Unlike previous sample bounds, it is an enclosure of the
+INFINITE fixed-progression limit itself. It is not an enclosure
+of the outer j limit or the residue rho.
+
+CORRECTION: A finite denominator exclusion combined with a
+uniform rational-phase upper envelope does bound the actual
+fixed-j infinite-limit energy. Earlier rounds lacked that
+upper envelope. The bound is still strictly positive in width.
+No number of additional finite positive-width enclosures
+alone certifies equality to zero. If alpha were rational,
+the Farey exclusion would eventually stop increasing past
+its actual denominator. We cannot infer unbounded exclusion
+from the ability to evaluate the Euler transform at any precision.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The newly established fixed-j energy enclosure is a partial
+analytic result for the zeta(5) bit. The equivalence target still
+requires exact zero energy (or cofinal decay to zero of the
+certified upper bounds). The positive lower gap for a rational
+denominator also goes to zero as B grows; it cannot force a
+contradiction against the present upper bound. In particular
+this is not a new unconditional proof of zeta(5) irrationality
+or a bound on the actual full BKQRH residue. Next directions:
+generalize the local rational Fourier envelope to other k,
+or find genuinely unbounded arithmetic denominator exclusion.
+No novelty or Lean verification claim. Existing AX paper
+dependencies retain their recorded evidence status.
 Remaining WX endpoints: 1
