@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.3
+VERSION: 2.4
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -4636,4 +4636,308 @@ synthetic weights, and test ranges were investigator-selected.
 No claim of literature novelty, Lean verification or final
 certification. BX02-01..73 are paper endpoints awaiting Lean
 verification, with separately evaluated exact finite arithmetic tests.
+Round 14 remaining WX endpoints: 1
+
+ROUND 15 / VERSION 2.4 / DIRECT DILATION CERTIFICATES AND COMPUTABILITY
+=====================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary dilation readouts do not redefine canonical BKQRH.
+
+BX02-74 / DIRECT EFFECTIVE-DENOMINATOR UPPER CERTIFICATE [!!]
+CORRECTION: A rigorous upper bound on a fixed actual dilation
+coefficient F(m) does not require estimating convergence of
+the original prime-pair sums. The normalized outer identity
+already gives a separate arithmetic route.
+
+For k in I (the rational odd-zeta indices), write
+alpha_k=zeta(2k+1)=A_k/b_k in lowest terms, b_k>0.
+For any integer m>=1, the reduced positive denominator
+of beta_k(m)=m*alpha_k is
+    d_k(m)=b_k/gcd(b_k,m).
+Indeed gcd(m*A_k,b_k)=gcd(m,b_k), since gcd(A_k,b_k)=1.
+For irrational alpha_k, beta_k(m) is also irrational.
+By BX02-63 the exact actual dilation readout is
+    F(m)=sum_(k in I) a_k/d_k(m)^2,
+    a_k=zeta(2k+1)-1.
+This sum has nonnegative terms bounded by a_k.
+
+Take any finite prefix 2<=k<=K and integer D>=1.
+For each k in the prefix, suppose a certified enclosure
+of the REAL number m*zeta(2k+1) excludes every rational
+with reduced denominator <=D. This exclusion permits
+either irrationality or a reduced denominator >D.
+Apery's theorem removes k=1. The source paper bound
+rho=sum_(k in I) a_k<1/16 and the elementary estimate
+a_k<4^(-k) (BX02-52) imply
+    0<=F(m)< (1/16)*D^(-2) + 1/(3*4^K).
+For the prefix, a rational term is strictly smaller
+than a_k/D^2, so the sum is <=rho/D^2; the tail is
+bounded by sum_(k>K) a_k < 1/(3*4^K).
+This is an actual limiting upper bound, not a bound
+on a surrogate or a finite prime sample.
+
+An integer translate of a rational number has the same
+reduced denominator. Thus a large integer part of beta_k
+can be removed before the rational-enclosure certificate.
+Use the determinant-one interval construction of BX02-51:
+if exact adjacent fractions r/u<v/w strictly contain
+the entire certified interval after translation, with
+u,w>0, u*v-r*w=1 and u+w>D, then any fraction in the
+interval has denominator >=u+w>D. No hypothesis about
+the true rationality case is needed. The recurrence for
+finding these two bounds is only a search device; the
+cross-multiplication comparisons are the certificate.
+
+BX02-75 / ACTUAL LARGE-DILATION TESTS [!!]
+Test m=10^1000 and m=500! (1001 and 1135 decimal digits,
+respectively). These exceed the earlier useful range of
+the universal estimate F(m)<m^2*10^(-1220)/16.
+Choose J=6144, D=10^300, K=1000. Use the signed Euler
+weights of BX02-51 to enclose alpha_k for every 2<=k<=K.
+Multiply both rational endpoints by m exactly, subtract
+an integer shift, and perform the determinant-one check
+of BX02-74 at denominator cutoff D.
+The executed tests gave:
+  m=10^1000: 999 successes, 0 failures, 581648 recurrence
+              steps, 517..637 steps per order;
+  m=500!:    999 successes, 0 failures, 582891 recurrence
+              steps, 524..638 steps per order.
+All tested orders 5,7,...,2001 were certified in each case.
+Selected Euclidean counts at k=2,3,7,128,256,512,768,1000:
+  10^1000: 604,547,584,570,577,578,578,593;
+  500!:    569,581,600,550,580,573,603,592.
+The exact signed weight normalization was checked again.
+Thus every rational dilated value in this prefix has
+effective denominator >10^300, whether or not its
+undilated zeta value is rational.
+
+The integer comparison 10^603<9*4^1000 verifies
+1/(3*4^1000)<3*10^(-603). In BX02-74 the prefix bound
+is (1/16)*10^(-600)=6.25*10^(-602). Combining,
+    0<=F(10^1000)<6.6*10^(-602),
+    0<=F(500!)<6.6*10^(-602).
+In particular both fall below the exact threshold 1/32
+of BX02-68, independently certifying that no possible
+reduced zeta(5) denominator divides either dilation.
+The much stronger effective-denominator exclusions
+for the tested prefix are retained separately.
+No inference about other unbounded dilations is made.
+
+Reproducer (JavaScript BigInt; the arithmetic test executed
+in this round, with the final correct tail comparison):
+const J=6144,S=1n<<BigInt(J),E=BigInt(J+2)*S/2n,D=10n**300n,K=1000;
+let fact=1n;for(let i=2n;i<=500n;i++)fact*=i;
+const mods=[10n**1000n,fact];
+let w=[],ch=1n,rem=S;
+for(let m=0;m<J;m++){
+ rem-=ch;w.push(m%2?-rem:rem);
+ ch=ch*BigInt(J-m)/BigInt(m+1);
+}
+if(rem!==1n||w.reduce((v,x)=>v+(x<0n?-x:x),0n)!==BigInt(J)*S/2n)
+ throw Error("weights");
+let powers=Array.from({length:J},(_,m)=>BigInt(m+1)**5n);
+const sq=Array.from({length:J},(_,m)=>BigInt(m+1)**2n);
+function cert(L,U,Q){
+ if(L<=0n||L>=U)throw Error("interval");
+ const shift=L/Q; L-=shift*Q; U-=shift*Q;
+ if(U>=Q)return null;
+ let x=(L+U)/2n,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+ while(y){
+  let t=x/y,p=t*p1+p0,q=t*q1+q0;
+  if(q>D)break;
+  [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+ }
+ if(q1<=0n||q1>D)return null;
+ let t=(D-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;
+ let lo=[p1,q1],hi=[p2,q2];
+ if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+ if(hi[0]*lo[1]-lo[0]*hi[1]!==1n||
+    lo[1]<=0n||hi[1]<=0n||lo[1]>D||hi[1]>D||
+    lo[1]+hi[1]<=D||lo[0]*Q>=L*lo[1]||U*hi[1]>=hi[0]*Q)
+    return null;
+ return n;
+}
+let stats=mods.map(m=>({digits:m.toString().length,count:0,steps:0,
+                       min:Infinity,max:0,fail:[],rows:[]}));
+let active=J;
+for(let k=2;k<=K;k++){
+ while(active>0&&powers[active-1]>S)active--;
+ let A=0n;for(let m=0;m<active;m++)A+=w[m]*(S/powers[m]);
+ let C=1n<<BigInt(2*k),Q=(C-1n)*S*S,L=C*(A-E),U=C*(A+E);
+ for(let i=0;i<mods.length;i++){
+  const m=mods[i],s=stats[i];
+  let n=cert(m*L,m*U,Q);
+  if(n===null){s.fail.push(k);continue}
+  s.count++;s.steps+=n;s.min=Math.min(s.min,n);s.max=Math.max(s.max,n);
+  if([2,3,7,128,256,512,768,1000].includes(k))
+   s.rows.push({k,order:2*k+1,n,active});
+ }
+ for(let m=1;m<active;m++)powers[m]*=sq[m];
+}
+if(stats[0].count!==999||stats[1].count!==999||
+   stats[0].fail.length||stats[1].fail.length||
+   stats[0].steps!==581648||stats[1].steps!==582891||
+   10n**603n>=9n*4n**1000n)throw Error("certificate");
+console.log({J,K,D:"10^300",stats});
+All interval and certificate inequalities use exact integers.
+The initial extra diagnostic asked for the unnecessarily
+strong tail bound 1/(3*4^1000)<10^(-603), which was false.
+It was not used in the certificates; the correct weaker
+tail comparison 1/(3*4^1000)<3*10^(-603) was then checked
+exactly and is used in the stated bound.
+
+BX02-76 / UNIFORM UPPER SEMICOMPUTABILITY OF THE ACTUAL DILATION FAMILY [!!]
+There is an unconditional one-sided approximation algorithm
+for every actual F(m), uniformly in positive integer m.
+This strengthens the availability of limiting upper bounds:
+no external prime-distribution convergence rate is required.
+
+For every k>=1, the real alpha_k=zeta(2k+1) has uniformly
+computable rational enclosures of arbitrarily small width:
+use the finite Dirichlet sum and integral tail, or BX02-51.
+Choose nested rational closed intervals I_(k,N) containing
+alpha_k, with widths tending to zero as N grows (intersect
+successive enclosures if necessary). Write U_(k,N) for
+the upper endpoint, and put
+    a^+_(k,N)=min(4^(-k), U_(k,N)-1).
+These are positive rational upper bounds on a_k, nonincreasing
+in N and converging to a_k. For fixed m and k, multiply
+I_(k,N) by m. Find the smallest integer d in {1,...,N}
+for which some integer numerator A satisfies
+    A/d in m*I_(k,N).
+This is a finite rational test: if the interval is [L,U],
+check ceil(d*L)<=floor(d*U). If no d<=N qualifies,
+put d^+_(k,m,N)=N+1; otherwise use the smallest qualifying d.
+This notation denotes an exclusion cutoff (a lower bound on
+any true reduced denominator, not an upper bound on it).
+As N increases and the intervals shrink, d^+_(k,m,N) is
+nondecreasing. If beta_k(m) is rational of reduced denominator
+d, the true fraction always qualifies for N>=d, while the
+finitely many fractions of denominators <d in a fixed bounded
+interval are eventually all excluded. Thus d^+ stabilizes at d.
+If beta_k(m) is irrational, every fixed finite denominator
+range is eventually excluded, so d^+ tends to infinity.
+Both conclusions use only convergence of the intervals, not a
+computable bound for when they occur.
+
+Define the rational upper approximations
+    V_N(m)=sum_(k=1)^N a^+_(k,N)/(d^+_(k,m,N))^2
+                      + 1/(3*4^N).
+Each V_N(m)>=F(m). For each existing summand the upper
+weight decreases and the denominator cutoff increases.
+Adding the next summand costs at most 4^(-(N+1)),
+which is exactly the removed portion of the geometric tail.
+Therefore V_(N+1)(m)<=V_N(m). For every fixed k the
+summand converges to a_k/d_k(m)^2 in the rational case
+and zero otherwise. The common dominating weights 4^(-k)
+are summable, so dominated convergence and the vanishing
+geometric tail give
+    V_N(m) decreases to F(m), uniformly computable in (m,N)
+    as a sequence of rational upper bounds.
+The statement is pointwise convergence for each m; no
+uniform convergence in all m, no effective convergence
+modulus to F(m), and no lower approximation is asserted.
+One may omit k=1 by Apery's theorem; keeping it does not
+change the proof. Efficient determinant-one certificates
+such as BX02-75 can replace the elementary finite search.
+
+BX02-77 / COMPUTABILITY EQUIVALENCE AND EXACT DENOMINATOR GRAPH
+Define the actual graph
+    G={(k,b) in N_{>=1}^2 :
+           zeta(2k+1) is rational of reduced denominator b}.
+Its complement is computably enumerable, uniformly in (k,b).
+Indeed for fixed b there are finitely many reduced candidate
+fractions A/b between 1 and 2, using 1<zeta(2k+1)<2.
+To certify nonmembership, successively shrink a rational
+zeta enclosure until it excludes every candidate. This
+procedure halts precisely when (k,b) is not in G.
+It does not halt in a genuine equality case.
+
+The following equivalence is a theorem about the actual
+family, not a claim that either unresolved computability
+property is true:
+  (i)  F is uniformly computable as a real-valued function
+       of positive integers m (two-sided arbitrary error).
+  (ii) G is decidable.
+  (iii) G is computably enumerable.
+  (iv) F is uniformly lower semicomputable (a uniform
+       sequence of rational lower bounds converging to it).
+
+(i)->(ii): for any b, obtain the finitely many required
+F(r) enclosures of BX02-65 with errors <=1/(100*b^2).
+The robust nearest-integer rule recovers N_b=b*omega_b
+exactly. Then BX02-57 and the strict superincreasing
+decoder of BX02-01/02 recover whether any prescribed
+index k occurs in the class, using computable enclosures
+of the a_i and the strict gap at a_i/2. All these steps
+are finite, with no bound on b or runtime required.
+(ii)->(i): for any requested error, take a finite order
+prefix k<=K with geometric tail as small as needed.
+For each such k, use the decider to test b<=D. If a
+denominator is found, the contribution is computable
+from a_k and gcd(b,m)^2/b^2. If none is found, the
+contribution is zero or bounded by a_k*m^2/(D+1)^2.
+Choose D sufficiently large for that fixed m and desired
+error. Sum the finitely many certified enclosures and
+the explicit tail bound. This provides uniform two-sided
+approximation to any prescribed precision.
+(ii)->(iii) is immediate. (iii)->(ii) follows by dovetailing
+enumerations of G and its already enumerable complement.
+(i)->(iv) is immediate via computable rational enclosures.
+(iv)->(i) follows by dovetailing the lower approximation
+with the upper approximation in BX02-76 until their
+gap is below the requested error; pointwise convergence
+guarantees termination for each fixed input.
+This equivalence locates the missing effective information:
+the upper certificate algorithm is unconditional, but a
+uniform lower approximation would resolve the exact
+denominator graph. It would not by itself give a finite
+test of absence of ALL possible denominators for an index.
+
+BX02-78 / ONE-SIDED THRESHOLD CERTIFICATES AND LIMITATION
+For zeta(5), BX02-68 supplies a strict separated gap:
+    F(m)<7/256 if no rational zeta(5) denominator divides m,
+    F(m)>1/32+1/243 otherwise.
+The lower case follows for irrationality as well.
+Hence the algorithm of BX02-76 eventually gives
+V_N(m)<1/32 precisely in the negative case. It never gives
+such a certificate for a positive actual limiting witness.
+This independently provides finite negative certificates
+for every fixed m at which the threshold is false.
+No effective bound on the stopping index N as a function
+of m is proved, and the absence of a witness in a finite
+dilation range does not imply absence over all m.
+The zeta(5) rationality target is still the exact universal
+absence of positive threshold witnesses, equivalently
+F(m)<1/32 for every positive integer m, or the original
+residue/phase-law criteria of earlier rounds.
+The one-sided algorithm cannot certify positive witnesses
+unless further independent lower information is supplied.
+It also cannot turn an arbitrarily small positive upper
+bound for a single fixed m into F(m)=0.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; DIRECT ARITHMETIC ROUTE)
+The actual F family has a proved uniform one-sided arithmetic
+approximation procedure, and concrete limiting upper bounds
+for two dilations beyond the previous useful cutoff.
+Uniform two-sided approximation is characterized exactly by
+decidability (or enumerability) of the actual reduced-denominator
+graph. This removes the need for prime-distribution error
+estimates in negative certificates but does not supply an
+unbounded exclusion theorem or a positive lower certificate.
+The local target remains exact vanishing of the actual
+zeta(5) detector or an independent equivalent proof.
+Canonical BKQRH remains unchanged. No new WX or CX.
+Dilation choices, precision and order cutoffs were
+investigator-selected. The initially too-strong tail diagnostic
+was corrected as documented; all 1998 exclusion certificates
+passed. No claim of literature novelty, Lean verification
+or final certification. BX02-01..78 are paper endpoints
+awaiting Lean verification, with separately evaluated exact
+finite arithmetic tests.
 Remaining WX endpoints: 1
