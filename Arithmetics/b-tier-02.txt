@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.0
+VERSION: 2.1
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -3362,5 +3362,387 @@ No proof of unbounded denominator exclusion has been found.
 All order/precision/cutoff choices were investigator-selected.
 No claim of literature novelty, Lean verification or final
 certification. BX02-01..55 are paper endpoints awaiting Lean
+verification, with separately evaluated exact arithmetic tests.
+Round 11 remaining WX endpoints: 1
+
+ROUND 12 / VERSION 2.1 / SPECTRAL ATOMS AND EXACT DENOMINATOR RECONSTRUCTION
+===========================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary normalized readouts do not redefine canonical BKQRH.
+
+BX02-56 / POSITIVE HAUSDORFF SPECTRAL MEASURE [!!]
+Use the normalized outer coefficients ctilde_k(n) of BX02-49
+and the soft Dirichlet series Btilde of BX02-50. Write
+I={k>=1: zeta(2k+1) is rational}; for k in I, let b_k be
+its reduced positive denominator. The notation b_k is used
+only at rational indices. Set
+    a_k=zeta(2k+1)-1,
+    rho=sum_(k in I) a_k,
+    rhotilde=sum_(k in I) a_k/b_k.
+The canonical sum of all weights is 1/4; Apery excludes k=1.
+For each integer b>=1 define the probability measure
+    V_b=(1/b)*sum_(r=0)^(b-1) delta_(1-2*min(r,b-r)/b)
+on the real interval [0,1], where delta_x denotes unit point
+mass at x. This is the pushforward of the uniform b-grid
+difference distribution by the kernel 1-2||x||.
+The pushforward of Haar probability by the same kernel is
+uniform Lebesgue probability on [0,1], since for 0<=u<=1,
+the kernel exceeds u on a set of circle length 1-u.
+Consequently the finite positive measure
+    M=(1/4-rho)*Lebesgue_[0,1]+sum_(k in I) a_k*V_(b_k)
+has total mass 1/4 and the exact moment identity
+    M_n=int_[0,1] x^n dM(x)=sum_(k>=1) a_k*ctilde_k(n+1)
+for all integers n>=0. Interpret x^0=1 even at zero.
+The n+1-st Dirichlet coefficient of Btilde is (n+1)*M_n.
+All sums of measures converge in total mass because
+sum_k a_k=1/4. The complete moment sequence uniquely
+determines M: equality on monomials implies equality
+on polynomials, then on continuous functions by uniform
+polynomial approximation on [0,1], hence equality of
+finite Borel measures (equivalently use approximation
+of interval indicators). This is an auxiliary real
+spectral measure, not a spectral theorem for zeros of
+canonical B(s).
+
+The Lebesgue summand is nonatomic, and each V_b is
+finitely atomic. Hence
+    M_atomic([0,1])=rho,
+    M({1})=rhotilde,
+    dM_ac/dx=1/4-rho almost everywhere.
+There is no singular continuous part. In particular
+M is purely nonatomic iff every odd zeta value is
+irrational. These are exact structural identifications;
+they do not evaluate either residue.
+
+BX02-57 / ATOMIC DENOMINATOR INVERSION [!!]
+Let omega_b=sum_(k in I, b_k=b) a_k for integers b>=1.
+The actual case has omega_1=0, but allow b=1 in the
+abstract identity. Set w_b=omega_b/b and
+    S_d=sum_(b>=1,d|b) w_b.
+All terms are nonnegative, and S_1=rhotilde.
+For d>=3, a grid atom at x=1-2/d occurs in V_b precisely
+when d divides b, with mass 2/b (the two opposite grid
+points r=b/d and r=b-b/d). For d=2 the midpoint x=0
+has multiplicity one, and x=1 has multiplicity one for
+every b. The continuous part has zero mass at every point.
+Thus
+    S_1=M({1}), S_2=M({0}),
+    S_d=M({1-2/d})/2 for d>=3.
+More generally, for 1<=u<d/2 with gcd(u,d)=1,
+M({1-2*u/d})=2*S_d. These are exactly all possible
+atomic positions other than the two endpoints.
+
+Mobius inversion over multiples gives
+    w_b=sum_(m>=1) mu(m)*S_(bm),
+    omega_b=b*sum_(m>=1) mu(m)*S_(bm).
+Justification of absolute convergence and rearrangement:
+    sum_(m>=1) |mu(m)| S_(bm)
+      <= sum_(n:b|n) tau(n/b)*omega_n/n
+      <= (1/b)*sum_(n:b|n) omega_n <= rho/b.
+Here tau(t)<=t by counting positive divisors. Therefore
+the order of summation can be interchanged absolutely.
+The inner sum over m|n/b of mu(m) equals 1 for n=b
+and zero otherwise, proving the inversion.
+In particular S_d>0 iff some actual rational denominator
+is divisible by d. This equivalence does not imply that
+a given observed zero is a certified limiting zero.
+
+Now apply BX02-01/02 to each omega_b. Since
+a_(k+1)<a_k/4 and sum_(j>k) a_j<a_k/3, any subset of
+indices is uniquely recoverable from the sum of its
+a_k weights. Starting from omega_b, subtract each
+previously recovered bit times a_k, and compare the
+remaining sum at index k with a_k/2.
+The bit equals 1 iff the remainder exceeds a_k/2.
+Thus the exact full sequence of normalized coefficients
+determines every pair (k,b_k) for k in I, including
+absence of a rational denominator for all other indices.
+This is a uniqueness/reconstruction theorem from exact
+moment data; it is not an algorithm guaranteed to decide
+irrationality from finite approximate data. No actual
+unknown b_k has been recovered by these identities.
+
+BX02-58 / CONDUCTOR RESOLUTION OF THE HARD RESIDUE
+For a reduced distance u/d with d>=3, the admissible
+integer numerators 1<=u<d/2, gcd(u,d)=1, occur in
+number phi(d)/2 by the pairing u <-> d-u.
+Each corresponding atom has mass 2*S_d. The endpoint
+classes d=1 and d=2 have masses S_1 and S_2 respectively,
+and phi(1)=phi(2)=1. Consequently
+    rho=sum_(d>=1) phi(d)*S_d.
+Alternatively Tonelli and the exact divisor identity
+sum_(d|b) phi(d)=b give the same result directly from
+the definition of S_d. The individual soft readout
+is only the d=1 term. All summands are nonnegative.
+For every integer D>=1, since 0<=S_d<=S_1=rhotilde,
+    0<=sum_(d<=D) phi(d)*S_d
+       <=rhotilde*D*(D+1)/2.
+For actual odd zeta values the bound of BX02-52 then
+implies, for D=10^300,
+    sum_(d<=10^300) phi(d)*S_d < 1.250001*10^(-11).
+For the numerical comparison note that
+(2.500001/2)*(1+10^(-300))<1.250001.
+This is an unconditional bound on the low-conductor
+part of the canonical residue, not on the full residue.
+The mass at unbounded conductors is uncontrolled.
+For example a single abstract rational grid of mass a
+and denominator b has soft mass a/b and total atomic
+mass a, demonstrating why the latter does not follow
+by any uniform inequality tending to zero with a/b.
+No rationality of an actual zeta value is assumed
+in deriving the low-conductor estimate.
+
+BX02-59 / TWO EXACT SPECTRAL ATOM READOUTS
+Define the Cauchy transform on C minus [0,1] by
+    C(z)=int_[0,1] (z-x)^(-1) dM(x).
+It is holomorphic there, by uniform boundedness of the
+integrand and its derivatives on compact subsets.
+For |z|>1 geometric expansion and absolute convergence give
+    C(z)=sum_(n>=0) M_n*z^(-n-1).
+Hence it is determined by the normalized BKQRH coefficients.
+It has the Stieltjes atom readout for every x in [0,1]:
+    M({x})=lim_(y downarrow 0) -y*Im C(x+i*y)
+          =lim_(y downarrow 0) i*y*C(x+i*y).
+For the first identity expand the integrand as the
+nonnegative function y^2/((x-t)^2+y^2), bounded by 1
+and tending to 1_{t=x}. For the second, the integrand
+i*y/(x+i*y-t) also has modulus <=1 and tends to the same
+indicator. Dominated convergence for the finite measure
+gives both formulas. The lower-half-plane version uses
+-y in place of y. A positive atom has a pole-like
+boundary singularity; it need not be an isolated
+meromorphic pole when other atoms accumulate.
+
+There is also a purely polynomial moment readout, avoiding
+complex continuation. For fixed x in [0,1], the polynomial
+    p_(N,x)(t)=(1-(t-x)^2)^N
+lies in [0,1] on [0,1] and decreases to 1_{t=x} as N grows.
+Consequently
+    M({x})=lim_(N->infinity) int p_(N,x)(t) dM(t).
+Writing p_(N,x)(t)=sum_(j=0)^(2N) c_j*t^j,
+each finite integral is exactly sum_j c_j*M_j and is
+a nonnegative upper bound on the atom. The bounds are
+monotone in N. For rational x the c_j are rational,
+so rational moment enclosures can be propagated with
+outward error control. At x=0 or 1 there are also
+the simpler polynomial readouts (1-t)^N and t^N.
+These facts give exact limiting reconstruction and
+conditional finite upper certificates, not a uniform
+finite-time method to distinguish zero atoms from
+arbitrarily small positive ones. The actual moments
+are still not independently enclosed by this argument.
+
+BX02-60 / MEROMORPHIC-CONTINUATION DICHOTOMY [!!]
+The following criterion concerns the new Cauchy transform C,
+not canonical BKQRH B(s) or the auxiliary Dirichlet series
+Btilde(s) itself:
+    I is finite
+    iff C has local meromorphic continuation across at least
+        one point of the open real interval (0,1)
+        from the upper half-plane.
+The same is true for continuation from the lower half-plane.
+
+If I is finite, then the atomic part of M is a finite
+sum of point masses. The Cauchy transform is
+    C(z)=(1/4-rho)*log(z/(z-1))
+           +sum_(x in finite atom support) M({x})/(z-x),
+where the logarithm branch is chosen to agree with the
+integral of 1/(z-t) from t=0 to 1. On a sufficiently
+small disk around any interior x in (0,1), analytic
+branches of log z and log(z-1) exist, and their difference
+can be chosen to agree on the relevant upper (or lower)
+half of the disk. Adding the finite rational function
+gives local meromorphic continuation across every interior
+point. The logarithmic endpoints are not claimed removable.
+
+Conversely, if I is infinite, its indices are unbounded.
+For actual rational zeta values, a_k*b_k=A_k-b_k>=1 and
+a_k->0. Thus the rational denominators b_k are unbounded.
+The supports of the corresponding V_(b_k) have spacing
+2/b_k and approach both ends of [0,1]. Every point of
+[0,1] is therefore a limit of distinct atoms of M.
+In particular the positive atom locations are dense.
+Suppose a meromorphic function on a disk centered at any
+point of (0,1) agrees with C on its upper half. By BX02-59
+each positive atom in that disk is a nonremovable
+singularity of the extension, since at a holomorphic
+point the limit of i*y*C(x+i*y) would be zero. Thus every
+such atom must be a pole. Meromorphic functions have
+isolated poles and cannot have a dense set of poles
+inside their domain. Contradiction. The same proof
+applies from below. In fact when I is infinite no local
+meromorphic extension from the upper or lower half-plane
+exists across any point of the closed interval [0,1].
+
+This is a conditional analytic distinction between finitely
+and infinitely many rational odd-zeta values. It does NOT
+prove that I is finite or infinite, and finiteness would
+not by itself imply that I is empty. Positivity forbids
+cancellation of the boundary atom signatures, but does
+not supply independent continuation across the interval.
+
+BX02-61 / EXACT SYNTHETIC RECONSTRUCTION TESTS
+Test synthetic rationality models with K=24 weights 4^(-i),
+i=1,...,K, and denominator pool
+    2,3,4,5,6,7,8,9,10,12,15,16,18,20,21,24,25,27,28,30,
+    32,36,42,45,48,60,63,70,72,84,90,105,120,125,126,180,
+    210,225,252,315,420.
+A zero denominator marker means a nonatomic uniform component.
+The weights are synthetic, deliberately not the actual a_k,
+and their total is (1-4^(-K))/3 rather than 1/4. The
+identities of BX02-56..59 are linear in the weights and
+apply with that total substituted for 1/4. The strict
+tail-domination decoder applies to these weights as well.
+Include all-nonatomic, repeated-denominator and overlapping
+composite-denominator models, plus deterministic seeded
+samples. Use a common exact integer scaling factor
+4^K*lcm(all positive denominators) within each model.
+Enumerate grid atom distances directly as reduced rational
+fractions min(r,b-r)/b; the actual kernel position is 1-2
+times that fraction. Compare every S_d through the largest
+denominator, invert each candidate denominator by finite
+Mobius sums, and greedily decode all 24 index bits.
+Verify the hard residue conductor sum and both total
+atomic and soft masses. Also compare the first 13 moments
+against the direct grid moment computation, and verify
+the polynomial atom upper bounds at x=0,1/3,1/2,1
+for N=1,...,6.
+
+Executed exact comparisons:
+    64 models;
+    21671 atomic divisor-sum comparisons;
+    21671 denominator inversions;
+    520104 individual recovered status bits;
+    832 moment comparisons;
+    1536 polynomial atom upper comparisons.
+All passed. Largest distinct atom count in one model: 520.
+The third model used six distinct overlapping denominators
+and 85 distinct atoms. These are exact finite model tests,
+not a computation of actual odd-zeta rationality data.
+
+Reproducer (JavaScript BigInt; exact synthetic tests executed):
+function gcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
+function frac(n,d=1n){let c=gcd(n,d);return[n/c,d/c]}
+function add([a,b],[c,d]){return frac(a*d+b*c,b*d)}
+function mul([a,b],[c,d]){return frac(a*c,b*d)}
+function eq([a,b],[c,d]){return a*d===b*c}
+function mob(n){
+ let s=1;
+ for(let p=2;p*p<=n;p++){if(n%p)continue;n/=p;if(n%p===0)return 0;s=-s}
+ if(n>1)s=-s;return s;
+}
+function phi(n){
+ let t=n,r=n;
+ for(let p=2;p*p<=t;p++)if(t%p===0){r=r/p*(p-1);while(t%p===0)t/=p}
+ if(t>1)r=r/t*(t-1);return r;
+}
+function key(r,b){let g=Number(gcd(BigInt(r),BigInt(b)));return r/g+"/"+b/g}
+const K=24,pool=[2,3,4,5,6,7,8,9,10,12,15,16,18,20,21,24,25,27,28,
+ 30,32,36,42,45,48,60,63,70,72,84,90,105,120,125,126,180,210,225,252,315,420];
+let state=1729;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+let models=0,atoms=0,inversions=0,decoded=0,moments=0,polytests=0,maxAtoms=0;
+for(let trial=0;trial<64;trial++){
+ let den=Array.from({length:K},(_,i)=>trial===0?0:trial===1?60:
+  trial===2?[12,18,24,36,72,120][i%6]:rng()%4===0?0:pool[rng()%pool.length]);
+ let L=1n;
+ for(let b of den)if(b)L=L/gcd(L,BigInt(b))*BigInt(b);
+ const S=4n**BigInt(K),W=den.map((b,i)=>4n**BigInt(K-i-1)*L);
+ let weights=new Map(),hist=new Map(),irr=0n,hard=0n,soft=0n;
+ for(let i=0;i<K;i++){
+  const b=den[i],w=W[i];if(!b){irr+=w;continue;}
+  hard+=w;soft+=w/BigInt(b);weights.set(b,(weights.get(b)||0n)+w);
+  for(let r=0;r<b;r++){
+   let q=key(Math.min(r,b-r),b);hist.set(q,(hist.get(q)||0n)+w/BigInt(b));
+  }
+ }
+ let B=Math.max(2,...den),Sdiv=Array(B+1).fill(0n);
+ for(let d=1;d<=B;d++){
+  let atom=hist.get(d===1?"0/1":"1/"+d)||0n;
+  if(d>=3){if(atom%2n)throw Error("even");atom/=2n}
+  let expected=0n;
+  for(let [b,w] of weights)if(b%d===0)expected+=w/BigInt(b);
+  if(atom!==expected)throw Error("atom");Sdiv[d]=atom;atoms++;
+ }
+ let mass=0n;
+ for(let d=1;d<=B;d++)mass+=BigInt(phi(d))*Sdiv[d];
+ if(mass!==hard||Sdiv[1]!==soft||
+    [...hist.values()].reduce((v,w)=>v+w,0n)!==hard)throw Error("mass");
+ for(let b=1;b<=B;b++){
+  let r=0n;
+  for(let m=1;m*b<=B;m++)r+=BigInt(mob(m))*Sdiv[m*b];
+  let w=r*BigInt(b);
+  if(w!==(weights.get(b)||0n))throw Error("inversion");
+  for(let i=0;i<K;i++){
+   let bit=w*2n>W[i];if(bit)w-=W[i];
+   if(bit!==(den[i]===b))throw Error("decoder");decoded++;
+  }
+  if(w!==0n)throw Error("remaining");inversions++;
+ }
+ let ms=[];
+ for(let n=0;n<=12;n++){
+  let a=frac(irr,BigInt(n+1));
+  for(let [q,w] of hist){
+   let [r,d]=q.split("/").map(BigInt);
+   a=add(a,frac(w*(d-2n*r)**BigInt(n),d**BigInt(n)));
+  }
+  let c=frac(irr,BigInt(n+1));
+  for(let i=0;i<K;i++)if(den[i]){
+   let b=den[i],B=BigInt(b),v=0n;
+   for(let r=0;r<b;r++)v+=(B-2n*BigInt(Math.min(r,b-r)))**BigInt(n);
+   c=add(c,frac(W[i]*v,B**BigInt(n+1)));
+  }
+  if(!eq(a,c))throw Error("moment");ms.push(a);moments++;
+ }
+ for(let [x,z] of [[0n,1n],[1n,3n],[1n,2n],[1n,1n]]){
+  let co=[1n],pow=1n;
+  for(let N=1;N<=6;N++){
+   let nc=Array(co.length+2).fill(0n);
+   for(let h=0;h<co.length;h++){
+    nc[h]+=co[h]*(z*z-x*x);
+    nc[h+1]+=co[h]*2n*x*z;
+    nc[h+2]-=co[h]*z*z;
+   }
+   co=nc;pow*=z*z;
+   let a=[0n,1n];
+   for(let h=0;h<co.length;h++)a=add(a,mul(frac(co[h],pow),ms[h]));
+   let atomKey=key(Number(z-x),Number(2n*z)),atom=hist.get(atomKey)||0n;
+   if(a[0]<atom*a[1])throw Error("atom polynomial bound");polytests++;
+  }
+ }
+ maxAtoms=Math.max(maxAtoms,hist.size);models++;
+}
+if(models!==64||atoms!==21671||inversions!==21671||decoded!==520104||
+   moments!==832||polytests!==1536||maxAtoms!==520)throw Error("count");
+console.log({models,atoms,inversions,decoded,moments,polytests,maxAtoms});
+All mathematical mass, moment and inversion comparisons
+use BigInt rational arithmetic. The small-index Number
+operations are exact integers; the seeded generator only
+selects synthetic test cases, not probabilistic proof inputs.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED)
+The complete exact normalized moment sequence now gives a
+positive spectral measure whose atomic divisor sums recover
+every rational odd-zeta index and its full reduced denominator.
+The canonical hard residue decomposes over all conductors;
+its low-conductor contribution through 10^300 is <1.250001e-11.
+The remaining high-conductor mass is not controlled by this
+bound. The new Cauchy-transform continuation criterion
+distinguishes finite from infinite rational-index sets but
+does not establish either alternative or exclude zeta(5)
+rationality. No independent exact moment evaluation, atom
+zero certificate or proof of unbounded denominator exclusion
+has been found. The local target remains exact vanishing of
+the actual zeta(5) detector or an independent equivalent proof.
+Canonical BKQRH remains unchanged. No new WX or CX.
+The spectral construction, synthetic model weights,
+denominator pool and test ranges were investigator-selected.
+No claim of literature novelty, Lean verification or final
+certification. BX02-01..61 are paper endpoints awaiting Lean
 verification, with separately evaluated exact arithmetic tests.
 Remaining WX endpoints: 1
