@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.12 | 2026-12-12 | branch main
+Version 1.13 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -3607,4 +3607,366 @@ denominator, nor a vanishing concentration rate for the actual
 limiting law. A proof of M_inf=0, Kappa_2=0, or genuine cofinal
 arithmetic exclusion is still needed. No new CX assumptions,
 Lean verification or literature novelty claim.
+
+ROUND 14 — 2026-12-12
+Meso unchanged. Convolution projection to the residual denominator
+grid, uniform relative mixing, and exact bounded-length relations
+of the ACTUAL finite harmonic phases.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+Numerical comparisons in this round were executed with exact
+BigInt/integer arithmetic; all tests below have completed.
+Reuse the classical finite-field Weil estimate AX-04.04 and
+the project fixed-progression PNT and equidistribution inputs.
+The convolution and finite multiset tests are auxiliary within
+the existing arithmetic goal. No literature novelty claim.
+
+BX-04.58 — BKQRH_UNIFORM_CONVOLUTION_SPECTRAL_GAP (!!)
+Use the fixed-j rational-model scope of BX-04.29 or k=2,j=5.
+For reduced alpha=A/B put M=j!, r=B/gcd(B,M).
+Let mu be the limiting phase law and nu=mu*mu_reflected its
+difference law, identified with a probability law on Z/rZ.
+Its Fourier coefficients are nonnegative:
+ nuhat(h)=|muhat(h)|^2, h mod r, nuhat(0)=1.
+For the general scope, full difference support from R10.6
+(and the positive CRT layer weights) shows that the local
+exterior prime-field factors at nonzero characters are
+strictly below 1. Weil bounds tend to zero at large primes;
+the higher-power factors are explicitly below 1 by R08.1.
+The joint inside-M factor has modulus <=1/s when its
+conductor s>1, by the layer proof in BX-04.29.
+Hence for fixed k,j there is theta_(k,j)<1 independent of
+the denominator and numerator, such that
+ 0<=nuhat(h)<=theta_(k,j) if r does not divide h.
+For k=2,j=5 we prove the explicit bound
+ 0<=nuhat(h)<=1/4 whenever r does not divide h.          (R14.1)
+
+Proof of the explicit constant: for the exterior primes
+p>=120 the earlier bound on the squared primitive Fourier
+factor at conductor p is min(1,30/p)<=1/4.
+At conductors p^a, a>=2, the exact squared factor is
+p^(2-a)/(p-1)^2<=1/36. The inside primes 2,3 contribute
+zero at nontrivial conductors; the 5-factor is at most
+eta^2<1/25 by the canonical weight formula in BX-04.19.
+It remains to check the finitely many exterior primes
+7<=p<120. Write H_z for the histogram of x^5(x-1) mod p
+over nonzero x, and A_z=sum_t H_t*H_(t-z).
+Its sum is W=(p-1)^2. For primitive h mod p,
+ |S_p(h)/(p-1)|^2=(1/W)*sum_z A_z*cos(2*pi*h*z/p).
+Subtract the constant histogram W/p since the cosine sum
+is zero. Cauchy--Schwarz and sum_z cos^2(2*pi*h*z/p)=p/2
+give the rigorous squared estimate
+ (|S_p(h)/(p-1)|^2)^2
+ <= [p*sum_z A_z^2-W^2]/(2*W^2).
+Thus the single integer inequality
+ 8*(p*sum_z A_z^2-W^2)<=W^2
+certifies the desired bound for ALL nonzero h.
+All 27 prime-field histogram tests in 7<=p<120 passed.
+The closest ratio to the threshold is at p=17, with
+W=256, p*sum A_z^2-W^2=6782 and margin 11280.
+No floating cosine approximations are needed.
+CRT multiplies the normalized factors, each <=1, and
+any nonzero conductor supplies one factor <=1/4.
+The r=1 case is vacuous. This proves R14.1.
+
+BX-04.59 — BKQRH_UNIFORM_RELATIVE_CONVOLUTION_PROJECTION (!!)
+Write nu_m=nu^{*m} for m>=1, the m-fold convolution of
+the limiting difference law. For rational alpha it is
+supported on the r-grid. Its Fourier coefficients are
+nuhat(h)^m. Inversion and R14.1 imply, at k=2,j=5,
+ |nu_m({z/r})-1/r|
+ <=4^(-(m-1))*(nu({0})-1/r),                             (R14.2)
+for every z mod r. Indeed the nonzero-mode sum is at most
+4^(-(m-1))*sum_{h!=0}nuhat(h)/r, and the latter sum equals
+nu({0})-1/r. At z=0 all terms are nonnegative.
+
+We strengthen this to an error RELATIVE to 1/r uniformly
+in arbitrarily large rational denominators. For each prime
+power dividing a conductor use the squared factor bounds
+ beta_(2,a)=beta_(3,a)=0,
+ beta_(5,a)=eta^2*5^(-12*(a-1)),
+ beta_(p,1)=min(1/4,30/p) for p>=7,
+ beta_(p,a)=p^(2-a)/(p-1)^2 for p>=7,a>=2.
+Each beta<=1/4. The number of characters of Z/rZ
+with conductor d|r is phi(d). Thus, by the factor
+majorant and multiplicativity,
+ sum_{h mod r, h!=0} nuhat(h)^8
+ <=prod_{p|r}(1+sum_{a=1}^{v_p(r)}
+                   phi(p^a)*beta_(p,a)^8)-1.
+An explicit upper bound on the sum of ALL local sums
+over all primes and all a>=1 is
+ S8 <=1556/4^8
+       +30^8/(6*120^6)
+       +4*19/(13*6^14)
+       +8/25^8
+     <1/16.                                               (R14.3)
+Details:
+ - For p<120, p>=7, sum(p-1)=1556 by the 27 prime checks.
+ - For p>120 and a=1, dominate the sum by
+   30^8*sum_{n>=121} n^(-7)<=30^8/(6*120^6).
+ - For a>=2 and p>=7, the local geometric sum is
+   [p/(p-1)^15]/(1-p^(-7))<=4/(p-1)^14.
+   Summing over all integers n=p-1>=6 gives at most
+   4*(6^(-14)+6^(-13)/13)=4*19/(13*6^14).
+ - At p=5 use eta<1/5; the geometric sum is bounded
+   by (4/25^8)/(1-5^(-95))<8/25^8.
+The exact rational value of the displayed upper bound
+is 9383336267457734394109/155446492500000000000000,
+strictly below 1/16 by integer multiplication.
+
+For nonnegative local sums with total S<1, the product
+of 1+local_sum is <=1/(1-S), by expanding it and
+bounding each elementary symmetric sum by the
+corresponding power of S. Consequently the nonzero
+Fourier sum at m=8 is <1/15. For m>=8 apply R14.1
+to the remaining m-8 powers. Fourier inversion proves
+the denominator-independent relative estimate
+ sup_{z mod r} |r*nu_m({z/r})-1|
+ <= (1/15)*4^(-(m-8)),  m>=8.                             (R14.4)
+In particular the total variation distance on the r-grid
+from the uniform grid law is <=(1/30)*4^(-(m-8)).
+This holds for every reduced rational numerator and
+every residual denominator, even arbitrarily large r.
+For irrational alpha the limiting phase and difference
+laws are Haar, and all their convolution powers are Haar.
+They are not approximated in total variation by finite grids;
+the reference law in the irrational case is Haar itself.
+
+BX-04.60 — BKQRH_CONVOLUTION_DENOMINATOR_READOUT (!!)
+In the general fixed-j scope, the spectral gap in BX-04.58
+shows that repeated convolution of the limiting difference
+law projects onto the uniform r-grid law if rational, and
+is identically Haar if irrational. Hence define the scalar
+ L_(k,j)=lim_{m->infinity} nu^{*m}({0}).
+Then EXACTLY
+ L_(k,j)=0,                        alpha irrational;
+ L_(k,j)=gcd(B,j!)/B=1/r,           alpha=A/B reduced.      (R14.5)
+This is a new reciprocal-denominator readout, not the
+ordinary two-way collision mass Kappa_2 or the limit of
+higher collision probabilities Kappa_m. At all rational
+levels where the fixed-j scope applies,
+ L_(k,j+1)/L_(k,j)=gcd(r_j,j+1),
+ r_j=B/gcd(B,j!).
+This follows from r_(j+1)=r_j/gcd(r_j,j+1).
+Thus the projection plateaus are monotone in j, are
+eventually 1 in the rational case, and all zero in the
+irrational case. At a single fixed level a nonzero exact
+plateau determines the residual denominator.
+
+At k=2,j=5, the denominator certificate of BX-04.57
+was independently rerun using the original N=8192
+Euler--Farey algorithm. All 2327 steps and exact bracket
+inequalities passed, including b+d>5*10^1230 if rational.
+Therefore unconditionally for the ACTUAL zeta(5) law,
+ 0<=L_(2,5)<24*10^(-1230).
+Moreover by R14.4, for EVERY m>=8 and every circle point x,
+ nu^{*m}({x}) <3*10^(-1229).                             (R14.6)
+If rational use r>5*10^1230/120 and
+(16/15)*24<30. If irrational all point masses are zero.
+For an arc I in the rational case the same relative
+bound gives
+ nu^{*m}(I) <= [1+(1/15)*4^(-(m-8))]*(length(I)+1/r).
+This controls the smoothed law, not the original nu.
+Its positive plateau does not vanish as m grows if
+the actual alpha is rational. No inference of irrationality
+from exponential mixing is justified.
+
+BX-04.61 — BKQRH_BOUNDED_HARMONIC_SUM_INJECTIVITY (!!)
+Return to the ACTUAL finite rational harmonic phases
+ t_k(p)=P_k(p)*sum_{m=1}^{p-1}1/m^(2k+1).
+Write g=2k+1. For a finite nonzero integer combination
+sum_p c_p*t_k(p) with odd prime arguments, let q>=5 be the
+largest prime with c_q!=0 and suppose |c_q|<(q/2)^g.
+Then the combination is not an integer.
+
+Proof: let p be the second largest prime with nonzero
+coefficient, if any. If p>q/2 choose ell=p; otherwise
+choose a prime q/2<ell<q by Bertrand's postulate for
+(q-1)/2. In either case ell>=p when p exists.
+The prime ell is odd, and divides neither q nor q-1:
+ell>q/2 and q-1 is even. Among denominators of the
+harmonic sum for q only the term m=ell has a factor ell.
+Therefore v_ell(t_k(q))=-g, while all smaller-prime
+phases in the combination are ell-integral (their
+denominators are strictly below ell). Since
+0<|c_q|<(q/2)^g<ell^g, v_ell(c_q)<g.
+The combination has strictly negative ell-adic valuation.
+An integer cannot have that valuation. This proves the
+claim, including the case with only one nonzero prime.
+
+For fixed m>=1 choose any prime arguments all exceeding
+max(4,2*m^(1/g)). Then the sums modulo 1 of all multisets
+of length m from these primes are DISTINCT.
+If two different multisets had the same phase sum, cancel
+their common multiplicities and apply the claim at the
+largest prime with unequal multiplicity, whose coefficient
+has absolute value at most m. This is a genuine finite
+arithmetic additive-injectivity result for the harmonic
+phases themselves, not for the free polynomial model.
+
+Let mu_X be the weighted finite phase law at a fixed
+canonical k,j, and nu_X=mu_X*mu_X_reflected. For any
+fixed m, the probability of equal sums of two independent
+m-samples from mu_X is nu_X^{*m}({0}).
+Let beta_X be the total normalized weight of the finitely
+many prime arguments below or equal to the threshold above
+(and p<=4). A union bound costs at most 2*m*beta_X for
+either sample containing any such prime. On the other
+event equality requires identical multisets, so conditional
+on the first ordered tuple there are at most m! permutations,
+each with the same product of weights. Summing over tuples:
+ nu_X^{*m}({0})
+ <=2*m*beta_X + m!*(sum_p w_p(X)^2)^m.                    (R14.7)
+As X->infinity, beta_X->0 and sum_p w_p(X)^2->0 by the
+fixed-progression PNT and bounded canonical weights.
+Thus lim_X nu_X^{*m}({0})=0 for EVERY fixed m.
+However the limiting measures nu_X^{*m} converge weakly
+to nu^{*m}, which can have positive atom at zero in the
+rational case. Singleton mass is not weakly continuous.
+This explains exactly why even bounded-length arithmetic
+sum-injectivity does not establish the needed limiting
+non-atomicity. It is not a license to interchange limits.
+
+BX-04.62 — EXACT_CONVOLUTION_AND_SUM_INJECTIVITY_TEST (!)
+Actual executed BigInt arithmetic tests:
+ - 27 prime-field spectral-gap inequalities of R14.1:
+   all passed; sum(p-1)=1556.
+ - Exact rational comparison in R14.3: passed.
+ - The 16 residual moduli
+   r=1,2,3,5,7,10,17,25,34,49,70,119,125,175,289,343
+   at k=2,j=5, using the canonical weighted residue law.
+   For every m=1,...,12, every pointwise inequality
+   R14.2 passed (15288 comparisons). For m=8,...,12,
+   all 6370 pointwise relative inequalities R14.4 passed.
+   Total mass conservation and monotonicity of the zero
+   collision mass in m were also checked.
+ - Exact finite harmonic multiset sums: for each
+   k=1,2,3,4, use the nine primes
+   5,7,11,13,17,19,23,29,31 and m=1,...,6.
+   The numbers of distinct tested sums per k were
+   9,45,165,495,1287,3003. All 4998 adjacent comparisons
+   per k passed after sorting exact residues.
+   In the canonical progression k=2,j=5 use the first
+   six primes 241,601,1201,1321,1801,2161 with positive
+   weights and m=1,...,8. The distinct counts were
+   6,21,56,126,252,462,792,1287. All 2994 adjacent
+   comparisons passed. Total 22986 exact comparisons
+   across 32 multiset-order cases. No approximation
+   of zeta or complex phases and no hashing was used.
+ - The original N=8192 Euler--Farey denominator bracket
+   was rerun and passed, including the stronger lower
+   bound >5*10^1230 recorded in BX-04.57.
+
+Reproduction (Python 3 equivalent to executed exact
+BigInt code; no Lean execution):
+from fractions import Fraction as F
+from math import gcd,isqrt,lcm
+from itertools import combinations_with_replacement
+def prime(p):
+    return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+def conv(a,b):
+    r=len(a)
+    out=[0]*r
+    for i,x in enumerate(a):
+        if not x: continue
+        for j,y in enumerate(b):
+            if y: out[(i+j)%r]+=x*y
+    return out
+ps=[p for p in range(7,120) if prime(p)]
+assert len(ps)==27 and sum(p-1 for p in ps)==1556
+for p in ps:
+    H=[0]*p
+    for x in range(1,p):
+        H[pow(x,5,p)*(x-1)%p]+=1
+    A=conv(H,[H[-i%p] for i in range(p)])
+    W=(p-1)**2
+    V=p*sum(x*x for x in A)-W*W
+    assert 8*V<=W*W
+    if p==17: assert (W,V,W*W-8*V)==(256,6782,11280)
+S=F(1556,4**8)+F(30**8,6*120**6)+F(4*19,13*6**14)+F(8,25**8)
+assert S==F(9383336267457734394109,155446492500000000000000)
+assert S<F(1,16)
+def v5(n):
+    v=0
+    while n and n%5==0: n//=5; v+=1
+    return v
+checks=relative=0
+for r in [1,2,3,5,7,10,17,25,34,49,70,119,125,175,289,343]:
+    e=v5(r)
+    L=3906*5**(5*(1+e))
+    H=[0]*r
+    for t in range(r):
+        if gcd(1+120*t,r)!=1: continue
+        a=min(v5(t),e) if t else e
+        w=L-3125 if a==e else L-3906*5**(5*(e-a))
+        H[t*pow(1+120*t,5,r)%r]+=w
+    # Formula for w averages the unresolved 5-adic valuation,
+    # as in BX-04.13; CRT gives independence of exterior units.
+    W=sum(H)
+    D=W*W
+    C=conv(H,[H[-i%r] for i in range(r)])
+    A=C
+    den=D
+    base=r*C[0]-D
+    for m in range(1,13):
+        if m>1:
+            prev=A[0]
+            A=conv(A,C)
+            den*=D
+            assert A[0]<=prev*D
+        assert sum(A)==den and r*A[0]>=den
+        for x in A:
+            err=abs(r*x-den)
+            assert 4**(m-1)*err<=base*D**(m-1)
+            checks+=1
+            if m>=8:
+                assert 15*4**(m-8)*err<=den
+                relative+=1
+assert (checks,relative)==(15288,6370)
+checks=cases=0
+def sumcheck(k,ps,orders):
+    global checks,cases
+    g=2*k+1
+    den=lcm(*range(1,ps[-1]))**g
+    H=0
+    phase=[]
+    i=0
+    for n in range(1,ps[-1]):
+        H+=den//n**g
+        if n+1==ps[i]:
+            p=ps[i]
+            phase.append(p**(3*k-1)*(p-1)*H%den)
+            i+=1
+    for m in orders:
+        sums=sorted(sum(xs)%den for xs in
+                    combinations_with_replacement(phase,m))
+        assert all(a<b for a,b in zip(sums,sums[1:]))
+        checks+=len(sums)-1
+        cases+=1
+for k in range(1,5):
+    sumcheck(k,[5,7,11,13,17,19,23,29,31],range(1,7))
+sumcheck(2,[241,601,1201,1321,1801,2161],range(1,9))
+assert (checks,cases)==(22986,32)
+# Reuse the N=8192 integer bracket code in BX-04.26,
+# with assert steps==2327 and b+d>5*10**1230.
+
+CORRECTION: Exponential convergence of repeated convolutions
+does not by itself establish Haar measure. Its exact rational
+limit is the uniform residual-denominator grid, with a
+positive reciprocal-denominator plateau. Also, the stronger
+finite harmonic additive-injectivity result does not transfer
+singleton-mass bounds through the weak prime limit.
+The new relative mixing estimates and finite harmonic relation
+theorem are exact independent structural results, but they
+do not establish the required exact zero plateau.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The reciprocal-denominator
+readout in R14.5 vanishes iff irrationality. R14.6 still gives
+only a positive-width bound. To close this endpoint one needs
+a genuine cofinal denominator exclusion, a vanishing bound on
+the limiting plateau, or an independent arithmetic theorem.
+No new CX assumptions, Lean verification or literature
+novelty assessment.
 Remaining WX endpoints: 1
