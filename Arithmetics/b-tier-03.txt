@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 2.2
+VERSION: 2.3
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1924,8 +1924,236 @@ assert 1606*sum(F(1,m**5) for m in range(2,17))>F(593,10)
 
 Evidence status: exact finite ordinary arithmetic and paper derivations only. The improved bounds concern the actual auxiliary minimal-modulus masses, not canonical rho. The sufficient H2 threshold is derived but its premise remains unproved. No new CX, Lean work, canonical goal change, or evidence promotion. Neither unknown rationality bit, canonical rho, nor the distinguished zero is determined.
 
-59. ACTIVE WX
+59. BX03-52 — CHEBYSHEV TWO-SIDED NATIVE ZETA ENCLOSURES
+Fix integer g>=2, let c_g=2^(g-1)/(2^(g-1)-1), and use the positive measure dnu_g=c_g*(-log x)^(g-1)/(g-1)! dx on (0,1). Its i-th monomial moment is c_g/(i+1)^g and zeta(g)=integral dnu_g/(1+x), as in BX03-47.
+Let T_n denote the Chebyshev polynomial of the first kind, given by T_0(y)=1,T_1(y)=y,T_(n+1)(y)=2*y*T_n(y)-T_(n-1)(y). For n>=1 define C_n=T_n(3), S_n=C_n^2, R_n(x)=T_n(1-2x)^2/S_n. Then R_n(-1)=1 and 0<=R_n(x)<=1/S_n on [0,1]. Consequently
+  P_n^-(x)=(1-R_n(x))/(1+x),
+  P_n^+(x)=(1+x*R_n(x))/(1+x)
+are rational polynomials of degrees 2n-1 and 2n, respectively. Their difference is exactly R_n. Define rational endpoints
+  L_n(g)=integral P_n^- dnu_g,
+  U_n(g)=integral P_n^+ dnu_g.
+Monomial integration is exact by the displayed moments. The identities
+  zeta(g)-L_n(g)=integral R_n(x)/(1+x) dnu_g(x)>0,
+  U_n(g)-zeta(g)=integral x*R_n(x)/(1+x) dnu_g(x)>0
+follow directly. The strict inequalities hold because R_n is a nonzero polynomial and the measure has positive density on (0,1). In particular
+  0<U_n-L_n=integral R_n dnu_g<=c_g/S_n.
+No sign determination of an oscillating integral is required.
+
+Write lambda=3+2*sqrt(2). The recurrence gives C_n=(lambda^n+lambda^(-n))/2, hence log(S_n)/(2n)->log(lambda). There is also an elementary strictly positive lower error estimate. For 0<x<=1/(16*n^2), write T_n(1-2x)=cos(2*n*arcsin(sqrt(x))). Because arcsin(t)<=2t on [0,1/2], the argument is at most 1; therefore cos is at least 1/2 (e.g. cos(y)>=1-y^2/2). On this interval R_n>=1/(4*S_n), -log x>=1, 1/(1+x)>=1/2, and c_g>1. Integrate the lower endpoint error over the full interval, and the upper endpoint error over [1/(32*n^2),1/(16*n^2)] where x>=1/(32*n^2), to obtain
+  zeta(g)-L_n(g)>=1/[128*n^2*(g-1)!*S_n],
+  U_n(g)-zeta(g)>=1/[8192*n^4*(g-1)!*S_n].
+These bounds, and the upper width bound, imply that the logarithms of BOTH endpoint errors divided by 2n tend to -log(lambda), as does log(U_n-L_n)/(2n). Thus this simultaneous rational enclosure improves the exponent log(3) of BX03-47 to log(3+2sqrt(2)) per unit polynomial degree.
+Dependencies: inherited positive eta integral, elementary Chebyshev recurrence/trigonometric identities. No new CX. No literature novelty or general optimality over rational approximation methods is claimed.
+
+60. BX03-53 — EXACT MINIMAX BARRIER FOR NONNEGATIVE POLYNOMIAL RESIDUALS
+For every real polynomial H of degree at most m>=1 with sup_[0,1]|H|<=1, one has |H(-1)|<=T_m(3). Here is a direct proof. If |H(-1)|>T_m(3), set b=T_m(3)/H(-1), so |b|<1. The polynomial T_m(1-2x)-b*H(x) vanishes at -1, but at the m+1 points x_i=(1-cos(i*pi/m))/2, i=0,...,m, it has alternating strict signs because T_m(1-2*x_i)=(-1)^i. The intermediate value theorem supplies m distinct further roots between these points, contradicting degree at most m. This proves the claimed inequality.
+Consider now a nonnegative real polynomial R on [0,1], degree <=2n, satisfying R(-1)=1. Its norm M=max_[0,1]R is positive since otherwise R would vanish identically. Apply the previous inequality to H(x)=2*R(x)/M-1, whose norm is at most 1. Thus 2/M-1<=T_2n(3), giving
+  M>=2/(1+T_2n(3))=1/T_n(3)^2.
+The last equality is the Chebyshev double-angle identity. The R_n of BX03-52 attains equality. Consequently the exact minimum uniform norm in this class is 1/S_n. In the unrestricted signed residual class of degree <=m with value 1 at -1, the analogous exact minimum uniform absolute norm is 1/T_m(3), attained by the normalized T_m(1-2x).
+CORRECTION: Within the nonnegative polynomial residual architecture, a better exponential maximum-norm bound at the same degree is impossible. This is a minimax theorem for the residual, not for the integrated error, the arithmetic denominator, general rational approximation, or the odd-zeta irrationality problem. No claim that these classical Chebyshev extremal facts are new to mathematics.
+Significance: !! exact optimal uniform residual architecture for the present auxiliary zeta enclosures.
+
+61. BX03-54 — EXACT LOCAL DENOMINATOR TEST AND FINITE LINEAR-FORM OBSTRUCTION
+Let B(x)=sum_{i=0}^{M-1} b_i*x^i with integer b_i, S a positive integer, and A=c_g/S*sum_{i=0}^{M-1} b_i/(i+1)^g. This includes both Chebyshev endpoints with S=S_n and the corresponding integer numerator polynomial S_n*P_n^-/P_n^+. For an odd prime p<=M let P=p^a be the largest power of p not exceeding M. Multiplying the moment sum by P^g leaves it p-integral and gives the exact residue
+  P^g*(S/c_g)*A = sum_{t=1}^{floor(M/P)} b_(t*P-1)/t^g mod p.
+Proof: all denominators have p-valuation <=a; after scaling only those with valuation exactly a can contribute modulo p, and their indices are t*P with t<p. Since the prefactor c_g is 2^(g-1)/(2^(g-1)-1), nonzero residue forces the reduced denominator Q of A to have exact exponent
+  v_p(Q)=a*g+v_p(S)+v_p(2^(g-1)-1).
+A zero residue forces strictly smaller exponent. This is a criterion at each odd prime, independent of zeta rationality. It is not a claimed uniform asymptotic prime-survival law for Chebyshev coefficients.
+
+For the actual lower and upper Chebyshev rational endpoints with reduced denominators Q^-_n,Q^+_n, the positive error lower bounds of BX03-52 imply
+  Q^-_n*|zeta(g)-L_n(g)| >= Q^-_n/[128*n^2*(g-1)!*S_n],
+  Q^+_n*|zeta(g)-U_n(g)| >= Q^+_n/[8192*n^4*(g-1)!*S_n].
+Exact integer tests of BOTH right sides show they exceed 1 for every g=5,7,9,11,13 and n in {4,8,16,24,32,48,64,96,128,1024}. These are 100 completed finite tests, not numerical guesses about the true errors. The degree-2048 endpoint reduced denominators have digit counts:
+g | digits Q^-_1024 | digits Q^+_1024
+5 | 5982 | 5982
+7 | 7746 | 7746
+9 | 9516 | 9516
+11 | 11281 | 11281
+13 | 13048 | 13048
+Thus these particular tested endpoints do not furnish small denominator-cleared linear forms. Unlike the balanced Euler obstruction in BX03-49, an asymptotic lower bound on the reduced Chebyshev denominators sufficient to prove failure for all large n has NOT been derived. The finite tests must not be extrapolated to that conclusion.
+CORRECTION: Uniform approximation optimality and finite denominator exclusion are distinct from the asymptotic small-linear-form requirement. This batch establishes the optimal uniform bound, an exact local denominator test, and finite failure checks; a general asymptotic Chebyshev prime-cancellation analysis remains unproved. This is not a new active WX of the canonical target; it is a separate limitation of this auxiliary approximation method.
+No CX.
+
+62. BX03-55 — DEGREE-2048 SIMULTANEOUS DENOMINATOR CERTIFICATES
+For g=5,7,9,11,13, take n=1024, evaluate the exact rational pair [L_n(g),U_n(g)] (no use of floating-point endpoints), and apply the proved common continued-fraction minimum-denominator algorithm of BX03-14/36. Each interval is strictly contained in the corresponding previously certified accelerated Euler interval of BX03-50. Let Q_g denote the exact minimum possible reduced denominator in this new interval, not the denominator of either endpoint. The exact calculation gives:
+g | CF steps | digits of Q_g | first 7 digits | certified lower bound on hypothetical reduced denominator q
+5 | 1484 | 785 | 1065392 | 1065392*10^778
+7 | 1501 | 784 | 3974950 | 3974950*10^777
+9 | 1553 | 784 | 5614829 | 5614829*10^777
+11 | 1500 | 785 | 1099184 | 1099184*10^778
+13 | 1547 | 785 | 1014465 | 1014465*10^778
+Each minimum candidate was checked reduced and contained in its exact rational interval. The head-based lower bounds are certified by the digit counts and first digits. No equality to the actual zeta value is asserted. The complete Q_g integers can be reproduced by the code below.
+At 656!, the exact interval endpoints lie in the same integer unit interval for all five orders. The following entries are outward rounded bounds for their fractional parts in units 10^(-9):
+g | lower floor | upper ceiling | integer lattice candidates in 657!*interval
+5 | 533630584 | 535531996 | 1
+7 | 861782015 | 863590698 | 1
+9 | 88468562 | 90254834 | 1
+11 | 172837863 | 174643771 | 1
+13 | 147430050 | 149340962 | 2
+Thus for all 2<=k<=6 and j<=656, j!*zeta(2k+1) is not integral, because j! divides 656!. The next factorial grid test is inconclusive; it is not evidence of rationality or collapse.
+
+Applying the exact primorial totient estimate of BX03-37 to each Q_g gives r=285, p_r=1867, p_(r+1)=1871 and P_r<=Q_g<=1870*P_r<P_(r+1) for all five orders. With R_r=product_{i<=r} p_i/(p_i-1), every q>=Q_g satisfies 1/phi(q)<=R_r/Q_g by the two-case proof in BX03-37. With the minimal unweighted moduli L_k^* = 4,4,8,15,8, the unconditional actual anchor bounds are
+g | V_k^* upper bound (rational, units 10^(-785))
+5 | 253
+7 | 677
+9 | 959
+11 | 979
+13 | 531
+The entries are upward-rounded bounds on phi(L_k^*)*R_r/Q_g, and the irrational case has mass zero. These are bounds on actual fixed-modulus auxiliary anchor masses, not on canonical rho, and are not exact-zero certificates.
+
+63. BX03-56 — UPDATED LOG-CONDUCTOR SUFFICIENT THRESHOLD
+For a hypothetical rational zeta(5), let q be the reduced denominator and D=q/gcd(q,4). The new certificate of BX03-55 gives D>2^2602 (strict exact comparison 4*2^2602<1065392*10^778). With the same split at p=1009 as BX03-51, the exact deficit formula of BX03-45 yields
+  h_2=sum_d M_2(d)*log_2(d)>(1007/1008)*2602-11.
+Also a_2=zeta(5)-1>sum_{m=2}^{16} m^(-5). Exact rational arithmetic checks
+  [(1007/1008)*2602-11]*sum_{m=2}^{16} m^(-5) >191/2.
+Hence in the rational case H2=sum_k a_k*h_k>191/2, so the unconditional receiving implication is
+  H2<=191/2 -> Irrational(zeta(5)).
+This improves the previous sufficient threshold 593/10. The premise remains unproved. No estimate of H2 from the tiny fixed-modulus anchor bounds is justified. No new CX or rationality assumption is introduced.
+
+64. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch executed ordinary Python integer and Fraction arithmetic in the assistant computation environment, not Lean, Lake, a kernel audit, native E worker execution, CI, or a repository script run. Provider active notes NOTE-0051 through NOTE-0053 were read before work; no pin adopted or explicit hashing.
+- 32 polynomial identity tests for n=1,...,32 checked T_n^2=(1+T_2n)/2 coefficientwise by convolution, and both numerator-polynomial divisions.
+- 2,388 local prime-adic congruences for both endpoints, six g values and nine n values, verified against independently reduced exact rational fractions, including 2,249 nonzero nominal denominator exponents and 139 strict cancellations. All passed.
+- Five new exact Chebyshev enclosures, minimum denominator CF reconstructions, factorial lattice exclusions and primorial/totient bounds computed. All five intervals strictly contained in previous accelerated Euler intervals, independently recalculated.
+- 100 exact denominator-cleared lower-error comparisons passed as specified in BX03-54.
+- Exact updated conductor threshold comparison passed. No floating-point number is used to establish a bound. One descriptive decimal was printed during exploration but the final threshold was independently checked with Fractions.
+
+Compact equivalent ordinary Python reproduction of the executed calculations:
+import sys
+sys.set_int_max_str_digits(0)
+from fractions import Fraction as F
+from math import gcd,lcm,isqrt,factorial,prod
+from functools import lru_cache
+@lru_cache(None)
+def cheb(n):
+    if n==0: return (1,)
+    a=[1]; b=[1,-2]
+    for _ in range(1,n):
+        c=[0]*(len(b)+1)
+        for i,v in enumerate(b):
+            c[i]+=2*v; c[i+1]-=4*v
+        for i,v in enumerate(a): c[i]-=v
+        a,b=b,c
+    return tuple(b)
+@lru_cache(None)
+def poly(n):
+    t=cheb(n)
+    C=sum((-1)**i*v for i,v in enumerate(t))
+    S=C*C
+    t2=cheb(2*n)
+    assert all((v+int(i==0))%2==0 for i,v in enumerate(t2))
+    r=tuple((v+int(i==0))//2 for i,v in enumerate(t2))
+    assert sum((-1)**i*v for i,v in enumerate(r))==S
+    low=[]; prev=0
+    for i in range(2*n):
+        prev=(S if i==0 else 0)-r[i]-prev
+        low.append(prev)
+    assert low[-1]==-r[-1]
+    up=[(low[i] if i<len(low) else 0)+v for i,v in enumerate(r)]
+    return S,tuple(low),tuple(up),r
+@lru_cache(None)
+def ints(n,g):
+    S,low,up,r=poly(n)
+    D=lcm(*range(1,2*n+2))**g
+    moments=[D//i**g for i in range(1,2*n+2)]
+    b=2**(g-1)
+    L=F(b*sum(a*v for a,v in zip(low,moments)),(b-1)*S*D)
+    W=F(b*sum(a*v for a,v in zip(r,moments)),(b-1)*S*D)
+    U=L+W
+    assert U==F(b*sum(a*v for a,v in zip(up,moments)),(b-1)*S*D)
+    assert 0<W<=F(b,(b-1)*S)
+    return L,U
+for n in range(1,33):
+    S,l,u,r=poly(n); t=cheb(n)
+    for i in range(2*n+1):
+        assert r[i]==sum(t[j]*t[i-j] for j in range(max(0,i-n),min(i,n)+1))
+        assert (l[i] if i<len(l) else 0)+(l[i-1] if i else 0)==(S if i==0 else 0)-r[i]
+    for i in range(2*n+2):
+        assert (u[i] if i<len(u) else 0)+(u[i-1] if i else 0)==(S if i==0 else r[i-1])
+def vp(a,p):
+    assert a
+    v=0
+    while a%p==0: a//=p; v+=1
+    return v
+ps=[p for p in range(2,4001) if all(p%d for d in range(2,isqrt(p)+1))]
+checks=nonzero=zero=0
+for g in (3,5,7,9,11,13):
+    for n in (4,8,16,24,32,48,64,96,128):
+        S,low,up,r=poly(n); b=2**(g-1); L,U=ints(n,g)
+        for c,A in ((low,L),(up,U)):
+            for p in ps:
+                if p>len(c): break
+                if p==2: continue
+                P=p; a=1
+                while P*p<=len(c): P*=p; a+=1
+                rhs=sum((c[t*P-1]%p)*pow(pow(t,g,p),-1,p) for t in range(1,len(c)//P+1))%p
+                z=A*F(b-1,b)*S*P**g
+                assert z.denominator%p and z.numerator*pow(z.denominator,-1,p)%p==rhs
+                exp=a*g+vp(S,p)+vp(b-1,p)
+                if rhs:
+                    assert vp(A.denominator,p)==exp
+                    nonzero+=1
+                else:
+                    assert vp(A.denominator,p)<exp
+                    zero+=1
+                checks+=1
+assert (checks,nonzero,zero)==(2388,2249,139)
+def min_den(A,B):
+    lo,hi=A,B; p0,p1,q0,q1=0,1,1,0; steps=0
+    while True:
+        t=-((-lo.numerator)//lo.denominator)
+        if t<=hi:
+            p,q=p1*t+p0,q1*t+q0
+            assert gcd(p,q)==1 and A<=F(p,q)<=B
+            return q,steps
+        k=lo.numerator//lo.denominator
+        assert k==hi.numerator//hi.denominator and lo>k and hi>k
+        p0,p1=p1,k*p1+p0; q0,q1=q1,k*q1+q0
+        lo,hi=1/(hi-k),1/(lo-k); steps+=1
+cert=[(5,4,1484,785,1065392,533630584,535531996,1,253,5982),
+      (7,4,1501,784,3974950,861782015,863590698,1,677,7746),
+      (9,8,1553,784,5614829,88468562,90254834,1,959,9516),
+      (11,15,1500,785,1099184,172837863,174643771,1,979,11281),
+      (13,8,1547,785,1014465,147430050,149340962,2,531,13048)]
+P=prod(ps[:285]); R=prod(F(p,p-1) for p in ps[:285])
+assert ps[284:286]==[1867,1871]
+for g,L,st,nd,head,fl,fu,ct,up,ndA in cert:
+    a,b=ints(1024,g); Q,steps=min_den(a,b)
+    assert steps==st and len(str(Q))==nd
+    assert head*10**(nd-7)<=Q<(head+1)*10**(nd-7)
+    assert len(str(a.denominator))==len(str(b.denominator))==ndA
+    assert P<=Q<=P*1870<P*1871
+    phi=sum(gcd(L,i)==1 for i in range(1,L+1))
+    ub=phi*R/Q
+    assert F(up-1,10**785)<ub<=F(up,10**785)
+    lo,hi=factorial(656)*a,factorial(656)*b
+    N=lo.numerator//lo.denominator
+    assert N==hi.numerator//hi.denominator
+    assert N+F(fl,10**9)<=lo<=hi<=N+F(fu,10**9)
+    lo,hi=factorial(657)*a,factorial(657)*b
+    assert hi.numerator//hi.denominator-(-((-lo.numerator)//lo.denominator))+1==ct
+    # independently recalculate old balanced Euler interval
+    J,m=1364,682; N=J+m; H=2**J; pref=0; bn=1; co=[]
+    for i in range(N):
+        if i>=m:
+            h=i-m; pref+=bn; bn=bn*(J-h)//(h+1)
+        co.append((-1 if i%2 else 1)*(H-pref))
+    D=lcm(*range(1,N+1))**g; c=2**(g-1)
+    old=F(c*sum(v*(D//(i+1)**g) for i,v in enumerate(co)),(c-1)*D*H)
+    assert old<a<b<old+F(c,(c-1)*3**N)
+    for n in (4,8,16,24,32,48,64,96,128,1024):
+        S,_,_,_=poly(n); l,u=ints(n,g)
+        assert l.denominator>128*n*n*factorial(g-1)*S
+        assert u.denominator>8192*n**4*factorial(g-1)*S
+C1009=sum((F((p-1).bit_length(),p-1) for p in ps if p<1009),F(0))
+assert C1009<11
+assert 4*2**2602<1065392*10**778
+assert (F(1007,1008)*2602-11)*sum(F(1,m**5) for m in range(2,17))>F(191,2)
+
+Evidence status: exact finite arithmetic tests and paper derivations only. The new approximation architecture supplies rigorously tighter finite rational enclosures, not an irrationality theorem. The Chebyshev minimax claim concerns only the uniform polynomial residual; no global arithmetic or asymptotic denominator optimality is inferred. No new CX, Lean work, canonical goal change, or evidence promotion. Neither unknown rationality bit, canonical rho, nor the distinguished zero is determined.
+
+65. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-51 are partial progress. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-56 are partial progress. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. Exact finite denominator-cleared error tests do not establish an asymptotic Chebyshev obstruction. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
