@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.8
+VERSION: 1.9
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1061,8 +1061,240 @@ for X in (503,1009,2003):
 
 Evidence status: paper derivations and exact finite integer checks only. The profile proof uses the inherited fixed-progression PNT, Rhin/Weyl dichotomy, Euler--Maclaurin and elementary weak convergence, no new CX. No changes to the canonical goal, provider pin, or evidence classification. Provider patch notes NOTE-0051 through NOTE-0053 read prior to this batch. The focus is explicit critical-scale arithmetic rather than increasing the 2048-term denominator certificate. The limit amplitudes c_{k,j}, A_j, and canonical rho remain unevaluated exactly.
 
-38. ACTIVE WX
+38. BX03-35 — MINIMAL PROGRESSION MODULUS FOR THE NATIVE ANCHOR
+Use beta_{k,h} and E_k from BX03-31 and PROOF.md. Put
+  d_k=lcm(denom(beta_{k,h}):0<=h<k),
+  F_k(x)=d_k*(E_k(x)-E_k(1))
+        =(x-1)*sum_{h=0}^{k-1} (d_k*beta_{k,h})*x^(k-1-h) in Z[x].
+The constant term beta_{k,k} of the correction E_k(1) cancels; it does not have to be cleared. We work with an UNWEIGHTED auxiliary prime law, so there is also no requirement to include g=2k+1 in the modulus. These are explicit simplifications of the sufficient modulus used in BX03-26, not a change to the canonical weighted BKQRH definition.
+
+For each prime ell with ell^e||d_k, define s_ell as the least s in {0,...,e} such that F_k(r)=0 mod ell^e for EVERY unit r modulo ell^e satisfying r=1 mod ell^s. The set of admissible s is nonempty (s=e works because F_k(1)=0). Put
+  L_k^*=product_{ell^e||d_k} ell^s_ell.
+Then for any positive integer L the following are equivalent:
+  (i) E_k(p)-E_k(1) is integral for every sufficiently large prime p=1 mod L;
+  (ii) L_k^* divides L.
+Proof: for all primes outside the finite set dividing d_k, the residues of p modulo d_k are units. The residues r mod d_k compatible with p=1 mod L are exactly the units with r=1 mod gcd(d_k,L). Every such residue occurs on infinitely many primes by CRT and the PNT in the combined fixed reduced progression modulo lcm(d_k,L). CRT decomposes the requirement F_k(r)=0 mod d_k into the separate prime-power conditions above; the exponent of ell in gcd(d_k,L) must be at least s_ell, independently at each ell. For necessity, if the local exponent is too small choose a local witness and take residues 1 at all other prime-power components. This gives a compatible unit class with a nonzero polynomial residue, and infinitely many violating primes. This proves both implications and uniqueness of the divisibility-minimal L_k^*. The finite exceptional primes do not affect a limiting prime law.
+Exact modular enumeration gives:
+k | g | d_k | L_k^* | phi(L_k^*)
+1 | 3 | 2 | 1 | 1
+2 | 5 | 4 | 4 | 2
+3 | 7 | 12 | 4 | 2
+4 | 9 | 8 | 8 | 4
+5 | 11 | 60 | 15 | 8
+6 | 13 | 24 | 8 | 4
+7 | 15 | 84 | 84 | 24
+8 | 17 | 240 | 240 | 64
+9 | 19 | 36 | 3 | 2
+10 | 21 | 120 | 4 | 2
+11 | 23 | 924 | 308 | 120
+12 | 25 | 48 | 16 | 8
+In particular at g=7 the factor 3 of d_k is redundant on prime units, and at g=19 only modulus 3 is needed despite coefficient denominator 36.
+
+For L divisible by L_k^*, let V_k(L) be the atom mass at -E_k(1) mod 1 of the unweighted limiting native phase law over primes p=1 mod L. Existence and the irrational Haar law follow from the inherited polynomial phase reduction and PNT/Rhin/Weyl inputs. If alpha=zeta(g)=a/q is rational reduced, the phase modulo 1 for sufficiently large primes is a*P_k(p)/q-E_k(1)+o(1). Since p is a unit modulo q outside finitely many primes, the limiting anchor class is precisely p=1 mod q. Taking the ratio of fixed-progression prime densities, or evaluating the limiting finite-support law, gives
+  V_k(L)=0 if alpha irrational,
+  V_k(L)=phi(gcd(q,L))/phi(q) if alpha=a/q reduced.
+Thus V_k(L)>0 iff alpha rational, independently of L. The anchor window version of BX03-33 applies to this unweighted progression: for the exact rational radius 2*|gamma_k|/X,
+  V_k(L)=2*lim_{X->infinity}
+     [# {p<=X prime : p=1 mod L, ||t_k(p)+E_k(1)||<=2*|gamma_k|/X}
+        / # {p<=X prime : p=1 mod L}].
+The finite exceptional primes again have vanishing weight. This follows by the same joint class/cutoff limit argument of BX03-32/33. No rate of convergence is asserted.
+
+Taking L=lcm(L_k^*,j!) yields the monotone universal representation of BX03-26 with smaller moduli, because these L are cofinal in divisibility and the totient ratios increase to the rationality bits. This is an auxiliary representation of the same rho; it does not establish a uniform rate or compute rho.
+CORRECTION: Clearing all coefficients of E_k and including the entire base g was sufficient, not necessary, for an unweighted anchor. The local minimality rule removes those redundant restrictions and increases the available prime density. The original weights of README.md remain unchanged.
+Significance: !! unique minimal fixed progression for the native unweighted anchor at every odd-zeta order; explicit exact results for twelve orders. Dependencies: inherited phase law and fixed-progression PNT, CRT, elementary modular arithmetic. No new CX.
+
+39. BX03-36 — EXACT SIMULTANEOUS ODD-ZETA DENOMINATOR CERTIFICATES
+For g=5,7,9,11,13, apply the generalized exact Euler enclosure from BX03-34 at J=2048. Write [A_g,B_g] for the resulting rational interval. Positivity of every leading finite difference was checked by exact integer arithmetic. Use the common continued-fraction algorithm of BX03-14 to find the least reduced denominator Q_g of a rational in the closed interval. Recall the proof: common floor-and-invert steps produce a unimodular fractional linear map with nonnegative denominator coefficients q1,q0; when the transformed interval contains t=ceil(lower), every positive reduced rational u/v in it has u>=(t-1)*v+1>=t, so its original denominator q1*u+q0*v is at least q1*t+q0, attained by t. All intermediate transformed intervals here are positive; reciprocal steps were used only when both endpoints were strictly between the same consecutive integers. The returned rational candidates were checked reduced and contained in [A_g,B_g]. Thus the lower bound is the exact minimum possible denominator in this interval, not an assertion that the candidate equals zeta(g).
+
+Exact calculation records (Q_g's digit count and first seven digits determine the displayed lower bound; the supplied algorithm reproduces the full integer):
+g | CF steps | digits of Q_g | first seven digits | lower bound for hypothetical reduced q
+5 | 624 | 309 | 2270496 | 2270496*10^302
+7 | 580 | 308 | 7093727 | 7093727*10^301
+9 | 614 | 309 | 1873967 | 1873967*10^302
+11 | 605 | 309 | 3409646 | 3409646*10^302
+13 | 580 | 309 | 1389176 | 1389176*10^302
+The g=5 full Q_g agrees with BX03-14. Each listed lower bound is strictly less than the corresponding Q_g (nonzero discarded digits). Consequently, if the respective actual zeta value is rational, its reduced denominator is strictly larger than the listed lower bound.
+
+In the same five certified intervals, the fractional endpoint bounds at 300! are as follows (multiply entries by 10^-9):
+g | lower floor | upper ceiling
+5 | 845251463 | 855353308
+7 | 204582254 | 214203058
+9 | 933073260 | 942580879
+11 | 409719845 | 419199582
+13 | 806148965 | 815621757
+For every g in the table, both 300!*A_g and 300!*B_g have the same integer part, with fractional parts enclosed strictly inside (0,1). Hence for every 2<=k<=6 and j<=300,
+  j!*zeta(2k+1) is not integral.
+At j=301 the certified interval contains three integer lattice candidates for each order; that arithmetic test alone is inconclusive at this level. No rationality assertion follows. These are exact finite exclusions, not irrationality proofs.
+
+40. BX03-37 — UNCONDITIONAL ACTUAL MINIMAL-MODULUS ANCHOR BOUNDS
+For the five values in BX03-36, if rational, their denominators satisfy q>=Q_g. Bound phi(q) without any asymptotic estimate. Let P_r be the product of the first r primes, R_r=product_{i<=r} p_i/(p_i-1), and choose r so P_r<=Q_g<P_{r+1}. If q has <=r distinct prime factors then q/phi(q)<=R_r by ordering those factors and using the decreasing function x/(x-1). Hence 1/phi(q)<=R_r/Q_g. If q has >=r+1 distinct prime factors then phi(q)>=product_{i<=r+1}(p_i-1), hence 1/phi(q)<=R_r/(P_r*(p_{r+1}-1)). Thus
+  1/phi(q)<=R_r/min(Q_g,P_r*(p_{r+1}-1)).
+For each of the five exact Q_g values, integer comparisons gave r=131, p_r=739, p_{r+1}=743, P_r<=Q_g<=742*P_r, and 11.832550<=R_r<11.832551. Thus the minimum in this bound is Q_g for all five orders. Since phi(gcd(q,L_k^*))<=phi(L_k^*), the exact formula of BX03-35 implies
+  V_k^* := V_k(L_k^*) <= phi(L_k^*)*R_131/Q_g
+in the rational case. The bound also holds in the irrational case because then V_k^*=0. This is an unconditional bound on the actual native unweighted limiting anchor mass. Exact cross multiplication gives:
+g | L_k^* | phi(L_k^*) | ceiling of upper bound times 10^314 | simple strict upper bound
+5 | 4 | 2 | 10422876 | 105*10^(-309)
+7 | 4 | 2 | 33360603 | 334*10^(-309)
+9 | 8 | 4 | 25256684 | 253*10^(-309)
+11 | 15 | 8 | 27762532 | 278*10^(-309)
+13 | 8 | 4 | 34070696 | 341*10^(-309)
+For g=3, V_1^*=0 by Apery's theorem; no new work on its rationality is claimed.
+These bounds concern distinct auxiliary masses at their respective minimal unweighted progression moduli. They are neither bounds on the canonical outer-limit rho nor on the weighted anchor A_j at arbitrary factorial levels. A small positive mass is still consistent with a large rational denominator. No exact zero is certified for any unknown order.
+Significance: !! actual simultaneous unconditional bounds on five native anchor masses, derived solely from rational interval arithmetic, the inherited phase dichotomy and totient laws. No CX.
+
+41. BX03-38 — COMPUTABLE DECREASING UPPER ENVELOPES FOR FIXED ANCHOR MASSES
+For a fixed positive integer L define an auxiliary arithmetic function of a real coefficient alpha:
+  V_L(alpha)=0 if alpha irrational;
+  V_L(alpha)=phi(gcd(q,L))/phi(q) if alpha=a/q reduced.
+By BX03-35, for alpha=zeta(2k+1) and L_k^*|L this equals the actual unweighted anchor mass V_k(L).
+An elementary totient lower bound is
+  phi(q)>=sqrt(q/2), q>=1.
+Indeed phi(p^e)^2/p^e=p^(e-2)*(p-1)^2>=1 for every prime power except p=2,e=1 where it is 1/2. Multiply by unique factorization, including the empty product for q=1. It follows that
+  V_L(a/q)<=phi(L)*sqrt(2/q).
+Given any nested closed rational intervals I_m containing alpha, with their diameters tending to zero, let eps_m=2^(-m), B_m=2*phi(L)^2*4^m, and compute the finite rational maximum
+  U_m(L)=max({eps_m} union
+       {phi(gcd(q,L))/phi(q) : 1<=q<=B_m, a in Z, gcd(a,q)=1, a/q in I_m}).
+Every such U_m is computable by finite integer arithmetic once I_m is supplied: enumerate q up to B_m, the integer numerator interval [ceil(q*left),floor(q*right)], and use gcd and exact totients. Denominators above B_m contribute <eps_m by the bound just proved. Therefore U_m>=V_L(alpha). Also U_{m+1}<=U_m: a new candidate above B_m has mass <eps_m, all other candidates were already available in I_m, and the floor eps_m decreases.
+
+For convergence, fix any delta>0. All reduced rationals in the bounded interval I_1 with V_L>=delta have bounded denominators by the totient inequality, so form a finite set. Every member except a possible alpha is eventually excluded by the nested shrinking intervals. For irrational alpha this makes U_m<delta (or <=delta) eventually, giving U_m->0. For rational alpha, its exact candidate eventually appears. Once eps_m<V_L(alpha), all finitely many candidates with mass greater than V_L(alpha) are eventually excluded, hence U_m=V_L(alpha) for all sufficiently large m. Thus in either case
+  U_m(L) decreases to V_L(alpha).
+In the rational case eventual stabilization does not supply a generally detectable stopping time. The algorithm yields certified upper bounds and a semidecision of any strict inequality V_L(alpha)<t for t>0 (search until U_m<t). It supplies neither an exact-zero certificate nor a uniform two-sided error bound. In particular U_m>0 at every finite stage by construction.
+
+For the zeta values one can choose I_m as intersections of the first m certified Euler intervals, which are nested and shrink to the actual zeta value by their explicit error estimates. This gives a direct one-sided arithmetic procedure for the actual fixed-modulus anchors without estimating prime-asymptotic convergence. The exact CF/primorial bounds in BX03-36/37 are efficient alternatives to enumerating the astronomically many possible denominators.
+Topological limitation in the general coefficient model: V_L is continuous at irrational alpha by the same finite-denominator exclusion argument, but is discontinuous at every rational alpha because nearby irrational coefficients have value zero and V_L(alpha)>0. Consequently there is no uniform modulus for determining V_L from input coefficient intervals alone on arbitrary real coefficients; an algorithm using finitely precise interval input cannot in general certify exact equality to zero. This statement concerns the general auxiliary coefficient model, not an impossibility theorem for the specific zeta constants. It is also not a claim that the canonical rho is upper semicomputable: the outer supremum of monotone anchor masses is a separate infinite operation, and one-sided upper bounds on each finite level do not bound that supremum.
+CORRECTION: Fixed-level certified upper bounds can be constructed directly from zeta enclosures, bypassing effective PNT or Weyl-sum error bounds in X. The unsolved task is the exact-zero or suitable uniform-in-level control, not the existence of one-sided fixed-level approximations.
+
+42. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch executed exact BigInt integer/rational calculations, not Lean, Python, native workers, CI or repository-script execution. Provider active notes NOTE-0051 through NOTE-0053 read prior to this batch. No pin adoption or explicit hashing.
+- Modular minimality: for each k=1,...,12 and each prime power of d_k, test s=0,...,e in order by enumerating compatible unit residues, stopping on the first failure at each exponent. 106 local residue checks were performed, including 33 failure witnesses. At every selected minimal local exponent all compatible unit residues passed. The CRT recombination was independently checked by enumerating every compatible unit residue modulo d_k for each of the twelve computed L_k^*. These tests certify the finite minimality tables, together with the local theorem.
+- All five J=2048 Euler enclosures were computed by exact finite differences (10240 leading difference positivity/range checks). All five continued-fraction interval minima were reconstructed and the reduced candidates checked inside the closed interval; the 300-factorial exclusion, primorial comparisons, and anchor bounds were checked by exact integer cross multiplication. The g=5 denominator and factorial bounds reproduce earlier BX03-14.
+- The upper-envelope procedure was tested on five exact auxiliary coefficient models at L=4, with nested dyadic intervals I_m=[floor(alpha*2^(4m)),floor(alpha*2^(4m))+1]/2^(4m), m=1,...,6. For sqrt(2) the floor was computed by exact integer square root of 2*2^(8m), so these intervals are certified without floating-point. All 30 maxima were exactly enumerated, all 25 adjacent monotonicity checks passed, and all 24 upper bounds for the four rational models were checked against their exact masses. Results:
+coefficient | U_1 | U_2 | U_3 | U_4 | U_5 | U_6
+5/4 | 1 | 1 | 1 | 1 | 1 | 1
+7/5 | 1/2 | 1/4 | 1/4 | 1/4 | 1/4 | 1/4
+17/11 | 1 | 1/4 | 1/8 | 1/10 | 1/10 | 1/10
+33/32 | 1 | 1/4 | 1/8 | 1/8 | 1/8 | 1/8
+sqrt(2) | 1/2 | 1/2 | 1/8 | 1/16 | 1/32 | 1/64
+These are verification models, not estimates of unknown zeta rationality.
+
+Equivalent ordinary Python reproduction (not executed in this batch):
+from fractions import Fraction as F
+from math import gcd,lcm,isqrt,factorial,prod
+bern={2:F(1,6),4:F(-1,30),6:F(1,42),8:F(-1,30),10:F(5,66)}
+def beta(k,h):
+    if h==0: return F(1,2*k)
+    if h==1: return F(1,2)
+    if h%2: return F(0)
+    return bern[h]*F(prod(range(2*k+1,2*k+h)),factorial(h))
+def factors(q):
+    p=2
+    while p*p<=q:
+        e=0
+        while q%p==0: q//=p; e+=1
+        if e: yield p,e
+        p+=1
+    if q>1: yield q,1
+def phi(q):
+    r=q
+    for p,e in factors(q): r=r//p*(p-1)
+    return r
+def minimal(k):
+    b=[beta(k,h) for h in range(k)]
+    d=lcm(*(x.denominator for x in b))
+    coeff=[int(d*x) for x in b]
+    def val(r,M):
+        z=0
+        for c in coeff: z=(z*r+c)%M
+        return (r-1)*z%M
+    L=1
+    for p,e in factors(d):
+        M=p**e
+        s=next(s for s in range(e+1)
+               if all(val(r,M)==0 for r in range(1,M)
+                      if r%p and (r-1)%p**s==0))
+        L*=p**s
+    assert all(val(r,d)==0 for r in range(d) if gcd(r,d)==1 and (r-1)%L==0)
+    return d,L,phi(L)
+assert [minimal(k) for k in range(1,13)]==[(2,1,1),(4,4,2),(12,4,2),(8,8,4),(60,15,8),(24,8,4),(84,84,24),(240,240,64),(36,3,2),(120,4,2),(924,308,120),(48,16,8)]
+
+Use euler(g,J) of BX03-34 (or the following equivalent exact definition) for the remaining numerical certificates:
+def euler(g,J):
+    D=lcm(*range(1,J+1))**g
+    v=[D//i**g for i in range(1,J+1)]
+    num=0
+    for t in range(J):
+        assert 0<v[0]<=D
+        num+=v[0]<<(J-1-t)
+        v=[x-y for x,y in zip(v,v[1:])]
+    b=2**(g-1)
+    A=F(b*num,(b-1)*D*2**J)
+    return A,A+F(b,(b-1)*2**J)
+def min_den(A,B):
+    lo,hi=A,B
+    p0,p1,q0,q1=0,1,1,0
+    steps=0
+    while True:
+        t=-((-lo.numerator)//lo.denominator)
+        if t<=hi:
+            p,q=p1*t+p0,q1*t+q0
+            assert gcd(p,q)==1 and A<=F(p,q)<=B
+            return q,steps
+        k=lo.numerator//lo.denominator
+        assert k==hi.numerator//hi.denominator and lo>k and hi>k
+        p0,p1=p1,k*p1+p0
+        q0,q1=q1,k*q1+q0
+        lo,hi=1/(hi-k),1/(lo-k)
+        steps+=1
+ps=[p for p in range(2,744) if all(p%d for d in range(2,isqrt(p)+1))]
+assert len(ps)==132 and ps[-2:]==[739,743]
+P=prod(ps[:-1]); R=prod(F(p,p-1) for p in ps[:-1])
+assert F(11832550,10**6)<=R<F(11832551,10**6)
+cert=[(5,624,309,2270496,845251463,855353308,10422876,105),
+      (7,580,308,7093727,204582254,214203058,33360603,334),
+      (9,614,309,1873967,933073260,942580879,25256684,253),
+      (11,605,309,3409646,409719845,419199582,27762532,278),
+      (13,580,309,1389176,806148965,815621757,34070696,341)]
+for g,st,nd,head,fl,fu,c,up in cert:
+    A,B=euler(g,2048)
+    Q,steps=min_den(A,B)
+    assert steps==st and len(str(Q))==nd
+    assert head*10**(nd-7)<Q<(head+1)*10**(nd-7)
+    assert P<=Q<=742*P<743*P
+    lo,hi=factorial(300)*A,factorial(300)*B
+    N=lo.numerator//lo.denominator
+    assert N==hi.numerator//hi.denominator
+    assert N+F(fl,10**9)<=lo<=hi<=N+F(fu,10**9)
+    lo,hi=factorial(301)*A,factorial(301)*B
+    assert hi.numerator//hi.denominator-(-((-lo.numerator)//lo.denominator))+1==3
+    L=minimal((g-1)//2)[1]
+    ub=phi(L)*R/Q
+    assert c-1<ub*10**314<=c and ub<F(up,10**309)
+
+Equivalent finite-envelope model check:
+models=[(5,4),(7,5),(17,11),(33,32),None]
+expected=[[1,1,1,1,1,1],
+          [F(1,2),F(1,4),F(1,4),F(1,4),F(1,4),F(1,4)],
+          [1,F(1,4),F(1,8),F(1,10),F(1,10),F(1,10)],
+          [1,F(1,4),F(1,8),F(1,8),F(1,8),F(1,8)],
+          [F(1,2),F(1,2),F(1,8),F(1,16),F(1,32),F(1,64)]]
+for model,want in zip(models,expected):
+    prev=F(1)
+    for m in range(1,7):
+        S=2**(4*m)
+        N=model[0]*S//model[1] if model else isqrt(2*S*S)
+        B=2*phi(4)**2*4**m
+        U=F(1,2**m)
+        for q in range(1,B+1):
+            for a in range((N*q+S-1)//S,(N+1)*q//S+1):
+                if gcd(a,q)==1: U=max(U,F(phi(gcd(q,4)),phi(q)))
+        assert U<=prev and U==want[m-1]
+        if model: assert U>=F(phi(gcd(model[1],4)),phi(model[1]))
+        prev=U
+
+Evidence status: paper derivations and exact finite integer checks only. The new minimal modulus is for the unweighted auxiliary law, not for the canonical weighted prime-pair definition. This batch extends exact arithmetic to higher odd-zeta orders and constructs one-sided fixed-level anchor enclosures; it does not determine any unknown rationality bit, canonical rho, or distinguished zero. No new CX, canonical goal change, or evidence promotion.
+
+43. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-34 are partial progress. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-38 are partial progress. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
