@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 2.5
+VERSION: 2.6
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -2615,8 +2615,257 @@ assert [adj[k] for k in ('lcm','difference','one_zero')]==[1883,1803,80]
 
 Evidence status: exact finite arithmetic tests plus complete paper derivations of Mellin factorization, positive increments, sharp integrated-error asymptotic, block compression, and adjacent-denominator barrier. The unresolved Delannoy-zero behavior and possible subsequence improvements are explicitly not promoted. This batch did not increase the previous finite 656-factorial exclusion or determine rho, the distinguished zero, or any unknown odd-zeta rationality bit. No CX, provider pin change, Lean verification or final certification.
 
-75. ACTIVE WX
+75. BX03-65 — SECOND-ORDER DELANNOY BLOCK FACTORIZATION
+Retain the Legendre notation from BX03-61--64, with c_{n,j}=binom(n,j)*binom(n+j,j), D_n=sum_j c_{n,j}, B_n(x)=(D_n-L_n(x))/(1+x), K_n(g)=integral B_n*w_g, and A_n^L(g)=c_g*K_n(g)/D_n. In particular the coefficient of x^(i-1) in B_n is (-1)^(i-1)*sum_{j>=i} c_{n,j}, for 1<=i<=n. The signs in this identity are essential.
+
+Fix an odd prime p and n=a*p+r<p^2, 1<=a<p, 0<=r<p. For 0<=b<=a define
+ F_{n,b}=sum_{0<=s<p, bp+s<=n} c_{n,bp+s}.
+Write H_j=sum_{i=1}^j 1/i in F_p for 0<=j<p, H_0=0, and W=(p-1)! mod p. Define the following residues in F_p (empty sums are zero):
+ A_r=sum_{s=0}^{min(r,p-1-r)} c_{r,s}*(H_{r+s}-H_{r-s}),
+ B_r^*=sum_{s=0}^{min(r,p-1-r)} c_{r,s}*(H_{r+s}+H_{r-s}-2H_s),
+ C_r^*=sum_{s=p-r}^{r} c_{r,s}/p,
+ E_r=W*sum_{s=r+1}^{p-1-r} (r+s)!/[s!^2*(p+r-s)!],
+ X_r=A_r+C_r^*+E_r,
+ Y_r=B_r^*+C_r^*-E_r.
+The quotient c_{r,s}/p in C_r^* is an ordinary integer, since r+s>=p while r,s,r-s<p. Every factorial in E_r is <p in its argument. Then the exact block congruence is
+ F_{n,b}=c_{a,b}*[D_r+p*(a*X_r+b*Y_r)] mod p^2.
+Residues multiplied by p can be represented by any lift to Z_(p).
+
+Proof. For t>=0 and 0<=v<p let U(tp+v) be the product of integers <=tp+v not divisible by p. Splitting into full blocks and a partial block gives
+ U(tp+v)=((p-1)!)^t*v!*(1+t*p*H_v) mod p^2.
+Indeed each full block has product ((p-1)!)*(1+j*p*H_{p-1}) mod p^2, and H_{p-1}=0 mod p by pairing i and p-i. The exact factorial decomposition is (tp+v)!=p^t*t!*U(tp+v). Apply it to
+ c_{n,j}=(n+j)!/[j!^2*(n-j)!], j=bp+s.
+There are four cases according to whether r+s>=p (carry) and s>r (borrow). If neither occurs, the residue modulo p^2 is
+ c_{a,b}*c_{r,s}*[1+p*a*(H_{r+s}-H_{r-s})+p*b*(H_{r+s}+H_{r-s}-2*H_s)].
+This follows directly by substituting the unit factorial formula with high digits a+b,b,a-b. The integer c_{a,b} may itself be divisible by p; the displayed congruence still holds because all factorials inverted in its denominator have arguments <p.
+For carry without borrow, the single extra factor p from the factorial decomposition yields
+ c_{n,j}=c_{a,b}*(a+b+1)*c_{r,s} mod p^2.
+For borrow without carry, the residue is
+ p*c_{a,b}*(a-b)*W*(r+s)!/[s!^2*(p+r-s)!] mod p^2.
+If b=a this borrow range is absent and the expression is zero because a-b=0. When both carry and borrow occur there are two extra factors p, so the residue is zero modulo p^2. The denominator factorials of the high digits are always units because b,a-b and a-b-1 (where defined) are <p. The high-digit numerator may contain p and this only increases divisibility. Sum these four cases over s. The regular and carry terms with no additional high-digit multiplier sum to D_r; the remaining correction is p*c_{a,b}*[a*A_r+b*B_r^*+(a+b)*C_r^*+(a-b)*E_r]. This proves the claimed formula.
+
+For g>=2 define signed harmonic moments h_b=sum_{t=1}^b (-1)^(t-1)/t^g, h_0=0, and
+ J_a=sum_b b*c_{a,b}, K_a=sum_b c_{a,b}*h_b, T_a=sum_b b*c_{a,b}*h_b.
+Here K_a is precisely K_a(g) from the Legendre family, since summing the signed tail coefficients of B_a gives the indicated identity. As a<p, both rational moments K_a,T_a are p-integral. Multiplying K_n(g) by p^g and reducing modulo p^2 leaves just the terms with i=tp because p^2>n and g>=2. Since p is odd, (-1)^(tp-1)=(-1)^(t-1). Grouping the tail sums by blocks gives
+ p^g*K_n(g)=sum_b h_b*F_{n,b} mod p^2.
+Hence
+ D_n=D_a*D_r+p*(a*D_a*X_r+J_a*Y_r) mod p^2,
+ S_n:=p^g*K_n(g)=K_a*D_r+p*(a*K_a*X_r+T_a*Y_r) mod p^2.
+These congruences also hold at Delannoy zeros D_r=0 mod p. No division by a possibly nonunit D_r has been made. This is a second-digit strengthening of BX03-63.
+
+76. BX03-66 — DELANNOY CORRECTION RECURRENCE AND NONZERO WRONSKIAN
+For each odd prime p, the correction Y_r in BX03-65 obeys
+ r*Y_r=3*(2r-1)*Y_(r-1)-(r-1)*Y_(r-2) mod p, 2<=r<p.
+Proof: apply the exact Delannoy recurrence
+ t*D_t=3*(2t-1)*D_(t-1)-(t-1)*D_(t-2)
+at t=a*p+r, with a=1 and a=2 separately. All three indices are in the same block for r>=2. Both a=1,2 satisfy t<p^2 even for p=3. Insert the D_n congruence from BX03-65, cancel the leading exact recurrence for D_r, divide the remaining congruence by p and reduce mod p. The equation is
+ a*D_a*(R_X+D_r-6*D_(r-1)+D_(r-2))+J_a*R_Y=0,
+where R_X=r*X_r-3*(2r-1)*X_(r-1)+(r-1)*X_(r-2), and R_Y is defined in the same way. The rows (a*D_a,J_a) at a=1,2 are (3,2),(26,18), with determinant 2, a unit at every odd prime. Thus R_Y=0.
+
+For the initial values, put E_0=sum_{s=1}^{p-1} (-1)^(s-1)/s mod p. This agrees with E_r at r=0 because W/[s!*(p-s)!]=binom(p-1,s-1)/s mod p. Hence Y_0=-E_0. At r=1, B_1^*=1 and C_1^*=0; the borrow sum becomes
+ E_1=sum_{s=2}^{p-2} (-1)^s*(s+1)/[s*(s-1)] mod p.
+Use (s+1)/(s*(s-1))=2/(s-1)-1/s. The two truncated sums are
+ sum_{s=2}^{p-2} (-1)^s/(s-1)=E_0-1/2,
+ sum_{s=2}^{p-2} (-1)^s/s=-E_0+2
+mod p, including p=3 where both truncated sums are empty. Therefore E_1=3E_0-3 and Y_1=1-E_1=3Y_0+4.
+Since D_0=1,D_1=3, the initial Wronskian is 4. The recurrence for D_r,Y_r shows
+ D_(r-1)*Y_r-D_r*Y_(r-1)=(r-1)/r * [D_(r-2)*Y_(r-1)-D_(r-1)*Y_(r-2)] mod p.
+Induction gives the exact identity
+ D_(r-1)*Y_r-D_r*Y_(r-1)=4/r mod p, 1<=r<p.
+In particular a zero of D_r mod p necessarily has Y_r nonzero. This is a proof for every odd prime and residue, independent of any statistical hypothesis about Delannoy zeros.
+
+77. BX03-67 — EXACT SECOND-DIGIT INCREMENT AND EXCEPTIONAL DENOMINATOR CLASSIFICATION
+Set V_a=D_a*T_a-J_a*K_a, a rational depending on g,a. The previous moments are signed, not unsigned. From BX03-65, direct multiplication and subtraction gives
+ D_a*S_n-K_a*D_n=p*Y_r*V_a mod p^2.
+If 1<=r<p, apply the same formulas to n-1=ap+(r-1). The terms containing X cancel, and
+ S_n*D_(n-1)-S_(n-1)*D_n
+   =p*V_a*(Y_r*D_(r-1)-Y_(r-1)*D_r)
+   =4*p*V_a/r mod p^2,
+by BX03-66. All congruences are in Z_(p). This identity includes zeros of D_r and D_(r-1).
+
+Suppose V_a is a p-adic unit and p does not divide 2^(g-1)-1. Then the last displayed numerator has valuation exactly one, and the eta factor c_g is a unit. Consequently, if Q_{Delta,n} is the reduced denominator of the nonzero rational increment Delta_n=A_n^L(g)-A_(n-1)^L(g), the exact exponent is
+ v_p(Q_{Delta,n})=g-1+v_p(D_n)+v_p(D_(n-1)).
+In particular when both D_n,D_(n-1) are units, the exponent is exactly g-1. Thus the regular consecutive cancellation of BX03-63 is exactly one digit at these primes, not an unrestricted higher cancellation.
+
+There is also a complete sign classification of the individual prime-power saving at D_r=0 mod p under the same V_a,c_g unit assumptions. Put
+ z_r=D_r/p+a*X_r mod p,
+ d_1=D_a*z_r+J_a*Y_r mod p,
+ s_1=K_a*z_r+T_a*Y_r mod p.
+Then D_n/p=d_1 and S_n/p=s_1 modulo p. Because Y_r and V_a are units, d_1,s_1 cannot both be zero: their coefficient matrix has determinant V_a. If d_1=0, s_1!=0, the valuation of D_n is >=2 and that of S_n is exactly one, so v_p(Q_n)>g. If d_1!=0 and s_1=0, the valuation of D_n is exactly one and that of S_n >=2, hence v_p(Q_n)<g. If both are nonzero, v_p(Q_n)=g. This determines the direction of the exceptional denominator change; the exact size in the gain/loss cases requires higher digits.
+For regular D_a,D_r units there is likewise a second-digit normalized expansion
+ p^g*A_n^L(g)=c_g*[K_a/D_a+p*(Y_r/D_r)*V_a/D_a^2] mod p^2,
+when c_g is p-integral. This follows by dividing the two first-order formulas using the inverse of their unit constant term. No extension of this division formula to nonunits is asserted.
+
+CORRECTION to the experimental observation in BX03-64/receipt version 2.5: its 54 observed cases D_r=0 all had exponent >=g, but this is not universal. The expanded signed arithmetic tests of this batch find seven loss cases in the stated 263-model sample with D_r=0 and D_a,c_g units. In particular g=5,p=71,n=94 (a=1,r=23) has v_p(D_n)=1, v_p(p^g*K_n)=2 and v_p(Q_n)=4, not 5. The individual loss cases are explicitly recorded below. This corrects an experimental pattern, not the paper adjacent-denominator theorem of version 2.5.
+
+78. BX03-68 — ASYMPTOTIC INCREMENT DENOMINATOR BARRIER
+For g>=2 the exact first two block determinants are
+ V_1=2, V_2=18-48/2^g>0.
+Indeed c_{1,b}=(1,2) and c_{2,b}=(1,6,6), and h_1=1,h_2=1-2^(-g). Thus these are nonzero rational numbers for all g>=2.
+More generally, fix g and R>=1 with V_a(g)!=0 for every 1<=a<=R. For large n, take primes on the R disjoint intervals n/(a+1)<p<=n/a. Exclude the finitely many primes dividing the numerators/denominators of these nonzero V_a, 2^(g-1)-1, and primes dividing n (at most one among these large primes for large n). All remaining primes satisfy p odd, p^2>n and 1<=r=n-ap<p. BX03-67 proves p^(g-1)|Q_{Delta,n} at each such prime, including Delannoy zeros, without any zero distribution hypothesis. The classical PNT gives total logarithmic prime mass n*(1-1/(R+1))+o_R(n), with fixed discarded primes costing at most O_R(log n). Therefore
+ liminf_(n->infinity) log(Q_{Delta,n})/n >= (g-1)*R/(R+1).
+Taking R=2 gives the unconditional exponent 2*(g-1)/3 for every integer g>=2. For the specific orders g=5,7,9,11,13 exact rational checks below certify V_a>0 for all a=1,...,128. Hence at these five orders the stronger exponent 128*(g-1)/129 holds, by this same finite-block argument. No unproved all-a sign conjecture or growing-block uniform PNT estimate is used.
+
+From BX03-62, Delta_n is positive and log(Delta_n)/n ->-log(3+2*sqrt(2)). Thus
+ liminf log(Q_{Delta,n}*Delta_n)/n >= (g-1)*R/(R+1)-log(3+2*sqrt(2)).
+For g>=4 the R=2 exponent is positive (3+2sqrt(2)<6<exp(2)). The five exact R=128 certificates give a larger exponent at the tested odd orders. This is a barrier for denominator-cleared consecutive rational differences, not an irrationality linear form: Delta_n contains no zeta coefficient. It also does not prove a single-endpoint asymptotic obstruction or exclude special subsequences of Legendre approximants. The second-digit classification explains why the zero cases require care and supplies no automatic higher prime-power cancellation.
+No new CX. No changes to canonical BKQRH definition or target. Both active WX remain open. No literature novelty claim.
+
+79. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch executed ordinary Python exact integer and Fraction arithmetic in the assistant computation environment, not Lean, Lake, native workers, CI, or a repository script run. An attempted streaming container command did not execute. An exploratory unsigned harmonic-tail computation was corrected after noticing the missing (-1)^(i-1) coefficients; its moment/denominator outcomes, including the provisional nine loss cases, are discarded. The block-sum congruences in that exploration involved only the unsigned integer c_{n,j}, independent of the moment signs. The signed moment, normalized residue, classification and increment tests were rerun with the actual Legendre numerator. A provisional assertion categorizing unit pairs by D_r alone also omitted the D_a factor; the completed test uses D_n,D_(n-1) directly. Neither failed preliminary assertion nor exploratory unsigned data is used as evidence for the signed laws.
+Test A: odd primes p<=101, r=0,...,p-1, a=1,...,min(4,p-1), n=ap+r<=510 and n<p^2. The integer block identity was checked for every b=0,...,a (16,199 block comparisons). For g=5,7 the signed moment and Delannoy congruences were checked in 9,260 cases, with 8,904 regular normalized second-digit comparisons. In 464 of these regular normalized comparisons the second correction relative to A_a was zero modulo p^2.
+In the subset D_r=0, D_a and c_g units, there are 263 signed individual denominator tests: 256 have exponent >=g and seven have exponent <g. All seven losses are exactly one digit in this finite sample, NOT a proved uniform loss bound:
+(p,a,r,n,g,actual exponent):
+(17,4,5,73,5,4)
+(17,4,5,73,7,6)
+(17,4,11,79,7,6)
+(31,3,7,100,7,6)
+(31,2,18,80,7,6)
+(71,1,23,94,5,4)
+(71,1,23,94,7,6).
+Each has v_p(D_n)=1 and v_p(p^g*K_n)=2, checked exactly.
+Test B: all 53 odd primes <=251 and all r<p. 53 initial-value comparisons, 5,973 correction recurrence comparisons and 6,026 Wronskian identities passed; all 95 Delannoy roots in this sample have Y_r!=0.
+Test C: same ranges as A but r>=1. All 9,064 signed cross-numerator congruences passed. 8,820 satisfy the V_a,c_g unit assumptions (244 excluded); all 8,820 exact denominator exponent checks passed. Of those, 8,276 have both D_n,D_(n-1) units and exact exponent g-1. The other 544 have extra exponent v_p(D_n)+v_p(D_(n-1)): 506 with extra 1, 34 with extra 2 and 4 with extra 4.
+Test D: restrict the root cases to V_a,c_g units (without the separate D_a-unit restriction in the earlier sample). All 262 direction-classification tests passed: 6 loss, 252 exact-g, 4 gain; 14 cases excluded by the unit assumptions.
+Test E: the explicit V_1,V_2 formulas were checked for g=2,...,13 (24 comparisons). In addition all 640 exact signed block covariances at a=1,...,128 and g in {5,7,9,11,13} were strictly positive. This last finite certificate is used in the R=128 asymptotic bound, not an assertion of positivity at untested a.
+
+Reproducible ordinary Python equivalent to the completed checks:
+from math import comb,isqrt,lcm
+from fractions import Fraction as F
+from functools import lru_cache
+@lru_cache(None)
+def C(n):return [comb(n,j)*comb(n+j,j) for j in range(n+1)]
+@lru_cache(None)
+def D(n):return sum(C(n))
+@lru_cache(None)
+def K(n,g):
+    arr=C(n); z=D(n); L=lcm(*range(1,n+1))**g if n else 1; val=0
+    for i in range(1,n+1):
+        z-=arr[i-1]
+        val+=(-1)**(i-1)*z*(L//i**g)
+    return F(val,L)
+@lru_cache(None)
+def xy(p,r):
+    H=[0];fact=[1]
+    for i in range(1,p):
+        H.append((H[-1]+pow(i,-1,p))%p)
+        fact.append(fact[-1]*i%p)
+    A=B=cc=E=0
+    for s in range(min(r,p-1-r)+1):
+        z=C(r)[s]%p
+        A+=z*(H[r+s]-H[r-s])
+        B+=z*(H[r+s]+H[r-s]-2*H[s])
+    for s in range(p-r,r+1):
+        assert C(r)[s]%p==0
+        cc+=C(r)[s]//p
+    for s in range(r+1,p-r):
+        E+=fact[-1]*fact[r+s]*pow(fact[s]**2*fact[p+r-s],-1,p)
+    return (A+cc+E)%p,(B+cc-E)%p
+@lru_cache(None)
+def moments(a,g):
+    ca=C(a); da=sum(ca); ja=sum(b*c for b,c in enumerate(ca))
+    H=F(0); ka=ta=F(0)
+    for b in range(1,a+1):
+        H+=F((-1)**(b-1),b**g)
+        ka+=ca[b]*H;ta+=b*ca[b]*H
+    assert ka==K(a,g)
+    return da,ja,ka,ta
+def res(f,m):
+    f=F(f)
+    return f.numerator*pow(f.denominator,-1,m)%m
+def v(n,p):
+    assert n
+    a=0
+    while n%p==0:n//=p;a+=1
+    return a
+def primes(N):
+    return [p for p in range(3,N+1,2) if all(p%d for d in range(2,isqrt(p)+1))]
+blocks=mt=reg=regular_zero=ex=ex_surv=0; losses=[]
+cross=unit=nonunit=skip=0; extra={}
+closs=cexact=cgain=cskip=0
+for p in primes(101):
+    for r in range(p):
+        X,Y=xy(p,r)
+        for a in range(1,min(4,p-1)+1):
+            n=a*p+r
+            if n>510 or p*p<=n:continue
+            for b in range(a+1):
+                assert sum(C(n)[b*p:min((b+1)*p,n+1)])%(p*p)==C(a)[b]*(D(r)+p*(a*X+b*Y))%(p*p)
+                blocks+=1
+            for g in [5,7]:
+                da,ja,ka,ta=moments(a,g); V=da*ta-ja*ka
+                c=F(2**(g-1),2**(g-1)-1); S=p**g*K(n,g)
+                assert res(S,p*p)==res(D(r)*ka+p*(a*X*ka+Y*ta),p*p)
+                assert D(n)%(p*p)==(D(r)*da+p*(a*X*da+Y*ja))%(p*p)
+                mt+=1
+                A=c*K(n,g)/D(n); q=A.denominator
+                if D(r)%p and da%p and (2**(g-1)-1)%p:
+                    val=res(p**g*A,p*p)
+                    assert val==res(c*(ka/da+p*F(Y,D(r))*V/da**2),p*p)
+                    reg+=1
+                    regular_zero+=(val-res(c*ka/da,p*p))%(p*p)==0
+                if D(r)%p==0 and da%p and (2**(g-1)-1)%p:
+                    ex+=1; ex_surv+=v(q,p)>=g
+                    if v(q,p)<g:
+                        assert v(D(n),p)==1 and v(S.numerator,p)-v(S.denominator,p)==2
+                        losses.append((p,a,r,n,g,v(q,p)))
+                eligible=res(V,p)!=0 and (2**(g-1)-1)%p!=0
+                if r:
+                    N=p**g*(K(n,g)*D(n-1)-K(n-1,g)*D(n))
+                    assert res(N,p*p)==res(p*V*F(4,r),p*p)
+                    cross+=1
+                    if not eligible:skip+=1
+                    else:
+                        diff=c*(K(n,g)/D(n)-K(n-1,g)/D(n-1))
+                        e=g-1+v(D(n),p)+v(D(n-1),p)
+                        assert v(diff.denominator,p)==e
+                        if D(n)%p and D(n-1)%p:unit+=1;assert e==g-1
+                        else:
+                            nonunit+=1
+                            extra[e-g+1]=extra.get(e-g+1,0)+1
+                if D(r)%p==0:
+                    if not eligible:cskip+=1
+                    else:
+                        z=D(r)//p+a*X; d1=(da*z+Y*ja)%p; s1=res(ka*z+Y*ta,p)
+                        assert d1 or s1
+                        if not d1:assert v(q,p)>g;cgain+=1
+                        elif not s1:assert v(q,p)<g;closs+=1
+                        else:assert v(q,p)==g;cexact+=1
+assert (blocks,mt,reg,regular_zero,ex,ex_surv,len(losses))==(16199,9260,8904,464,263,256,7)
+assert sorted(losses)==sorted([(17,4,5,73,5,4),(17,4,5,73,7,6),(17,4,11,79,7,6),(31,3,7,100,7,6),(31,2,18,80,7,6),(71,1,23,94,5,4),(71,1,23,94,7,6)])
+assert (cross,unit,nonunit,skip)==(9064,8276,544,244)
+assert extra=={1:506,2:34,4:4}
+assert (closs,cexact,cgain,cskip)==(6,252,4,14)
+initial=wr=rec=roots=0
+for p in primes(251):
+    ys=[xy(p,r)[1] for r in range(p)]
+    E0=sum((-1)**(s-1)*pow(s,-1,p) for s in range(1,p))%p
+    assert ys[0]==(-E0)%p and ys[1]==(3*ys[0]+4)%p
+    initial+=1
+    for r in range(1,p):
+        assert (D(r-1)*ys[r]-D(r)*ys[r-1])%p==4*pow(r,-1,p)%p
+        wr+=1
+        if r>=2:
+            assert (r*ys[r]-3*(2*r-1)*ys[r-1]+(r-1)*ys[r-2])%p==0
+            rec+=1
+        if D(r)%p==0:assert ys[r]%p;roots+=1
+assert (initial,wr,rec,roots)==(53,6026,5973,95)
+for a in [1,2]:
+    for g in range(2,14):
+        d,j,k,t=moments(a,g)
+        assert d*t-j*k==(F(2) if a==1 else 18-F(48,2**g))>0
+count=0
+for g in [5,7,9,11,13]:
+    for a in range(1,129):
+        d,j,k,t=moments(a,g)
+        assert d*t-j*k>0
+        count+=1
+assert count==640
+
+Evidence status: exact finite arithmetic and complete paper derivations of BX03-65--68, including all-prime correction Wronskian and exact increment exponent conditional on explicit local units. No claim of all-block V_a nonvanishing; the uniform R=2 and certified R=128 barriers have precisely the stated scopes. No unknown zeta rationality bit, canonical rho, or distinguished zero was determined. No new CX, Lean work, CI submission, provider pin change or evidence promotion. Provider active notes NOTE-0051 through NOTE-0053 read prior to this batch.
+
+80. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-64 are partial progress. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-68 are partial progress. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The increment barrier uses two explicit blocks for all g>=2, or 128 finitely certified blocks for five odd orders; no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
