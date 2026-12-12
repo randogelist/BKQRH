@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.9 | 2026-12-12 | branch main
+Version 1.10 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -2518,4 +2518,333 @@ unresolved bit. A uniform high-moment decay estimate after
 the prime limit, a genuine unbounded rank/denominator
 obstruction, or another independent argument is still needed.
 No new CX, Lean verification or literature novelty claim.
+
+ROUND 11 — 2026-12-12
+Meso unchanged. Exact difference-distribution recurrence and
+uniform-in-moment-order envelope for the actual limiting law.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption,
+new CX, Lean, CI, or worker operation.
+All new arithmetic evidence is from completed standalone Python
+integer/Fraction checks. One exploratory broad constant scan
+timed out; a narrower exact rational-exponent scan and the final
+certificate comparisons completed. The timed-out scan is not evidence.
+Independent reproduction of the ROUND 10 collision constant
+comparisons (t=3,...,11) and all 20 weighted histogram checks
+also completed in this round and agreed with the recorded results.
+No literature novelty or formal verification claim.
+
+BX-04.43 — BKQRH_EXACT_DIFFERENCE_DISTRIBUTION_RECURRENCE (!!)
+Fix k>=1, d=3k and P_k(x)=x^(d-1)*(x-1).
+For prime ell and a>=1 define A_(ell,a)(z) to count all
+ordered units x,y mod ell^a with P_k(x)-P_k(y)==z mod ell^a.
+The zero coefficient is N_(k,ell,a) from R10.2.
+For a>=2 put q=ell^a, s=ell^(a-1), and write
+ chi=1 if ell does not divide d*(d-1), chi=0 otherwise.
+Then the FULL integer cyclic autocorrelation satisfies
+ A_(ell,a)(z)=ell*A_(ell,a-1)(z mod s)+chi*c_q(z),       (R11.1)
+where the Ramanujan sum c_q is explicitly
+ c_q(z)=q-s  if z==0 mod q;
+        -s   if z==0 mod s but z!=0 mod q;
+         0   otherwise.
+Proof: let nu_a(z)=A_(ell,a)(z)/phi(q)^2.
+Its finite Fourier coefficients are
+ |S_(k,q)(h)/phi(q)|^2. The frequencies divisible by ell
+correspond to characters modulo s and, by reduction of
+uniform units, give the Fourier coefficients of nu_(a-1)
+at the reduced frequencies. Their inverse transform is
+nu_(a-1)(z mod s)/ell, the uniform lift of the smaller law.
+For primitive h, R08.1 gives the squared Fourier coefficient
+chi*q/phi(q)^2. Inverting these remaining frequencies gives
+chi*c_q(z)/phi(q)^2. The explicit expression for c_q follows
+by subtracting the sum over multiples of ell from the full
+character sum modulo q. Multiply the identity for nu_a by
+phi(q)^2 and use phi(q)=ell*phi(s).
+This proves R11.1, including ell=2, bad primes and a=2.
+An invertible change in the numerator permutes z but leaves
+c_q invariant; hence all higher-prime-power corrections
+are independent of the numerator. The exponent-one law
+can still depend on the target difference.
+
+Iterating gives
+ A_(ell,a)(z)=ell^(a-1)*A_(ell,1)(z mod ell)
+       +chi*sum_{t=2}^a ell^(a-t)*c_(ell^t)(z).
+Taking z=0 recovers the earlier collision count.
+This determines the entire local difference law from the
+prime-field autocorrelation and elementary divisibility,
+rather than only its zero coefficient or an average energy.
+
+BX-04.44 — EXACT_DIFFERENCE_RECURRENCE_TEST (!)
+Executed direct integer unit histograms and cyclic
+autocorrelations for every k=1,...,8, and for (ell,a) in
+ [(2,2),(2,3),(3,2),(3,3),(5,2),(5,3),
+  (7,2),(7,3),(11,2),(11,3),(13,2),(17,2),(19,2)].
+For each modulus, compared the full A_(ell,a)(z) to the
+right side of R11.1 at every residue z.
+All 22888/22888 integer comparisons passed:
+104 modulus cases, 59 good-prime and 45 bad-prime cases.
+Unlike the previous zero-collision check, these tests
+include every nonzero difference residue as well.
+
+Reproduction (executed Python 3 integer equivalent):
+from math import gcd
+def cor(k,q,p):
+    H=[0]*q
+    for x in range(1,q):
+        if x%p: H[pow(x,3*k-1,q)*(x-1)%q]+=1
+    nz=[(x,h) for x,h in enumerate(H) if h]
+    A=[0]*q
+    for x,h in nz:
+        for y,n in nz: A[(x-y)%q]+=h*n
+    return A
+checks=good=bad=0
+for k in range(1,9):
+    for p,a in [(2,2),(2,3),(3,2),(3,3),(5,2),(5,3),
+                (7,2),(7,3),(11,2),(11,3),(13,2),(17,2),(19,2)]:
+        q=p**a
+        s=q//p
+        ok=gcd(p,3*k*(3*k-1))==1
+        A,B=cor(k,q,p),cor(k,s,p)
+        for z in range(q):
+            ram=q-s if z==0 else (-s if z%s==0 else 0)
+            assert A[z]==p*B[z%s]+int(ok)*ram
+            checks+=1
+        good+=int(ok)
+        bad+=int(not ok)
+assert (checks,good,bad)==(22888,59,45)
+
+BX-04.45 — BKQRH_UNIFORM_GRID_FOURIER_MAJORANT (!!)
+Use the fixed-j rational-model scope of BX-04.29, or
+k=2,j=5. For alpha=A/B in lowest terms let M=j!,
+r=B/gcd(B,M). Write F(h) for its limiting Fourier mean
+and C(n) for the corresponding fixed-j limiting pair
+moment. Let b_(ell,t) be any of the established squared
+local Fourier bounds from BX-04.25 or .29, with
+b_(ell,0)=1, and in the general composite-weight case
+use the joint inside-M majorant of .29.
+These are nonnegative and nonincreasing in t:
+ for ell|M in the general case take b_(ell,t)=ell^(-2t);
+ for exterior ell>=7 take b_(ell,1)=min(1,C/ell),
+ b_(ell,t)=ell^(-t)*(1-1/ell)^(-2) for t>=2,
+ C=(3k+1)^2 in the general case.
+At k=2,j=5 use the sharper C=30 and exact inside
+bounds b_(2,t)=b_(3,t)=0 and
+b_(5,t)=eta^2*5^(-12*(t-1)) for t>=1.
+The monotonicity follows directly from these formulas.
+The existing CRT/weight derivations give
+ |F(h)|^2 <= m(h)
+ :=prod_{ell^a||r} b_(ell,max(a-v_ell(h),0)).
+Here v_ell(0)=infinity. The majorant depends only on
+gcd(h,r), not the primitive numerator.
+
+For each ell^a||r put
+ L_(ell,0)=b_(ell,a),
+ L_(ell,i)=b_(ell,a-i)-b_(ell,a-i+1), 1<=i<=a.
+All these numbers are nonnegative and sum to 1.
+For each d|r take lambda_d=prod_{ell^a||r} L_(ell,v_ell(d)).
+Then
+ m(h)=sum_{d|r,d|h}lambda_d, sum_{d|r}lambda_d=1.        (R11.2)
+This is a nonnegative divisor decomposition; it does not
+assert that the ACTUAL squared Fourier factors are
+constant on conductor classes.
+
+For n>=2 define K_n(x)=(1-2||x||)^(n-1).
+The Fourier coefficients of K_2 are nonnegative: its
+constant coefficient is 1/2, and for h!=0 the coefficient
+is (1-(-1)^h)/(pi^2*h^2), by direct integration.
+They are absolutely summable. Taking products of K_2
+shows that K_n has nonnegative absolutely summable Fourier
+coefficients for every n>=2. For n=1 use the constant
+kernel. Its Haar integral is 1/n. Hence the actual
+limiting moments always satisfy C(n)>=1/n.
+
+Let U_d(n) denote the kernel expectation on the uniform
+d-grid, U_d(n)=(1/d)*sum_{t=0}^{d-1}K_n(t/d).
+By positive Fourier coefficients, U_d(n)-1/n>=0.
+For n>=2, the function f(y)=(1-y)^(n-1) decreases on
+[0,1] and f(1)=0. Thus
+ U_d(n) <= 1/d+(2/d)*sum_{i=1}^{floor((d-1)/2)} f(2*i/d)
+         <= 1/d+integral_0^1 f(y)dy
+         = 1/d+1/n.
+The second inequality follows by bounding each right-endpoint
+rectangle by the integral over its interval of length 2/d.
+This also covers d=1. For n=1 the difference is exactly zero.
+By summing the nonzero Fourier terms against R11.2,
+ C(n)-1/n <= sum_{d|r}lambda_d*(U_d(n)-1/n)
+           <= sum_{d|r}lambda_d/d.                       (R11.3)
+The last quantity is the expectation of m(h) under a
+uniform residue h mod r, by the density 1/d of d|h.
+Using CRT on this uniform residue, it factors:
+ C(n)-1/n <= prod_{ell^a||r} V_(ell,a) for EVERY n>=1,
+ V_(ell,a)=ell^(-a)+(1-ell^(-1))*sum_{i=0}^{a-1}
+                           ell^(-i)*b_(ell,a-i).          (R11.4)
+The envelope is uniform in moment order, numerator and
+phase shift. It is an upper bound on the actual moment
+sequence of a rational parameter at fixed j.
+This is not a bound on a finite-prime convergence rate.
+
+In the general scope the inside-M factors satisfy
+ ell^a*V_(ell,a)=1+(1-ell^(-1))*sum_{t=1}^a ell^(-t)
+              <=1+1/ell.
+For exterior primes the exact elementary majorant is
+ ell^a*V_(ell,a)=1+(1-1/ell)*min(ell,C)
+                          +(a-1)*ell/(ell-1).             (R11.5)
+In particular the general bound is of near-inverse-denominator
+order uniformly in n: for each eps>0, the product of the
+exterior multipliers in (R11.5) is O_(k,eps)(r^eps).
+Indeed each multiplier is <=(C+1)*2^(a-1); for all large
+ell with ell^eps>=C+1 its ratio to ell^(a*eps) is <=1.
+For each remaining prime the linear function of a divided
+by ell^(a*eps) has a finite maximum, yielding an explicit
+finite product. The inside-M product is bounded in terms
+of M. Therefore, for fixed k,j,
+ sup_{n>=1}(C_(k,j)(n;A/B)-1/n)
+              <<_(k,j,eps) B^(-1+eps).
+In the irrational case all these excesses are exactly zero
+by PROOF.md. This works also for the composite weight bases
+covered by BX-04.29. The constants are not uniform in j.
+
+BX-04.46 — BKQRH_ACTUAL_WHOLE_MOMENT_PROFILE_ENCLOSURE (!!)
+Specialize to k=2,j=5. In (R11.4), the ell=2,3 factors
+are exactly ell^(-a); the ell=5 factor satisfies
+ 5^a*V_(5,a)=1+4*eta^2*sum_{i=0}^{a-1}5^(-11*i)<2.
+For ell>=7 put
+ G_p(a)=1+(1-1/p)*min(p,30)+(a-1)*p/(p-1).
+Thus for every reduced rational A/B and every n>=1,
+ 0<=C_(2,5)(n;A/B)-1/n
+       <=(2/r)*prod_{p^a||r,p>=7}G_p(a).                 (R11.6)
+Use the EXISTING BX-04.26 denominator certificate
+B>10^1230 if zeta(5) is rational, and R=floor(10^1230/120).
+Then r>R.
+
+Optimize the product with the fixed rational exponent
+theta=3/7. Put
+ J=prod_{p>=7 prime} max(1,max_{a>=1}G_p(a)^7/p^(3*a)).
+This is finite: G_p(a)<=31*2^(a-1); for p^3>=31^7 every
+ratio is <=1. For smaller primes the ratio of successive
+terms in a is decreasing, because G_p is affine positive
+with positive slope. The maximum over a>=1 can be checked
+at a=1 whenever
+ (G_p(1)+p/(p-1))^7<=p^3*G_p(1)^7.
+Executed exact integer tests showed this condition holds
+for every prime 7<=p<3019. Here 3019 is the least integer
+with 3019^3>=31^7. Exactly 429 prime factors of J exceed 1.
+The exact rational product comparison is
+ 2^7*J*10^(7*612)<R^4.
+As prod G_p(a) <= J^(1/7)*r^(3/7), R11.6 gives
+ C_(2,5)(n;A/B)-1/n <=2*J^(1/7)*r^(-4/7)<10^(-612).
+In the irrational case the excess vanishes.
+Consequently the ACTUAL whole fixed-progression limiting
+moment sequence satisfies simultaneously
+ 0 <= C_(2,5)(n)-1/n < 10^(-612), for ALL n>=1.          (R11.7)
+No zeta precision increase was used. This is stronger
+than the prior individual third-coefficient bound
+10^(-610), and holds uniformly over moment orders that
+may be arbitrarily large. It does NOT improve the
+specialized collision-only bound 10^(-1100), nor is it
+an enclosure of the outer-j residue rho.
+
+Reproduction of the final exact numerical comparison
+(executed Python 3; only integer arithmetic):
+from math import isqrt
+def prime(p):
+    return p>=2 and all(p%d for d in range(2,isqrt(p)+1))
+R=10**1230//120
+Jn=Jd=1
+used=0
+limit=3019
+assert (limit-1)**3<31**7<=limit**3
+for p in range(7,limit):
+    if not prime(p): continue
+    d=p*(p-1)
+    n=d+(p-1)**2*min(p,30)
+    step=p*p
+    assert (n+step)**7<=p**3*n**7
+    a,b=n**7,d**7*p**3
+    if a>b:
+        Jn*=a
+        Jd*=b
+        used+=1
+assert used==429
+assert 2**7*Jn*10**(7*612)<Jd*R**4
+
+BX-04.47 — EXACT_UNIFORM_MOMENT_ENVELOPE_TEST (!)
+Executed an independent exact Fraction reproduction of
+all 20 weighted histogram cases of BX-04.41, with their
+composite-base layers included. Every direct weighted
+collision mass agreed with R10.4.
+For those cases with r<=600, also formed their full integer
+cyclic difference histogram after clearing the common
+weight denominators. For invertible multipliers chosen
+from the set {1,min(7,r-1),r-1} (use {1} at r=1),
+directly evaluated the weighted kernels at moment orders
+1,2,3,4,8,16,32,64. All 368 exact comparisons passed
+ 0<=C(n)-1/n<=prod V_(ell,a).
+These are rational-model arithmetic checks, not tests of
+the actual unknown zeta numerator. The independent recheck
+of the ROUND 10 collision constant at t=3,...,11 also
+verified every stated exponent, including 1100 at t=11.
+
+Reproduction of the extra moment checks, continuing the
+weighted-histogram loop of BX-04.41 after the verification
+assert actual==inside*outside (same k,j,r,M,H):
+from math import lcm
+def b_local(k,M,p,t):
+    if t==0: return F(1)
+    if k==2 and M==120:
+        if p in (2,3): return F(0)
+        if p==5:
+            eta=F(781,3906*5**5-3125)
+            return eta**2/F(5**(12*(t-1)))
+        C=30
+    else:
+        if M%p==0: return F(1,p**(2*t))
+        C=(3*k+1)**2
+    if t==1: return min(F(1),F(C,p))
+    return F(p*p,(p-1)**2*p**t)
+def U(k,M,r):
+    return prod(F(1,p**a)+(1-F(1,p))*sum(
+        F(1,p**i)*b_local(k,M,p,a-i) for i in range(a))
+        for p,a in factors(r))
+# Insert the following block inside the existing loop:
+# Initialize moment_checks=0 before the loop.
+if r<=600:
+    l=lcm(*(x.denominator for x in H))
+    hi=[int(x*l) for x in H]
+    ww=sum(hi)
+    nz=[(i,x) for i,x in enumerate(hi) if x]
+    A=[0]*r
+    for x,h in nz:
+        for y,z in nz: A[(x-y)%r]+=h*z
+    ub=U(k,M,r)
+    mult=({1,min(7,r-1),r-1} if r>1 else {1})
+    for c in sorted(mult):
+        if gcd(c,r)!=1: continue
+        for n in (1,2,3,4,8,16,32,64):
+            total=sum(a*(r-2*min(c*t%r,r-c*t%r))**(n-1)
+                      for t,a in enumerate(A))
+            gap=F(total,ww*ww*r**(n-1))-F(1,n)
+            assert 0<=gap<=ub
+            moment_checks+=1
+# After the loop assert moment_checks==368.
+
+CORRECTION: It is unnecessary to bound every moment order
+separately or optimize the third-coefficient energy alone.
+The positive divisor majorant controls every limiting
+moment by one finite product, while R11.1 gives an exact
+local difference-distribution recurrence.
+The uniform positive-width bound (R11.7) cannot certify
+that C(n)=1/n even for a single n>=3. In particular as
+n->infinity, it is compatible with a strictly positive
+collision mass below that same bound. The sharper
+collision-only enclosure from R10.7 remains separate.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. No independent proof of
+exact vanishing, infinite rank, or cofinal exclusion of rational
+denominators has been obtained. Uniformity in n is now achieved
+at a fixed positive error, but not with error tending to zero
+as n->infinity. A mechanism supplying THAT decay, rather than
+more finite precision, is still needed. No new CX, Lean
+verification, or literature novelty assessment.
 Remaining WX endpoints: 1
