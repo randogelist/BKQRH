@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.5 | 2026-12-12 | branch main
+Version 1.6 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -1180,4 +1180,273 @@ generalize the local rational Fourier envelope to other k,
 or find genuinely unbounded arithmetic denominator exclusion.
 No novelty or Lean verification claim. Existing AX paper
 dependencies retain their recorded evidence status.
+
+ROUND 07 — 2026-12-12
+Meso unchanged. Exact prime-power square-root identity and
+multiplicative energy envelope. Provider PATCH-NOTES.json reread
+at observed main 65bf1f1591988e0fb3b73260a2bee50ab815506d.
+No consumer pin adoption, new CX, Lean, or CI execution.
+Reuse the existing established finite-field Weil estimate AX-04.04.
+The new cutoffs and certificate precision are test-design choices.
+
+BX-04.23 — BKQRH_EXACT_PRIME_POWER_STATIONARY_PHASE (!!)
+For every prime ell>=7, integer a>=2, q=ell^a, and integer
+u coprime to ell, define the unnormalized unit sum
+ S_q(u)=sum_{x mod q, ell not dividing x}
+             exp(2*pi*i*u*P(x)/q), P(x)=x^5(x-1).
+Then EXACTLY
+ |S_q(u)|^2=q.                                             (R07.1)
+In particular the normalized squared Fourier factor is
+ q/phi(q)^2=(1-1/ell)^(-2)*ell^(-a).
+Proof: P'(x)=x^4*(6*x-5). On units it has exactly one root
+modulo every ell^m, namely x*=5/6 in the corresponding ring.
+
+For a=2m, m>=1, write x=x0+ell^m*y with x0 a unit modulo
+ell^m and y modulo ell^m. Taylor expansion modulo ell^(2m)
+reduces the y sum to a linear character. It vanishes unless
+P'(x0)==0 mod ell^m, in which case it equals ell^m.
+Only one x0 survives, so |S_q(u)|=ell^m.
+
+For a=2m+1, m>=1, split instead into x0 modulo ell^(m+1)
+and y modulo ell^m. The linear y sum vanishes unless
+P'(x0)==0 mod ell^m. Choose an integer x* representing
+5/6 modulo ell^(m+1). The surviving x0 classes are
+x*+ell^m*z for z modulo ell. The phase is independent of
+the chosen representative of each surviving x0 class mod
+ell^(m+1). Taylor expansion at x* gives, modulo ell^(2m+1),
+ P(x*+ell^m*z)==P(x*)+ell^(2m)*P''(x*)*z^2/2.
+The linear term vanishes since ell^(m+1)|P'(x*), and the
+cubic and higher terms vanish since 3m>=2m+1.
+At the critical root P''(x*)/2==3*x*^4 mod ell, a unit.
+Thus S_q(u) is a unit complex phase times ell^m times a
+nondegenerate quadratic Gauss sum over F_ell. The latter
+has squared modulus ell: expand the square, then change
+variables from (z,w) to (z-w,z+w), a bijection since ell
+is odd; additive orthogonality leaves exactly ell.
+Hence |S_q(u)|^2=ell^(2m+1). This proves R07.1 by
+elementary arithmetic and character orthogonality.
+
+BX-04.24 — EXACT_CYCLOTOMIC_AUTOCORRELATION_TEST (!)
+Independent integer check of R07.1 without evaluating complex
+exponentials. Let H_t count units x mod q with P(x)==t mod q.
+Let A_t=sum_{v mod q} H_v*H_(v-t), the cyclic difference count.
+Then |S_q(u)|^2=sum_t A_t*zeta_q^(u*t).
+The polynomial sum_t A_t*Z^t reduces modulo the prime-power
+cyclotomic polynomial Phi_q(Z)=sum_{j=0}^{ell-1}Z^(j*q/ell)
+to the CONSTANT q iff
+ A_(b+j*q/ell)-A_(b+(ell-1)*q/ell)
+ = q if b=j=0, and 0 otherwise,
+ for 0<=b<q/ell, 0<=j<ell-1.
+This criterion proves the squared-modulus identity simultaneously
+for all primitive numerators u in each tested modulus.
+Executed the exact histogram and cyclic difference computation:
+ ell    a    q      checked coefficients
+ 7      2    49     42
+ 7      3    343    294
+ 7      4    2401   2058
+ 11     2    121    110
+ 11     3    1331   1210
+ 13     2    169    156
+ 13     3    2197   2028
+ 17     2    289    272
+ 19     2    361    342
+ 23     2    529    506
+ 31     2    961    930
+All 7948 coefficient checks passed. Computation used integer-valued
+JavaScript Number operations; all intermediate integer magnitudes
+are below 2^53 in these cases, so the comparisons are exact.
+These are finite checks of the general paper derivation, not
+Lean verification.
+
+Reproduction (Python 3 integer equivalent):
+cases=[(7,2),(7,3),(7,4),(11,2),(11,3),(13,2),(13,3),
+       (17,2),(19,2),(23,2),(31,2)]
+checks=0
+for ell,a in cases:
+    q=ell**a
+    s=q//ell
+    H=[0]*q
+    for x in range(1,q):
+        if x%ell:
+            H[pow(x,5,q)*(x-1)%q]+=1
+    nz=[(t,n) for t,n in enumerate(H) if n]
+    A=[0]*q
+    for t,n in nz:
+        for v,m in nz:
+            A[(t-v)%q]+=n*m
+    for b in range(s):
+        for j in range(ell-1):
+            assert A[b+j*s]-A[b+(ell-1)*s]==(
+                q if b==j==0 else 0)
+            checks+=1
+assert checks==7948
+
+BX-04.25 — BKQRH_DENOMINATOR_EULER_ENVELOPE (!!)
+Keep k=2, j=5, M=120, alpha=A/B rational in lowest terms,
+r=B/gcd(B,M). From BX-04.19 the local Fourier factors
+factorize over the conductor r_h=r/gcd(r,h).
+Define upper bounds b_(ell,t) on the SQUARED absolute value
+of a primitive local factor with conductor ell^t, setting
+b_(ell,0)=1. For t>=1 take
+ b_(2,t)=b_(3,t)=0,
+ b_(5,t)=eta^2*5^(-12*(t-1)),
+ eta=781/(3906*5^5-3125)<1/5,
+ b_(ell,1)=min(1,30/ell) for ell>=7,
+ b_(ell,t)=(1-1/ell)^(-2)*ell^(-t) for ell>=7,t>=2.
+The 2,3,5 cases are exact by the earlier local-weight derivation.
+The ell>=7,t>=2 case is exact by R07.1.
+For t=1 use the classical degree-six Weil estimate from
+AX-04.04. At ell<31 the trivial bound is enough; at ell>=31,
+ (5+1/sqrt(ell))/(1-1/ell)
+ <= (26/5)*(31/30)=403/75,
+ whose square is strictly below 30. This bounds the squared
+normalized unit sum by 30/ell.
+
+For ell^a exactly dividing r put
+ E_(ell,a)=(1-ell^(-2))*sum_{j=0}^{a-1}
+           ell^(-2*j)*b_(ell,a-j)+ell^(-2*a).
+Then the exact multiplicative upper envelope is
+ Delta(A/B) <= (2/3)*prod_{ell^a||r} E_(ell,a).              (R07.2)
+Proof: apply BX-04.11 to the product bound on squared Fourier
+factors. Give positive integers h the probability weights
+ h^(-2)/zeta(2). For any finite set of primes their valuations
+are independent geometric variables with probabilities
+ (1-ell^(-2))*ell^(-2*j), j>=0.
+This follows by summing h^(-2) over multiples and finite
+inclusion-exclusion, or by the absolutely convergent Euler
+product. Clipping v_ell(h) at a gives tail mass ell^(-2*a).
+Hence the expectation of the product of the b factors is
+exactly the product of the E factors. Multiply by
+(4/pi^2)*zeta(2)=2/3 to get R07.2.
+Only the envelope factorizes; equality of the actual energy
+with that product is NOT asserted in general.
+
+The first local factors simplify:
+ E_(2,a)=2^(-2a), E_(3,a)=3^(-2a),
+ E_(5,a)=5^(-2a)*(1+24*eta^2*
+                         sum_{i=0}^{a-1}5^(-10i)).
+Thus E_(ell,a)<=ell^(-a/2) for ell=2,3,5: at ell=5 the
+parenthetical factor is less than 2 by eta<1/5 and the
+geometric series, while 2<=5^(3a/2).
+For ell>=7 and a>=2,
+ ell^a*E_(ell,a)
+ <= (7/6)^2*sum_{j=0}^{a-2}ell^(-j)
+      +ell^(2-a)+ell^(-a)
+ <= (7/6)^3+1+1/49 < 3.
+Since ell^(a/2)>=7, E_(ell,a)<=ell^(-a/2).
+For a=1 and ell>=7 the bound is
+ E_(ell,1)<=min(1,31/ell).
+It follows that
+ E_(ell,1)<=ell^(-1/2)*sqrt(min(ell,961/ell)).
+For ell>=961 the extra factor is <=1.
+Define the finite explicit rational constant
+ J=prod_{7<=ell<961, ell prime} min(ell,961/ell).
+All included factors are >=1; including unused primes only
+weakens the bound. Applying R07.2 gives the improved uniform
+square-root envelope
+ 0<Delta(A/B)<= (2/3)*sqrt(J/r)
+                 <= (2/3)*sqrt(120*J/B).                  (R07.3)
+For irrational alpha Delta(alpha)=0 by the existing Rhin/Weyl
+argument. The estimate is independent of the numerator and
+of the factorization type of the hypothetical denominator.
+It strengthens the B^(-1/3) exponent of BX-04.20 to B^(-1/2).
+When a denominator's factorization is known, R07.2 can be
+substantially sharper than R07.3. In particular denominators
+supported on 2,3,5 give essentially r^(-2) decay.
+
+BX-04.26 — BKQRH_IMPROVED_ACTUAL_LIMIT_ENCLOSURE (!!)
+Computed J using trial division and exact rational products:
+ 159 primes in [7,961); J<10^75.
+The existing BX-04.21 certificate B>10^614 and the exact
+comparison 480*J*10^536<10^614 give, using R07.3, the
+improved unconditional fixed-level actual limit bound
+ 0<=C_(2,5)(3)-1/3<10^(-268).
+The conservative factor 480 is 4*120; we use 2 instead of
+the smaller coefficient 2/3 in R07.3 for simplicity.
+
+Then run the identical directed positive-Euler-transform and
+Farey algorithm from BX-04.21 at N=8192. The exact integer
+bracket for zeta(5)-1 was strictly interior to adjacent
+determinant-one rational endpoints. The loop took 2327
+steps, including the final bracket check. The sum of the
+neighbor denominators has 1231 decimal digits, starting
+ 5021973881744535430797306946504355438145213212134189729.
+Consequently any reduced denominator of zeta(5), if rational,
+satisfies B>10^1230.
+Using the new exact product comparison
+ 480*J*10^1152<10^1230,
+the two arithmetic cases (irrational Delta=0; rational
+R07.3 and B>10^1230) establish
+ 0 <= C_(2,5)(3)-1/3 < 10^(-576).                         (R07.4)
+This is a bound on the actual infinite-prime limit at fixed
+j=5, with no assertion about the outer j limit or rho.
+
+Reproduction (Python 3 equivalent to executed exact BigInt
+arithmetic; no floating-point evaluation of zeta or Fourier sums):
+from fractions import Fraction
+from math import isqrt, prod
+def prime(n):
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+ps=[p for p in range(7,961) if prime(p)]
+assert len(ps)==159
+J=prod((min(Fraction(p),Fraction(961,p)) for p in ps),
+       start=Fraction(1))
+assert J<10**75
+assert 480*J*10**536<10**614
+N=8192
+T=2**N
+tail=T-1
+c0=1
+S=0
+for m in range(N):
+    S+=((-1)**m*tail)//(m+1)**5
+    c0=c0*(N-m)//(m+1)
+    tail-=c0
+assert tail==0
+D=15*T
+L=16*S-D
+U=16*(S+N+1)-D
+assert 0<L<=U<D
+a,b,c,d=0,1,1,1
+for steps in range(1,100001):
+    x,y=a+c,b+d
+    if x*D<L*y:
+        k=(L*b-D*a-1)//(D*c-L*d)
+        assert k>=1
+        a,b=a+k*c,b+k*d
+    elif x*D>U*y:
+        k=(D*c-U*d-1)//(U*b-D*a)
+        assert k>=1
+        c,d=c+k*a,d+k*b
+    else:
+        break
+else:
+    raise ArithmeticError("no bracket")
+assert steps==2327
+assert b*c-a*d==1
+assert a*D<L*b and U*d<c*D
+assert b+d>10**1230
+assert len(str(b+d))==1231
+assert str(b+d).startswith(
+    "5021973881744535430797306946504355438145213212134189729")
+assert 480*J*10**1152<10**1230
+
+CORRECTION: The prior conductor envelope discarded the exact
+prime-power stationary phase and the multiplicative distribution
+of the h^(-2) weights. R07.1--R07.3 preserve those arithmetic
+features and strengthen the bound without any new conjecture.
+At the OLD denominator precision alone the certified exponent
+improves from 159 to 268; at the new precision it is 576.
+No positive-width interval certifies equality to zero.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The newly established fixed-j enclosure R07.4 is partial progress,
+not a solution of the irrationality or residue problem. Neither
+the exact prime-power formula nor the Euler envelope excludes
+rational parameters of arbitrarily large denominator. The
+Farey algorithm cannot be assumed to yield cofinally unbounded
+denominator exclusions for zeta(5). Further work should target
+an independent unbounded denominator obstruction or another
+exact vanishing argument, not just more numerical precision.
+No new CX, Lean verification, or literature novelty assessment.
 Remaining WX endpoints: 1
