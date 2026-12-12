@@ -1,0 +1,181 @@
+BKQRH ARITHMETICS — B-TIER 01
+VERSION: 1.0 / round 01 / 2026-12-12
+BRANCH: main
+MODE: B-Tier
+PUBLICATION WORKFLOW: user-directed cumulative updates of this file after
+each substantive arithmetic research response. Preserve prior rounds and
+the canonical BKQRH definition. No automated background publishing.
+MACRO: arithmetic testing and discovery of nontrivial BKQRH identities.
+MESO (first specialization): quantitative arithmetic certificates and
+a threshold criterion for zeta(5), without assuming its irrationality.
+SOURCE: ../README.md, ../PROOF.md, ../DISK.md, ../BKQRH_B-TIER.txt.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+no consumer provider pin found in the initial BKQRH root listing;
+no pin adopted. Test CI contract observed; no Lean execution requested.
+No classical RH, BKQRH, or odd-zeta irrationality conjecture is admitted.
+The inherited continuation and disk lemma are paper results, not
+Lean-verified. Arithmetic checks below use exact rational integers only.
+
+AX-01 (inherited paper input): a_k = zeta(2k+1)-1 > 0;
+rho = sum_{k>=1} e_k a_k, e_k=1 iff zeta(2k+1) is rational,
+and e_1=0 by Apery. Sum a_k = 1/4. See PROOF.md.
+AX-02 (inherited paper input): beta(u)=Re s(u), beta(0)=1/2,
+20/19 < beta'(u) < 20/11, 0<=u<=1/4. Re s_B=beta(4rho).
+See DISK.md. This gives horizontal displacement bounds for any two
+parameters; endpoint inequalities use the mean value theorem.
+AX-03: elementary integral comparisons, Euler--Maclaurin expansion
+with alternating remainder for the positive-real Hurwitz zeta tail,
+and the elementary Farey determinant identity. Derivations below.
+
+BX-AR01: SUPERINCREASING RESIDUE DIGITS (paper).
+For every k>=1, a_{k+1} < a_k/4 because each summand is
+multiplied by m^(-2)<=1/4, strictly for m>=3.
+Hence T_k=sum_{j>k}a_j < a_k/3.
+With R_k=rho-sum_{j<k}e_j a_j:
+  e_k=0 -> 0<=R_k<=T_k<a_k/3;
+  e_k=1 -> a_k<=R_k<=a_k+T_k.
+Consequently e_k=0 iff R_k<a_k/2, and the alternative intervals
+are separated by a gap >2a_k/3. If two bit sequences differ
+first at k, their encoded residues differ in absolute value
+by at least a_k-T_k>2a_k/3. The residue encoding is injective.
+This is a deterministic digit decoder GIVEN a rigorous enclosure
+for the actual residue, not an algorithm for obtaining that enclosure.
+
+BX-AR02: ZETA5 DISPLACEMENT THRESHOLD (paper, depends AX-01/02).
+By integral comparison:
+  1/32 < a_2 <
+  1/32+1/243+1/1024+1/1024 = 4643/124416 < 3/80.
+Thus T_2<a_2/3<1/80. Since e_1=0:
+  zeta(5) irrational -> rho<=T_2<1/80
+                       -> beta(4rho)<1/2+1/11=13/22;
+  zeta(5) rational -> rho>=a_2>1/32
+                     -> beta(4rho)>1/2+5/38=12/19.
+The zero-displacement inequalities are strict for rho>0; for rho=0
+beta=1/2 directly. Since 13/22 < 3/5 < 12/19:
+  zeta(5) irrational <=> rho<1/32
+                     <=> Re s_B<3/5.
+The complementary rational case has Re s_B>3/5.
+No BKQRH or classical RH assumption is needed for this implication,
+given the inherited paper results. This does NOT determine rho.
+
+BX-AR03: EXACT FINITE HARMONIC PHASE ENCLOSURE (paper).
+At k=2, P(p)=p^5(p-1), H(p)=sum_{m=1}^{p-1}1/m^5,
+t_2(p)=P(p)H(p) is the exact canonical BKQRH phase.
+Write B_2r for Bernoulli numbers and
+  S_R(p)=1/(4p^4)+1/(2p^5)
+          +sum_{r=1}^R B_2r*(2r+1)(2r+2)(2r+3)/(24p^(4+2r)).
+For p>=1,
+  L_p=H(p)+S_6(p) < zeta(5) < U_p=H(p)+S_7(p),
+  U_p-L_p=595/(3p^18).
+Proof: sum the Laplace integrals for m^(-5) to obtain the tail
+(1/24) integral_0^infty x^4 exp(-px)/(1-exp(-x)) dx.
+The standard partial fraction formula for coth gives
+1/(1-exp(-x))=1/x+1/2+2x sum_{n>=1}1/(x^2+4pi^2 n^2).
+Expand each positive denominator by a finite geometric sum:
+after R terms the remainder has sign (-1)^R, and magnitude
+strictly less than the next term in absolute value. Integrate
+against the positive weight; the resulting coefficients are
+B_2r*(2r+3)!/(24*(2r)!) and the stated tail bounds follow.
+In particular P(p)L_p=t_2(p)+P(p)S_6(p) is an exactly
+corrected arithmetic phase, with error < P(p)*595/(3p^18).
+It does not use a floating-point zeta value.
+
+BX-AR04: FINITE DENOMINATOR EXCLUSION (paper + exact arithmetic run).
+Prime p=1021, congruent 1 mod 30. The exact rational interval
+(L_p,U_p) is enclosed by the adjacent Farey fractions
+ A/B = 20444781040548260848976025/19716688013352946407537424
+ C/D = 1204869335317041159954724/1161960733851174554723479.
+Exact checks:
+ A/B < L_p <= (A+C)/(B+D) <= U_p < C/D;
+ B*C-A*D=1.
+For any reduced rational h/q strictly between A/B and C/D,
+ Bh-Aq>=1, Cq-Dh>=1; q=D*(Bh-Aq)+B*(Cq-Dh)>=B+D.
+Therefore, if zeta(5)=h/q in lowest terms, necessarily
+  q >= 20878648747204120962260903.
+This is a finite arithmetic exclusion, NOT a proof of irrationality.
+The mediant in the enclosure shows that the enclosing interval alone
+cannot rule out every rational denominator.
+Interval width at p=1021 approximately 1.36437060301e-52;
+these decimals are display only. All proof comparisons are exact.
+
+BX-AR05: THREE-PRIME PAIR TEST (paper + exact arithmetic run).
+Choose primes 31,151,1021, all congruent 1 modulo 30.
+P(31)=858874530
+P(151)=11775408862650
+P(1021)=1131693658218883020
+For p<q in this sample, let Delta=P(q)-P(p)>0.
+If zeta(5)=a/b and b divides Delta, then ||Delta*zeta(5)||=0.
+Using the exact interval at 1021,
+  ||Delta*zeta(5)|| >= ||Delta*L_1021||-Delta*(U_1021-L_1021).
+All three lower bounds are strictly >1/100 (exact tests).
+Approximate distances at the corrected lower phase:
+  (31,151):  0.335365018255
+  (31,1021): 0.397982058138
+  (151,1021):0.0626170398827.
+Hence any reduced rational denominator would divide none of the
+three positive multiplier differences. Their gcd is 30.
+The uncorrected canonical pair distances are approximately
+0.346326980823, 0.0886922673838, 0.435019248206.
+Using only these three selected primes (NOT the full prime cutoff),
+the normalized canonical n=2 pair kernel is approximately
+0.613287602064, with exact weight W=1-5^(-5*v_5(p-1)).
+This finite sample is not a bound for the iterated limiting c_2(2).
+The denominator-divisor exclusion is logically redundant with
+AR04 for smaller denominators but provides a direct BKQRH phase test.
+
+REPRODUCTION (Python 3 standard library, no Lean):
+from fractions import Fraction as F
+from math import gcd, isqrt
+bernoulli=[F(1,6),F(-1,30),F(1,42),F(-1,30),F(5,66),F(-691,2730),F(7,6)]
+def H(p):
+    return sum((F(1,m**5) for m in range(1,p)),F(0))
+def P(p):
+    return p**5*(p-1)
+def enclosure(p):
+    l=H(p)+F(1,4*p**4)+F(1,2*p**5)
+    for r,b in enumerate(bernoulli[:6],1):
+        l+=b*F((2*r+1)*(2*r+2)*(2*r+3),24*p**(4+2*r))
+    return l,l+F(595,3*p**18)
+def dist(x):
+    r=x-x.numerator//x.denominator
+    return min(r,1-r)
+ps=[31,151,1021]
+assert all(p%30==1 and all(p%d for d in range(2,isqrt(p)+1)) for p in ps)
+l,u=enclosure(1021)
+A,B=20444781040548260848976025,19716688013352946407537424
+C,D=1204869335317041159954724,1161960733851174554723479
+assert B*C-A*D==1
+assert F(A,B)<l<=F(A+C,B+D)<=u<F(C,D)
+assert B+D==20878648747204120962260903
+deltas=[P(q)-P(p) for p in ps for q in ps if p<q]
+assert all(dist(d*l)-d*(u-l)>F(1,100) for d in deltas)
+assert gcd(gcd(deltas[0],deltas[1]),deltas[2])==30
+assert F(1,32)+F(1,243)+F(1,1024)+F(1,1024)<F(3,80)
+def weight(p):
+    a=p-1; h=0
+    while a%5==0:
+        a//=5; h+=1
+    return 1-F(1,5**(5*h))
+ts={p:P(p)*H(p) for p in ps}
+ws={p:weight(p) for p in ps}
+sample=sum((ws[p]*ws[q]*(1-2*dist(ts[p]-ts[q])) for p in ps for q in ps)/sum(ws.values())**2
+assert F(61328,100000)<sample<F(61329,100000)
+print("EXACT_ARITHMETIC_CHECKS_PASS",B+D)
+
+CX: none introduced. No assumption that the actual residue is small.
+
+WX-AR01: obtain an unconditional, certified upper enclosure rho<1/32
+(or equivalently Re s_B<3/5) from canonical finite prime-pair arithmetic.
+The nested limits currently have no usable effective convergence
+certificate uniform over the needed modulus/denominator cases.
+WX-AR02: alternative arithmetic route: establish unbounded reduced
+denominator exclusion for zeta(5) by a new uniform/certificate mechanism;
+a single or finitely many AR04 runs does not establish this.
+These are alternative routes to the first specialization. Neither
+is proved. Existing BKQRH root dossier remains unchanged.
+
+SIGNIFICANCE: !! AR01/02 provide separated residue digits and a concrete
+single-zero threshold, new within this arithmetic dossier (no claim of
+literature novelty). ! AR03/04/05 demonstrate exact finite tests and
+their limitations. No Lean compilation or final certification claimed.
+Remaining WX endpoints: 2
