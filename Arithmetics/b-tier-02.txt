@@ -1,0 +1,171 @@
+BKQRH ARITHMETICS / B-TIER 02
+=============================
+VERSION: 1.0
+DATE: 2026-12-12
+BRANCH: main
+MODE: B-Tier
+TARGET: BKQRH_RESIDUE_DECODER; finite certified separation and actual zeta(5) threshold.
+MACRO: Preserve canonical BKQRH; test arithmetic consequences and find nontrivialities.
+SOURCE: BKQRH main at observed commit 8e46a6fa385522cc7021e93bbe1dba593f99be40, README.md, PROOF.md, DISK.md, BKQRH_B-TIER.txt.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d; README, GPT, INDEX, active patch notes and Test CI contract inspected. No BKQRH-specific provider pin was visible in the source root; no adoption or change of pin, no Lean/CI submission or polling. This is authorized arithmetic TXT publication only. The arithmetic tests below use integer arithmetic, not Lean.
+The Arithmetics directory was absent at inspection; b-tier-01.txt is not modified or presumed read.
+
+AX / DEPENDENCIES
+AX02-01: Canonical paper identity (source BX-01/02):
+    a_k = zeta(2k+1)-1 = sum_{m>=2} m^(-2k-1);
+    eps_k = 1 if zeta(2k+1) is rational, 0 otherwise;
+    rho = Res_{s=2} B(s) = sum_{k>=2} eps_k a_k.
+    eps_1=0 by Apery. Sum_{k>=1} a_k=1/4.
+    B(s)=(1/4-rho) zeta(s)+rho zeta(s-1).
+AX02-02: Canonical disk paper result (source BX-03/04):
+    f_u=(1-u)zeta(s)+u zeta(s-1), u in [0,1/4].
+    beta(u)=Re s(u), beta(0)=1/2,
+    20/19 < beta'(u) < 20/11.
+    beta_B=beta(4rho), 0<=rho<1/16.
+Both source results remain paper-derived, not Lean-verified here.
+CX: None newly assumed. No RH or BKQRH hypothesis used below.
+The source identities are dependencies, not independently reverified in this round.
+
+BX02-01 / SUPERINCREASING RESIDUE WEIGHTS [!!]
+For every k>=1, a_{k+1}<a_k/4:
+    a_{k+1} = sum_{m>=2} m^(-2k-1)/m^2.
+Every summand is <=1/4 of its counterpart and m=3 is strictly smaller.
+Iterate and sum a geometric series:
+    T_k := sum_{j>k} a_j < a_k/3.
+Tonelli and the geometric sum also give the exact identity
+    T_k = sum_{m>=2} 1/(m^(2k+1)(m^2-1)).
+If two bit sequences eps,eta indexed by k>=2 first differ at r, then
+    |rho(eps)-rho(eta)| >= a_r-T_r > (2/3)a_r > (1/3)4^(-r).
+The last strict inequality uses a_r>2^(-2r-1).
+Thus the map from all binary sequences to possible residues is injective.
+For any two distinct prefixes through K, ALL possible infinite extensions
+have separation > (1/3)4^(-K). The theoretical set of subset sums is not a
+claim that each hypothetical sequence occurs for the actual zeta function.
+
+BX02-02 / EXACT BIT DECODER [!!]
+Let R_k=rho-sum_{j=2}^{k-1} eps_j a_j.
+If eps_k=0, 0<=R_k<=T_k<a_k/3.
+If eps_k=1, a_k<=R_k<=a_k+T_k.
+Consequently eps_k=0 iff R_k<a_k/2, and eps_k=1 iff R_k>a_k/2.
+Equality is impossible. A certified interval containing actual R_k that
+lies wholly on one side of a_k/2 certifies that bit. Account for all
+uncertainty in the subtracted weights and previous bits.
+More generally, any certified enclosure of actual rho narrower than the
+minimum separation of prefix-extension sets through K determines at most
+one prefix; since actual rho belongs to one, it determines exactly one
+provided the corresponding sets are identified with sufficiently rigorous
+bounds. No assumption of ability to compute rho is made.
+
+BX02-03 / EXACT ARITHMETIC PREFIX ENCLOSURES
+Choose integer S=10^40 and N=128. For a_k, sum floors of
+S/m^(2k+1) over 2<=m<=N; call the resulting integer L_k.
+Use U_k=L_k+(N-1)+ceil(S/(2k*N^(2k))).
+The lower bound follows termwise; the upper bound follows from at most
+N-1 units lost by flooring and the decreasing-series integral estimate
+sum_{m>N} m^(-2k-1) <= integral_N^infty x^(-2k-1) dx.
+Analogously define TL_k by summing floors of S/[m^(2k+1)(m^2-1)].
+For m>=2, 1/(m^2-1)<=4/(3m^2); hence
+TU_k=TL_k+(N-1)+ceil(4*S/[3*(2k+2)*N^(2k+2)]).
+Then S*a_k in [L_k,U_k] and S*T_k in [TL_k,TU_k].
+For a prefix eps_2,...,eps_K, enclose ALL possible extension residues by
+    [sum eps_k L_k, sum eps_k U_k + TU_K]/S.
+Sorting these finite intervals and checking adjacent positive gaps
+certifies pairwise disjointness with an explicit minimum gap.
+
+EXECUTED INTEGER TEST / REPRODUCER (Python 3, no dependencies):
+S=10**40
+N=128
+def cd(x,y): return -(-x//y)
+def weight(k):
+    lo=sum(S//m**(2*k+1) for m in range(2,N+1))
+    return lo,lo+(N-1)+cd(S,2*k*N**(2*k))
+def tail(k):
+    lo=sum(S//(m**(2*k+1)*(m*m-1)) for m in range(2,N+1))
+    return lo,lo+(N-1)+cd(4*S,3*(2*k+2)*N**(2*k+2))
+K=12
+weights=[weight(k) for k in range(2,K+1)]
+_,TU=tail(K)
+intervals=[]
+for mask in range(1<<(K-1)):
+    lo=hi=0
+    for i,(l,u) in enumerate(weights):
+        if mask & (1<<(K-2-i)):
+            lo+=l
+            hi+=u
+    intervals.append((lo,hi+TU,mask))
+intervals.sort()
+g=min(intervals[i+1][0]-intervals[i][1]
+      for i in range(len(intervals)-1))
+assert len(intervals)==2048
+assert g==189378879913481950572863534892199
+assert g>0
+a,b=weight(2)
+t,u=tail(2)
+assert 800*u<11*S
+assert 800*a>19*S
+print(len(intervals),g)
+
+Observed output quantities:
+    N=128; K=12 (odd orders 5,...,25), 2048 prefixes.
+    Minimum adjacent certified gap = 189378879913481950572863534892199 / 10^40
+      > 0.000000018937887991.
+    No overlapping intervals. Last-index tail upper bound < 0.000000009934255052
+      (outward rounded).
+    a_2 in [0.036927754226,0.036927755158].
+    T_2 in [0.011015341696,0.011015341698].
+    80*T_2/11 <= 0.080111575979.
+    80*a_2/19 >= 0.155485280953.
+The test calculates hypothetical extensions; it does not locate actual rho.
+The Python reproducer embeds the same arithmetic and the integer assertions;
+the interval enumeration, exact gap and threshold comparisons were executed.
+
+BX02-04 / ZERO-LOCATION DECODER [!!]
+By AX02-02, for hypothetical residues x,y in [0,1/16] with x<y,
+    (80/19)(y-x) < beta(4y)-beta(4x) < (80/11)(y-x).
+Integrate the derivative on [4x,4y]. Hence ordered prefix-extension sets
+remain separated after passage to the disk zero's horizontal coordinate.
+For the 2048 checked prefixes the gap in beta is strictly greater than
+(80/19)*g/S. The coordinate determines the full residue and thus its bits.
+An enclosure of the actual zero must distinguish the corresponding image
+sets, not merely a root of a chosen hypothetical mixture f_u.
+
+BX02-05 / ZETA5 THRESHOLD [!!]
+If eps_2=0, rho<=T_2, hence beta_B<=1/2+(80/11)T_2
+    <= 0.580111575979 < 3/5.
+If eps_2=1, rho>=a_2, hence beta_B>1/2+(80/19)a_2
+    >= 0.655485280953 > 3/5.
+Therefore, unconditionally as a paper equivalence depending on AX02-01/02,
+    zeta(5) irrational iff beta_B<3/5 iff rho<a_2/2 iff rho<a_2.
+The threshold in the middle is not an assumption that beta_B<3/5.
+No conjecture is used to establish the equivalence.
+Indeed (0.580112,0.655485) is excluded for beta_B.
+This provides a finite target enclosure for the actual parameter,
+but no independent procedure to enclose that parameter is established.
+
+BX02-06 / DIRICHLET COEFFICIENT READOUT
+For b_n=n*sum_{k>=1} a_k c_k(n), the canonical coefficient identity gives
+    b_n = 1/4+(n-1)rho.
+Thus rho=b_2-1/4=b_(n+1)-b_n.
+For n=2 the finite rational prime-pair sums provide candidate approximants.
+The defining limit has X->infinity at fixed j before j->infinity.
+Finite sample data without a valid error bound for the actual iterated
+limit cannot certify rho or individual zeta rationality. An interval
+certifying b_2<1/4+a_2 (or rho<a_2) would imply zeta(5) irrational.
+Computing b_2 by substituting the desired rationality bits would be circular.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD
+Obtain an independent certified bound rho<a_2, or equivalently
+beta_B<3/5, or b_2<1/4+a_2, for the ACTUAL BKQRH function.
+Candidate next step: derive a usable upper estimate for the actual n=2
+prime-pair coefficient without silently interchanging the j and X limits
+or assuming zeta(5) irrational. This endpoint remains open.
+The general proof of BKQRH, RH, and irrationality of every odd zeta value
+is outside this local arithmetic threshold scope and remains open.
+
+EVIDENCE
+BX02-01..06 on-paper results dependent on canonical paper inputs;
+finite integer tests executed for the stated hypothetical configurations.
+No Lean verification, certification, actual rho enclosure or actual bit
+beyond Apery's theorem claimed. Novelty relative to the literature was
+not checked. No other dossier changed.
+Remaining WX endpoints: 1
