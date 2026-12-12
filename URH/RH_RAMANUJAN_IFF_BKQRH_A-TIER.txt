@@ -1,0 +1,41 @@
+RH_AND_RANK_ONE_RAMANUJAN_IFF_BKQRH
+====================================
+DATE: 2026-12-12
+BRANCH: main
+MODE: A-Tier
+STATUS: REMOTE_WORK_CHECK_RUNNING; NOT YET VERIFIED
+
+TARGET
+  (RH_zeta AND RAM_BKQR) IFF BKQRH
+
+FORMAL SOURCE
+Repository: randogelist/attack-on-stokes
+Commit: a31470da28c753f48e55d50ce2bd328ddfafb881
+Package: BKQRH_OZI
+Module target: +BKQRH_OZI.RHRamanujan.main:leanArts
+Worker assignment: leaner-e-03
+
+SUBMISSION
+Scheduler repository: randogelist/test
+Request: bkqrh-rh-ramanujan-a31470d-e03-r1
+Request commit: fd258bdb2eb8fcd006004f61caf5cbfd8ce3099c
+Workflow run: 48998411396
+Job: 150709106081
+
+FORMAL SCOPE
+The Lean target formalizes the closed ten-endpoint algebraic spine. It uses
+CanonicalBKQRData as an explicit theorem-input structure containing exactly:
+  OZI iff rho = 0;
+  BKQRH iff RiemannHypothesis and OZI;
+plus rho >= 0 and the canonical range rho < 1/16.
+It constructs the rank-one parameter alpha_B = 1 + 4*rho, proves
+RAM_BKQR iff rho = 0, and derives both orientations of the capstone.
+No global axiom declaration and no unresolved URH-to-Ramanujan transport are
+introduced by the target.
+
+EVIDENCE BOUNDARY
+Request publication and scheduler validation establish submission only.
+At the recorded observation the assigned Leaner-03 job was in progress.
+A matching FINISHED receipt with exit code and diagnostics is still required.
+No `conditional-formal-closure` sign is emitted. A native work pass would still
+not be final certification, database admission, or binary publication.
