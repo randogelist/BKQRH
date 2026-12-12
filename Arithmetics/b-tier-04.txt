@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.15 | 2026-12-12 | branch main
+Version 1.16 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -4829,4 +4829,563 @@ An independent exact vanishing argument or genuinely
 unbounded individual denominator exclusion is still needed.
 No new CX assumptions, Lean verification or literature
 novelty assessment.
+
+ROUND 17 — 2026-12-12
+Meso unchanged. Joint character decay, denominator-uniform relative
+convolution mixing, exact axis conductor and finite spectral
+quadrature for the actual four-order joint projection.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests below were actually executed in the assistant
+workspace with Python exact integers/Fractions; the axis tests
+additionally use SymPy integer determinants and Smith normal forms.
+No new zeta digits, hashes, floating exponential sums, or remote
+compiler work. The chosen orders and test moduli are auxiliary
+research within the existing goal. No literature novelty claim.
+
+BX-04.74 — BKQRH_PRIMITIVE_POLYNOMIAL_CONDUCTOR_DECAY (!!)
+Use the fixed-j scope of BX-04.63 with a nonempty finite set K,
+d=|K|, D=3*max(K), M=j!, j>=D+1. Retain the joint product
+weight and the rational support group H of R15.2.
+We first use the UNWEIGHTED normalized rational law mu0:
+the uniform distribution of admissible t mod Q pushed to H
+by the rational phase vector, after removing its common shift.
+By CRT this law is the product of its local unweighted laws.
+
+For a prime p, let chi be a character of the local generated
+subgroup H_p. By elementary finite abelian character extension
+(e.g. successive extension along cyclic quotient generators),
+chi extends to its ambient product of cyclic p-groups.
+Using common modulus p^A, A=max_i v_p(r_i), it is represented
+on admissible arguments by an integer polynomial divided by
+p^A. For p|M use the polynomials f_i(t) from R15.1.
+For p not dividing M change variable x=1+M*t and use P_i(x)
+times the unit inverse of M modulo p^A. The resulting integer
+polynomial has zero constant coefficient and degree <=D.
+Remove the common p-power content of its nonconstant
+coefficients and reduce the modulus. Unless chi is trivial
+this gives a polynomial P with at least one unit coefficient,
+and a coefficient conductor q=p^a with a>=1. The value
+of chi on a generating argument is exp(2*pi*i*P(x)/q).
+The unweighted normalized mean F0_p(chi) is the corresponding
+complete mean over all residues mod q for p|M, or all units
+for p not dividing M. Reduction has equal fibers on the
+admissible domain. The chosen coefficient conductor need
+not be the least character order, but the character order
+always divides q. Choose any one representation per
+nontrivial character. This is not a new scalar phase law.
+
+Elementary root-class lemma: if Q0 is an integer polynomial
+of degree <=D-1 with some coefficient prime to p, and e>=1,
+put s=ceil(e/(D-1)). Then its roots modulo p^e occupy at
+most D-1 different classes modulo p^s. Otherwise choose D
+roots with pairwise distinct classes mod p^s. Lagrange
+interpolation at these D integer arguments expresses Q0 as a
+sum of polynomials with integer numerators divided by products
+of D-1 argument differences. Each denominator has valuation
+<= (D-1)*(s-1)<e, while every Q0 value is divisible by p^e.
+Every coefficient of Q0 would be divisible by p in Z_(p),
+contradicting primitivity. This also covers lower-degree and
+constant Q0. The lemma does not require simple roots.
+
+For a>=2 put b=floor(a/2), c=ceil(a/2). Split x=x0+p^c*y
+mod p^a. Taylor expansion reduces the y-character to its
+linear term; the inner sum is zero unless p^b|P'(x0),
+and otherwise has modulus p^b. The domain of units or
+all residues is unchanged in this splitting.
+Let w be the minimum p-valuation of the nonzero derivative
+coefficients. Since some nonconstant coefficient of P is
+a unit, p^w<=D. If b>w, divide the derivative by p^w,
+apply the root-class lemma with e=b-w and obtain
+ |F0_p(chi)|<=min(1,2*(D-1)*p^(-ceil((b-w)/(D-1)))).
+The factor 2 covers normalization by the unit density
+1-1/p. If b<=w use the trivial bound 1.
+For a>=2, b>=a/4. The displayed bound in the case b>w
+is at most 2*D^2*p^(-a/(4*D)), using p^w<=D.
+If b<=w then w>=1 and a<=2*w+1<=3*w, so the trivial
+bound is also at most D*p^(-a/(4*D)).
+For a=1 and exterior p>j>=D+1, the classical Weil
+estimate AX-04.04 applied to the primitive degree <=D
+polynomial, then deletion of x=0, gives
+ |F0_p(chi)| <= ((D-1)*sqrt(p)+1)/(p-1)
+               <=2*D/sqrt(p).
+For a=1 and interior p<=j the trivial bound suffices.
+Consequently with the explicit constant C=4*D^2+j,
+ for every nontrivial local character and its chosen q,
+ |F0_p(chi)| <= min(1,C*q^(-1/(4*D))).                  (R17.1)
+This is a coarse but uniform conductor estimate for
+arbitrary mixed odd-order characters, not just a
+one-polynomial stationary phase calculation.
+It uses only the existing classical finite-field
+Weil input plus elementary interpolation and arithmetic.
+
+BX-04.75 — BKQRH_JOINT_UNIFORM_SPECTRAL_GAP (!!)
+Put T=(2*C)^(4*D) and delta=T^(-4).
+For a nontrivial local character with q>=T, R17.1 gives
+ |F0_p|<=1/2, hence 1-|F0_p|^2>=3/4>=delta.
+If q<T, the character is nonconstant on the generating
+arguments: t=0 (or x=1) is admissible and has phase zero,
+and a character equal to one on every generator is trivial.
+The uniform admissible set modulo q has size N<=q, and
+two distinct phases occur. Expanding the squared mean,
+ 1-|F0_p|^2 = (1/N^2)*sum_(x,y)(1-cos(phase_x-phase_y)).
+For the two ordered pairs of distinct phases the summand
+is at least 1-cos(2*pi/q)>=8/q^2, by the sine chord bound.
+Therefore 1-|F0_p|^2>=16/(N^2*q^2)>=16/q^4>delta.
+The product law mu0 on H has the same gap at every
+nontrivial character, since its local means multiply
+and at least one local character is nontrivial.
+
+Now let sigma be the weighted rational factor of R15.1.
+For every admissible prime the joint product weight lies
+in [w0,1], where w0=prod_{k in K}(1-(2*k+1)^(-5))>0.
+The canonical weighted progression limits therefore give
+the measure inequalities
+ w0*mu0 <= sigma <= w0^(-1)*mu0.
+They hold even when multiple weight bases share prime
+factors: no independence of weighted interior factors
+is used. If nu0=mu0*mu0_reflected and nu=sigma*sigma_reflected,
+positive convolution gives nu>=w0^2*nu0.
+For any nontrivial character chi of H,
+ 1-nuhat(chi)=integral(1-Re chi) dnu
+            >=w0^2*(1-nu0hat(chi))>=w0^2*delta.
+Hence, setting theta=1-w0^2*T^(-4)<1,
+ 0<=nuhat(chi)<=theta for EVERY nontrivial chi of H.     (R17.2)
+The constant depends only on fixed K,j, not on any
+rational numerators or denominators.
+For the mixed irrational/rational joint law, characters
+with a nonzero irrational frequency have Fourier mean
+zero by R15.1. Thus (R17.2) is also a gap for every
+nontrivial character on the projected group T^I x H.
+The constant is extremely conservative; no practical
+mixing speed comparable to the scalar R14.1 is claimed.
+
+BX-04.76 — BKQRH_JOINT_DENOMINATOR_UNIFORM_RELATIVE_MIXING (!!)
+The gap alone does not bound relative mixing uniformly
+as |H| grows. The conductor bound supplies the missing
+summability. Each local H_p is generated by at most d
+elements, by R15.3 and the first-d-generator result of
+BX-04.70. Thus its dual has at most p^(a*d) characters
+whose orders divide p^a. Each chosen representation
+in BX-04.74 with conductor p^a belongs to that set.
+In particular the number of characters assigned that
+conductor is <=p^(a*d), even if some have smaller orders.
+
+Take m0=2*D*(d+2). By R17.1,
+ sum_{chi in dual H_p}|mu0hat_p(chi)|^(2*m0)
+ <=1+C^(2*m0)*sum_{a>=1}p^(a*d-a*(d+2))
+ =1+C^(2*m0)/(p^2-1).
+This overcounts possible characters and is valid for
+every choice of residual local exponents.
+Multiply over the CRT factors and use
+ sum_{p}1/(p^2-1)<=sum_{n>=2}1/(n^2-1)=3/4.
+It follows that
+ sum_{chi in dual H}|mu0hat(chi)|^(2*m0)
+ <= exp(3*C^(2*m0)/4).
+For the weighted law, positivity gives
+ nu^{*m0} <= w0^(-2*m0)*nu0^{*m0}.
+Apply this at zero and use finite Fourier inversion
+and the identity nuhat=|sigmahat|^2. Consequently
+ sum_{chi in dual H} nuhat(chi)^m0
+ <= A0:=w0^(-2*m0)*exp(3*C^(2*m0)/4).
+This bound is independent of every residual denominator.
+Finally for m>=m0, R17.2 controls the remaining powers;
+finite Fourier inversion on H gives
+ sup_{z in H}| |H|*nu^{*m}({z})-1 |
+                   <= A0*theta^(m-m0).                  (R17.3)
+The finite rational projection's total variation error
+is at most half the same expression. In the mixed case,
+the unchanged Haar factors tensor this estimate, giving
+the same total variation bound on convergence to R15.2.
+If H is trivial the error is zero. This extends the
+denominator-uniform scalar relative mixing theorem to
+arbitrary finite collections of distinct odd orders,
+including correlated rational interior lattices and
+composite/shared weight bases. It is not a bound for
+the finite-prime-cutoff approach to the joint limiting
+law. In particular no exact irrationality bit is proved.
+
+BX-04.77 — BKQRH_EXACT_AXIS_CONDUCTOR (!!)
+Retain R16.1 and R16.5. For a finite rational index set R,
+write I_R=[G:H], and define I_empty=1. All computations
+for subsets use the SAME fixed M, not a smaller j.
+For a coordinate i in R let e_i denote the standard
+axis generator of G (trivial when r_i=1). Its exact order
+in the finite quotient G/H is
+ A_i=I_R/I_(R without i).                               (R17.4)
+Indeed projecting off the i-th coordinate sends H onto
+the subgroup generated by the remaining evaluation
+vectors, with index I_(R without i). The induced quotient
+map G/H onto the smaller quotient has kernel exactly the
+image of the i-th cyclic axis. Its order is the ratio.
+In particular A_i divides r_i and I_R.
+
+There is a much smaller denominator-independent bound
+than I_R|D_R. Define the axis constant
+ C_i(R)=D_R/D_(R without i)
+       =|R| * (3*M)^(|R|-1) *
+                        prod_{k in R,k!=i}|k-i|.         (R17.5)
+At an interior prime p, use the square evaluation matrix
+E with columns f(1),...,f(|R|), before reducing mod p^A.
+By BX-04.70 these columns generate the local integer
+lattice over Z_(p); their determinant has valuation
+v_p(D_R). The minimum valuation of the cofactors of
+row i (equivalently column i of adj(E)) is precisely
+v_p(D_(R without i)), by R16.3: each such minor has
+at least that valuation, and the cofactor deleting the
+last evaluation column attains it (the remaining arguments
+are 1,...,|R|-1). For |R|=1 the empty cofactor is one.
+Cramer's rule gives the EXACT least exponent b with
+p^b*e_i in this unreduced localized lattice:
+ b=v_p(det E)-min_h v_p(adj(E)_(h,i))
+  =v_p(C_i(R)).
+Reinserting the unit row multipliers c_i preserves this
+axis order. Passing to the finite quotient can only
+reduce the order, as can adding diagonal modulus columns.
+All exterior prime factors are full, by R15.3.
+Consequently
+ A_i | gcd(r_i,C_i(R)).                                  (R17.6)
+This is sharper than the old bound A_i|I_R|D_R.
+The ratio (R17.4), computed by the subset index formula,
+gives the exact axis order even for unequal residual
+exponents or a trivial coordinate.
+
+Moreover for any ambient character with frequencies h_i,
+annihilation of H implies
+ r_i | A_i*h_i for every i.                              (R17.7)
+These restrictions are individually exact: the set of
+possible i-th character coordinates among characters
+annihilating H consists precisely of the multiples of
+r_i/A_i modulo r_i. Indeed any character on the cyclic
+axis image of order A_i extends to G/H, by finite abelian
+character extension. The simultaneous restrictions
+need not be sufficient for annihilation; the full
+lattice still determines the joint correlations.
+
+BX-04.78 — BKQRH_ACTUAL_FOUR_ORDER_EXACT_SPECTRAL_QUADRATURE (!!)
+Take the ACTUAL joint model of BX-04.63 for K={2,3,4,5},
+corresponding to zeta(5), zeta(7), zeta(9), zeta(11),
+with j=16, M=20922789888000 and the product weight.
+Let Lambda_K denote the convolution projection of R15.2
+on the four-dimensional torus. This notation is distinct
+from the Smith parameter Lambda of BX-04.71.
+Use the already verified denominator exclusions:
+ B_5>5*10^1230 if zeta(5) is rational,
+ B_g>10^614 if zeta(g) is rational for g=7,9,11.
+All residual denominators satisfy r_i>=B_i/M.
+
+For any rational subset R of K and i in R,
+ C_i(R) divides C_i(K): if R is proper, the ratio
+ |K|/|R| * (3*M)^(|K|-|R|) *
+                   prod_{k in K without R}|k-i|
+is an integer, since |R| divides M. Equality is trivial
+for R=K. Hence R17.7 implies r_i|C_i(K)*h_i on every
+rational coordinate of a surviving Fourier character.
+For these four orders the axis constants at i=2 and 5
+equal 24*(3*M)^3; at i=3 and 4 they equal 8*(3*M)^3.
+The exact integer comparisons performed in this round
+establish M*C_i(K)*10^e_i < the respective denominator
+lower bound, for the exponents
+ i       zeta order    e_i
+ 2       5             1174
+ 3       7             558
+ 4       9             558
+ 5       11            557.
+For each i the analogous comparison with e_i+1 fails
+for this conservative lower bound and axis constant.
+No zeta precision increase is used.
+
+For a nonzero integer frequency vector h in the box
+ |h_2|<=10^1174, |h_3|<=10^558,
+ |h_4|<=10^558,  |h_5|<=10^557,
+one of two cases applies. If a nonzero frequency is on
+an irrational coordinate, the Haar factor gives zero.
+Otherwise choose a nonzero rational coordinate; then
+0<|C_i(K)*h_i|<r_i, so R17.7 rules out annihilation.
+Thus unconditionally
+ Lambda_K_hat(h)=0 for EVERY nonzero h in this box.      (R17.8)
+Equivalently the actual projected measure integrates every
+trigonometric polynomial with frequencies in this box
+EXACTLY as normalized Haar on the four-dimensional torus.
+This is a finite spectral quadrature certificate of
+extremely large extent, not just a positive-width bound.
+For the original limiting joint difference law nu_K,
+R17.2 also gives nu_K_hat(h)<=theta for every such h,
+and (nu_K^{*m})_hat(h)<=theta^m for all m>=1.
+The latter estimate describes convolution smoothing,
+not approach in the prime cutoff.
+
+Crucial limitation: an arbitrarily fine finite rational
+grid can have exactly zero Fourier coefficients on any
+given finite box. The finite spectral quadrature result
+does NOT imply that Lambda_K is Haar, nor does it
+exclude any rationality pattern for the four actual values.
+It is an exact finite-frequency consequence of existing
+denominator exclusions and the new axis conductor.
+
+Reproduction (executed Python integer calculations):
+from math import factorial,prod
+K=(2,3,4,5)
+M=factorial(16)
+for i,e in [(2,1174),(3,558),(4,558),(5,557)]:
+    Ci=len(K)*(3*M)**(len(K)-1)*prod(abs(k-i) for k in K if k!=i)
+    B=5*10**1230 if i==2 else 10**614
+    assert M*Ci*10**e<B<M*Ci*10**(e+1)
+
+BX-04.79 — EXACT_JOINT_CONDUCTOR_AND_AXIS_TEST (!)
+Actual arithmetic tests executed in this round:
+A. For 6 families of distinct orders (two through four
+coordinates), 12 prime-power choices, and several fixed
+mixed integer coefficient patterns, reduce to primitive
+polynomial coefficient conductor. Of 396 input cases,
+29 reduce to a trivial conductor; all 367 remaining
+cases have a nontrivial character on the admissible
+argument domain. Nine have a=1. For the 358 a>=2 cases,
+compare the full complete exponential sum with its
+Taylor-surviving terms using integer cyclotomic reduction.
+All 244586 coefficient comparisons passed. All 358
+normalized derivative root-class and root-fraction checks
+passed. Maximum actual reduced modulus was 2197.
+These verify the exact cancellation used in R17.1,
+not a floating estimate of the Weil bound.
+
+B. For 13 weighted joint rational grid cases use the
+actual product weights of distinct prime-power bases
+g=5,7,9 as appropriate. All 6890 pointwise measure/
+convolution domination comparisons passed, and all 5512
+relative mixing comparisons at orders 1,...,4 passed
+using the finite-case exact two-phase gap. There were
+104 mass checks (both laws at each of four orders).
+The generated subgroups contain 1378 points in total.
+Examples: K=(2,3),j=10,r=(11,11) has 121 subgroup points
+from 10 admissible arguments; K=(2,4),j=13,r=(9,27)
+has 27 subgroup points; K=(2,3,4),j=13,r=(5,7,9) has
+315 subgroup points. The weight conditional on unresolved
+valuations was averaged exactly. The tests do not
+assume independence of composite bases sharing primes;
+the selected tests have disjoint prime supports, and
+the analytic domination proof covers shared supports
+without a separate test. The uniform constants in
+R17.2--.3 are proved bounds, not empirically fitted
+to these finite examples.
+
+C. Reused the 21 index families from BX-04.72 at their
+same j. In 173 interior local cases checked the actual
+adjugate-column valuations of the square evaluation
+matrix against R17.5: 757/757 comparisons passed.
+For each of three unequal local-exponent patterns in
+BX-04.72, independently computed the Smith index
+before and after adjoining each unit axis vector.
+All 2271/2271 finite-axis index comparisons matched the
+subset ratio R17.4 and bound R17.6.
+All tests concern hypothetical rational parameter
+models or finite integer calculations, not actual
+unknown rational denominators of zeta.
+
+Reproduction of A (Python 3, exact integers/Fractions;
+this is the loop used in the executed calculation):
+from math import factorial,comb,gcd,isqrt
+from fractions import Fraction as F
+def vp(n,p):
+    n=abs(n)
+    assert n
+    v=0
+    while n%p==0: n//=p; v+=1
+    return v
+def ev(cs,t,q):
+    v=0
+    for a in cs[::-1]: v=(v*t+a)%q
+    return v
+cases=primitive=trivial=nontrivial=linear=stationary=checks=roots=0
+largest=0
+for ks,j in [((1,2),7),((2,3),10),((2,4),13),((1,2,3),10),
+             ((1,3,5),16),((2,3,4,5),16)]:
+    M=factorial(j); D=3*max(ks); n=len(ks)
+    hslist=[tuple(1 for _ in ks),
+            tuple((-1)**i for i in range(n)),
+            tuple((-1)**i*comb(n-1,i) for i in range(n)),
+            tuple(i+1 for i in range(n)),
+            tuple(1 if i==n-1 else -1 if i==0 else 0 for i in range(n)),
+            tuple(3 if i==0 else -2 if i==1 else 0 for i in range(n))]
+    for p,A in [(2,8),(3,5),(5,4),(7,3),(11,3),(13,3),
+                (17,2),(19,2),(23,2),(29,2),(31,2),(37,2)]:
+        inside=M%p==0
+        for hs in dict.fromkeys(hslist):
+            cases+=1
+            co=[0]*(D+1)
+            for k,h in zip(ks,hs):
+                d=3*k
+                if inside:
+                    for i in range(d): co[i+1]+=h*comb(d-1,i)*M**i
+                else:
+                    co[d]+=h; co[d-1]-=h
+            v=min(vp(x,p) for x in co[1:] if x)
+            a=max(0,A-v)
+            if not a:
+                trivial+=1; continue
+            primitive+=1
+            q=p**a; largest=max(largest,q)
+            co=[x//p**v for x in co]
+            assert any(x%p for x in co[1:])
+            good=lambda x: inside or x%p!=0
+            if all(ev(co,x,q)==0 for x in range(q) if good(x)):
+                trivial+=1
+            else:
+                nontrivial+=1
+            if a==1:
+                linear+=1; continue
+            stationary+=1
+            b=a//2; P=p**((a+1)//2); Y=p**b
+            der=[i*co[i] for i in range(1,len(co))]
+            w=min(vp(x,p) for x in der if x)
+            assert p**w<=D
+            H=[0]*q; G=[0]*q
+            for x in range(q):
+                if good(x): H[ev(co,x,q)]+=1
+            surv=0
+            for x in range(P):
+                if good(x) and ev(der,x,Y)==0:
+                    G[ev(co,x,q)]+=Y; surv+=1
+            s=q//p
+            for z in range(s):
+                ref=H[z+(p-1)*s]-G[z+(p-1)*s]
+                for i in range(p-1):
+                    assert H[z+i*s]-G[z+i*s]==ref
+                    checks+=1
+            if b>w:
+                e=b-w; S=(e+D-2)//(D-1)
+                norm=[x//p**w for x in der]
+                cls={x%p**S for x in range(Y) if ev(norm,x,p**e)==0}
+                assert len(cls)<=D-1
+                N=P if inside else P-P//p
+                assert F(surv,N)<=F(2*(D-1),p**S)
+                roots+=1
+assert (cases,primitive,trivial,nontrivial,linear,stationary,
+        checks,roots,largest)==(396,367,29,367,9,358,244586,358,2197)
+
+Reproduction of B (Python 3 exact integer/Fraction equivalent
+to the executed tests; reuse vp, subgroup from BX-04.68):
+from math import lcm
+def conv(x,y,rs):
+    out={}
+    for a,w in x.items():
+        for b,v in y.items():
+            z=tuple((s+t)%r for s,t,r in zip(a,b,rs))
+            out[z]=out.get(z,0)+w*v
+    return out
+def reflect(h,rs):
+    return {tuple(-x%r for x,r in zip(a,rs)):w for a,w in h.items()}
+def pp(g):
+    p=next(p for p in range(2,g+1) if g%p==0)
+    b=vp(g,p)
+    assert p**b==g
+    return p,b
+def condweight(g,M,Q,t):
+    p,b=pp(g); a=vp(Q,p); v=vp(M,p)
+    if t%p**a: return 1-F(1,g**(5*((v+vp(t,p))//b)))
+    v+=a
+    z=sum((1-F(1,p))*F(1,p**i)*F(1,g**(5*((v+i)//b)))
+          for i in range(b))
+    z/=1-F(1,p**b*g**5)
+    return 1-z
+cases=[((2,3),10,(2,4)),((2,3),10,(5,25)),((2,3),10,(7,7)),
+       ((2,3),10,(11,11)),((2,3),10,(14,22)),((2,3),10,(49,7)),
+       ((2,4),13,(9,27)),((2,4),13,(17,17)),((3,4),13,(7,9)),
+       ((2,3,4),13,(2,4,8)),((2,3,4),13,(5,7,9)),
+       ((2,3,4),13,(3,9,27)),((2,3,4),13,(17,17,1))]
+points=dom_checks=mix_checks=mass_checks=0
+for ks,j,rs in cases:
+    M=factorial(j); Q=lcm(*rs); zero=tuple(0 for r in rs)
+    gs=[2*k+1 for k in ks]
+    assert len({pp(g)[0] for g in gs})==len(gs)
+    lo=prod(1-F(1,g**5) for g in gs)
+    h0={}; h={}
+    for t in range(Q):
+        if gcd(1+M*t,Q)!=1: continue
+        x=tuple(t*pow(1+M*t,3*k-1,r)%r for k,r in zip(ks,rs))
+        w=prod(condweight(g,M,Q,t) for g in gs)
+        assert lo<=w<=1
+        h0[x]=h0.get(x,0)+1
+        h[x]=h.get(x,F(0))+w
+    L=lcm(*(x.denominator for x in h.values()))
+    hw={x:int(w*L) for x,w in h.items()}
+    W=sum(hw.values()); N=sum(h0.values())
+    H=subgroup(rs,h0); size=len(H); points+=size
+    for x in H:
+        u=F(h0.get(x,0),N); w=F(hw.get(x,0),W)
+        assert lo*u<=w<=u/lo
+        dom_checks+=1
+    nu0=conv(h0,reflect(h0,rs),rs); C0=N*N
+    nu=conv(hw,reflect(hw,rs),rs); C=W*W
+    v0=nu0; v=nu; D0=C0; D=C
+    # Finite-case gap uses q=Q and N admissible arguments.
+    theta=1-lo**2*F(16,N*N*Q*Q)
+    assert 0<=theta<1
+    base=F(size*nu.get(zero,0),C)-1
+    for m in range(1,5):
+        if m>1:
+            v0=conv(v0,nu0,rs); v=conv(v,nu,rs)
+            D0*=C0; D*=C
+        assert sum(v.values())==D and sum(v0.values())==D0
+        mass_checks+=2
+        for x in H:
+            a=F(v.get(x,0),D); b=F(v0.get(x,0),D0)
+            assert lo**(2*m)*b<=a<=b/lo**(2*m)
+            assert abs(size*a-1)<=theta**(m-1)*base
+            dom_checks+=1; mix_checks+=1
+assert (len(cases),points,dom_checks,mix_checks,mass_checks)==(
+    13,1378,6890,5512,104)
+
+Reproduction of C (Python integer matrices; reuse the
+functions Dval, idx_formula, diagcols, smith_vals, fval,
+primes and families of BX-04.72):
+cofchecks=axischecks=local=0
+for ks in families:
+    j=3*max(ks)+1; M=factorial(j); d=len(ks)
+    E=Matrix(d,d,lambda i,h:(h+1)*(1+M*(h+1))**(3*ks[i]-1))
+    det=E.det(); adj=E.adjugate()
+    for p in primes(j):
+        local+=1
+        C=[Dval(ks,M,p)-Dval(ks[:i]+ks[i+1:],M,p) for i in range(d)]
+        for i,b in enumerate(C):
+            cmin=min(vp(adj[h,i],p) for h in range(d) if adj[h,i])
+            assert vp(det,p)-cmin==b
+            cofchecks+=1
+        A=max(C)+3; mod=p**A
+        cols=[fval(ks,M,t,mod) for t in range(1,d+1)]
+        for exps in [[(i*7+p)%(A+1) for i in range(d)],
+                     [max(0,A-3*i) for i in range(d)],
+                     [min(A,i+1) for i in range(d)]]:
+            G=cols+diagcols([p**a for a in exps])
+            before=sum(smith_vals(G,p,d))
+            assert before==idx_formula(ks,M,p,exps)
+            for i,b in enumerate(C):
+                ei=[int(h==i) for h in range(d)]
+                after=sum(smith_vals(G+[ei],p,d))
+                pred=idx_formula(ks[:i]+ks[i+1:],M,p,exps[:i]+exps[i+1:])
+                assert after==pred
+                assert 0<=before-after<=min(b,exps[i])
+                axischecks+=1
+assert (local,cofchecks,axischecks)==(173,757,2271)
+
+CORRECTION: A fixed joint spectral gap by itself is insufficient
+for denominator-uniform relative mixing, since the number of
+characters can grow. Primitive polynomial conductor decay and
+the finite-rank character count give the required summability.
+Also the full correlation index is not the sharp bound for
+a single axis: the cofactor quotient R17.5 gives a smaller
+constant, yielding the exact spectral quadrature R17.8.
+Neither uniform convolution mixing nor exact finite-frequency
+quadrature proves Haar measure on the actual torus.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The new general spectral
+bounds and exact finite box of vanished projected frequencies
+are structural arithmetic consequences, not unbounded
+denominator exclusions. No independent proof of a vanishing
+scalar atom/plateau or complete Haar spectrum has been obtained.
+A new pointwise arithmetic mechanism is still needed. No new
+CX assumptions, Lean verification or literature novelty
+assessment.
 Remaining WX endpoints: 1
