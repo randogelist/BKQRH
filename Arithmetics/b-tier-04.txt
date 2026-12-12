@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.16 | 2026-12-12 | branch main
+Version 1.17 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -5388,4 +5388,381 @@ scalar atom/plateau or complete Haar spectrum has been obtained.
 A new pointwise arithmetic mechanism is still needed. No new
 CX assumptions, Lean verification or literature novelty
 assessment.
+
+ROUND 18 — 2026-12-12
+Meso unchanged. Exact joint geometric/spectral dimension, application
+of an established odd-zeta theorem to the four-order projection,
+canonical residue-prefix exclusion, and linear microscopic-box control.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests reported below were executed in this round with
+exact BigInt/integer arithmetic; finite group encodings and counts
+are within exactly representable integer range.
+The canonical README.md, PROOF.md and BKQRH_B-TIER.txt were reread.
+The new external theorem is explicitly identified below; it is an
+established theorem, not a conjectural admission or a new proof here.
+No live literature search or novelty verification was available.
+
+AX-04.05 — ZUDILIN_FOUR_ODD_ZETA_IRRATIONALITY
+W. Zudilin, "One of the numbers zeta(5), zeta(7), zeta(9),
+zeta(11) is irrational", Russian Mathematical Surveys 56 (2001),
+no. 4, pp. 774--776.
+Exact input: at least one of zeta(5), zeta(7), zeta(9), zeta(11)
+is irrational. Use only this disjunction, not the irrationality
+of any particular one. This is a classical unconditional theorem
+invoked from established mathematical knowledge; the paper and
+bibliographic record were not independently retrieved or checked
+in this turn. No Lean-verified implementation is claimed.
+Together with the existing Apéry dependency in PROOF.md it excludes
+specific rationality configurations. It does not settle WX-04.01.
+
+BX-04.80 — BKQRH_JOINT_GEOMETRIC_SPECTRAL_DIMENSION_DUALITY (!!)
+Use the fixed-j joint model of BX-04.63--.64 and its convolution
+projection Lambda_K=Haar_(T^I) tensor Uniform(H_R), where
+I denotes the irrational coordinates and R the rational coordinates.
+Write d=|K|, i=|I|, b=|R|, so i+b=d. For empty R take H_R trivial,
+I_R=1, and all empty products equal one. On rational coordinates
+let r_k=B_k/gcd(B_k,M), M=j!, and let I_R be the finite correlation
+index from R16.5. Remove the rational phase shift by using the
+difference law as already specified in BX-04.64.
+
+The support of Lambda_K is a disjoint union of |H_R| copies of
+the i-dimensional torus. Thus its connected components and their
+dimension are exactly determined by the rationality pattern.
+There is an elementary measure-theoretic version that avoids
+any topological dimension machinery. Set rmax=max(1,max_{k in R}r_k).
+For 0<delta<min(1/2,1/rmax), the centered coordinate box
+ B_delta={x in T^K: ||x_k||<=delta for every k}
+contains no nonzero rational grid vector, because every nonzero
+rational coordinate has circle distance at least 1/rmax.
+Therefore the exact small-box mass is
+ Lambda_K(B_delta)=(2*delta)^i/|H_R|.                    (R18.1)
+The same calculation for the original joint limiting difference
+law nu_K, and every fixed convolution order m>=1, gives
+ nu_K^{*m}(B_delta)=(2*delta)^i*nu_R^{*m}({0}),
+where nu_R is the finite rational difference law. Its zero atom
+is strictly positive, by the positive collision mass (or its
+m-fold convolution). Thus
+ lim_{delta downarrow 0} log(Lambda_K(B_delta))/log(delta)=i,
+and the same exponent is obtained from every nu_K^{*m}.
+For i=0 the mass is a positive constant and the exponent is
+zero. These exponents recover the number of irrational values,
+not their identities, in the chosen finite set.
+
+Dually define the nonnegative frequency-box count, N a positive
+integer,
+ Z_K(N)=sum_{h in {0,...,N-1}^K}|Lambda_K_hat(h)|^2.
+Every coefficient of the convolution projection is 0 or 1.
+The nonzero coefficients have h_k=0 for k in I, and their
+rational-coordinate residue vectors are precisely the characters
+annihilating H_R in the finite ambient product G_R.
+There are exactly I_R=[G_R:H_R] such residue vectors:
+finite abelian character orthogonality gives |H_R^perp|=|G_R|/|H_R|.
+For a rectangular box with side lengths N_k>=1 on rational
+coordinates, its count lies between
+ I_R*prod_{k in R} floor(N_k/r_k)
+ and I_R*prod_{k in R} ceil(N_k/r_k).
+Indeed for each allowed residue vector, the number of representatives
+in the k-th interval is either floor(N_k/r_k) or ceil(N_k/r_k).
+If every N_k is a multiple of r_k the count is exactly
+ I_R*prod_{k in R}(N_k/r_k).
+Consequently
+ lim_{N->infinity} N^(-b)*Z_K(N)=I_R/prod_{k in R}r_k
+                                    =1/|H_R|,           (R18.2)
+ lim_{N->infinity} log(Z_K(N))/log(N)=b.                 (R18.3)
+For b=0 there is only the zero frequency, so Z_K(N)=1.
+For b>0 the result follows immediately by dividing the floor
+and ceiling bounds by N^b. Together (R18.1)--(R18.3) give
+complementary geometric and spectral exponents i+b=d.
+The prefactor in the small-box law and the spectral asymptotic
+is the same reciprocal size of the rational subgroup.
+These are exact readouts of the unknown rationality count,
+not an algorithm that evaluates that count from finitely many
+prime samples. No independence of rational coordinates is assumed.
+
+BX-04.81 — BKQRH_ZUDILIN_JOINT_EXACT_ZERO (!!)
+Take K={2,3,4,5}, the four zeta orders 5,7,9,11, and j=16,
+with the common progression and product weights of BX-04.63.
+AX-04.05 ensures i>=1 in the Haar-rational splitting.
+Therefore, UNCONDITIONALLY,
+ L_{5,7,9,11;j=16}=Lambda_K({0})=0.                     (R18.4)
+In fact the whole joint phase law, joint difference law, and
+every convolution power of the latter have no point masses.
+For every centered or translated product box of coordinate
+arc lengths <=2*delta, with 0<=delta<=1/2, their mass is
+at most 2*delta: choose any irrational coordinate whose
+marginal is Haar; the box event implies that coordinate event.
+The stronger exact scaling R18.1 shows that the joint
+small-box exponent is one of 1,2,3,4. The complementary
+spectral counting exponent R18.3 is one of 0,1,2,3.
+This is a genuine exact joint zero as a consequence of the
+established Zudilin disjunction and the joint factorization.
+It supersedes the earlier positive-width four-order bound
+<10^(-2934) of R16.11. It is not a new proof of Zudilin's
+theorem or of any specific individual odd-zeta irrationality.
+The two-/three-order plateau certificates without all four
+of these zeta values do not become exact zero by this argument.
+
+BX-04.82 — BKQRH_ZUDILIN_CANONICAL_RESIDUE_PREFIX_EXCLUSION (!!)
+Return to the ORIGINAL canonical BKQRH residue of PROOF.md,
+rho=sum_{k>=2} epsilon_k*a_k,
+ a_k=zeta(2k+1)-1, epsilon_k=1 iff zeta(2k+1) is rational.
+The k=1 term is absent by Apéry's theorem, as already used
+in PROOF.md. Let P=a_2+a_3+a_4+a_5 and T_5=sum_{k>5}a_k.
+From BX-04.01, T_5<a_5/3 and the weights decrease.
+If all four bits epsilon_2,...,epsilon_5 are one then rho>=P.
+If any is zero then rho<=P-a_5+T_5<P.
+Consequently
+ (all four zeta values 5,7,9,11 rational) iff rho>=P,
+ (at least one irrational) iff rho<P.                  (R18.5)
+By AX-04.05 the all-one prefix is excluded, so in fact
+ 0<=rho<=a_2+a_3+a_4+T_5.                               (R18.6)
+This is a direct refinement of the actual residue bound; it
+uses no joint-law approximation and does not change the
+definition of BKQRH. It excludes the top cylinder of the
+four-bit prefix code. The other 15 prefixes are merely
+not excluded by this disjunction; no realizability assertion
+about those patterns is made. The separation from the all-one
+cylinder is at least a_5-T_5>0.
+
+Execute directed rational enclosures as in BX-04.04, now using
+Q=10^40 and M0=4096. For k=2,3,4,5 the same tail bounds apply:
+ L_a=sum_{m=2}^{M0}floor(Q/m^(2k+1)),
+ U_a=L_a+(M0-1)+ceil(Q/(2k*M0^(2k))),
+ L_t=sum_{m=2}^{M0}floor(Q/[m^(2k+1)*(m^2-1)]),
+ U_t=L_t+(M0-1)+ceil(2Q/[(2k+2)*M0^(2k+2)]).
+All 16 directed prefix cylinders
+ [sum epsilon_k*L_a(k), sum epsilon_k*U_a(k)+U_t(5)]/Q
+were enumerated in binary order. All 15 adjacent disjointness
+comparisons passed. The largest upper endpoint among the 15
+non-excluded cylinders corresponds to prefix 1110.
+The exact rational endpoint comparisons gave:
+ upper bound for rho from 1110:
+  0.0474489082362862504751522182033238560988
+ lower bound for P (excluded prefix 1111):
+  0.0477796139554935444028557571406777161996
+ lower bound on their separation:
+  0.0003307057192072939277035389373538601008.
+In particular
+ rho < 0.047448908236287,
+ separation > 0.0003307057192072.
+Using the EXISTING disk lemma of PROOF.md/DISK.md,
+beta=Re(s_B) is 1/2 at rho=0 and otherwise
+ beta-1/2 < (80/11)*rho.
+Hence the direct integer comparison also certifies
+ 1/2 <= Re(s_B) < 0.845082968991173.                     (R18.7)
+The disk lemma retains its paper evidence status.
+Neither a positive lower bound on rho nor an upper
+bound small enough to decide the zeta(5) bit is obtained.
+The conjectural full-strip zero condition is not established.
+
+Reproduction (Python 3 exact integer equivalent to executed
+BigInt tests; no floating-point evaluation):
+Q=10**40
+M0=4096
+def ceildiv(a,b): return -((-a)//b)
+A,T={},{}
+for k in range(2,6):
+    a=sum(Q//m**(2*k+1) for m in range(2,M0+1))
+    t=sum(Q//(m**(2*k+1)*(m*m-1)) for m in range(2,M0+1))
+    A[k]=(a,a+M0-1+ceildiv(Q,2*k*M0**(2*k)))
+    T[k]=(t,t+M0-1+ceildiv(2*Q,(2*k+2)*M0**(2*k+2)))
+rows=[]
+for bits in range(16):
+    ks=[k for k in range(2,6) if bits&(1<<(5-k))]
+    rows.append((sum(A[k][0] for k in ks),
+                 sum(A[k][1] for k in ks)+T[5][1]))
+assert all(rows[i][1]<rows[i+1][0] for i in range(15))
+upper=max(b for a,b in rows[:15])
+assert upper==rows[14][1]
+lower=rows[15][0]
+gap=lower-upper
+beta=Q//2+ceildiv(80*upper,11)
+assert upper==474489082362862504751522182033238560988
+assert lower==477796139554935444028557571406777161996
+assert gap==3307057192072939277035389373538601008
+assert upper*10**15<47448908236287*Q
+assert gap*10**16>3307057192072*Q
+assert beta*10**15<845082968991173*Q
+
+BX-04.83 — BKQRH_ACTUAL_JOINT_LINEAR_MICROBOX_ENCLOSURE (!!)
+The exact four-order joint zero R18.4 makes it possible to
+obtain a genuinely vanishing concentration rate for this
+JOINT projected measure (not for the individual zeta(5) law).
+Use K={2,3,4,5}, M=16!, Lambda_K as in BX-04.78 and .81.
+For each possible rational subset R write b=|R|, i=4-b.
+AX-04.05 forces R to be proper, hence i>=1.
+For any product of arcs I_k with normalized lengths <=2*delta,
+0<delta<=1/2, the Haar coordinates contribute at most (2*delta)^i.
+For the rational subgroup, the number of residues of the
+r_k-grid in a single arc is at most 2*delta*r_k+1.
+Counting all points of the AMBIENT product grid and dividing by
+|H_R|=prod r_k/I_R therefore yields
+ Lambda_K(product I_k)
+ <= I_R*(2*delta)^i*prod_{k in R}(2*delta+1/r_k).
+By R16.5--.6, I_R<=D_R, with D_R defined in R16.1.
+Also 1/r_k<=M/B_k, where B_k is the hypothetical reduced
+denominator. Use the existing exact denominator certificates
+ B_2>5*10^1230 if zeta(5) rational,
+ B_k>10^614 for k=3,4,5 if their respective values are rational.
+These are the certificates of BX-04.57 and .36; they have
+not been increased in precision.
+
+Put delta0=10^(-1230). For every 0<delta<=delta0,
+normalize the preceding bound by 2*delta. Since i>=1,
+the resulting expression is nondecreasing in delta and is
+bounded above by its value at delta0:
+ Lambda_K(product I_k)/(2*delta)
+ <= D_R*(2*delta0)^(i-1)*
+         prod_{k in R}(2*delta0+M/B_k_lower).
+All 15 possible proper subsets R were evaluated by exact
+integer cross-multiplication. The weakest certified decimal
+exponent is 1759, obtained for R={3,4,5} (zeta(5) the
+irrational coordinate in that hypothetical pattern).
+The individual exponent bounds from the finite checks were:
+ R              strict decimal exponent
+ empty          3689
+ {2}            3676
+ {3},{4},{5}    3060
+ {2,3},{2,4},{2,5} 3033
+ {3,4},{3,5},{4,5} 2416
+ {2,3,4}        2376
+ {2,3,5},{2,4,5} 2375
+ {3,4,5}        1759.
+Thus UNCONDITIONALLY for every product of arcs of lengths
+at most 2*delta with 0<delta<=10^(-1230),
+ Lambda_K(product I_k) < 2*delta*10^(-1759).              (R18.8)
+At delta=0 its mass is zero by R18.4.
+This is a linear upper bound tending to zero at all smaller
+scales, with an explicit microscopic prefactor. Unlike prior
+scalar positive plateaus it proves joint non-atomicity.
+The use of the known four-value irrationality theorem is
+essential to the uniform factor delta. The small prefactor
+uses only the arithmetic index bound and finite denominator
+certificates; it does not identify any irrational coordinate.
+The statement concerns Lambda_K after convolution projection,
+not the unprojected rational factors of the joint law.
+For the latter laws the simpler unconditional <=2*delta
+bound of BX-04.81 remains valid.
+
+Reproduction (Python 3 exact integer equivalent to executed
+BigInt subset comparison; no new zeta digits):
+from math import factorial,prod
+from itertools import combinations
+K=(2,3,4,5)
+M=factorial(16)
+S0=10**1230
+rows=[]
+for mask in range(15):
+    R=tuple(k for h,k in enumerate(K) if mask&(1<<h))
+    i=len(K)-len(R)
+    D=factorial(len(R))*prod(3*M*(b-a)
+                              for a,b in combinations(R,2))
+    n=D*2**(i-1)
+    den=S0**(i-1)
+    for k in R:
+        B=5*S0 if k==2 else 10**614
+        n*=2*B+M*S0
+        den*=S0*B
+    assert n*10**1759<den
+    e=len(str(den))-len(str(n))
+    while n*10**e>=den: e-=1
+    while n*10**(e+1)<den: e+=1
+    rows.append((R,e))
+assert len(rows)==15 and min(e for R,e in rows)==1759
+assert [R for R,e in rows if e==1759]==[(3,4,5)]
+
+BX-04.84 — EXACT_JOINT_DIMENSION_AND_PREFIX_TEST (!)
+For the geometric/spectral dimension identities, executed
+14 finite rational-subgroup model cases, including empty
+and singleton rational sets and all-rational four-coordinate
+synthetic models. The ambient dimension of the associated
+mixed torus model was chosen to be 4; the remaining
+coordinates are formal Haar factors.
+Independently enumerated admissible t, generated subgroups
+and their annihilator residue vectors. All 2714 candidate
+dual residue-vector membership evaluations were completed,
+and in all 14 cases the number of annihilating characters
+equaled the correlation index.
+Five aligned/partial rectangular frequency boxes per case
+were counted by both the periodic residue formula and direct
+testing of every frequency against all generating vectors.
+All 70/70 direct counts agreed with the formula and satisfied
+the floor/ceiling bounds of BX-04.80.
+At three radii 1/(s*rmax), s=4,8,16, in each case,
+all 42 exact rational grid checks confirmed that only the
+zero rational point lies in the centered box.
+The 15 actual prefix disjointness checks and 15 actual
+microbox subset comparisons of BX-04.82--.83 passed.
+These last two checks use proved rationality constraints
+and known denominator lower bounds, not synthetic assertions
+about which actual coordinate is irrational.
+
+Reproduction of the synthetic group/box tests (Python 3
+equivalent to executed exact integer code; use the subgroup
+and fvalue helpers of BX-04.68 with c_i=1):
+from math import gcd,lcm,factorial,prod
+from itertools import product
+cases=[
+((1,2),7,(8,8)),((2,3),10,(16,8)),((2,3),10,(11,11)),
+((2,4),13,(9,27)),((1,2,3),10,(4,8,16)),
+((2,3,4),13,(5,7,9)),((2,3,4),13,(4,8,16)),
+((2,4,5),16,(17,5,3)),((1,3,5),16,(19,3,2)),
+((1,2,3,4),13,(3,4,9,2)),((2,3,4,5),16,(2,3,5,7)),
+((),16,()),((2,),16,(7,)),((4,),16,(16,))]
+annchecks=boxchecks=scalechecks=0
+for ks,j,rs in cases:
+    M=factorial(j)
+    Q=lcm(*rs)
+    vals=[fvalue(ks,M,rs,(1,)*len(rs),t) for t in range(Q)
+          if gcd(1+M*t,Q)==1]
+    H=subgroup(rs,vals)
+    index=prod(rs)//len(H)
+    def annihilates(h,vs):
+        return all(sum((h[i]%r)*x[i]*(Q//r)
+                       for i,r in enumerate(rs))%Q==0
+                   for x in vs)
+    dual=[h for h in product(*(range(r) for r in rs))
+          if annihilates(h,H)]
+    annchecks+=prod(rs)
+    assert len(dual)==index
+    for Ns in [rs,tuple(2*r+i+1 for i,r in enumerate(rs)),
+               tuple(3*r-i for i,r in enumerate(rs)),
+               tuple(max(1,r-2) for r in rs),
+               tuple(i+1 for i,r in enumerate(rs))]:
+        cnt=sum(prod(max(0,1+(N-1-x)//r)
+                     for N,x,r in zip(Ns,h,rs)) for h in dual)
+        direct=sum(annihilates(h,vals)
+                   for h in product(*(range(N) for N in Ns)))
+        assert cnt==direct
+        assert index*prod(N//r for N,r in zip(Ns,rs))<=cnt
+        assert cnt<=index*prod((N+r-1)//r for N,r in zip(Ns,rs))
+        boxchecks+=1
+    for s in (4,8,16):
+        den=s*max((1,)+rs)
+        assert sum(all(min(x,r-x)*den<=r for x,r in zip(v,rs))
+                   for v in H)==1
+        scalechecks+=1
+assert (len(cases),annchecks,boxchecks,scalechecks)==(14,2714,70,42)
+
+CORRECTION: For the four-order joint atom it is unnecessary
+to keep sharpening a positive-width numerical enclosure:
+the established Zudilin theorem already forces exact zero
+through R15.1--.2. The corresponding restriction on the
+canonical residue follows even more directly from the
+superincreasing code, without evaluating joint lattices.
+This correction preserves the individual zeta(5) target:
+neither the known four-way disjunction nor the joint
+vanishing concentration estimate identifies that coordinate.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. We have an exact zero
+of an auxiliary four-order joint atom, not an exact zero
+of the scalar residue, scalar plateau, or individual phase
+collision mass. The refined canonical residue upper bound
+does not reach the first-bit exclusion threshold. No new
+CX assumptions, Lean verification or literature novelty
+claim. The additional established theorem AX-04.05 is
+explicit and not silently assumed.
 Remaining WX endpoints: 1
