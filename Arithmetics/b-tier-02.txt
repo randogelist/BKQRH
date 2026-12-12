@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.5
+VERSION: 2.6
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -5383,4 +5383,311 @@ investigator-selected. No external novelty verification,
 Lean verification or final certification is claimed.
 BX02-01..84 are paper endpoints awaiting Lean verification,
 with separately evaluated exact finite arithmetic tests.
+Round 16 remaining WX endpoints: 1
+
+ROUND 17 / VERSION 2.6 / BOUNDED LAMBERT FILTER AND DYADIC RATIONALITY GAP
+========================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary boundary filters do not redefine canonical BKQRH.
+Initial publication encountered a concurrent-write conflict; the
+fresh main file read confirmed the original dossier blob unchanged.
+Retry is scoped to this file, preserving unrelated repository work.
+
+BX02-85 / BOUNDED POSITIVE LAMBERT CANCELLATION [!!]
+Use the nonnegative conductor coefficients A_d of BX02-70
+and auxiliary Lambert function H of BX02-80:
+    sum_(d>=1) A_d=rho,
+    H(z)=sum_(d>=1) A_d*z^d/(1-z^d), |z|<1.
+For real 0<r<1, define the bounded filter
+    Bf(r)=2*[H(r)-2*H(r^2)].
+This Bf is an auxiliary real filter, not canonical B(s).
+Absolute convergence and x/(1-x)-2*x^2/(1-x^2)=x/(1+x)
+give exactly
+    Bf(r)=sum_(d>=1) A_d*2*r^d/(1+r^d).
+Each kernel is nonnegative, at most 1 and nondecreasing in r.
+Domination by A_d gives uniform convergence and continuous
+extension to [0,1] with Bf(0)=0, Bf(1)=rho. Thus Bf increases
+to rho as r increases to 1. This bounded positive quantity
+recovers the binary residue without knowing the pole coefficient
+of H or its mean C_1.
+
+Define the nonnegative scale difference
+    Gamma(r)=Bf(r)-Bf(r^2)
+            =2*[H(r)-3*H(r^2)+2*H(r^4)]
+            =sum_d A_d*g(r^d),
+    g(x)=2*x*(1-x)/[(1+x)*(1+x^2)], 0<=x<=1.
+Its exact elementary bounds are
+    0<=g(x)<=1/3 for 0<=x<=1,
+    g(x)>=4/15 for 1/4<=x<=1/2.
+The first comparison follows after multiplying by positive
+denominators from
+    (1+x)*(1+x^2)-6*x*(1-x)
+      =1-5*x+7*x^2+x^3
+      =7*(x-5/14)^2+3/28+x^3>0.
+For the second comparison the relevant numerator is
+    30*x*(1-x)-4*(1+x)*(1+x^2)
+      =(1-2*x)*(2*x^2+18*x-4)>=0
+on the stated interval, since the second factor is positive
+already at x=1/4 and increasing. Hence Gamma(r)<=rho/3.
+
+BX02-86 / DYADIC SCALE RATIONALITY GAP [!!]
+Set r_n=2^(-1/2^n) for integers n>=0 and a_2=zeta(5)-1.
+By BX02-01 the sum of all higher weights satisfies
+sum_(k>=3) a_k<a_2/3; Apery's theorem excludes k=1 from I.
+If zeta(5) is irrational, rho<a_2/3 and BX02-85 gives
+    Gamma(r_n)<a_2/9 for EVERY n>=0.
+If rational with reduced denominator b=b_2, choose
+n=floor(log_2 b), so 2^n<=b<2^(n+1). Then
+    r_n^b=2^(-b/2^n) belongs to (1/4,1/2].
+The coefficient at d=b satisfies by BX02-63/70 and 65
+    A_b=J2(b)*sum_(q:b|q) omega_q/q^2
+       >= a_2*J2(b)/b^2 >= a_2/2.
+All other contributions to Gamma are nonnegative, so
+    Gamma(r_n)>=A_b*g(r_n^b)>=2*a_2/15.
+The separated threshold is
+    zeta(5) rational iff some n>=0 has Gamma(r_n)>a_2/8.
+Errors at most a_2/240 in Gamma(r_n) preserve both the
+negative exclusion and the guaranteed positive witness:
+1/8-1/9=1/72 and 2/15-1/8=1/120. These errors must be
+certified to the actual limiting auxiliary function.
+The dyadic scale is exactly the algebraic root in (0,1)
+of 2*r^(2^n)=1.
+
+A rational alternative witness scale is r=(b-1)/b for b>=2.
+Indeed (1-1/b)^b lies in [1/4,1/2). The function
+x*log(1-1/x) is increasing on x>=2: its derivative
+1/(x-1)-log(1+1/(x-1))>0 by log(1+t)<t for t>0.
+Its value at x=2 is log(1/4). The upper comparison
+follows from log(1-1/b)<-1/b and e>2. Thus the same
+positive-gap proof applies at that rational witness scale.
+
+There are at most ten positive dyadic scales. Indeed
+r_n^2=r_(n-1) for n>=1 and r_0^2=1/4. Telescoping gives
+    sum_(n=0)^N Gamma(r_n)=Bf(r_N)-Bf(1/4),
+    sum_(n>=0) Gamma(r_n)=rho-Bf(1/4)<=rho<4*a_2/3.
+Eleven positive witnesses would contribute more than
+11*a_2/8>4*a_2/3. This bounds the number of positive
+scales, not their positions or a stopping index.
+
+BX02-87 / UNIVERSAL EARLY-SCALE EXCLUSION [!!]
+Apply the actual universal denominator bound B0=10^900
+of BX02-79. For a fixed rational denominator b, write
+c=b*(-log r)>0. Its contribution to Bf per unit omega_b is
+    K_b(r)=(1/b^2)*sum_(d|b) J2(d)*2*r^d/(1+r^d).
+Using J2(d)<=d^2, 2*r^d/(1+r^d)<=2*r^d and t=b/d,
+    K_b(r)<=2*sum_(t>=1) t^(-2)*exp(-c/t).
+For c>=1 this is bounded by 4/c. Proof: the nonnegative
+unimodal function f(x)=x^(-2)*exp(-c/x) for x>0 has
+maximum 4/(e^2*c^2)<1/c^2 at x=c/2 (differentiate log f).
+Its integral over (0,infinity) is 1/c by substitution
+u=c/x. The sum of its values at positive integers is at
+most integral f + sup f: each positive superlevel set
+is an interval, the number of positive integers in it
+is at most its length plus 1, and integrating these
+counts over heights proves the bound. Thus the sum is
+<=2/c for c>=1, proving K_b(r)<=4/c.
+
+At dyadic r_n we have -log r_n=log(2)/2^n, and the
+integral of 1/x from 1 to 2 gives log(2)>1/2.
+The exact integer comparison 2^2989<10^900<2^2990 passed.
+For every 0<=n<=2982 and every possible rational b>B0,
+    c=b*log(2)/2^n > B0/2^(n+1) >= B0/2^2983 >64.
+It follows using the canonical paper bound rho<1/16 that
+    0<=Gamma(r_n)<=Bf(r_n)
+       <=sum_b 4*omega_b/[b*(-log r_n)]
+       <=4*rho/[B0*(-log r_n)] <1/256<a_2/8,
+where a_2>2^(-5)=1/32. This excludes every positive
+threshold witness at the first 2983 scales of the actual
+function. It does not exclude the entire infinite family.
+
+BX02-88 / EXACT EXTENDED BOUNDARY DERIVATIVE
+Let M1=sum_(d>=1) d*A_d, allowing +infinity.
+There are two exact slope readouts:
+    lim_(r up to 1) [rho-Bf(r)]/(1-r)=M1/2,
+    lim_(r up to 1) Gamma(r)/(1-r)=M1/2.
+The respective local kernels after division by 1-r are
+    (1+r+...+r^(d-1))/(1+r^d),
+    (1+r+...+r^(d-1))*2*r^d/[(1+r^d)*(1+r^(2*d))].
+They are nonnegative, bounded by d, and converge to d/2.
+For the second bound use 2*x<=1+x<= (1+x)*(1+x^2)
+for 0<=x<=1. If M1 is finite, dominated convergence
+gives both limits; if infinite, finite partial sums
+give eventual lower bounds arbitrarily large, so both
+limits are +infinity. Also for finite M1,
+    0<=rho-Bf(r)<=M1*(1-r),
+    0<=Gamma(r)<=M1*(1-r).
+By the conductor formula BX02-63/72,
+    M1=sum_b omega_b/b^2 * sum_(d|b) d*J2(d),
+    (1/2)*sum_b omega_b*b <= M1 <= sum_b omega_b*b.
+Keep d=b for the lower bound and use d<=b and
+sum_(d|b) J2(d)=b^2 for the upper. At each actual rational
+index k, a_k*b_k=A_k-b_k>=1 is an integer. Therefore
+    M1/2 >= (1/4)*sum_(k in I) a_k*b_k.
+The extended slope is finite iff I is finite. If finite,
+|I|<=4*(M1/2). This does not establish finiteness of I.
+If zeta(5) is rational, then by BX02-79
+    lim_(r up to 1) Gamma(r)/(1-r) >= a_2*b_2/4
+                                     >10^900/128.
+An independent proof that the extended slope is at most
+10^900/128 would imply zeta(5) irrational. Finiteness
+alone would only imply that I is finite. This is a new
+sufficient analytical route to WX02-01, not an admitted CX.
+
+BX02-89 / EXACT FILTER AND SCALE MODEL TESTS
+The initial combined rational-arithmetic test exceeded
+the tool runtime limit. No checks from that interrupted
+run are counted. The kernel and small aggregate-model
+tests were separated and completed independently.
+Test A evaluated every rational p/q with 1<=q<=256,
+0<=p<=q: 33152 global kernel comparisons, 8320 witness
+window comparisons. For b=2,...,1024, all 1023 exact
+comparisons of (b-1)^b/b^b with the window endpoints
+passed. The integer cutoff comparison also passed.
+
+Reproducer A (JavaScript BigInt; executed):
+let kernel=0,window=0,witnesses=0;
+for(let q=1n;q<=256n;q++)for(let p=0n;p<=q;p++){
+ const n=2n*p*q*(q-p),d=(q+p)*(q*q+p*p);
+ if(n<0n||3n*n>d)throw Error("kernel");
+ if(4n*p>=q&&2n*p<=q){
+  if(15n*n<4n*d)throw Error("window");window++;
+ }kernel++;
+}
+for(let b=2n;b<=1024n;b++){
+ const p=(b-1n)**b,q=b**b;
+ if(4n*p<q||2n*p>q)throw Error("witness");witnesses++;
+}
+const B=10n**900n;
+if((1n<<2989n)>=B||(1n<<2990n)<=B)throw Error("scale cutoff");
+if(kernel!==33152||window!==8320||witnesses!==1023)throw Error("count");
+console.log({kernel,window,witnesses,cutoff:2982});
+
+Test B: 16 synthetic assignments of denominator markers to
+six geometric weights a_i=37/(1000*4^i), i=0,...,5.
+Here a_0 stands for the leading unknown weight, not actual
+zeta(5)-1; zero denominator markers mean no contribution.
+Use exact Jordan divisor sums, rational arithmetic, the
+two Lambert evaluations and direct bounded kernels, rational
+witness scales and dyadic root brackets. Check threshold
+gaps with prescribed perturbation tolerance and finite-r
+slope inequalities. These are synthetic models, not the
+actual unknown rationality statuses.
+Executed 16 models; 304 exact identity/bound comparisons;
+16 negative-gap and 12 positive-gap checks; 152 finite-r
+slope comparisons; 64 monotonicity checks; 12 certified
+dyadic witnesses using rational bisection. All passed.
+Monotonicity of Bf gives Gamma(r)>=Bf(lower)-Bf(upper^2)
+for the dyadic root bracket, so the tested positive gap
+holds rigorously at the algebraic scale.
+
+Reproducer B (JavaScript BigInt; executed):
+function gcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
+function Q(n,d=1n){let g=gcd(n,d);return[n/g,d/g]}
+function add([a,b],[c,d]){return Q(a*d+b*c,b*d)}
+function mul([a,b],[c,d]){return Q(a*c,b*d)}
+function sub(a,[c,d]){return add(a,[-c,d])}
+function cmp([a,b],[c,d]){return a*d-c*b}
+function pow([a,b],n){return [a**BigInt(n),b**BigInt(n)]}
+function divs(n){let out=[];for(let d=1;d<=n;d++)if(n%d===0)out.push(d);return out}
+function J2(n){
+ let v=BigInt(n)**2n,t=n;
+ for(let p=2;p*p<=t;p++)if(t%p===0){
+  v=v/BigInt(p*p)*BigInt(p*p-1);while(t%p===0)t/=p;
+ }
+ if(t>1)v=v/BigInt(t*t)*BigInt(t*t-1);
+ return v;
+}
+const zero=Q(0n),one=Q(1n),K=6,pool=[0,2,3,4,5,6,7,8,9,10,12,15,16,18,24];
+const a=Array.from({length:K},(_,i)=>Q(37n,1000n*4n**BigInt(i)));
+let state=314159;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+let models=0,identities=0,negative=0,positive=0,slopes=0,monotone=0,dyadic=0;
+for(let trial=0;trial<16;trial++){
+ let den=Array.from({length:K},(_,i)=>trial===0?0:trial===1?12:
+  i===0?(trial%4===0?0:pool[1+trial%(pool.length-1)]):pool[rng()%pool.length]);
+ let A=new Map(),rho=zero,M=zero;
+ for(let i=0;i<K;i++){
+  const b=den[i];if(!b)continue;rho=add(rho,a[i]);
+  for(let d of divs(b)){
+   const w=mul(a[i],Q(J2(d),BigInt(b)**2n));
+   A.set(d,add(A.get(d)||zero,w));M=add(M,mul(w,Q(BigInt(d))));
+  }
+ }
+ if(cmp([...A.values()].reduce(add,zero),rho)!==0n)throw Error("mass");
+ const T=mul(a[0],Q(1n,8n)),eps=mul(a[0],Q(1n,240n));
+ const rs=[Q(1n,2n),Q(3n,4n),Q(7n,8n),Q(15n,16n)];
+ if(den[0])rs.push(Q(BigInt(den[0]-1),BigInt(den[0])));
+ let last=zero;
+ function filter(r){
+  let v=zero;
+  for(let[d,w]of A){let [x,y]=pow(r,d);v=add(v,mul(w,Q(2n*x,y+x)))}
+  return v;
+ }
+ for(let i=0;i<rs.length;i++){
+  let r=rs[i],H=zero,H2=zero,B=zero,B2=zero,G=zero;
+  for(let[d,w]of A){
+   const [u,v]=pow(r,d),c=u*u,e=v*v;
+   H=add(H,mul(w,Q(u,v-u)));H2=add(H2,mul(w,Q(c,e-c)));
+   B=add(B,mul(w,Q(2n*u,v+u)));B2=add(B2,mul(w,Q(2n*c,e+c)));
+   G=add(G,mul(w,Q(2n*u*v*(v-u),(v+u)*(v*v+u*u))));
+  }
+  if(cmp(B,mul(Q(2n),sub(H,mul(Q(2n),H2))))!==0n||
+     cmp(G,sub(B,B2))!==0n||cmp(B,rho)>0n||
+     cmp(G,mul(rho,Q(1n,3n)))>0n)throw Error("identity");
+  identities+=4;
+  if(i<4){if(cmp(B,last)<0n)throw Error("monotone");last=B;monotone++}
+  const e=sub(one,r);
+  if(cmp(G,mul(M,e))>0n||cmp(sub(rho,B),mul(M,e))>0n)throw Error("slope bound");
+  slopes+=2;
+  if(!den[0]){
+   if(cmp(G,mul(a[0],Q(1n,9n)))>=0n||cmp(add(G,eps),T)>=0n)
+    throw Error("negative");negative++;
+  }
+  if(den[0]&&i===rs.length-1){
+   if(cmp(G,mul(a[0],Q(2n,15n)))<0n||cmp(sub(G,eps),T)<=0n)
+    throw Error("positive");positive++;
+  }
+ }
+ if(den[0]){
+  let s=1;while(2*s<=den[0])s*=2;
+  const D=65536n;let l=0n,u=D;const target=D**BigInt(s);
+  while(u-l>1n){
+   let m=(l+u)/2n;if(2n*m**BigInt(s)<=target)l=m;else u=m;
+  }
+  if(2n*l**BigInt(s)>target||2n*u**BigInt(s)<=target)throw Error("root bracket");
+  const lower=sub(filter(Q(l,D)),filter(Q(u*u,D*D)));
+  if(cmp(sub(lower,eps),T)<=0n)throw Error("dyadic witness");
+  dyadic++;
+ }
+ models++;
+}
+if(models!==16||identities!==304||negative!==16||positive!==12||
+   slopes!==152||monotone!==64||dyadic!==12)throw Error("count");
+console.log({models,identities,negative,positive,slopes,monotone,dyadic});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; BOUNDED BOUNDARY ROUTE)
+The bounded positive cancellation filter recovers the binary
+residue at r=1. The dyadic scale family has a separated zeta(5)
+rationality threshold, at most ten possible positive witnesses,
+and no positive witness at the first 2983 scales. The extended
+boundary slope is finite iff the rational-index set is finite;
+a sufficiently small independent upper bound on this slope
+would imply zeta(5) irrationality. No bound of that kind on
+the actual slope, no actual positive witness, no computable
+stopping scale, and no unbounded denominator exclusion has
+been obtained. All these equivalences preserve the open target.
+The local task remains exact vanishing of the actual zeta(5)
+detector or an independent equivalent proof. Canonical BKQRH
+remains unchanged. No new WX or CX.
+The auxiliary filter, threshold, scales, and synthetic test
+ranges were investigator-selected. One combined computation
+timed out; the completed independent tests alone are recorded.
+No claim of literature novelty, Lean verification or final
+certification. BX02-01..89 are paper endpoints awaiting Lean
+verification, with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
