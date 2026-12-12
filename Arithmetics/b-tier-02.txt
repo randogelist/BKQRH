@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.8
+VERSION: 1.9
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -2529,5 +2529,476 @@ No new WX or CX is introduced. Test ranges, exponent choice and
 normalization are investigator-selected. No claim of literature
 novelty, Lean verification or final certification.
 BX02-01..45 are paper endpoints awaiting Lean verification,
+with separately evaluated finite arithmetic tests.
+Round 09 remaining WX endpoints: 1
+
+ROUND 10 / VERSION 1.9 / POINTWISE ENERGY AND DENOMINATOR-PRESERVING LIMIT
+=========================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary normalized readouts do not redefine canonical BKQRH.
+Use the established finite-field Weil estimate already explicitly
+introduced at BX02-36 for the pointwise Fourier branch only.
+
+BX02-46 / EXACT PRIME-POWER QUADRATIC-ENERGY RECURRENCE
+Fix k=2,j=5. For a prime p>=7 and e>=1 let E_(p^e)(c)
+be the quadratic excess of the rational surrogate c/p^e,
+where p does not divide c, as in BX02-43. The normalized
+polynomial modulo p^e is f(x)/120 with f=x^5(x-1);
+division means multiplication by the inverse of 120.
+It is compatible under reduction modulo p^(e-1).
+The Fourier identity BX02-16 separates the terms with
+p|m from p not dividing m. For the former, divide frequency
+and modulus by p to get p^(-2)*E_(p^(e-1))(c).
+For e>=2 every primitive Fourier amplitude has EXACT
+squared magnitude p^(-e)/(1-1/p)^2 by BX02-36.
+The sum of m^(-2) over p not dividing m is
+(1-p^(-2))*pi^2/6. Therefore
+    E_(p^e)(c) = p^(-2)*E_(p^(e-1))(c)
+                  + (2/3)*(p+1)/(p-1)*p^(-e), e>=2.
+Multiplying by p^e and solving the geometric recurrence,
+    p^e*E_(p^e)(c) =
+       p^(-(e-1))*p*E_p(c)
+       +(2/3)*p*(p+1)/(p-1)^2*(1-p^(-(e-1))).
+In particular p^e*E_(p^e)(c) converges uniformly over
+primitive c to (2/3)*p*(p+1)/(p-1)^2 as e->infinity.
+All dependence on c is confined to the base-prime term.
+This formula also holds with the unscaled polynomial f:
+the normalization is a compatible unit multiplication.
+
+Executed direct integer kernel comparisons with the
+unscaled local law for p in {7,11,13,17,19,23,29,31},
+all e>=2 with p^e<=1000, and all primitive c modulo p^e.
+3464 recurrences checked; all passed. Selected c=1
+unscaled local excesses: p=7,e=2: 58/3087;
+p=7,e=3: 50/16807; p=11,e=2: 7706/1098075.
+No assertion that these c=1 values coincide with normalized
+c=1 when 120^{-1} changes the local numerator.
+
+Reproducer (JavaScript BigInt; uses bgcd, frac, add from round 06):
+function localEnergy(p,e){
+ const b=p**e,B=BigInt(b),phi=b-b/p;
+ let hist=new Float64Array(b),dif=new Float64Array(b);
+ for(let x=1;x<b;x++)if(x%p){
+  let t=BigInt(x);hist[Number(t**5n*(t-1n)%B)]++;
+ }
+ for(let x=0;x<b;x++)if(hist[x])
+  for(let y=0;y<b;y++)if(hist[y])dif[(x-y+b)%b]+=hist[x]*hist[y];
+ const den=B**2n*BigInt(phi)**2n;
+ return c=>{
+  let v=0;
+  for(let r=0;r<b;r++){
+   let q=c*r%b,s=b-2*Math.min(q,b-q);v+=dif[r]*s*s;
+  }
+  if(!Number.isSafeInteger(v))throw Error("integer bounds");
+  return frac(3n*BigInt(v)-den,3n*den);
+ };
+}
+let checks=0;
+for(const p of [7,11,13,17,19,23,29,31]){
+ let prior=localEnergy(p,1);
+ for(let e=2;p**e<=1000;e++){
+  let b=p**e,P=BigInt(p),cur=localEnergy(p,e);
+  for(let c=1;c<b;c++)if(c%p){
+   let x=prior(c%(b/p)),actual=cur(c);
+   let pred=add(frac(x[0],x[1]*P*P),
+                frac(2n*(P+1n),3n*(P-1n)*P**BigInt(e)));
+   if(actual[0]*pred[1]!==actual[1]*pred[0])throw Error("recurrence");
+   checks++;
+  }
+  prior=cur;
+ }
+}
+if(checks!==3464)throw Error("count");
+console.log({checks});
+All Number operations above are on exactly representable
+integers: b<=1000, and the nonnegative dot-product sum is
+at most b^2*phi(b)^2<=10^12<2^53.
+
+BX02-47 / POINTWISE MULTIPLICATIVE QUADRATIC ENVELOPE [!!]
+Fix k=2,j=5, and a reduced rational surrogate A/b.
+For each prime p and r>=1 let B_p(r) bound the squared
+magnitude of EVERY primitive local Fourier character
+for the normalized law of conductor p^r, and set B_p(0)=1.
+For p=2,3 the uniform factors give B_p(r)=0 for r>=1.
+For p=5 the level weights are geometric with ratio 5^(-6),
+and R_h=L_h/L_1=5^(h-1). A primitive character averages
+to 1 exactly at levels h>=r+1 and to 0 earlier.
+Consequently B_5(r)=5^(-12*r) is the EXACT squared value.
+For p>=7, e>=2 use the exact B_p(e)=p^(-e)/(1-1/p)^2
+from BX02-36; for e=1 use a certified upper bound as below.
+The normalized law at k=2,j=5 is a product of local
+laws, since only the 5-local component depends on the
+single weight level. This follows from BX02-24/31.
+Every global Fourier coefficient of conductor d|b is
+therefore bounded in squared magnitude by prod_(p^r||d) B_p(r).
+Partition the absolutely convergent Fourier-energy sum by
+conductor d=b/gcd(b,m). The exact sum of m^(-2) in
+this class is pi^2*J2(d)/(6*b^2), as in BX02-43.
+Hence, for EVERY primitive numerator A,
+    E_b(A) <= (2/3)*prod_(p^e||b) T_p(e),
+    T_p(e)=p^(-2e)*[1+(1-p^(-2))*sum_(r=1)^e p^(2r)*B_p(r)].
+The product identity follows by multiplicativity of the
+envelope and Jordan totient. This is a pointwise upper bound,
+not the all-numerator mean of BX02-43.
+For p=2,3, T_p(e)=p^(-2e)<=p^(-e).
+For p=5, the bracket is
+1+(1-1/25)*sum_(r=1)^e 5^(-10*r)<2, so T_5(e)<=5^(-e).
+For p>=7 the local recurrence gives, at e>=2,
+    p^e*T_p(e) = p^(-1)*p^(e-1)*T_p(e-1)+(p+1)/(p-1).
+It follows by induction that for e>=1
+    T_p(e)<=M_p*p^(-e),
+    M_p=max(p*T_p(1),p*(p+1)/(p-1)^2).
+Here p*T_p(1)=(1+(p^2-1)*B_p(1))/p.
+One may use any upper bound on this maximum. By Weil
+and BX02-36, for all p>=1296,
+    M_p < 26.
+Indeed p*T_p(1)<=1/p+p*B_p(1)
+<=1/1296 + [(5+1/36)/(1-1/1296)]^2<26,
+and p*(p+1)/(p-1)^2<26. The strict comparison is
+certified in BX02-48.
+For every epsilon>0 the product
+    K_epsilon=prod_(p>=7, p<max(1296,26^(1/epsilon)))
+                         max(1,M_p*p^(-epsilon))
+with primes only, and upper bounds M_p from the
+certificate for small primes and 26 otherwise, is finite.
+For p above that cutoff, M_p*p^(-epsilon)<=1.
+For each e>=1, T_p(e)*p^((1-epsilon)*e)
+<=M_p*p^(-epsilon*e)<=M_p*p^(-epsilon).
+The restricted factors obey the same desired inequality
+with constant 1. Thus
+    E_b(A) <= (2/3)*K_epsilon*b^(-1+epsilon),
+uniformly over primitive numerators.
+This upgrades BX02-39 to near-optimal exponent in an
+individual-numerator energy estimate. No new conjecture.
+
+BX02-48 / EXPLICIT ACTUAL QUADRATIC-ENERGY BOUND [!!]
+Choose epsilon=2/5, so the decay exponent is 3/5.
+Use the certified root-of-unity enclosure of BX02-37.
+For p<1296, write maxnum for the largest outward squared
+unnormalized coordinate sum numerator
+  (|A_h|+2*(p-1))^2+(|B_h|+2*(p-1))^2
+over 1<=h<=(p-1)/2 in the integer root table at scale T=10^9.
+With D=((p-1)*T)^2, the bound is B_p(1)<=maxnum/D.
+At scale V=10^6 use
+    M_p_upper = max(ceil(V*(D+(p^2-1)*maxnum)/(p*D)),
+                    ceil(V*p*(p+1)/(p-1)^2))/V.
+All 207 primes and 61997 frequency representatives were
+recomputed with the certified integer trig table, no float trig.
+Largest scaled M_p_upper numerator: 10635618 at p=1163.
+For p>=1296 use M_p_upper=26; since 3447^2>=26^5, only
+primes below 3447 can contribute factors larger than 1.
+Form the exact positive rational
+    K^5=prod_(7<=p<3447, p prime) max(1,M_p_upper^5/p^2).
+274 factors were >1, of which 3 are from p<1296:
+    p=59: M_p_upper=6225296/10^6;
+    p=101: M_p_upper=7012913/10^6;
+    p=107: M_p_upper=6895881/10^6.
+The other 271 factors use the bound 26. The unreduced
+integer product numerator had 10150 decimal digits and
+denominator 10049 digits. The exact cross-multiplication
+comparison K^5<(15*10^19)^5 passed.
+Hence K<1.5*10^20, and BX02-47 gives for every reduced A/b,
+    E_b(A)<10^20*b^(-3/5).
+Using BX02-34, actual alpha=zeta(5) is either irrational
+with E=0, or rational with b>10^600. Consequently
+    0 <= actual normalized fixed-j quadratic excess <10^(-340).
+For the original fixed-j harmonic law use the reduced
+effective denominator b/gcd(b,120)>10^600/120 as in BX02-39.
+The exact comparison 18^5>120^3 proves
+    0 <= actual original fixed-j quadratic excess <1.8*10^(-339).
+These supersede the corresponding bounds in BX02-39.
+The collision bounds of BX02-42 remain separate.
+
+Reproducer (JavaScript BigInt; reuse exactly the constants
+S,U,T, pi enclosure and roots(p) from BX02-37, including
+the proof and guard on pi; all following comparisons executed):
+function prime(p){
+ if(p<2)return false;
+ for(let q=2;q*q<=p;q++)if(p%q===0)return false;return true;
+}
+function ceil(n,d){return (n+d-1n)/d}
+const scale=1000000n,maxima=new Map();
+let n=0,freq=0,largest={num:0n,p:0};
+for(let p=7;p<1296;p++){
+ if(!prime(p))continue;n++;
+ let hist=new Uint32Array(p),{cos,sin}=roots(p);
+ for(let x=1;x<p;x++){
+  let t=BigInt(x),P=BigInt(p);hist[Number(t**5n*(t-1n)%P)]++;
+ }
+ let max=0n;
+ for(let h=1;h<=Math.floor(p/2);h++){
+  let a=0,b=0;
+  for(let x=0;x<p;x++){let z=h*x%p;a+=hist[x]*cos[z];b+=hist[x]*sin[z]}
+  let aa=BigInt(Math.abs(a)+2*(p-1)),bb=BigInt(Math.abs(b)+2*(p-1));
+  let num=aa*aa+bb*bb;if(num>max)max=num;freq++;
+ }
+ let q=BigInt(p),D=BigInt((p-1)*T)**2n;
+ let M1=ceil(scale*(D+(q*q-1n)*max),q*D),
+     M2=ceil(scale*q*(q+1n),(q-1n)**2n),M=M1>M2?M1:M2;
+ maxima.set(p,M);if(M>largest.num)largest={num:M,p};
+}
+if(n!==207||freq!==61997)throw Error("count");
+let Kn=(181n*36n)**2n,Kd=1295n**2n;
+if(1296n*Kn+Kd>=26n*1296n*Kd)throw Error("26 tail");
+let top=1n,bot=1n,active=0,small=[],large=0;
+for(let p=7;p<3447;p++)if(prime(p)){
+ const M=maxima.get(p)||26n*scale,num=M**5n,den=scale**5n*BigInt(p)**2n;
+ if(num>den){
+  top*=num;bot*=den;active++;if(p<1296)small.push([p,M]);else large++;
+ }
+}
+if(3447n**2n<26n**5n||top>=bot*(15n*10n**19n)**5n||
+   18n**5n<=120n**3n||active!==274||small.length!==3||large!==271)
+ throw Error("constant");
+console.log({n,freq,active,large,small:small.map(([p,M])=>[p,String(M)]),
+ largest:[largest.p,String(largest.num)]});
+The epsilon choice was selected after exploring several
+finite rational envelope exponents, not claimed globally optimal.
+
+BX02-49 / DENOMINATOR-PRESERVING NORMALIZED OUTER LIMIT [!!]
+For general k>=1, j>=2, let nu_(k,j) be the X->infinity
+limiting distribution of the REAL normalized phase
+    (t_k(p)+E_k(p))/L_1 mod 1, L_1=lcm(j!,g), g=2k+1.
+This is the auxiliary normalized law of BX02-31.
+The irrational case is Haar at every fixed j by the
+canonical phase-law proof. In the rational case alpha=A/b
+in lowest terms, it is supported on the b-point grid.
+For sufficiently large j, g|j! and every prime dividing b
+divides j!. Let h0=v_g(j!)=min_(p|g) floor(v_p(j!)/v_p(g)).
+For 1<=h<=h0, L_h=L_1=j!. The integer normalized
+polynomial on that progression is
+    P_k(p)/j! = m*(1+j!*m)^(3k-1), p=1+j!*m.
+It induces a permutation modulo b: differences equal
+(m-n)*(1+j!*R(m,n)), and the factor in parentheses is
+a unit modulo b because rad(b)|j!. Injectivity on the
+finite ring implies surjectivity. All m classes mod b
+give reduced prime classes mod j!*b, so the fixed-modulus
+PNT makes them uniform. Multiplication by A preserves
+uniformity. Thus every level h<=h0 has the same uniform
+b-grid output law U_b.
+The tail of the normalized level distribution has mass
+delta_j=T_(h0+1)<=g^(-5*h0) by the exact monotonic
+weight comparison of BX02-32. Accordingly the rational
+law admits the exact decomposition
+    nu_(k,j)=(1-delta_j)*U_b+delta_j*eta_j,
+where eta_j is some probability law supported on the
+same b-grid. Total variation distance from U_b is <=delta_j
+(using sup over events convention). Since h0->infinity
+for fixed g as j->infinity, the normalized outer limit is
+U_b. For irrational alpha the limit remains Haar.
+The order is FIRST X->infinity at fixed j, THEN j->infinity.
+The rational case proof does not assume any joint limit
+or uniform bound in b for the required progression.
+
+For any translation-invariant pair kernel K(x-y) with
+values in [0,1], on this b-grid the cross term between U_b
+and eta_j equals the U_b self term (translation permutes
+the grid). Thus the exact identity
+    Q(nu_(k,j))-Q(U_b)=delta_j^2*(Q(eta_j)-Q(U_b))
+holds, so its absolute difference is <=delta_j^2.
+For collision, Q(U_b)=1/b is minimal by Cauchy-Schwarz.
+For the quadratic K(x)^2=(1-2||x||)^2, the uniform-grid
+Q(U_b)=1/3+2/(3*b^2) by BX02-18, and is minimal:
+the Fourier coefficients of any grid law equal 1 on
+multiples of b; other terms of the quadratic energy are
+nonnegative, whereas U_b has zero other coefficients.
+Consequently the more precise rates are
+    0<=collision(nu_(k,j))-1/b<=delta_j^2*(1-1/b);
+    0<=Q_3(nu_(k,j))-[1/3+2/(3*b^2)]
+       <=delta_j^2*[1-(1/3+2/(3*b^2))].
+These rates are for the rational surrogate models after
+taking X->infinity. They are NOT effective convergence
+rates in X or a uniform outer-j estimate in unbounded b.
+
+Define the normalized outer coefficient
+    ctilde_k(n)=lim_(j->infinity) Q_n(nu_(k,j)),
+    Q_n(mu)=int (1-2||x-y||)^(n-1) dmu(x)dmu(y),
+with Q_1=1. It is well-defined by the preceding laws.
+For irrational alpha, ctilde_k(n)=1/n.
+For rational alpha, ctilde_k(n)=Q_n(U_b).
+In particular
+    ctilde_k(3) = 1/3 if irrational,
+                = 1/3+2/(3*b^2) if rational.
+Thus if rational, b=sqrt(2/(3*ctilde_k(3)-1)).
+For actual zeta(5) the exact denominator exclusion gives
+    0<=ctilde_2(3)-1/3 < (2/3)*10^(-1200).
+The normalized outer collision is likewise 0 if
+irrational or 1/b if rational, hence for zeta(5)
+    0<=normalized outer collision <10^(-600).
+These two auxiliary outer-limit readouts preserve the
+reduced denominator, unlike the canonical unnormalized
+outer coefficient c_k(n)=1 in the rational case.
+This does not prove that the normalized excess is zero.
+
+EXACT MODEL AND MOMENT TESTS FOR BX02-49
+Direct exact normalized residue histograms, with the
+geometric tail collapsed after stabilization, compared
+the two rate inequalities above with exact rationals.
+Grid: k in {1,2,3,4,7,10,12,17,22},
+j in {5,8,12,18,24,32,48},
+b in {1,2,3,4,5,7,8,9,10,12,15,16,21,25,27,32,
+       49,60,63,75,81,120,125,225}.
+Retain only rad(b)|j! and g|j!.
+1332 models passed, including 596 with at least two distinct
+prime factors of g. All tested prefix levels were exact
+permutations. At k=2,b=225 the computed upper-tail masses
+at j=5,12,32 were approximately 6.4e-5,2.04748e-8,6.87019e-26;
+quadratic excesses ABOVE the uniform grid limit were
+approximately 1.29454e-12,1.32493e-19,1.49174e-54.
+These displayed approximations summarize exact rational tests.
+At k=7,b=225, j=8,18,32, the corresponding differences were
+approximately 2.19231e-17,6.59290e-41,5.96247e-88.
+
+Reproducer (JavaScript BigInt; uses bgcd, frac, add, mul,
+div, cmp, fac, powmod from round 06):
+function outerModel(k,j,b){
+ const g=2*k+1,a=3*k-1,B=BigInt(b),
+       fg=new Map(fac(g)),fb=new Map(fac(b)),fj=new Map();
+ for(let i=2;i<=j;i++)for(const [p,e] of fac(i))fj.set(p,(fj.get(p)||0)+e);
+ if([...fb.keys()].some(p=>!fj.has(p)))return null;
+ let h0=Math.min(...[...fg].map(([p,r])=>Math.floor((fj.get(p)||0)/r)));
+ if(h0<1)return null;
+ let H=h0+1;
+ for(const [p,r] of fg)H=Math.max(H,Math.ceil(((fj.get(p)||0)+(fb.get(p)||0))/r));
+ let lev=[],Z=[0n,1n],L1;
+ for(let h=1;h<=H;h++){
+  let L=1n,ph=1n;
+  for(const [p,t] of fj){
+   let e=Math.max(t,h*(fg.get(p)||0)),P=BigInt(p);
+   L*=P**BigInt(e);ph*=P**BigInt(e-1)*(P-1n);
+  }
+  if(h===1)L1=L;
+  let u=frac(1n,BigInt(g)**BigInt(5*(h-1))*ph);
+  if(h===H){let t=BigInt(g)**6n;u=mul(u,frac(t,t-1n))}
+  Z=add(Z,u);lev.push({h,L,r:L/L1,u});
+ }
+ let tail=[0n,1n],lists=[],W=1n;
+ for(const {h,L,r,u} of lev){
+  let lam=div(u,Z);
+  if(h>h0)tail=add(tail,lam);
+  let arr=[];
+  for(let m=0;m<b;m++){
+   let M=BigInt(m),p=(1n+L*M)%B;
+   if(bgcd(p,B)!==1n)throw Error("unit");
+   arr.push(Number(r*M*powmod(p,a,B)%B));
+  }
+  if(h<=h0&&new Set(arr).size!==b)throw Error("uniform prefix");
+  let w=div(lam,frac(B,1n));W=W/bgcd(W,w[1])*w[1];lists.push({arr,w});
+ }
+ let weights=Array(b).fill(0n);
+ for(const {arr,w} of lists){let v=W/w[1]*w[0];for(const x of arr)weights[x]+=v}
+ if(weights.reduce((a,b)=>a+b,0n)!==W)throw Error("mass");
+ const sq=weights.reduce((v,w)=>v+w*w,0n),C=frac(sq,W*W);
+ let v=0n;
+ for(let x=0;x<b;x++)for(let y=0;y<b;y++){
+  let d=Math.abs(x-y),s=BigInt(b-2*Math.min(d,b-d));
+  v+=weights[x]*weights[y]*s*s;
+ }
+ const Q=frac(v,B*B*W*W),U=frac(B*B+2n,3n*B*B),
+       C0=frac(1n,B),delta2=mul(tail,tail);
+ const dQ=add(Q,[-U[0],U[1]]),dC=add(C,[-C0[0],C0[1]]);
+ if(cmp(tail,frac(1n,BigInt(g)**BigInt(5*h0)))>0n||
+    cmp(dQ,[0n,1n])<0n||
+    cmp(dQ,mul(delta2,add([1n,1n],[-U[0],U[1]])))>0n||
+    cmp(dC,[0n,1n])<0n||
+    cmp(dC,mul(delta2,add([1n,1n],[-C0[0],C0[1]])))>0n)
+  throw Error("rate "+[k,j,b]);
+ return {h0,tail,dQ,dC};
+}
+let cases=0,composite=0;
+for(const k of [1,2,3,4,7,10,12,17,22])
+ for(const j of [5,8,12,18,24,32,48])
+  for(const b of [1,2,3,4,5,7,8,9,10,12,15,16,21,25,27,32,
+                  49,60,63,75,81,120,125,225]){
+   let r=outerModel(k,j,b);if(!r)continue;
+   cases++;if(fac(2*k+1).length>1)composite++;
+  }
+if(cases!==1332||composite!==596)throw Error("count");
+console.log({cases,composite});
+
+BX02-50 / NORMALIZED SOFT RESIDUE AND MEROMORPHIC READOUT [!!]
+Write r_k=0 for irrational zeta(2k+1), and r_k=1/b_k
+for a rational value with reduced positive denominator b_k.
+Then r_k is the normalized outer collision of BX02-49.
+For each n>=2, the uniform-grid moment of the rational
+case is exactly
+    Q_n(U_b)=1/b + (2/b)*sum_(r=1)^floor((b-1)/2)
+                                  (1-2*r/b)^(n-1).
+When b is even the midpoint contributes zero for n>=2.
+For b=1 the sum is empty. The summand as a function
+of real r is nonnegative decreasing on [0,b/2].
+The sum over positive integers in this range is bounded
+by its integral starting at zero, which is b/(2*n).
+Thus
+    0<=Q_n(U_b)-1/b<=1/n.
+In the irrational case ctilde_k(n)=1/n and r_k=0.
+For n=1, ctilde_k(1)=1 and 0<=1-r_k<=1.
+Therefore in all cases
+    0<=ctilde_k(n)-r_k<=1/n, n>=1.
+The grid formula and bound were checked in exact integers
+for b=1,...,256 and n in {2,3,4,5,8,16,32}, 1792 tests;
+the n=3 identity was also checked in the same loop.
+
+Define the NEW auxiliary Dirichlet series, initially Re(s)>2,
+    Btilde(s)=sum_(k>=1) a_k*sum_(n>=1) n^(1-s)*ctilde_k(n),
+    rhotilde=sum_(k>=1) a_k*r_k.
+Here a_k are the unchanged canonical weights with sum 1/4.
+Absolute convergence follows from 0<=ctilde_k(n)<=1.
+Separate the r_k term using the zeta series:
+    Btilde(s)=rhotilde*zeta(s-1)+G(s),
+    G(s)=sum_(k>=1) a_k*sum_(n>=1) n^(1-s)*(ctilde_k(n)-r_k).
+On every compact subset of Re(s)>1 the latter series
+converges normally, since each summand in modulus is
+bounded by a_k*n^(-sigma), where sigma>1 is a uniform
+lower bound on the real part. Thus G is holomorphic
+there by the Weierstrass theorem. This gives a meromorphic
+continuation of Btilde to Re(s)>1 and
+    Res_(s=2) Btilde(s)=rhotilde=sum_(rational k) a_k/b_k.
+No wider continuation or zero-displacement disk theorem
+is claimed for Btilde. Positivity gives
+    rhotilde=0 iff every odd zeta value is irrational
+                iff canonical rho=0.
+This is a separate soft residue; it records denominators
+instead of binary rationality bits. The actual zeta(5)
+contribution obeys
+    0<=a_2*r_2<a_2*10^(-600)<3.7*10^(-602)
+using BX02-34 and the a_2 enclosure from round 01.
+No bound of this size is claimed for the TOTAL soft
+residue, since the other odd-zeta statuses remain open.
+This numerical smallness does not imply exact vanishing.
+
+Grid test reproducer (executed, integer arithmetic):
+let gridChecks=0;
+for(let b=1;b<=256;b++)for(const n of [2,3,4,5,8,16,32]){
+ let B=BigInt(b),N=BigInt(n),v=0n;
+ for(let r=0;r<b;r++)v+=BigInt(b-2*Math.min(r,b-r))**BigInt(n-1);
+ let D=B**N;
+ if(v*B<D||(v*B-D)*N>D*B)throw Error("grid bound");
+ if(n===3&&3n*v!==B**3n+2n*B)throw Error("grid Q3");
+ gridChecks++;
+}
+if(gridChecks!==1792)throw Error("count");
+console.log({gridChecks});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED)
+Actual normalized fixed-j quadratic excess <10^(-340),
+original fixed-j excess <1.8*10^(-339), and the distinct
+normalized outer-limit excess <(2/3)*10^(-1200).
+The new normalized outer-limit theorem preserves the full
+denominator and yields a separate soft residue. No finite
+positive tolerance forces zero. No independent argument
+excluding every possible denominator has been obtained.
+The open target remains exact vanishing of the actual
+zeta(5) detector or an independent equivalent proof.
+Canonical BKQRH and its rho are unchanged. No new WX or CX.
+Normalization, exponent choices and test ranges were
+investigator-selected. No claim of literature novelty,
+Lean verification or final certification.
+BX02-01..50 are paper endpoints awaiting Lean verification,
 with separately evaluated finite arithmetic tests.
 Remaining WX endpoints: 1
