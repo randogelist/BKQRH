@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.0 | 2026-12-12 | branch main
+Version 1.1 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -184,4 +184,156 @@ formal verification; AX project dependencies retain their original
 paper status. No claim of A-Tierability for the active research target.
 No claim of a proof of zeta(5) irrationality or BKQRH.
 Literature novelty is not assessed; no external literature search.
+
+ROUND 02 — 2026-12-12
+Meso unchanged. Develop a direct finite-prime arithmetic test of the
+first unresolved bit, and state its precise obstruction.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d; no pin adoption.
+No new CX, Lean execution, CI submission, or theorem verification.
+
+BX-04.05 — BKQRH_TWO_PRIME_FAREY_CERTIFICATE (!)
+For k=2, write alpha=zeta(5), P(p)=p^5(p-1),
+H(p)=sum_{m=1}^{p-1}1/m^5, t_2(p)=P(p)H(p).
+Select p=10321 and q=11161, the first two primes >=10001
+congruent to 1 modulo 120. Trial division through their square roots
+establishes primality. Both have positive canonical W_2 and lie in
+P_5(X) for X>=q. The selection rule is chosen for this test.
+D=P(q)-P(p)=724151347750137131496840>0.
+
+Define
+ Rhat(p)=1/(4p^4)+1/(2p^5)
+    +sum_{r=1}^6 B_(2r)*(2r+1)(2r+2)(2r+3)/(24*p^(4+2r)).
+The B_2,...,B_12 are 1/6,-1/30,1/42,-1/30,5/66,-691/2730.
+Euler--Maclaurin through B_12 gives
+ |alpha-H(p)-Rhat(p)| <= C/p^16,
+ C=691*13*14*15/(2730*24).
+Indeed the periodic B_12 has supremum |B_12| by its absolutely
+convergent Fourier series (all terms attain the common sign at an
+integer). Integrating the magnitude of the twelfth derivative of
+x^(-5) from p to infinity gives (5)_11*p^(-16).
+Thus the corrected BKQRH pair difference
+ V=t_2(q)-t_2(p)+P(q)Rhat(q)-P(p)Rhat(p)
+ satisfies |V-D*alpha| <= C*(P(p)/p^16+P(q)/q^16).
+This uses only finite rational harmonic sums and explicit EM tails.
+No equidistribution estimate or zeta irrationality assumption.
+
+Take Q=10^90. Sum directed integer floor and ceiling enclosures
+for H(r)+Rhat(r) at r=p,q and add/subtract ceil(Q*C/r^16).
+Multiply by P(r) to obtain integers L_r,U_r satisfying
+ L_r/Q <= P(r)*alpha <= U_r/Q.
+Then L=L_q-U_p and U=U_q-L_p give
+ L/Q <= D*alpha <= U/Q.
+Integer calculation (BigInt), performed in this turn:
+ P(p)=1208616690957154677802320
+ P(q)=1932768038707291809299160
+ L=750892631406595522084854281442495325945334114631932113115156263714561340447979029034338546676152091803039793244800
+ U=750892631406595522084854281442495325945334114631932113115156269832179242689866179303803507279127650969595033785880
+ U-L=6117617902241887150269464960602975559166555240541080.
+
+For adjacent Farey fractions a/b<c/d with bc-ad=1, every reduced
+fraction h/j strictly between them satisfies j>=b+d:
+ bh-aj>=1 and cj-dh>=1; multiplying by d and b respectively
+ and adding gives j>=b+d. No enumeration of j is necessary.
+
+Finite result A: subtract N=750892631406595522084854 from D*alpha.
+The interval [L/Q-N,U/Q-N] is strictly between the Farey neighbors
+ 46664186219406042/165803625942710335
+ and 3663591795914363305/13017194832896394647.
+Their determinant is one. Hence if alpha=A/B in lowest terms,
+ the reduced denominator of the fractional part of D*alpha is
+ B/gcd(B,D) >= 13182998458839104982.
+In particular B is at least this large. This is a divisibility-sensitive
+obstruction directly in the corrected prime-pair phase.
+
+Finite result B: divide the same pair interval by D, subtract 1.
+The enclosure [L/(QD)-1,U/(QD)-1] for alpha-1 lies strictly between
+ 655738245778445272050742919947/17757327604469281210191610720358
+ and 62932118078145630583010794920/1704195606632876328545252759597.
+Their determinant is one. Thus
+  zeta(5)=A/B in lowest terms =>
+  B >= 19461523211102157538736863479955.
+The denominator bound is about 1.94615*10^31. It is finite and
+can also be achieved by ordinary rigorous numerical approximation;
+no superiority or literature novelty is claimed.
+
+Reproduction (Python 3 equivalent to executed exact BigInt test;
+integer cross-products; no hashes or Lean):
+Q=10**90
+p,q=10321,11161
+D=q**5*(q-1)-p**5*(p-1)
+def prime(n):
+    from math import isqrt
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+assert prime(p) and prime(q)
+assert p%120==q%120==1
+def ceildiv(n,d): return -((-n)//d)
+B=[(1,6),(-1,30),(1,42),(-1,30),(5,66),(-691,2730)]
+def bounds(p):
+    terms=[(1,m**5) for m in range(1,p)]
+    terms += [(1,4*p**4),(1,2*p**5)]
+    for i,(bn,bd) in enumerate(B,1):
+        r=2*i
+        terms.append((bn*(r+1)*(r+2)*(r+3),bd*24*p**(4+r)))
+    lo=sum(Q*n//d for n,d in terms)
+    hi=sum(ceildiv(Q*n,d) for n,d in terms)
+    err=ceildiv(Q*691*13*14*15,2730*24*p**16)
+    P=p**5*(p-1)
+    return (lo-err)*P,(hi+err)*P
+lp,up=bounds(p)
+lq,uq=bounds(q)
+L,U=lq-up,uq-lp
+def verify(den,N,a,b,c,d):
+    l,u=L-N*den,U-N*den
+    assert b*c-a*d==1
+    assert a*den<l*b<=u*b
+    assert u*d<c*den
+    return b+d
+assert verify(Q,750892631406595522084854,
+  46664186219406042,165803625942710335,
+  3663591795914363305,13017194832896394647
+)==13182998458839104982
+assert verify(Q*D,1,
+  655738245778445272050742919947,17757327604469281210191610720358,
+  62932118078145630583010794920,1704195606632876328545252759597
+)==19461523211102157538736863479955
+
+BX-04.06 — BKQRH_FINITE_PHASE_NONUNIFORMITY (!)
+For fixed k,j,X with positive total weight, consider the polynomial
+phase model of PROOF.md, replacing the unknown alpha by a real
+parameter x:
+ F_{k,j,X,n}(x)=sum_{p,q} w_p w_q
+  (1-2|| x(P_k(p)-P_k(q))-(E_k(p)-E_k(q)) ||)^(n-1),
+ w_p=W_k(p)/Z_{k,j}(X).
+All w_p are nonnegative and sum to 1. For n>=2 this is a continuous
+function of x; since distance to the nearest integer is 1-Lipschitz
+and y^(n-1) is (n-1)-Lipschitz on [0,1], one has
+ |F(x)-F(y)| <= 2(n-1) X^(3k) |x-y|.
+PROOF.md's polynomial phase argument applies to every real x:
+ its iterated limit (X first, then j) is the function
+ f_n(x)=1 for rational x, 1/n for irrational x.
+Every nondegenerate interval contains both kinds of x densely.
+For any continuous F on such an interval,
+ sup_x |F(x)-f_n(x)| >= (1-1/n)/2:
+ at any interior point approach by rational and irrational sequences;
+ by continuity their common F-limit would otherwise have distances
+ <(1-1/n)/2 from both 1 and 1/n, impossible.
+Hence there is no uniform approximation by these finite models on any
+nondegenerate interval, and no sequence of uniform finite-sample error
+bounds tending to zero. This statement concerns the free-parameter
+polynomial phase family; it does not exclude effective pointwise
+estimates specialized to zeta(5) using additional arithmetic structure.
+
+CORRECTION (scope, not target change):
+Finite-pair arithmetic plus a Farey certificate excludes a finite
+initial denominator range; it cannot yet select the actual rho
+cylinder. Any rational alpha with a fixed but sufficiently large
+denominator remains possible under this test. Increasing precision
+alone cannot turn the bounds into cofinal exclusion, because if alpha
+were rational, that very fraction lies in every certified interval.
+The discontinuity lemma also blocks a parameter-uniform continuity-
+based shortcut. The actual residue/zero enclosure remains WX-04.01.
+
+Round 02 evidence: exact integer test and mathematical derivations;
+no Lean verification, no new CX, no external novelty assessment.
 Remaining WX endpoints: 1
