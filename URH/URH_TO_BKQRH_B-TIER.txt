@@ -1,0 +1,323 @@
+URH_TO_BKQRH_CAYLEY_JUNCTION
+================================
+VERSION: 1.1
+DATE: 2026-12-12
+BRANCH: main
+MODE: B-Tier
+TARGET: UNIVERSAL_RH(selectedUniversal) -> BKQRH
+
+SOURCE SNAPSHOTS
+BKQRH main: 7b5668b3aa8a660cf4c5d6c65be604ff91630bc4
+attack-on-stokes main: 253c723c1a59387f7cb266f09bb37a201cb414d1
+workflow provider observed: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+
+EVIDENCE
+Paper derivation and static source inspection only. No local Lean/Lake/kernel
+execution, remote worker submission, work pass, final certification, database
+admission, or binary publication.
+
+STATUS
+The implication for the existing selectedUniversal remains OPEN. The exact
+one-zero reduction, source-family audit, standard-Euler-product obstruction,
+minimal family adjunction, and conditional quantitative consequences below
+are B-Tier closed.
+
+======================================================================
+ROUND 1 — EXACT SCALAR REDUCTION
+======================================================================
+
+0. DEFINITIONS
+
+Let
+  U := TheEndOfRH.RHAxioms.selectedUniversal.
+
+For the native Cayley construction put
+  d_C(sigma)
+    = ((2^(2*(sigma-1/2))-1)/(2^(2*(sigma-1/2))+1))^2
+    = tanh^2((sigma-1/2)*log 2).
+
+Let
+  Delta_U = sup({0} union
+    {d_C(Re eta): eta is a marked nontrivial zero of an object of U}).
+
+The existing native theorem gives
+  URH(U) iff Delta_U=0,
+and
+  Delta_U>0 iff U contains a marked off-critical-line zero.
+
+For BKQRH let
+  rho = Res_(s=2) B(s)
+      = sum_{k>=1, zeta(2k+1) rational} (zeta(2k+1)-1).
+
+Let s_B be the unique zero in the fixed BKQR disk and put
+  beta_B  = Re(s_B)-1/2,
+  delta_B = d_C(Re(s_B)) = tanh^2(beta_B*log 2).
+
+Write OZI for
+  forall k>=1, zeta(2k+1) is irrational.
+
+The BKQR disk theorem gives
+  delta_B=0 iff beta_B=0 iff rho=0 iff OZI.
+
+The selected universal family contains the literal primitive Dirichlet
+sector. Hence its URH implies Dirichlet GRH and classical RH.
+
+The canonical BKQR theorem is
+  BKQRH iff classical RH and OZI.
+
+1. BX INDEX
+
+BX-UB01 SELECTED_URH_TO_CLASSICAL_RH
+The literal Dirichlet zero-cover of selectedUniversal, followed by the
+conductor-one specialization, yields
+  URH(U) -> RH_zeta.
+
+BX-UB02 BKQR_DISK_ZERO_READOUT
+For rho>0,
+  (80/19)*rho < beta_B < (80/11)*rho.
+At rho=0, beta_B=0. Therefore beta_B=0 iff rho=0 iff OZI.
+
+BX-UB03 BKQR_DISK_CAYLEY_READOUT
+  delta_B=tanh^2(beta_B*log 2),
+and hence delta_B=0 iff OZI.
+
+BX-UB04 ZERO-DEFECT TRANSFER NORMAL FORM
+Using BX-UB01 and BKQRH iff RH_zeta and OZI,
+  [URH(U) -> BKQRH]
+    iff [Delta_U=0 -> delta_B=0].
+
+BX-UB05 FIXED-SCALAR DOMINATION NORMAL FORM
+For fixed nonnegative x,y,
+  [y=0 -> x=0] iff exists C>=0, x<=C*y.
+Consequently
+  URH(U) -> BKQRH
+iff
+  exists C>=0, delta_B <= C*Delta_U.                    (UB-1)
+
+BX-UB06 RESIDUE-SQUARE COMPARISON [!!]
+Since 0<=rho<1/16 and beta_B<(80/11)rho, put x=beta_B log 2.
+Then 0<=x<5 log(2)/11, so
+  2*x/3 <= tanh(x) <= x.
+Combining with BX-UB02 gives
+  (160 log(2)/57)^2*rho^2
+      <= delta_B
+      <= (80 log(2)/11)^2*rho^2.                       (UB-2)
+
+Numerically the constants are approximately 3.7856562500 and
+25.4123908188. Hence (UB-1) is equivalent to
+  exists K>=0, rho^2 <= K*Delta_U.                      (UB-3)
+
+BX-UB07 MINIMAL QUALITATIVE OBSTRUCTION TRANSFER
+The target is equivalent to
+  rho>0 ->
+    exists L eta,
+      U.nontrivialZero L eta and Re eta != 1/2.         (UB-4)
+
+Thus a rational odd-zeta exception must force an off-line zero somewhere
+in the existing selected universal family. The selected zero need not
+equal s_B.
+
+BX-UB08 ONE-POINT APPROXIMATE CAYLEY FORM
+Define W_B as the one-object marked family whose sole marked zero is s_B.
+Then
+  universalCayleyDefectSup(W_B)=delta_B.
+The existing approximate-domination scalar equivalence turns (UB-1) into
+  exists C, ApproximateCayleyDomination(W_B,U,C).
+
+BX-UB09 ZETA--TATE GLOBAL PENCIL
+Put d=4*rho and
+  P_d(s) = [[zeta(s),   -d],
+            [zeta(s-1), 1-d]].
+Then
+  det P_d(s)=(1-d)zeta(s)+d zeta(s-1)=4 B(s).           (UB-5)
+
+A transfer of its distinguished zero into selectedUniversal would close
+the active endpoint. No such transfer is currently present.
+
+======================================================================
+ROUND 2 — FAMILY AUDIT, NO-GO, AND MINIMAL ADJUNCTION
+======================================================================
+
+CORRECTION
+BX-UB05 is logically exact but, for two already fixed scalars, analytically
+vacuous: if Delta_U>0 one can always choose C=delta_B/Delta_U. It is not
+a substantive estimate unless C is produced by a structural construction
+that does not branch on whether Delta_U vanishes. The genuine endpoint is
+UB-4, or a concrete zero/defect transport supplying it.
+
+BX-UB10 EXACT TAG-SUPREMUM DECOMPOSITION [!]
+The source defines
+  selectedUniversal
+    = canonicalDownwardFamily literalDirichletFamily selectedFamilies
+as a tagged union of exactly eight branches:
+  original, grand, generalHecke, representedDedekind,
+  literalDedekind, finiteHecke, dirichlet, motivic.
+
+For each branch i let Delta_i be its Cayley-defect supremum. Since the tag
+set is finite,
+  Delta_U = max_i Delta_i.                              (UB-6)
+
+The original and dirichlet branches are both literalDirichletFamily.
+Because selectedFamilies overrides its Dedekind field with
+literalDedekindFamily, the representedDedekind and literalDedekind
+branches are also duplicates. Hence
+  Delta_U = max(
+    Delta_Dirichlet,
+    Delta_Grand,
+    Delta_GeneralHecke,
+    Delta_LiteralDedekind,
+    Delta_FiniteHecke,
+    Delta_Motivic).                                    (UB-7)
+
+The grand, general-Hecke, finite-Hecke and motivic carriers come from the
+opaque data declaration RHAX00_FAMILY_DATA. The source supplies no BKQR
+tag, no affine zeta--Tate pencil tag, and no theorem identifying any of
+those four carriers with the BKQR object.
+
+BX-UB11 STANDARD EULER-PRODUCT OBSTRUCTION [!!]
+For Re(s)>2 write
+  f_d(s)=(1-d)zeta(s)+d zeta(s-1)
+        =sum_(n>=1) A_d(n)n^(-s),
+  A_d(n)=1+d(n-1),
+where d=4*rho belongs to [0,1/4).
+
+Suppose f_d had a normalized Euler product outside finitely many bad
+primes. Its Dirichlet coefficients would be multiplicative at distinct
+good primes p,q. But
+  A_d(pq)-A_d(p)A_d(q)
+    =d*(1-d)*(p-1)*(q-1).                              (UB-8)
+
+For 0<d<1/4 this is strictly positive. Choosing p,q outside any finite
+bad set contradicts multiplicativity. Therefore, unless d=0,
+  f_d is not a standard Dirichlet, Hecke, Dedekind, automorphic,
+  or motivic L-function with an Euler product.
+
+Uniqueness of Dirichlet series on Re(s)>2 rules out changing the
+coefficients while keeping the same function. The global 2-by-2
+determinant UB-5 does not repair this: it is a determinant of global
+functions, not a product of local determinants.
+
+The symmetric entire function
+  Xi_BKQR(s)=E(s)E(1-s)
+has a manufactured reflection symmetry, but the same coefficient
+obstruction remains. Entire continuation plus reflection symmetry alone
+cannot define the intended universal-L class.
+
+BX-UB12 UNIFORM AFFINE-CLOSURE NO-GO [!!]
+For every fixed 0<d<1/4, the disk theorem supplies a zero s(d) of f_d
+with
+  Re s(d)>1/2.
+Let W_d be the one-zero family marking s(d). Then
+  ZeroCover(W_d,U) -> not URH(U).                       (UB-9)
+
+Consequently, a universal family satisfying URH cannot be closed under
+all positive affine combinations
+  (1-d)zeta(s)+d zeta(s-1).
+Any useful closure must single out the actual arithmetic object B, not
+assert a parameter-uniform affine closure. This rules out the strongest
+naive "Tate-pencil closure" formulation.
+
+BX-UB13 MINIMAL ONE-ZERO ADJUNCTION [!!]
+Let
+  U_dagger = tagged union of U and W_B.
+Then exactly
+  Delta_(U_dagger)=max(Delta_U,delta_B),                 (UB-10)
+and
+  URH(U_dagger) iff URH(U) and delta_B=0
+                 iff URH(U) and OZI.                    (UB-11)
+
+Since URH(U) already implies classical RH,
+  URH(U_dagger) iff URH(U) and BKQRH.                   (UB-12)
+
+Thus one distinguished BKQR zero is the least explicit extra zero-sector
+needed to turn the desired conclusion into a downward URH specialization.
+Adding the whole BKQR zero family is unnecessary.
+
+This is a genuine B-Tier-closed family identity, but it does not prove
+URH(U)->BKQRH: the antecedent URH(U_dagger) is strictly stronger unless
+the missing transport W_B -> U is established.
+
+BX-UB14 MINIMAL CONDITIONAL BRIDGE PACKAGE
+Define
+  BKQROneZeroAdmissible(U)
+    := exists M:U.Object, U.nontrivialZero M s_B.
+
+Then
+  BKQROneZeroAdmissible(U) and URH(U) -> OZI.
+If U has literal zeta/Dirichlet coverage, then
+  BKQROneZeroAdmissible(U) and URH(U) -> BKQRH.          (UB-13)
+
+The proof is direct:
+  admissibility gives Re(s_B)=1/2 from URH(U);
+  the disk theorem gives rho=0 and OZI;
+  literal Dirichlet coverage gives classical RH;
+  the canonical BKQR equivalence gives BKQRH.
+
+This is the strongest currently closed conditional theorem with one
+new structural premise and no conjecture silently absorbed into URH.
+
+BX-UB15 APPROXIMATE-URH PREFIX READOUT [!]
+Let
+  c_-=(160 log(2)/57)^2.
+Under a structural defect estimate
+  delta_B <= C*Delta_U
+with a supplied C>0, UB-2 gives
+  rho <= sqrt(C*Delta_U/c_-)
+       = (57/(160 log 2))*sqrt(C*Delta_U).               (UB-14)
+
+Let a_N=zeta(2N+1)-1. The sequence a_k is decreasing. If any index
+k<=N is rational, then rho>=a_k>=a_N. Therefore
+  Delta_U < c_-*a_N^2/C
+implies
+  zeta(2k+1) is irrational for every 1<=k<=N.            (UB-15)
+
+For exact one-zero admissibility C=1. Equation UB-15 gives a quantitative
+finite-prefix consequence of an approximate universal zero-line defect.
+It supplies no bound on Delta_U and hence does not close the target.
+
+3. ROUTE CLASSIFICATION
+
+ROUTE A — EXISTING STANDARD-L TAGS
+Blocked by UB-8 for d>0. A new theorem cannot identify f_d directly with
+a standard Euler-product L-function.
+
+ROUTE B — GGDMRH / CHARACTER CORRELATION
+Still viable in principle:
+  URH(U) -> Dirichlet GRH,
+followed by a new cross-character estimate and the established odd-zeta
+receiver. The required correlation estimate is not a consequence of zero
+location presently available in the project.
+
+ROUTE C — NONSTANDARD SPECTRAL OR SCATTERING OBJECT
+Potentially viable only if an independently defined spectral determinant
+has zero s_B and is already represented by an existing U-object. No such
+operator, local factorization, or zero-preserving adapter is currently
+constructed.
+
+ROUTE D — ENLARGE THE UNIVERSAL FAMILY
+The canonical one-zero extension U_dagger closes the downward implication,
+but changes the antecedent. It is the exact formal linkage, not a proof for
+the existing selectedUniversal.
+
+4. ACTIVE WX
+
+WX-UB01 BKQR_EXCEPTION_TO_SELECTED_UNIVERSAL_OFFLINE_ZERO
+
+Prove, without assuming URH, BKQRH, OZI, or the desired conclusion,
+  rho>0 ->
+    exists L eta,
+      U.nontrivialZero L eta and Re eta != 1/2.
+
+Sufficient stronger subbridges include:
+  SB-1  BKQROneZeroAdmissible(U);
+  SB-2  explicit finite Cayley domination derived from an actual adapter;
+  SB-3  an independently defined represented spectral/scattering object
+        whose zero set contains s_B;
+  SB-4  a URH-sourced character-correlation theorem closing the GGDMRH
+        route.
+
+The standard Euler-product identification and parameter-uniform affine
+closure routes are closed as invalid strategies by BX-UB11 and BX-UB12.
+No surviving subbridge is presently proved.
+
+Remaining WX endpoints: 1
