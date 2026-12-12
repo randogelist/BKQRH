@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.4
+VERSION: 2.5
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -4940,4 +4940,447 @@ passed. No claim of literature novelty, Lean verification
 or final certification. BX02-01..78 are paper endpoints
 awaiting Lean verification, with separately evaluated exact
 finite arithmetic tests.
+Round 15 remaining WX endpoints: 1
+
+ROUND 16 / VERSION 2.5 / SINGLE-SCALAR DECODER AND LAMBERT BOUNDARY
+==================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary scalar and generating-function readouts do not redefine BKQRH.
+
+BX02-79 / STRENGTHENED UNIVERSAL FINITE DENOMINATOR EXCLUSION [!!]
+Use the signed Euler evaluator and the determinant-one interval
+criterion of BX02-51/62, with J=6144, B=10^900 and k=2,...,1494.
+All 1493 exact rational-enclosure certificates passed, covering
+odd orders 5,7,...,2989. The Euclidean recurrence processed
+1304500 convergents, minimum 3 and maximum 1806 per order.
+Selected (k, order, convergents processed, active Euler terms):
+    2     5     1687  6144
+    3     7     1730  6144
+    7     15    1758  6144
+  128    257    1523  6144
+  256    513    1463  4030
+  512   1025    1128    63
+  768   1537     871    15
+ 1000   2001     585     8
+ 1200   2401     322     5
+ 1494   2989       3     4
+For a rational value zeta(2k+1)=A/b in reduced form,
+1/b<=a_k<4^(-k) by BX02-52. The exact integer comparison
+4^1495>10^900 extends the cutoff to all k>=1495; Apery's
+theorem excludes k=1. Hence unconditionally,
+    for EVERY k>=1, rational zeta(2k+1) => b>10^900.
+This is one strengthened fixed cutoff, not an unbounded
+denominator exclusion or a literature record claim.
+
+Reproducer (JavaScript BigInt; executed exact extension):
+const J=6144,K=1494,S=1n<<BigInt(J),B=10n**900n,E=BigInt(J+2)*S/2n;
+let w=[],ch=1n,rem=S;
+for(let m=0;m<J;m++){
+ rem-=ch;w.push(m%2?-rem:rem);ch=ch*BigInt(J-m)/BigInt(m+1)
+}
+if(rem!==1n||w.reduce((v,x)=>v+(x<0n?-x:x),0n)!==BigInt(J)*S/2n)
+ throw Error("weights");
+let powers=Array.from({length:J},(_,m)=>BigInt(m+1)**5n);
+const sq=Array.from({length:J},(_,m)=>BigInt(m+1)**2n);
+function cert(k,A){
+ let C=1n<<BigInt(2*k),Q=(C-1n)*S*S,L=C*(A-E),U=C*(A+E),M=C*A;
+ if(2n*B*B*C*E>=Q)throw Error("precision "+k);
+ let x=M,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+ while(y){
+  let t=x/y,p=t*p1+p0,q=t*q1+q0;if(q>B)break;
+  [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+ }
+ if(q1<=0n||q1>B)throw Error("denom "+k);
+ let t=(B-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;let lo=[p1,q1],hi=[p2,q2];
+ if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+ if(hi[0]*lo[1]-lo[0]*hi[1]!==1n||
+    lo[1]<=0n||hi[1]<=0n||lo[1]>B||hi[1]>B||
+    lo[1]+hi[1]<=B||lo[0]*Q>=L*lo[1]||U*hi[1]>=hi[0]*Q)
+  throw Error("Farey "+k);
+ return n;
+}
+let active=J,count=0,steps=0,min=Infinity,max=0,rows=[];
+for(let k=2;k<=K;k++){
+ while(active>0&&powers[active-1]>S)active--;
+ let A=0n;for(let m=0;m<active;m++)A+=w[m]*(S/powers[m]);
+ const n=cert(k,A);count++;steps+=n;min=Math.min(min,n);max=Math.max(max,n);
+ if([2,3,7,128,256,512,768,1000,1200,1494].includes(k))
+  rows.push({k,order:2*k+1,n,active});
+ for(let m=1;m<active;m++)powers[m]*=sq[m];
+}
+if(count!==1493||4n**1495n<=B)throw Error("tail");
+console.log({J,K,B:"10^900",count,steps,min,max,rows});
+
+The bound rho<1/16 from the canonical paper source gives
+the sharpened actual global bounds
+    0<=rhotilde=sum_b omega_b/b <6.25*10^(-902),
+    0<=F(1)=sum_b omega_b/b^2 <6.25*10^(-1802).
+The global normalized outer quadratic excess is
+(2/3)*F(1)<(1/24)*10^(-1800). For actual zeta(5),
+    0<=ctilde_2(3)-1/3 <(2/3)*10^(-1800).
+These are positive upper tolerances, not exact vanishing.
+
+BX02-80 / POSITIVE LAMBERT GENERATING FUNCTION [!!]
+Let F(m), A_d=J2(d)*T_d, C_q=sum_(d:q|d) A_d/d be the
+dilation readouts of BX02-63/70/71, with sum_d A_d=rho.
+Define on |z|<1 the auxiliary analytic function
+    H(z)=sum_(m>=1) F(m)*z^m.
+Using 0<=F(m)<=rho, the power series converges normally
+on compact subsets of the disk. Since F(m)=sum_(d|m) A_d,
+absolute rearrangement gives the Lambert representation
+    H(z)=sum_(d>=1) A_d*z^d/(1-z^d).
+Indeed on |z|<=r<1 each absolute term is at most
+A_d*r/(1-r). This also gives normal convergence there.
+
+For any b with positive omega_b, define
+    h_b(z)= (1/b^2)*sum_(d|b) J2(d)*z^d/(1-z^d).
+Then H(z)=sum_b omega_b*h_b(z), by the same convergence
+or by the nonnegative divisibility coefficients.
+At real 0<r<1, h_b(r)>0 and
+    r/b^2 <= h_b(r)
+              <= [r*(1+r)/(1-r)^3]/b^2.
+This follows directly from
+h_b(z)=sum_(m>=1) [gcd(b,m)^2/b^2]*z^m,
+and gcd(b,m)<=m. The power sum follows by twice applying
+z*d/dz to the geometric series.
+For the actual function,
+    r*F(1)<=H(r),
+    sup_(|z|<=r)|H(z)| <= F(1)*r*(1+r)/(1-r)^3.
+With BX02-79 this implies the actual unconditional bound
+    sup_(|z|<=1/2)|H(z)| <3.75*10^(-1801).
+In particular H(1/2) is a positive scalar readout, zero
+exactly when rho=0. The whole compact-disk smallness is
+not an assertion of smallness at the unit-circle boundary.
+
+BX02-81 / CORRECTION: SINGLE-SCALAR COMPUTABILITY EQUIVALENCE [!!]
+The two-sided approximation hypothesis of BX02-77 is
+stronger than necessary in its input format. Each of the
+following individual real numbers is enough, if computable
+to arbitrary prescribed precision, to recover the entire
+actual reduced-denominator graph G of BX02-77:
+    rhotilde, F(1), H(1/2).
+Conversely, a decider for G gives computable enclosures
+of each of the three scalars. Each scalar is unconditionally
+upper semicomputable.
+
+Proof in one common form. Let f(b) be any one of
+    1/b, 1/b^2,
+    h_b(1/2)= (1/b^2)*sum_(d|b) J2(d)/(2^d-1).
+These are positive computable rational functions, with
+f(b)<=6/b for all b>=1, by BX02-80. Put
+    X_f=sum_((k,b) in G) a_k*f(b).
+For each k the graph contains at most one b. Its complement
+is uniformly computably enumerable by BX02-77, using
+rational intervals for zeta to exclude all reduced fractions
+of that denominator between 1 and 2.
+For an arbitrary selected pair q=(k0,b0), consider
+    Y_(f,q)=sum_((k,b) in G, (k,b)!=q) a_k*f(b).
+Both X_f and Y_(f,q) have uniform decreasing computable
+rational upper bounds. In detail, at stage N take k<=N,
+b<=N and nested rational zeta enclosures. Retain the
+denominator b in each row only if some reduced fraction
+with that denominator lies inside the enclosure. For Y,
+also remove the single pair q. For each k take the maximum
+of f(b) over the remaining candidate denominators, together
+with the placeholder 6/(N+1) for all untested denominators.
+Multiply by a^+_(k,N), a nonincreasing upper approximation
+to a_k<=4^(-k), and add the explicit outer tail 6/(3*4^N).
+This is a nonincreasing upper bound: new candidates at
+N+1 are bounded by the previous placeholder, existing
+candidates can only be removed, and the added row is
+paid for by the removed geometric tail. At each fixed k,
+all false bounded-denominator candidates eventually
+disappear and the placeholder tends to zero. A true
+candidate not removed by the selected-pair exclusion
+always survives. Dominated convergence using 6*4^(-k)
+proves convergence to the required X_f or Y_(f,q).
+The finite row tests may use arbitrary computable zeta
+enclosures; no equality test against a rational is presumed.
+
+Now suppose X_f is computable. For each q, compute
+lower rational approximations to X_f while generating
+upper rational approximations to Y_(f,q). Dovetail this
+comparison with the complement enumerator for q.
+If q is in G, then
+    X_f-Y_(f,q)=a_(k0)*f(b0)>0,
+so a lower bound for X_f eventually strictly exceeds
+an upper bound for Y_(f,q). This certifies membership.
+If q is not in G, then X_f=Y_(f,q); that comparison
+never succeeds and the complement enumerator eventually
+certifies nonmembership. Thus the joint procedure
+decides G uniformly. A single arbitrary-precision
+scalar oracle suffices; no dilation lattice inversion
+or computation of F at many arguments is required.
+The membership gap is the known positive computable
+weight a_(k0)*f(b0), but no uniform stopping-time
+bound on the exclusion process is established.
+
+Conversely, if G is decidable, truncate to k<=N,
+b<=N. For each finite row, identify a member if present.
+The untested-denominator contribution of the prefix
+is <=6/(N+1)*sum_k a_k<=6/(4*(N+1)), and the untested
+order tail is <=6/(3*4^N). These explicit tails and
+computable a_k give arbitrary two-sided accuracy.
+Combined with BX02-77 and the unconditional upper
+semicomputability just proved, the exact equivalence is:
+    G decidable
+      iff F uniformly computable
+      iff rhotilde computable
+      iff F(1) computable
+      iff H(1/2) computable.
+Any of the three scalar computability clauses can be
+replaced by lower semicomputability, since upper
+semicomputability is unconditional.
+These are equivalences of computability properties,
+NOT a proof that any such two-sided approximation
+algorithm exists. An arbitrarily small positive upper
+bound does not supply the missing lower approximation.
+
+BX02-82 / UNIFORM ABEL RADIAL READOUT AT ROOTS OF UNITY [!!]
+Let zeta_q be any complex root of unity of exact order q
+(including q=1), and 0<r<1. The Lambert representation gives
+    lim_(r up to 1) (1-r)*H(r*zeta_q)=C_q.
+There is an explicit uniform estimate:
+    |(1-r)*H(r*zeta_q)-C_q|
+      <=rho*max(1,q/4)*(1-r).
+Proof termwise. If q|d, then with t=r^d,
+    (1-r)*t/(1-t)=r^d/(1+r+...+r^(d-1)).
+It is at most 1/d since the denominator is >=d*r^(d-1),
+and at least r^d/d since the denominator is <=d.
+Thus its difference from 1/d is between zero and
+(1-r^d)/d<=1-r.
+If q does not divide d, then q>=2 and w=zeta_q^d
+is a nontrivial q-th root. The identity
+    |1-t*w|^2=(1-t)^2+4*t*sin^2(arg(w)/2)
+and sin(pi/q)>=2/q give
+    |(1-r)*t*w/(1-t*w)|
+       <=(1-r)*sqrt(t)/(2*sin(pi/q))
+       <=(q/4)*(1-r).
+Sum both error bounds using A_d>=0 and sum A_d=rho.
+This bound is independent of the unknown denominators.
+For q=1 it gives the real signed estimate
+    0<=C_1-(1-r)*H(r)<=rho*(1-r).
+It supplies a rate of radial approach for the limiting
+Lambert function, not for prime-phase cutoffs. If its
+interior values were independently computable, the
+root-of-unity spectral masses would admit certified
+two-sided enclosures via this rate. That additional
+computability premise has not been proved.
+
+BX02-83 / UNIT-CIRCLE CONTINUATION AND POSITIVE-REAL RECOVERY [!!]
+Recall C_q>0 iff some actual rational denominator is
+divisible by q (BX02-71). If I is finite, then the
+A_d have finite support and H is a rational function.
+At a root zeta_q with C_q>0 it has a simple pole, with
+residue -zeta_q*C_q by BX02-82. There are no other
+poles on the unit circle.
+If I is infinite, the denominators are unbounded,
+since b_k>=1/a_k and a_k->0. For each such denominator
+b every b-th root of unity has order q|b and positive
+C_q. Their union is dense in the unit circle.
+By the positive radial limit, each such point is
+a nonremovable singularity of any meromorphic extension
+from the disk and therefore would have to be a pole.
+A meromorphic function on a neighborhood cannot have
+dense poles there. Hence the unit circle is a natural
+boundary, even for local meromorphic continuation.
+We obtain
+    I finite iff H rational
+             iff H admits local meromorphic continuation
+                  across some point of the unit circle.
+Also H holomorphic at z=1 iff rho=0 iff all odd zeta
+values are irrational: C_1>0 if rho>0, while rho=0
+makes every F(m) and H identically zero.
+This characterizes an exact continuation target for
+the auxiliary function; it is not an independent proof
+of that target, and not a statement about meromorphic
+continuation of canonical B(s).
+
+A further variational recovery uses the positive-real
+function
+    P(z)=rho+2*H(z)=sum_d A_d*(1+z^d)/(1-z^d).
+The real part of each summand is nonnegative on the
+open disk, since Re[(1+w)/(1-w)]=(1-|w|^2)/|1-w|^2.
+Therefore Re H(z)>=-rho/2. In fact equality holds
+for its infimum over the open disk:
+    rho=-2*inf_(|z|<1) Re H(z).
+To prove the reverse inequality, fix epsilon>0 and
+choose a finite truncation with tail sum A_d<epsilon.
+Remove small open arcs around all roots of unity of
+its finitely many d's, leaving a compact angle set
+of normalized circular measure at least 1/2. The real
+part of the finite positive-real sum tends uniformly
+to zero on that set as r increases to 1. For each
+fixed r, the nonnegative real part of the tail has
+circular mean exactly the tail sum, by the geometric
+series (or integration of the Poisson kernel).
+Its average over the retained angle set is at most
+2*epsilon; thus at some angle there it is <=3*epsilon.
+Choosing r sufficiently near 1 makes the finite
+contribution <=epsilon there. Since epsilon is arbitrary,
+inf Re P=0. This proof includes rho=0 trivially.
+The infimum formula recovers the binary residue from
+exact interior values but supplies no uniform quantitative
+control of the boundary search or exact zero proof.
+
+BX02-84 / EXACT SYNTHETIC SCALAR AND RADIAL CHECKS
+Test synthetic weights a_i=1/(64*4^i), i=0,...,7, and
+denominators selected from 1,...,24 (zero means no rational
+contribution). A deterministic seeded generator chooses
+32 models, including empty, repeated and overlapping
+denominator assignments. The synthetic weights are not
+actual odd zeta values. For each of the three functions
+f(b) in BX02-81, compute the exact model scalar. Simulate
+the progressive exclusion of false candidate pairs by
+assigning them finite deterministic stages 1,...,12;
+true pairs are never excluded. Use a scalar lower
+oracle approximation with error w_(k,b)/4, where
+w_(k,b)=a_k*f(b). At each stage compute the sum of row
+maxima after excluding the selected pair, with a
+shrinking positive artificial tail. Compare this upper
+bound to the scalar lower approximation, or certify
+negative status when the candidate is excluded.
+All 18432 comparisons were resolved correctly, with
+738 positive and 17694 negative pair tests; 50 positive
+tests were resolved before the last exclusion stage.
+The lower scalar values here come from known synthetic
+truth. They are NOT independently computed actual
+lower enclosures of the BKQRH scalar.
+Also tested 2048 divisor coefficient comparisons,
+256 exact Lambert power-sum tail comparisons at
+r=1/2 and 1/3, and 288 exact complex-radial error
+comparisons at q=1,2,4 and r=1/2,9/10,99/100.
+All passed. The q=4 tests use exact rational real and
+imaginary parts, not floating-point trigonometry.
+
+Reproducer (JavaScript BigInt; exact synthetic test executed):
+function gcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
+function Q(n,d=1n){if(d<0n){n=-n;d=-d}let g=gcd(n,d);return[n/g,d/g]}
+function add([a,b],[c,d]){return Q(a*d+b*c,b*d)}
+function mul([a,b],[c,d]){return Q(a*c,b*d)}
+function sub(a,[c,d]){return add(a,[-c,d])}
+function cmp([a,b],[c,d]){return a*d-c*b}
+function power([a,b],n){return Q(a**BigInt(n),b**BigInt(n))}
+function divs(n){
+ let out=[];
+ for(let d=1;d*d<=n;d++)if(n%d===0){out.push(d);if(d*d!==n)out.push(n/d)}
+ return out;
+}
+function J2(n){
+ let v=BigInt(n)**2n,t=n;
+ for(let p=2;p*p<=t;p++)if(t%p===0){
+  v=v/BigInt(p*p)*BigInt(p*p-1);while(t%p===0)t/=p;
+ }
+ if(t>1)v=v/BigInt(t*t)*BigInt(t*t-1);
+ return v;
+}
+const zero=Q(0n),one=Q(1n),K=8,D=24;
+let state=314159;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+function h(b,r){
+ let B=BigInt(b),out=zero;
+ for(let d of divs(b)){
+  let t=power(r,d);out=add(out,mul(Q(J2(d),B*B),Q(t[0],t[1]-t[0])));
+ }
+ return out;
+}
+const channels=[b=>Q(1n,BigInt(b)),b=>Q(1n,BigInt(b)**2n),b=>h(b,Q(1n,2n))];
+let checks=0,positive=0,negative=0,early=0,maxstage=0,lambert=0,radial=0,coef=0;
+for(let trial=0;trial<32;trial++){
+ let den=Array.from({length:K},(_,k)=>trial===0?0:trial===1?12:
+  trial===2?[2,3,4,6,12,24,0,8][k]:rng()%4===0?0:2+rng()%(D-1));
+ const a=den.map((_,k)=>Q(1n,64n*4n**BigInt(k)));
+ const delays=den.map(b=>Array.from({length:D+1},(_,d)=>d===b?99:1+rng()%12));
+ for(const f of channels){
+  let w=a.map(x=>Array.from({length:D+1},(_,b)=>b===0?zero:mul(x,f(b))));
+  let S=1n;for(let row of w)for(let [n,d] of row)S=S/gcd(S,d)*d;
+  let W=w.map(row=>row.map(([n,d])=>n*(S/d)));
+  let T=den.reduce((v,b,k)=>v+W[k][b],0n);
+  let minW=W.reduce((v,row)=>row.slice(1).reduce((x,y)=>x===0n||y<x?y:x,v),0n);
+  let done=Array.from({length:K},()=>Array(D+1).fill(false));
+  for(let stage=0;stage<=12;stage++){
+   const mx=W.map((row,k)=>row.reduce((v,w,b)=>b>0&&delays[k][b]>stage&&w>v?w:v,0n));
+   const U=mx.reduce((a,b)=>a+b,0n);
+   for(let k=0;k<K;k++)for(let b=1;b<=D;b++)if(!done[k][b]){
+    if(delays[k][b]<=stage){
+     if(den[k]===b)throw Error("false rejection");
+     negative++;done[k][b]=true;checks++;continue;
+    }
+    const other=W[k].reduce((v,w,d)=>d!==b&&d>0&&delays[k][d]>stage&&w>v?w:v,0n);
+    const rest=U-mx[k]+other;
+    if((4n*(rest-T)+W[k][b])*(1n<<BigInt(stage))+minW<0n){
+     if(den[k]!==b)throw Error("false positive");
+     positive++;if(stage<12)early++;maxstage=Math.max(maxstage,stage);
+     done[k][b]=true;checks++;
+    }
+   }
+  }
+  for(let row of done)if(row.slice(1).some(x=>!x))throw Error("incomplete");
+ }
+ let rho=zero,F1=zero,A=new Map();
+ for(let k=0;k<K;k++){
+  let b=den[k];if(!b)continue;rho=add(rho,a[k]);
+  F1=add(F1,mul(a[k],Q(1n,BigInt(b)**2n)));
+  for(let d of divs(b))A.set(d,add(A.get(d)||zero,mul(a[k],Q(J2(d),BigInt(b)**2n))));
+ }
+ if(cmp([...A.values()].reduce(add,zero),rho)!==0n)throw Error("mass");
+ const F=m=>den.reduce((v,b,k)=>b?add(v,mul(a[k],
+  Q(gcd(BigInt(b),BigInt(m))**2n,BigInt(b)**2n))):v,zero);
+ for(let m=1;m<=64;m++){
+  let z=zero;for(let[d,w]of A)if(m%d===0)z=add(z,w);
+  if(cmp(z,F(m)))throw Error("coefficient");coef++;
+ }
+ for(let r of [Q(1n,2n),Q(1n,3n)]){
+  let H=zero;
+  for(let[d,w]of A){let t=power(r,d);H=add(H,mul(w,Q(t[0],t[1]-t[0])))}
+  let upper=mul(F1,Q(r[0]*(r[1]+r[0])*r[1],(r[1]-r[0])**3n));
+  if(cmp(H,mul(r,F1))<0n||cmp(H,upper)>0n)throw Error("interior bound");
+  for(let N of [8,16,32,64]){
+   let z=zero;for(let m=1;m<=N;m++)z=add(z,mul(F(m),power(r,m)));
+   let tail=mul(rho,mul(power(r,N+1),Q(r[1],r[1]-r[0])));
+   if(cmp(H,z)<0n||cmp(sub(H,z),tail)>0n)throw Error("Lambert tail");lambert++;
+  }
+ }
+ for(let q of [1,2,4])for(let r of [Q(1n,2n),Q(9n,10n),Q(99n,100n)]){
+  let C=zero,hr=zero,hi=zero;
+  for(let[d,w]of A){
+   let [n,t]=power(r,d),rr=zero,ii=zero,j=(d*(4/q))%4;
+   if(j===0)rr=Q(n,t-n);else if(j===2)rr=Q(-n,t+n);
+   else{rr=Q(-n*n,t*t+n*n);ii=Q((j===1?1n:-1n)*n*t,t*t+n*n)}
+   hr=add(hr,mul(w,rr));hi=add(hi,mul(w,ii));
+   if(d%q===0)C=add(C,mul(w,Q(1n,BigInt(d))))
+  }
+  const r1=sub(one,r),er=sub(mul(r1,hr),C),ei=mul(r1,hi),
+        err=add(mul(er,er),mul(ei,ei)),bound=mul(rho,r1);
+  if(cmp(err,mul(bound,bound))>0n)throw Error("radial "+q);radial++;
+ }
+}
+if(checks!==32*3*K*D)throw Error("counts");
+console.log({models:32,channels:3,checks,positive,negative,early,maxstage,lambert,radial,coef});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; SINGLE-SCALAR ROUTE)
+The universal actual rational-denominator exclusion is strengthened
+to b>10^900, with global soft residue <6.25e-902 and actual zeta(5)
+normalized outer quadratic excess <(2/3)*10^(-1800).
+The new positive Lambert function is tiny on the half-radius
+disk, has uniform radial readout errors at roots of unity,
+and recovers the binary residue by a positive-real infimum.
+A single computable scalar among rhotilde, F(1), H(1/2)
+would suffice to decide the entire reduced-denominator graph;
+lower semicomputability of any such scalar is equivalent.
+No actual lower oracle, independent boundary continuation,
+or unbounded denominator exclusion has been found.
+The open task remains exact vanishing of the actual zeta(5)
+detector or an independent equivalent proof. Canonical BKQRH
+remains unchanged. No new WX or CX. Precision, cutoff,
+auxiliary constructions and synthetic test ranges were
+investigator-selected. No external novelty verification,
+Lean verification or final certification is claimed.
+BX02-01..84 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
