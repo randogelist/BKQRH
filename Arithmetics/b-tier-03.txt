@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 2.7
+VERSION: 2.8
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -2997,8 +2997,196 @@ assert (positive,checks)==(1664,1536)
 
 Evidence status: exact finite arithmetic and complete on-paper derivations of BX03-69--71. The all-block nonvanishing condition for V_a is now proved. The result concerns the auxiliary Legendre increment denominators; neither individual favorable subsequence possibilities nor the actual canonical residue rho nor any unknown odd-zeta rationality bit are decided. No new CX, Lean work, CI submission, provider pin change or evidence promotion.
 
-84. ACTIVE WX
+84. BX03-72 — UNCONDITIONAL DELANNOY ZERO-SPARSITY BOUND
+Retain D_r=sum_{j=0}^r binom(r,j)*binom(r+j,j), the Delannoy normalization of BX03-61. For each odd prime p define
+  Z(p)=#{0<=r<p : D_r=0 mod p}.
+Let H=H(p) be the largest positive integer with 6^(H-1)<p. Then
+  Z(p)<=1+floor((p-1)/(H+1))+H*(H-1)/2.
+In particular Z(p)=O(p/log p) as p->infinity through the primes, with an absolute implied constant. This is a deterministic recurrence estimate, not a conjectural distribution law.
+
+Proof. The recurrence
+  t*D_t=3*(2t-1)*D_(t-1)-(t-1)*D_(t-2)
+holds for t>=2 with D_0=1,D_1=3. Consecutive residues D_r,D_(r+1) cannot both vanish when 0<=r<r+1<p: if r>=1 the recurrence at t=r+1 propagates the two zeros backwards since r is a unit, eventually contradicting D_0=1. The r=0 case is immediate.
+Define integer polynomials in a variable z by
+  F_1(z)=1, F_2(z)=3*(2*z+3),
+  F_j(z)=3*(2*z+2*j-1)*F_(j-1)(z)-(z+j-1)^2*F_(j-2)(z), j>=3.
+For a root index r and any j>=1 with r+j<p, the exact transfer identity in F_p is
+  [product_{i=2}^j (r+i)]*D_(r+j)=D_(r+1)*F_j(r).
+The product is empty for j=1. At j=2 this follows from D_r=0 and the Delannoy recurrence. For j>=3, multiply that recurrence at t=r+j by product_{i=2}^{j-1}(r+i); the term involving D_(r+j-2) acquires the factor (r+j-1)^2. Induction proves the identity. All factors r+i in the product and D_(r+1) are nonzero modulo p.
+The degree of F_j over Z is j-1, and its leading coefficient l_j satisfies
+  l_1=1, l_2=6, l_j=6*l_(j-1)-l_(j-2).
+Indeed these are the two highest-degree contributions to the defining recurrence. Inductively l_j>0, the sequence is increasing, and l_j<=6^(j-1). Thus for j<=H the leading coefficient is a nonzero residue modulo p, and F_j over F_p has degree j-1 and at most j-1 roots. No root distribution of Pell units or Delannoy numbers is assumed.
+
+Order all root indices r_1<...<r_Z in [0,p-1]. If Z<=1 the claimed bound is immediate. Otherwise each consecutive gap j<=H forces F_j(r_i)=0 by the transfer identity, so there are at most j-1 gaps of that length: the starting r_i are distinct residues. The total number of gaps of length <=H is at most sum_{j=1}^H(j-1)=H*(H-1)/2. Each remaining gap has length >=H+1 and the total length of all gaps is r_Z-r_1<=p-1, so the number of these longer gaps is at most floor((p-1)/(H+1)). Add one to count root indices instead of gaps. This proves the explicit bound. As H=log(p)/log(6)+O(1), the bound is O(p/log p+log(p)^2)=O(p/log p).
+Dependencies: elementary Delannoy recurrence and finite-field polynomial root bound. No PNT, RH, conjectural input, or unproved statistical assumption is used in this endpoint. The big-O bound does not imply a uniformly bounded number of zeros. No literature novelty claim is made.
+Significance: !! unconditional sublinear root count for the exceptional residue classes obstructing the individual Legendre denominator argument.
+
+85. BX03-73 — DENSITY-ONE INDIVIDUAL LEGENDRE DENOMINATOR BARRIER
+Use the actual reduced denominator Q_n(g) of A_n^L(g), fixed integer g>=2, from BX03-61--64. For every fixed epsilon>0,
+  #{1<=n<=X : log(Q_n(g))/n < g-epsilon}
+       =O_{g,epsilon}(X/log X) as X->infinity.
+This strengthens the adjacent-pair barrier of BX03-64 to individual approximants on a density-one set. It does NOT prove the individual liminf over every n.
+
+Proof. Fix a positive integer R. For n sufficiently large consider the primes n/(R+1)<p<=n, divided into blocks n/(a+1)<p<=n/a, a=1,...,R. For each such prime n=a*p+r, 0<=r<p and p^2>n, and a<p. For this fixed g,R, exclude the finite set of primes dividing 2^(g-1)-1, some D_a, or a numerator/denominator of K_a(g), a<=R. Each K_a(g)>0 by BX03-63, so the set is finite and for sufficiently large n all primes in the indicated intervals are outside it. In this range the first-order block compression in BX03-63 applies whenever D_r is a unit, yielding the exact exponent v_p(Q_n(g))=g. There is no need to make any claim about survival or loss at D_r=0, nor to exclude the residue r=0 (D_0=1).
+Define the nonnegative exceptional logarithmic mass
+  B_R(n)=sum_{n/(R+1)<p<=n, D_(n mod p)=0 mod p} log p.
+Then for all sufficiently large n,
+  log Q_n(g)>=g*[theta(n)-theta(n/(R+1))-B_R(n)].
+Here theta is the prime Chebyshev function; all logarithms in this endpoint are natural. This is a lower bound obtained by multiplying distinct prime powers at the guaranteed primes. Other primes and higher powers can only increase the denominator.
+
+For n in a dyadic interval [Y,2Y), a given prime p counted by B_R(n) must satisfy Y/(R+1)<p<2Y and n=a*p+r for one of R possible a, with r a root residue. It can therefore occur for at most R*Z(p) values of n in the interval. Summing and using BX03-72 gives
+  sum_{Y<=n<2Y} B_R(n)
+      <= R*sum_{p<2Y, p odd} Z(p)*log p
+      =O_R(sum_{p<2Y} p)
+      =O_R(Y^2/log Y).
+The last estimate follows from the classical PNT (or the elementary upper bound for pi(2Y)). For every fixed eta>0, the number of n in [Y,2Y) with B_R(n)>eta*n is thus O_{R,eta}(Y/log Y), by summing their positive contributions, each greater than eta*Y.
+
+Now fix epsilon>0 and choose R with g/(R+1)<epsilon/3, and eta=epsilon/(3*g). The classical PNT gives
+  [theta(n)-theta(n/(R+1))]/n = R/(R+1)+o_R(1).
+For sufficiently large n the remainder has absolute value <epsilon/(3*g), and for all indices with B_R(n)<=eta*n the displayed denominator lower bound gives log Q_n(g)/n>=g-epsilon. Hence the number of failures on [Y,2Y) is O_{g,epsilon}(Y/log Y) for large Y. To sum up to X, discard the first at most sqrt(X)+1 integers, then cover the remaining range by dyadic intervals (intersecting with [1,X] if needed). Their lower endpoints are >=sqrt(X)/2, their sum is O(X), and their logarithms are >=(1/2)*log X-O(1). The total is O_{g,epsilon}(X/log X). Finite excluded small indices do not affect the bound. No effective numerical constant for this asymptotic exceptional-set estimate is claimed.
+
+In particular, for fixed g and epsilon the good indices have natural density 1. There also exists a SINGLE set S of natural density 1 such that, simultaneously for every fixed integer g>=2,
+  liminf_{n->infinity, n in S} log Q_n(g)/n >= g.
+Indeed for m>=1 let E_m be the union of the bad sets for g=2,...,m+1 with epsilon=1/m. Each E_m has density zero by the finite-union bound, and E_m is increasing in m. Choose strictly increasing integers N_m so that # (E_m intersect [1,X]) <=X/m for all X>=N_m. Exclude from S exactly the indices in E_m intersect [N_m,N_(m+1)), for every m. For N_m<=X<N_(m+1), the union of exclusions up to X is a subset of E_m up to X, by nesting; hence it has size <=X/m. This gives density 1 and the asserted simultaneous liminf. This is an existence statement, not an algorithm to select good indices or a computable threshold sequence.
+
+Significance: !! almost-everywhere individual denominator survival at the full exponent g, without the Delannoy-zero nonvanishing conjecture. The proof uses the actual native Legendre coefficients, elementary finite-field recurrence bounds and the classical PNT only. No new CX. No changes to canonical BKQRH definition or target.
+
+86. BX03-74 — SPARSE SUBSEQUENCE RESTRICTION FOR VANISHING LINEAR FORMS
+For fixed integer g>=2 put e_n(g)=zeta(g)-A_n^L(g)>0. BX03-62 gives
+  log(e_n(g))/n -> -log(Lambda), Lambda=3+2*sqrt(2).
+For any real c with 0<c<g-log(Lambda), set epsilon=(g-log(Lambda)-c)/3>0. For sufficiently large n, log(e_n(g))/n>=-log(Lambda)-epsilon. On the good indices of BX03-73 with this epsilon,
+  log(Q_n(g)*e_n(g))/n >= g-log(Lambda)-2*epsilon > c.
+Thus
+  #{1<=n<=X : Q_n(g)*e_n(g)<exp(c*n)}
+       =O_{g,c}(X/log X).
+Since Lambda<exp(2), g-log(Lambda)>0 for every integer g>=2. In particular for g=5 the available positive growth exponent is any c<5-log(Lambda), approximately 3.237253. On the simultaneous density-one set S of BX03-73, the liminf of log(Q_n(g)*e_n(g))/n is at least g-log(Lambda) for every fixed integer g>=2.
+If a subsequence of Legendre approximants were to have vanishing denominator-cleared zeta linear forms Q_n(g)*e_n(g), its indices, except finitely many, must satisfy Q_n(g)*e_n(g)<exp(c*n) for any such fixed c. Its counting function is therefore O_{g,c}(X/log X). This is a necessary sparsity condition, not a proof of existence or impossibility of such a subsequence.
+CORRECTION: The prior adjacent-denominator barrier (BX03-64) did not establish that potential favorable individual indices have density zero. The new zero-sparsity and incidence-count argument establishes this and supplies the quantitative exceptional-count bound. The all-block increment result BX03-71 remains valid but is not needed for this proof. No individual liminf over every n, no control ruling out the residual sparse exceptional set, and no unknown zeta irrationality theorem are claimed. Both canonical WX remain open.
+No new CX or canonical target change.
+
+87. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch executed ordinary Python exact integer and Fraction arithmetic in the assistant computation environment, not Lean, Lake, a kernel audit, native E worker execution, CI, or a repository script run. Provider active notes NOTE-0051 through NOTE-0053 read prior to this batch; no provider pin adopted or explicit digest calculation.
+
+Test A: For every odd prime p<=10007, independently calculate the entire Delannoy recurrence over F_p using inverses of 1,...,p-1, count zero residues, check the explicit bound of BX03-72, and compare the short root gaps against F_j. All 1,229 prime-count inequalities passed. There were 1,944 total root residues, with 870 primes having at least one root. The maximum observed count was 11 at p=251. All 1,074 consecutive-root gap comparisons passed; eight gaps satisfied j<=H and all their transfer residues were zero, with counts at each such j<=j-1. Additionally, at odd primes p<=251, for every root r and every j>=1 with r+j<p, all 6,393 exact transfer identity comparisons passed. The low observed counts are not used to extrapolate an asymptotic beyond the proved O(p/log p) theorem.
+Examples:
+p | Z(p) | H(p) | proved upper bound
+3 | 1 | 1 | 2
+7 | 1 | 2 | 4
+17 | 2 | 2 | 7
+31 | 5 | 2 | 12
+71 | 3 | 3 | 21
+251 | 11 | 4 | 57
+1009 | 0 | 4 | 208
+5003 | 1 | 5 | 844
+10007 | 1 | 6 | 1445
+
+Test B: For n in {16,32,64,96,128,192,256,384,512}, g in {2,3,5,7,9,11,13}, and odd primes p<=n with p^2>n, a=floor(n/p)<=8, compute actual exact reduced denominators by integer polynomial coefficients and rational harmonic sums. There were 1,995 cases after excluding the finite-block nonunit conditions on D_a,K_a and the eta prefactor. In 27 of these D_(n mod p)=0 and no individual denominator claim was tested. All remaining 1,968 unit cases satisfied the exact exponent v_p(Q_n(g))=g. This verifies the inherited block-compression input against actual reduced denominators, not an asymptotic test.
+
+Test C: For odd primes p<=101 all 1,159 modular recurrence values were independently checked against the exact binomial definition of D_r. For R=4 and dyadic windows [Y,2Y) at Y=512,1024,2048,4096, count the exceptional prime incidences using two independent enumeration orders: enumerate primes, blocks, and roots; versus enumerate n and all candidate primes and check its residue. All 7,680 indexwise counts matched. The following finite incidence data are descriptive, not a claimed convergence-rate fit or the proof of the exceptional-set estimate:
+Y | total incidences | indices with >=1 exceptional prime | max exceptional primes per index
+512 | 250 | 205 | 3
+1024 | 412 | 348 | 3
+2048 | 719 | 621 | 4
+4096 | 1282 | 1128 | 4
+The theorem controls the total logarithmic mass of these primes, not the mere occurrence of any one exceptional prime.
+
+Equivalent reproducible ordinary Python (the algorithms executed in this batch):
+from math import isqrt, comb, lcm
+from fractions import Fraction as F
+from collections import Counter
+from functools import lru_cache
+ps=[p for p in range(3,10008,2) if all(p%d for d in range(2,isqrt(p)+1))]
+def seq(p):
+    inv=[0]*p; inv[1]=1
+    for r in range(2,p): inv[r]=-(p//r)*inv[p%r]%p
+    D=[1,3%p]
+    for r in range(2,p):
+        D.append((3*(2*r-1)*D[-1]-(r-1)*D[-2])*inv[r]%p)
+    return D
+def H(p):
+    h=1; v=1
+    while 6*v<p: v*=6; h+=1
+    return h
+def fval(r,j,p):
+    a,b=0,1
+    for k in range(2,j+1):
+        a,b=b,(3*(2*r+2*k-1)*b-(r+k-1)**2*a)%p
+    return b
+rc=gc=sc=tc=tot=has=bc=0; mx=(0,0); Z={}
+for p in ps:
+    D=seq(p); roots=[r for r,x in enumerate(D) if not x]; z=len(roots)
+    Z[p]=frozenset(roots)
+    h=H(p)
+    assert z<=1+(p-1)//(h+1)+h*(h-1)//2
+    rc+=1;tot+=z;has+=z>0
+    if z>mx[0]: mx=(z,p)
+    cs=Counter()
+    for r,s in zip(roots,roots[1:]):
+        j=s-r;assert j>=2;gc+=1
+        if j<=h:
+            assert fval(r,j,p)==0;cs[j]+=1;sc+=1
+    assert all(v<=j-1 for j,v in cs.items())
+    if p<=251:
+        for r in roots:
+            if r==p-1: continue
+            t=1
+            for j in range(1,p-r):
+                if j>=2:t=t*(r+j)%p
+                assert t*D[r+j]%p==D[r+1]*fval(r,j,p)%p
+                tc+=1
+    if p<=101:
+        for r in range(p):
+            assert D[r]==sum(comb(r,j)*comb(r+j,j) for j in range(r+1))%p
+            bc+=1
+assert (rc,tot,has,mx,gc,sc,tc,bc)==(1229,1944,870,(11,251),1074,8,6393,1159)
+@lru_cache(None)
+def poly(n):
+    C=[comb(n,i)*comb(n+i,i) for i in range(n+1)]
+    D=sum(C);tail=D;B=[]
+    for i in range(1,n+1):
+        tail-=C[i-1];B.append((-1)**(i-1)*tail)
+    return D,B
+@lru_cache(None)
+def K(n,g):
+    _,B=poly(n);L=lcm(*range(1,n+1))**g
+    return F(sum(v*(L//(i+1)**g) for i,v in enumerate(B)),L)
+@lru_cache(None)
+def Q(n,g):
+    return (F(2**(g-1),2**(g-1)-1)*K(n,g)/poly(n)[0]).denominator
+checks=excluded=unit=0
+for n in (16,32,64,96,128,192,256,384,512):
+    for p in ps:
+        if p>n:break
+        if p*p<=n:continue
+        a,r=divmod(n,p)
+        if a>8:continue
+        for g in (2,3,5,7,9,11,13):
+            if (2**(g-1)-1)%p==0 or poly(a)[0]%p==0 or K(a,g).numerator%p==0:continue
+            checks+=1
+            if r in Z[p]:excluded+=1;continue
+            q=Q(n,g)
+            assert q%p**g==0 and q%p**(g+1)!=0
+            unit+=1
+assert (checks,excluded,unit)==(1995,27,1968)
+R=4;ct=0
+for Y,want in [(512,(250,205,3)),(1024,(412,348,3)),(2048,(719,621,4)),(4096,(1282,1128,4))]:
+    cand=[p for p in ps if (R+1)*p>Y and p<2*Y]
+    counts=[0]*Y
+    for p in cand:
+        for a in range(1,R+1):
+            for r in Z[p]:
+                n=a*p+r
+                if Y<=n<2*Y:counts[n-Y]+=1
+    direct=[sum(1 for p in cand if p<=n<(R+1)*p and n%p in Z[p]) for n in range(Y,2*Y)]
+    assert counts==direct
+    assert (sum(counts),sum(c>0 for c in counts),max(counts))==want
+    ct+=Y
+assert ct==7680
+
+Evidence status: exact finite arithmetic tests plus complete paper derivations of BX03-72--74. The new density-one denominator result and sparse-subsequence restriction are auxiliary obstructions, not closures of the canonical residue or odd-zeta rationality problems. In particular no asymptotic conclusion about every individual Legendre denominator is made. This batch deliberately pursues the exceptional-zero problem rather than further increasing finite zeta enclosure precision. No new CX, Lean work, CI submission, provider pin change or evidence promotion.
+
+88. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-71 are partial progress. The previous all-block nonvanishing problem for the signed Legendre determinant V_a is now paper closed by a positive Rodrigues integral comparison and eta increment order monotonicity. The exact increment-denominator lower growth exponent is strengthened to g-1 for every integer g>=2; this remains an auxiliary rational-increment result, not a single-endpoint or canonical irrationality proof. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The finite-block increment barriers of version 2.6 are superseded by the all-block bound of version 2.7 (BX03-69--71); no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-74 are partial progress. The unconditional Delannoy zero-sparsity bound Z(p)=O(p/log p) gives individual Legendre denominator growth >=g-epsilon except O_{g,epsilon}(X/log X) indices through X. Any vanishing-linear-form subsequence must lie in a sparse exceptional set, which remains uncontrolled individually; neither canonical WX is closed. The previous all-block nonvanishing problem for the signed Legendre determinant V_a is now paper closed by a positive Rodrigues integral comparison and eta increment order monotonicity. The exact increment-denominator lower growth exponent is strengthened to g-1 for every integer g>=2; this remains an auxiliary rational-increment result, not a single-endpoint or canonical irrationality proof. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The finite-block increment barriers of version 2.6 are superseded by the all-block bound of version 2.7 (BX03-69--71); no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
