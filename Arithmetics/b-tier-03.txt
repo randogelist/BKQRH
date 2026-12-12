@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 3.3
+VERSION: 3.4
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -4138,8 +4138,241 @@ assert vc==1113
 
 Evidence status: exact finite ordinary arithmetic checks and on-paper derivations of BX03-90--93 with inherited prime-polynomial equidistribution and disk lemma. No new CX. No actual unknown rationality, linear independence, transcendence or algebraic independence rank is settled by this batch. The polynomial lift is an equivalence defining a stronger auxiliary conjecture. Its conditional use of original BKQRH is explicitly limited; original BKQRH does not by these derivations establish the lifted assertion. No Lean work, CI submission, provider pin change or evidence promotion. Neither canonical WX is closed.
 
-112. ACTIVE WX
+112. BX03-94 — FINITE PRIME-PRODUCT WITNESS FOR MOVING ZETA WINDOWS
+Scope: continuation of the structural question and the algebraic-independence lift in BX03-90--93. Rather than silently assume the lifted conjecture, we prove effective nonvanishing for moving blocks at bounded degree and height, and analyze the ensuing prime-phase limits. These new results do not decide the algebraic independence of any fixed tuple. They use no new CX (in particular, they are unconditional; original BKQRH is not needed). The inherited prime polynomial equidistribution and fixed-progression PNT are used only in the phase-law endpoints below. Current external literature verification is unavailable; novelty is relative to this dossier, not an external priority claim.
+
+For K>=1 and s>1 write z_K(s)=(zeta(s),zeta(s+2),...,zeta(s+2*(K-1))). Index its coordinates i=0,...,K-1. Let P in Z[X_0,...,X_(K-1)] be nonzero of total degree <=D, D>=1, and coefficient height <=H, H>=1 (height means maximum absolute coefficient in the ordinary monomial basis). Let q_i be the i-th prime, using indices starting at one. Form D disjoint groups G_j={q_((j-1)*K+1),...,q_(j*K)}, j=1,...,D, and put B=product_{j=1}^D q_(j*K).
+The ordinary absolutely convergent Dirichlet expansion is
+  P(z_K(s))=sum_{n>=1} a_n*n^(-s).
+Every a_n is rational. We prove that it has a first nonzero coefficient a_m with m<=B, and
+  n^(2*(K-1))*a_n belongs to Z for every n>=1.
+For the integrality, expand each raw monomial of P using the absolutely convergent zeta series and multiply by Dirichlet convolution. Each coefficient at n is a sum of integers times products of factors d^(-2*i), where 0<=i<K and the positive d factors multiply to n. Multiplication by n^(2*(K-1)) makes each summand integral.
+
+For the nonzero witness write Q(Y)=P(1+Y_0,...,1+Y_(K-1)), and let d be the smallest total degree with nonzero homogeneous component Q_d. If d=0, then a_1=Q(0)!=0 and the assertion follows. Otherwise write Y_i(s)=zeta(s+2*i)-1=sum_{n>=2} n^(-2*i)*n^(-s). For a prime ell let v(ell)=(1,ell^(-2),...,ell^(-2*(K-1))) in Q^K. For a squarefree product n=ell_1*...*ell_d with ell_j in G_j, any term from homogeneous degree >d cannot contribute, since all its Dirichlet factors have integer index >=2 and n has exactly d prime factors. Terms of degrees <d are absent. In degree d every labeled factor must receive exactly one of the distinct primes. Consequently a_n is exactly
+  [t_1*...*t_d] Q_d(sum_{j=1}^d t_j*v(ell_j)).
+This is the symmetric d-linear polarization of Q_d, with the normalization that when all vectors equal v it is d!*Q_d(v). It is a nonzero multilinear form over Q: otherwise evaluating at identical vectors would give zero polynomial Q_d. Each of the d groups of vectors v(ell), ell in G_j, is a basis of Q^K by the Vandermonde determinant at the K distinct rational numbers ell^(-2). If the multilinear form vanished on every tuple of vectors drawn from these d bases, multilinearity would make it identically zero, a contradiction. Hence some n made of one prime from each of the first d groups has a_n!=0. Its product is <=B (the unused group maxima are >1). This proves existence of m<=B.
+
+In particular for each fixed K,D the finite map taking all coefficients of P to the first B Dirichlet coefficients is injective over Q (clear rational denominators). The smaller explicitly described grid of squarefree products, together with n=1, is already injective: apply the same lowest-homogeneous-degree argument. This is a finite rational algebraic certificate for independence of the corresponding functions of s, not independence of values at a specified s. Dependencies: absolutely convergent Dirichlet multiplication, elementary polarization and Vandermonde. No new CX. No external novelty claim.
+
+113. BX03-95 — EFFECTIVE MOVING-WINDOW ALGEBRAIC SEPARATION AND HEIGHT GROWTH
+Use the preceding K,D,H,B,a_m. Put
+  C=2^D*binom(K+D,D),
+  A=C*(B+1)^2*B^(2*(K-1)).
+For s>=2 the absolute coefficient bound at s=2 is
+  sum_{n>=1}|a_n|*n^(-2) <= C*H.
+Indeed there are at most binom(K+D,D) raw monomials, and each absolute convolution coefficient sum at s=2 is at most zeta(2)^D<2^D (the integral bound gives zeta(2)<2). Summing their heights proves the bound, including cancellations. Hence the tail beyond m obeys
+  |sum_{n>m} a_n*n^(-s)| <= C*H*(m+1)^(-(s-2)).
+The leading term has absolute value >=m^(-s-2*(K-1)), by the rational integrality in BX03-94. Dividing the tail bound by this leading lower bound gives at most
+  C*H*(m+1)^2*m^(2*(K-1))*(m/(m+1))^s
+  <= A*H*(B/(B+1))^s.
+Thus if
+  2*A*H*(B/(B+1))^s <=1,
+the leading coefficient controls the sign and
+  |P(z_K(s))| >= (1/2)*m^(-s-2*(K-1))
+                >= 1/[2*B^(s+2*(K-1))] >0.
+The sharper first inequality also holds under the corresponding m-specific sufficient condition with B replaced by the actual first nonzero coefficient index m. These are explicit sufficient bounds, not asserted optimal.
+
+Take s=2*k+1. For every fixed nonzero rational polynomial P, clearing denominators gives an integer polynomial of some finite height and degree. The displayed condition then holds for all sufficiently large k. Therefore every fixed rational polynomial relation is eventually avoided by the moving window
+  z_(k,K)=(zeta(2*k+1),...,zeta(2*k+2*K-1)).
+In particular for fixed K,D there is a uniform arithmetic exclusion simultaneously for ALL nonzero integer polynomials of degree <=D and height
+  H <= floor(((B+1)/B)^s/(2*A)).
+The right side eventually grows exponentially in s. This also excludes relations for any sequence of nonzero integer polynomials of bounded degree with log H(s)=o(s), eventually, or with a fixed exponential rate strictly smaller than log(1+1/B). In terms of the number of powers, this gives a quantitative nonrelation theorem, not a proof of rational rank of a fixed tuple: the heights of any actual relations might exceed the threshold or the relations might vary in degree.
+Equivalently the K shifted zeta sequences, considered modulo eventual equality, satisfy no nonzero polynomial identity with fixed rational coefficients; in fact every nonzero polynomial evaluation is eventually nonzero. This is stronger than ruling out just an identity valid at all k. It is an unconditional theorem about sequences (and also real s->infinity), not algebraic independence of real numbers at an individual k.
+
+Rational-value denominator theorem. Suppose P is nonconstant of degree <=D and height <=H. Its polynomial Q=P-P(1,...,1) is nonzero and has height <=binom(K+D,D)*H. By the uniform separation theorem, for every sufficiently large s (explicitly, use this increased height in its sufficient condition),
+  P(z_K(s)) != P(1,...,1).
+For s>=2, the positive tail of zeta satisfies
+  0<zeta(s+2*i)-1 <= 2^(-s)+integral_2^infinity x^(-s) dx
+                           <=3*2^(-s).
+All coordinates are between 1 and 2. Telescoping the product factors of each raw monomial of degree d<=D gives
+  |monomial(z_K(s))-1| <=3*d*2^(d-1)*2^(-s)
+                         <=3*D*2^(D-1)*2^(-s).
+Consequently, with C'=3*D*2^(D-1)*binom(K+D,D),
+  0<|P(z_K(s))-P(1,...,1)| <= C'*H*2^(-s)
+for all s satisfying the separation threshold for Q. If P(z_K(s))=a/q in reduced form, q>=1, P(1,...,1) is an integer; their nonzero difference has magnitude >=1/q. Therefore
+  q >= 2^s/(C'*H).
+This is an effective uniform lower bound for any hypothetical rational polynomial value in a sufficiently distant moving block. It excludes any bounded-height rational value in the limit, but does NOT exclude rational values with denominators growing sufficiently rapidly. For the actual odd-zeta block no additional polynomial irrationality is asserted. No CX.
+
+Significance: !! uniform effective bounded-degree/height exclusion for moving blocks and exponential rational-denominator necessity. This adds arithmetic estimates to the phase-rank characterization. The constants are coarse, with B growing rapidly; they are not frontier-optimal estimates. No external priority claim.
+
+114. BX03-96 — EXACT FIXED-PROGRESSION FOURIER MAGNITUDE FOR RATIONAL LINEAR PHASES
+Let lambda=a/q be a rational number in reduced form, q>=1, and let L>=1. Sample primes p=1 mod L, first with cutoff X->infinity, and consider the centered phase (p-1)*lambda mod 1. Put d=gcd(q,L), b=q/d. The exact limiting modulus of its first Fourier coefficient is
+  |mean| = phi(d)/phi(q)  if gcd(b,L)=1 and b is squarefree,
+           0              otherwise.
+The formula includes q=1. It also holds for the modulus of the uncentered phase p*lambda, or any fixed reduced progression modulo L (the complex phase itself may change).
+
+Proof: by the classical PNT for the fixed modulus lcm(q,L), the residues modulo q are uniform over units x satisfying x=1 mod d. Their number is phi(q)/phi(d), by CRT or surjectivity of reduction of unit groups. The normalized additive character for a/q factors by CRT over prime powers ell^e||q, with primitive local frequencies because gcd(a,q)=1. Let w=v_ell(d), 0<=w<=e. If w=e, the allowed residue is a singleton, giving modulus one. If 0<w<e, the allowed residues are the complete progression x=1 mod ell^w in Z/(ell^e), and they are all units. The sum of the primitive local character over that progression is zero by the finite geometric-series formula. If w=0, all units are allowed. The sum over all residues is zero, and subtraction of the multiples of ell gives zero when e>=2 and -1 when e=1; the normalized magnitude in the latter case is 1/(ell-1). This proves the formula: a nonzero product is possible exactly when all primes shared with L are absorbed completely into d and the remaining part b is squarefree. In that case the product of the local magnitudes is phi(d)/phi(q). For a general reduced residue modulo L, replace 1 by that residue in the local progression; its being a unit is the only required fact.
+
+In all cases
+  |mean| <= phi(d)/phi(q) <= 1/phi(q/d) <= sqrt(2*L/q).
+The second inequality follows primewise since phi(q)/phi(d)>=phi(q/d), including when a prime occurs in both. The third follows from phi(n)>=sqrt(n/2) (each prime-power factor of phi(n)^2/n is >=1 except possibly 2^1, which contributes 1/2), and d<=L. This bound is valid for each fixed q,L regardless of size. There is no uniform PNT rate for varying moduli involved. If lambda is irrational, the corresponding fixed-progression Fourier mean is zero by the inherited linear prime equidistribution theorem. An additive o(1) error in the phase does not change any of these limiting Fourier coefficients. No new CX.
+
+115. BX03-97 — COFINAL MOVING-WINDOW POLYNOMIAL HAAR AND ORDER-OF-LIMITS OBSTRUCTION
+Let K,M>=1 be fixed and P_1,...,P_M in Z[X_0,...,X_(K-1)] be linearly independent modulo constants over Q: every nonzero integer linear combination is nonconstant. For k>=1 set s_k=2*k+1 and define native rational observables at a prime p by
+  S_(k,i)(p)=sum_{m<p}m^(-(s_k+2*i)), 0<=i<K,
+  u_(i,k)(p)=(p-1)*P_i(S_(k,0)(p),...,S_(k,K-1)(p)), 1<=i<=M.
+For each fixed k the integral tail bound gives S_(k,i)(p)=zeta(s_k+2*i)+O_k(p^(1-s_k-2*i)). By a fixed polynomial telescoping estimate (all arguments bounded between 1 and 2), the error after multiplication by p-1 is O_{k,P}(p^(2-s_k))=o(1). Thus u_(i,k)(p)=(p-1)*P_i(z_(k,K))+o(1). All rational operations are done before reduction modulo one. These are the same sort of native rational polynomial observables as BX03-90, now with moving orders.
+
+Choose ANY positive integer sequence L_k with L_k=o(2^(s_k)). In particular L_k can be fixed, or L_k=j_k! with j_k growing to infinity slowly enough. For each k, sample primes p=1 mod L_k with X->infinity first; denote their limiting joint phase law by mu_k. The law exists by the fixed-progression Fourier calculation for linear combinations (irrational slopes give zero, rational slopes are periodic and the fixed-modulus PNT supplies the limit). For each nonzero character h in Z^M put P_h=sum_i h_i*P_i, nonconstant by assumption. Choose its fixed degree bound D and height H. If P_h(z_(k,K)) is irrational, its character mean under mu_k is zero. Otherwise write its reduced denominator q. BX03-95 gives q>=2^(s_k)/(C'*H) for all sufficiently large k, using P_h itself. BX03-96 gives the quantitative bound
+  |mu_k_hat(h)| <= sqrt(2*C'*H*L_k/2^(s_k)).
+This tends to zero for the allowed L_k, with the constant permitted to depend on the fixed character h. Hence every nonzero fixed Fourier character tends to zero, and trigonometric-polynomial approximation on the compact torus gives
+  lim_(k->infinity) lim_(X->infinity) Law_{p<=X, p=1 mod L_k}((u_(i,k)(p) mod 1)_i)
+       = Haar((R/Z)^M).
+In particular this holds on the cofinal factorial levels j_k! when j_k! = o(2^(2*k+1)). For example j_k=floor(c*k/log k) for any fixed 0<c<2*log(2) and sufficiently large k satisfies it, since log(j_k!)<=j_k*log(j_k)=(c+o(1))*k. No uniformity of the inner prime convergence with k,L_k or h is claimed. Products of two independent copies and bounded continuous prime-pair kernels then have the corresponding tensorized Haar limits, by weak convergence on compact spaces. For the native moment kernels their limiting mixed moments are product_i 1/n_i.
+The conclusion is unconditional, even without individual odd-zeta irrationality. It is strictly an iterated moving-window limit, not a claim that the actual fixed-k polynomial slopes are irrational.
+
+Exact obstruction to interchanging limits. For a single fixed nonconstant integer polynomial P, write mu_(k,j) for the inner phase law of (p-1)*P(S_(k,0)(p),...) on p=1 mod j!. At a fixed k, if P(z_(k,K)) is irrational, its first Fourier mean is zero for every j. If rational, eventually its denominator divides j!, so the centered phase law is delta_0 in the outer limit, and its first Fourier coefficient is one. Hence
+  sup_{j>=1}|mu_(k,j)_hat(1)| = 1_{P(z_(k,K)) in Q}.
+This yields a precise uniformity criterion:
+  lim_(k->infinity) sup_j |mu_(k,j)_hat(1)|=0
+  iff P(z_(k,K)) is irrational for every sufficiently large k.
+For a rational polynomial value the zero or small Fourier coefficient at a given j is not evidence that the full outer limit is Haar. If there are infinitely many rational values, the fixed or slowly cofinal levels can converge to Haar along those indices, while taking j->infinity first gives delta_0 at each of those same indices. The existence of such an infinite subsequence for a particular nonlinear P is NOT established. This is a conditional order-of-limits obstruction and an exact uniformity criterion, not a claim that the two orders actually disagree for a known nonlinear polynomial of actual zeta values. For finite independent-mod-constants lists, the same statement characterwise characterizes eventual irrationality of each fixed nonzero integer linear combination of the polynomials, with thresholds depending on that character. Uniform weak convergence in j then follows by trigonometric polynomial approximation.
+Under CX original BKQRH the criterion is automatically satisfied for a single nonconstant affine polynomial in one coordinate, by individual irrationality; the cofinal Haar theorem itself needs no CX. Nonlinear eventual irrationality or the algebraic-independence lift at fixed orders remains unproved.
+CORRECTION: The moving-window algebraic separation and even cofinal polynomial Haar do not justify promoting the stronger algebraic-independence conjecture. The arithmetic reason is that nonzero rational polynomial values with rapidly growing denominators cannot be excluded by these estimates. The factorial-uniform limit is exactly the missing condition for the corresponding moving-window irrationality statement. No change to canonical BKQRH, its residue, or its WX endpoints.
+Significance: !! effective moving-window polynomial arithmetic and exact cofinal-limit structure, including an explicit obstruction to confusing convergence at moving cutoffs with the canonical ordered limits. No external literature priority claim.
+
+116. EXACT ARITHMETIC RECEIPT / SCOPE
+Actual computation in this batch used ordinary Python integer and Fraction arithmetic in the assistant workspace. No Lean, Lake, kernel audit, native E worker execution, CI submission, provider pin adoption or explicit hashing. Active provider notes NOTE-0051 through NOTE-0053 read prior to this batch.
+Test A: K=1,...,4 and homogeneous degree d=1,...,4. For each of the 16 grid matrices, rows choose one prime from each of d disjoint consecutive groups of K primes; columns are degree-d centered monomials. Each entry is scaled by n^(2*(K-1)) where n is the corresponding prime product. Independently computed every entry by summing all permutations of the labeled factors and by multiplying linear forms in formal nilpotent variables (coefficient of the product of all d variables). All 12,096 entry equalities passed across 494 grid rows. Exact Gaussian elimination modulo the verified prime 1000003 gave full column rank for all 16 matrices; full column rank modulo this prime certifies full rational column rank of the integer matrix. The largest matrix (K=d=4) had 256 rows and rank 35. This verifies finite coefficient-grid certificates, not actual values of a zeta tuple.
+Test B: for K,D=1,...,3, construct the full coefficient-grid matrices including the n=1 row and all squarefree products from the first d groups for d<=D, with columns all centered monomials of degree <=D. Compute entries independently by enumerating surjections of the d prime factors onto the labeled nonempty monomial factors. All nine matrices had full column rank modulo 1000003 (1114 entries outside the n=1 rows).
+Test C: q=1,...,80, L in {1,2,3,4,6,12,24,60,120}, progression residues a0 in {1,-1}. Compare the predicted exact squared magnitude of BX03-96 against the average of squared primitive additive character sums over units of q, computed as a rational using the Ramanujan sum c_q(t)=sum_{d|gcd(q,t)} d*mu(q/d). All 1,440 comparisons passed: 434 zero, 1,006 nonzero predictions. This is an independent exact computation of the average squared modulus (the paper CRT proof gives the same modulus for every primitive character). No complex floating point comparisons used.
+Test D: five specific polynomials, obtain first nonzero Dirichlet coefficient by direct finite Dirichlet convolution in the raw monomial basis, independently of the polarization grid proof. Verify the integrality n^(2*(K-1))*a_n for every n<=B. Use the sharper m-specific threshold from BX03-95 and exact rational integral-tail intervals for the shifted zeta arguments to confirm the predicted sign and lower absolute value in all five cases.
+K,D | P(X) | B | m | a_m | odd s used
+1,1 | X_0-1 | 2 | 2 | 1 | 11
+1,2 | (X_0-1)^2 | 6 | 4 | 1 | 33
+2,1 | X_0-4*X_1+3 | 3 | 3 | 5/9 | 31
+2,1 | X_0-X_1 | 3 | 2 | 3/4 | 15
+2,2 | (X_0-X_1)^2 | 21 | 4 | 9/16 | 49
+The exact tests used N=2*B+8 harmonic terms and rational integral-tail enclosures; these cases illustrate leading-coefficient control, not irrationality certificates. All executed assertions passed.
+
+Compact equivalent ordinary Python reproduction of the executed arithmetic:
+from math import comb,prod,isqrt,gcd
+from itertools import product,permutations
+from fractions import Fraction as F
+def prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+ps=[n for n in range(2,100) if prime(n)]
+assert prime(1000003)
+def betas(K,D,exact=False):
+    return [b for b in product(range(D+1),repeat=K) if (sum(b)==D if exact else sum(b)<=D)]
+def rankmod(rows,p=1000003):
+    basis={}
+    for row in rows:
+        v=[x%p for x in row]
+        for k,b in sorted(basis.items()):
+            c=v[k]
+            if c:v=[(x-c*y)%p for x,y in zip(v,b)]
+        k=next((k for k,x in enumerate(v) if x),None)
+        if k is None:continue
+        t=pow(v[k],-1,p);basis[k]=[x*t%p for x in v]
+    return len(basis)
+rank_tests=entries=grid_rows=0
+for K in range(1,5):
+    for d in range(1,5):
+        groups=[ps[j*K:(j+1)*K] for j in range(d)]
+        bs=betas(K,d,True);rows=[]
+        labels=[tuple(i for i,b in enumerate(beta) for _ in range(b)) for beta in bs]
+        perms=[list(permutations(a)) for a in labels]
+        for qs in product(*groups):
+            row=[sum(prod(q**(2*(K-1-i)) for q,i in zip(qs,a)) for a in perm) for perm in perms]
+            for beta,val in zip(bs,row):
+                dp={0:1}
+                for i,count in enumerate(beta):
+                    for _ in range(count):
+                        nd={}
+                        for mask,c in dp.items():
+                            for j,q in enumerate(qs):
+                                if mask>>j&1:continue
+                                m=mask|(1<<j)
+                                nd[m]=nd.get(m,0)+c*q**(2*(K-1-i))
+                        dp=nd
+                assert dp[(1<<d)-1]==val
+                entries+=1
+            rows.append(row);grid_rows+=1
+        assert rankmod(rows)==len(bs);rank_tests+=1
+assert (rank_tests,grid_rows,entries)==(16,494,12096)
+full_tests=full_entries=0
+for K in range(1,4):
+    for D in range(1,4):
+        bs=betas(K,D);rows=[[int(sum(b)==0) for b in bs]]
+        for d in range(1,D+1):
+            for qs in product(*(ps[j*K:(j+1)*K] for j in range(d))):
+                row=[]
+                for beta in bs:
+                    labels=[i for i,b in enumerate(beta) for _ in range(b)]
+                    m=len(labels);total=0
+                    if 0<m<=d:
+                        for assign in product(range(m),repeat=d):
+                            if len(set(assign))!=m:continue
+                            total+=prod(q**(2*(K-1-labels[a])) for q,a in zip(qs,assign))
+                    row.append(total)
+                rows.append(row);full_entries+=len(row)
+        assert rankmod(rows)==len(bs);full_tests+=1
+assert (full_tests,full_entries)==(9,1114)
+def mobius(n):
+    r=0;d=2
+    while d*d<=n:
+        if n%d==0:
+            n//=d;r+=1
+            if n%d==0:return 0
+        d+=1
+    if n>1:r+=1
+    return (-1)**r
+def phi(n):return sum(gcd(a,n)==1 for a in range(n))
+def ram(q,t):return sum(d*mobius(q//d) for d in range(1,q+1) if q%d==0 and t%d==0)
+fc=zero=nz=0
+for q in range(1,81):
+    rc=[ram(q,t) for t in range(q)]
+    for L in (1,2,3,4,6,12,24,60,120):
+        d=gcd(q,L)
+        for a0 in (1,-1):
+            U=[x for x in range(q) if gcd(x,q)==1 and (x-a0)%d==0]
+            assert len(U)==phi(q)//phi(d)
+            observed=F(sum(rc[(x-y)%q] for x in U for y in U),phi(q)*len(U)**2)
+            b=q//d;valid=gcd(b,L)==1 and mobius(b)!=0
+            predicted=F(phi(d)**2,phi(q)**2) if valid else F(0)
+            assert observed==predicted
+            fc+=1;zero+=not bool(predicted);nz+=bool(predicted)
+assert (fc,zero,nz)==(1440,434,1006)
+examples=[(1,1,{(1,):1,(0,):-1}), (1,2,{(2,):1,(1,):-2,(0,):1}), (2,1,{(1,0):1,(0,1):-4,(0,0):3}), (2,1,{(1,0):1,(0,1):-1}), (2,2,{(2,0):1,(1,1):-2,(0,2):1})]
+def coeffs(K,poly,B):
+    out=[F(0)]*(B+1)
+    for beta,c in poly.items():
+        a=[F(0)]*(B+1);a[1]=F(c)
+        for i,k in enumerate(beta):
+            for _ in range(k):
+                b=[F(0)]*(B+1)
+                for n,v in enumerate(a):
+                    if n and v:
+                        for m in range(1,B//n+1):b[n*m]+=v/F(m**(2*i))
+                a=b
+        out=[x+y for x,y in zip(out,a)]
+    return out
+def enclosure(s,N):
+    v=sum((F(1,n**s) for n in range(1,N+1)),F(0))
+    return v,v+F(1,(s-1)*N**(s-1))
+def poly_interval(poly,intervals):
+    lo=hi=F(0)
+    for beta,c in poly.items():
+        a=prod(x[0]**b for x,b in zip(intervals,beta));b=prod(x[1]**e for x,e in zip(intervals,beta))
+        lo+=c*(a if c>=0 else b);hi+=c*(b if c>=0 else a)
+    return lo,hi
+sg=0
+for K,D,poly in examples:
+    B=prod(ps[(j+1)*K-1] for j in range(D));H=max(map(abs,poly.values()));C=2**D*comb(K+D,D)
+    a=coeffs(K,poly,B);m=next(n for n in range(1,B+1) if a[n])
+    assert all((a[n]*n**(2*(K-1))).denominator==1 for n in range(1,B+1))
+    s=3
+    while 2*C*H*(m+1)**2*m**(2*(K-1))*m**s>(m+1)**s:s+=2
+    lo,hi=poly_interval(poly,[enclosure(s+2*i,2*B+8) for i in range(K)])
+    lower=F(1,2*m**(s+2*(K-1)))
+    assert (lo>=lower if a[m]>0 else hi<=-lower)
+    sg+=1
+assert sg==5
+
+Evidence status: exact finite ordinary arithmetic tests and complete paper derivations of BX03-94--97. The phase laws use the inherited prime-polynomial equidistribution and fixed-modulus PNT. The new moving-window nonrelation and Haar results are unconditional, but do not evaluate the unknown canonical residue, settle irrationality for any new fixed odd-zeta value, or prove the algebraic-independence lift. The uniform factorial-level criterion remains equivalent to an unproved eventual polynomial irrationality statement for general nonlinear P. No new CX, Lean work, CI submission, provider pin change or evidence promotion. Neither canonical WX is closed.
+
+117. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-93 are partial progress and explicitly scoped structural derivations. Version 3.3 develops high-precision polynomial phase observables, exact monomial-rank torus dimensions and transcendence-degree growth, an exact polynomial zero detector, a sharp model-level individual-irrationality boundary, and the auxiliary algebraic-independence critical-line lift. The stronger conjecture is not derived from original BKQRH; actual polynomial ranks and both canonical WX remain unresolved. Version 3.2 derives the exact full-shift torus dimension as the sum of suffix rational ranks, its weighted basis realization, the sharp universal prefix sampling capacity and an explicit degree-graded centered torus normal form. Actual unknown rational-relation ranks remain undetermined; neither canonical WX is closed. The version 3.1 joint affine torus theorem, conditional BKQRH multishift/multiscale Haar laws, mixed-moment tensorization and linearized rational-relation rank are additional structure, not proof of BKQRH or rational linear independence. CX BKQRH is used only for the marked conditional consequences; neither canonical WX is closed. The integer transfer certificate for common exceptional primes gives O(h log(n+h)) shared logarithmic mass. Pairwise overlap packing strengthens fixed-order and finite-order-union exceptional denominator counts to O((log X)^2), with logarithmic separation for low-denominator indices below exponent g/2. This supersedes the earlier power-saving subsequence count; the remaining exceptional indices and both canonical WX are unresolved. The two evaluation identities remove the leading-coefficient restriction for all short-gap transfer polynomials. Weighted gap counting strengthens Z(p) to O(p^(2/3)), with a uniform finite-field Legendre extension; the exceptional individual-denominator and vanishing-linear-form subsequence counts improve to O(X^(2/3)). The remaining sparse exceptional indices are not controlled individually; neither canonical WX is closed. The unconditional Delannoy zero-sparsity bound Z(p)=O(p/log p) gives individual Legendre denominator growth >=g-epsilon except O_{g,epsilon}(X/log X) indices through X. Any vanishing-linear-form subsequence must lie in a sparse exceptional set, which remains uncontrolled individually; neither canonical WX is closed. The previous all-block nonvanishing problem for the signed Legendre determinant V_a is now paper closed by a positive Rodrigues integral comparison and eta increment order monotonicity. The exact increment-denominator lower growth exponent is strengthened to g-1 for every integer g>=2; this remains an auxiliary rational-increment result, not a single-endpoint or canonical irrationality proof. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The finite-block increment barriers of version 2.6 are superseded by the all-block bound of version 2.7 (BX03-69--71); no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-97 are partial progress and explicitly scoped structural derivations. Version 3.4 gives a finite prime-product witness, effective moving-window algebraic separation with growing coefficient heights, an exponential denominator lower bound for any hypothetical rational polynomial value, and unconditional cofinal polynomial Haar at factorial moduli o(2^(2k+1)). It also isolates the missing factorial-uniform limit. These do not prove fixed-tuple algebraic independence or close either canonical WX. Version 3.3 develops high-precision polynomial phase observables, exact monomial-rank torus dimensions and transcendence-degree growth, an exact polynomial zero detector, a sharp model-level individual-irrationality boundary, and the auxiliary algebraic-independence critical-line lift. The stronger conjecture is not derived from original BKQRH; actual polynomial ranks and both canonical WX remain unresolved. Version 3.2 derives the exact full-shift torus dimension as the sum of suffix rational ranks, its weighted basis realization, the sharp universal prefix sampling capacity and an explicit degree-graded centered torus normal form. Actual unknown rational-relation ranks remain undetermined; neither canonical WX is closed. The version 3.1 joint affine torus theorem, conditional BKQRH multishift/multiscale Haar laws, mixed-moment tensorization and linearized rational-relation rank are additional structure, not proof of BKQRH or rational linear independence. CX BKQRH is used only for the marked conditional consequences; neither canonical WX is closed. The integer transfer certificate for common exceptional primes gives O(h log(n+h)) shared logarithmic mass. Pairwise overlap packing strengthens fixed-order and finite-order-union exceptional denominator counts to O((log X)^2), with logarithmic separation for low-denominator indices below exponent g/2. This supersedes the earlier power-saving subsequence count; the remaining exceptional indices and both canonical WX are unresolved. The two evaluation identities remove the leading-coefficient restriction for all short-gap transfer polynomials. Weighted gap counting strengthens Z(p) to O(p^(2/3)), with a uniform finite-field Legendre extension; the exceptional individual-denominator and vanishing-linear-form subsequence counts improve to O(X^(2/3)). The remaining sparse exceptional indices are not controlled individually; neither canonical WX is closed. The unconditional Delannoy zero-sparsity bound Z(p)=O(p/log p) gives individual Legendre denominator growth >=g-epsilon except O_{g,epsilon}(X/log X) indices through X. Any vanishing-linear-form subsequence must lie in a sparse exceptional set, which remains uncontrolled individually; neither canonical WX is closed. The previous all-block nonvanishing problem for the signed Legendre determinant V_a is now paper closed by a positive Rodrigues integral comparison and eta increment order monotonicity. The exact increment-denominator lower growth exponent is strengthened to g-1 for every integer g>=2; this remains an auxiliary rational-increment result, not a single-endpoint or canonical irrationality proof. The second-order Delannoy block law and nonzero correction Wronskian give an exact increment-denominator exponent at the specified local units and classify the direction of individual exceptional denominator changes. The expanded signed sample disproves universal survival at Delannoy zeros. The finite-block increment barriers of version 2.6 are superseded by the all-block bound of version 2.7 (BX03-69--71); no individual subsequence obstruction or canonical WX closure is claimed. The Rodrigues-Legendre auxiliary family now has a positive increment law, sharp integrated-error asymptotics, normalized prime-block cancellation and a complete-sequence adjacent-denominator obstruction. Individual Delannoy-zero cancellation and possible subsequence improvements are unresolved; neither canonical WX is closed. The previous auxiliary Chebyshev asymptotic denominator obstruction is now paper closed: all-block negative discriminants force prime survival and liminf log(Q_n)/(2n)>=g/2, so both denominator-cleared endpoint errors grow exponentially for g>=5. The two-sided Chebyshev enclosure attains the nonnegative polynomial residual minimax bound, improves the error exponent to log(3+2sqrt(2)), and yields degree-2048 denominator and 656-factorial certificates. The finite tests of version 2.3 did not establish the asymptotic obstruction; version 2.4 supplies the separate proof in BX03-57--60. H2<=191/2 is a stronger sufficient premise but remains unproved. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
