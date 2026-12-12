@@ -2520,3 +2520,365 @@ checks executed as specified. No Lean verification, actual
 residue enclosure or literature novelty claimed. Only this
 dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 10 / VERSION 1.9 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+alpha=zeta(5), P(m)=m^5(m-1). Fix 120|L. Use the actual finite
+canonical F_{L,X}(n), Z_L(X) and limiting D(L) from round 09.
+For integer X>=Y>=3 (Y may also be real), define Z_<Y as the
+sum of canonical weights over selected primes strictly below Y.
+For eta>=0 put
+ A_{L,X}(eta)=sup_{theta on the circle}
+  #{1<=m<=X, m=1 mod L: ||alpha P(m)-theta||<=eta}.
+The integer phases need not be primes. Define N_L(X)=number
+of integers in this progression in [1,X].
+All new certificates are for the existing finite pair averages.
+No change to the canonical BKQRH definition.
+
+BX-AR55: INTEGER CONCENTRATION MAJORANT [!!].
+For n>=2, 0<epsilon<1/2, Z=Z_L(X)>0,
+ F_{L,X}(n) <= 2 Z_<Y/Z
+   + A_{L,X}(epsilon+1/Y)/Z
+   + (1-2*epsilon)^(n-1).
+Proof: separate pairs with at least one prime below Y, whose
+normalized total mass is <=2 Z_<Y/Z. For both primes >=Y,
+AR12/50 gives the common-shift phase representation
+ t_2(p)=alpha P(p)-E(1)+delta_p mod 1,
+ 0<delta_p<1/p. If the true phase distance is <=epsilon,
+then the polynomial phase distance is <=epsilon+1/Y.
+For each fixed p, the number of such q is at most
+A_{L,X}(epsilon+1/Y), because selected primes are a subset
+of the progression integers. Each q weight is <=1.
+Summing the p weights and dividing by Z^2 yields the second
+term. On remaining pairs the kernel is <= the last term.
+This proves the inequality, also if the concentration radius
+is >=1/2 (then its counting bound is simply N_L(X)).
+CORRECTION: prime exponential sums are not necessary for
+a sufficient upper bound in the valid sublinear collision
+window. Integer polynomial concentration plus fixed-modulus
+prime density suffices. This does not make the required
+concentration estimate unconditional at all large cutoffs.
+
+BX-AR56: GOOD-APPROXIMANT INTEGER WEYL WINDOW [!!].
+Here we use the established classical Weyl polynomial sum
+inequality and Erdos--Turan discrepancy inequality as external
+AX inputs, not CX. The versions needed are:
+ - For a real polynomial f of degree 6 with leading coefficient
+ beta and a reduced u/r with |beta-u/r|<=r^(-2), its sum over
+ T consecutive integers satisfies, for each eps>0,
+ |sum exp(2*pi*i*f(m))|/T <= C_eps*T^eps*
+   (1/r+1/T+r/T^6)^(1/32).
+ The constant is independent of the lower coefficients and beta.
+ - The discrepancy over all circle intervals of T phases
+ is bounded by an absolute constant times
+ 1/H + sum_{h=1}^H |normalized h-th exponential sum|/h.
+No numerical values of the constants are asserted.
+Fix L (120|L). Suppose a reduced a/q satisfies
+ |alpha-a/q|<=1/q^2. Set T=floor(q^(1/4)), X=L*T,
+ H=floor(T^(1/64)); consider sufficiently large T.
+There are exactly T progression integers 1+Lm, 0<=m<T.
+For h<=H the leading coefficient of h*alpha*P(1+Lm)
+is beta=h*L^6*alpha. Dirichlet approximation, with cutoff
+T^5, provides reduced u/r with
+ 1<=r<=T^5, |beta-u/r|<=1/(r*T^5)<=1/r^2.
+If u/r=h*L^6*a/q, reducedness gives r>=q/(h*L^6).
+Otherwise the integer determinant has absolute value >=1:
+ 1 <= |h*L^6*a*r-u*q|
+   <= h*L^6*r/q + q/T^5.
+Since T^4<=q<(T+1)^4<=16*T^4, q/T^5<=16/T<=1/2
+when T>=32, giving r>=q/(2*h*L^6). In both cases
+ 1/r <= 2*L^6*T^(-4+1/64) = O_L(T^-1),
+ r/T^6<=1/T.
+Apply Weyl with eps=1/128. Uniformly in 1<=h<=H,
+ |normalized sum| = O_L(T^(-3/128)).
+Erdos--Turan then gives discrepancy O_L(T^(-1/64)):
+ H^(-1)=O(T^(-1/64)) and log(T)*T^(-3/128)
+ =O(T^(-1/64)). In particular, uniformly in theta and eta
+with 0<=eta<1/2,
+ A_{L,X}(eta) <= T*(2*eta+O_L(T^(-1/64))).
+The same bound for closed arcs follows either directly from
+the discrepancy theorem for intervals or by enlargement and
+taking the radius down to its original value.
+This is a power-saving concentration estimate at a GOOD
+RATIONAL APPROXIMANT scale, not at arbitrary X. Its implied
+constants and sufficiently large cutoff may depend on fixed L,
+but not on the particular approximant or frequency in the stated
+range. No primality restriction on the progression integers
+or exponential-sum theorem over primes has been used.
+
+BX-AR57: TRANSFER TO THE VALID SUBLINEAR COLLISION WINDOW [!!].
+At the approximant scale X=L*T of AR56, choose
+ Y=floor(sqrt(X)), n=floor(X^(2/3)), epsilon=X^(-1/3).
+For large X the conditions of AR55 hold. Fixed-modulus PNT
+gives the canonical weighted density Z_L(X)~z_L*pi(X) with
+z_L>0; it is independent of alpha. Also Z_<Y<=Y, so
+2*Z_<Y/Z_L(X)=O_L(log(X)/sqrt(X)).
+AR56 gives A/Z_L(X)=O_L(log(X)*X^(-1/64)).
+The last AR55 term is <=exp(-2*epsilon*(n-1))
+=O(exp(-X^(1/3))). Thus
+ F_{L,L*T}(floor((L*T)^(2/3)))
+   = O_L(log(T)*T^(-1/64))
+at all sufficiently large GOOD APPROXIMANT scales.
+In particular, arbitrarily large reduced denominators q
+with |alpha-a/q|<=1/q^2 imply vanishing on a cofinal subsequence
+of the valid sublinear window. AR52 then implies D(L)=0,
+hence irrationality of alpha.
+IMPORTANT SCOPE: existence of arbitrarily large such q
+is itself equivalent to irrationality of alpha. Dirichlet
+gives unbounded denominators in the irrational case; if
+alpha=A/B is reduced rational, any distinct reduced a/q
+has |alpha-a/q|>=1/(B*q), so q<=B for every such approximant
+(including the equal one q=B). Consequently AR57 is a
+quantitative transfer theorem, NOT an independent proof
+of that cofinal approximation premise for zeta(5).
+It avoids prime exponential sums but not the missing
+arithmetic obstruction to a rational alpha.
+
+BX-AR58: EXACT FINITE INTEGER ARC CERTIFICATE [!].
+Use the AR18 fixed-point enclosure, now with N=256, B=N+20,
+U=2^20. Write alpha0=low/den, w=up-low (integer numerator
+of the enclosure width), so
+ alpha0<alpha<alpha0+w/den.
+For every integer m<=X, the true polynomial phase differs
+from the rational phase alpha0*P(m) by at most eta_X=X^6*w/den.
+Form integer residues z_m=low*P(m) mod den for progression
+integers 1<=m<=X, m=1 mod L.
+Every true phase in an arc of radius eta lies in a rational
+phase arc of length at most 2*(eta+eta_X) on the circle.
+If W=ceil(2*den*eta)+2*X^6*w<den, the number of such
+rational phases is at most the maximum number of residues
+in any closed circular arc of integer length W.
+Sort the residues, duplicate them by adding den, and for
+each original residue use a two-pointer count of all
+following residues in distance <=W before wrapping more
+than once. Its maximum is exactly this arc count:
+any occupied closed arc can have its starting point moved
+to its first occupied residue without losing any points.
+Multiplicity is retained in sorting. Thus the finite
+concentration bound uses exact integers, without evaluating
+any trigonometric function or exponential sum.
+
+BX-AR59: EXACT WEIGHTED NEAR-PAIR CERTIFICATE WITH HARMONIC
+CORRECTION [!!].
+For p>=Y the real AR50 correction satisfies
+ 5/(12p)<delta_p<5/(12p)+7/(24p^2).
+Use a rational approximate true phase, with the common
+shift -E(1) omitted:
+ r_p = [low*P(p)+floor(5*den/(12*p))] mod den.
+The circle error between t_2(p)+E(1) and r_p/den is at most
+ eta_X+7/(24Y^2)+1/den. Hence true near pairs of bulk primes
+(p,q>=Y) with distance <=epsilon are among the integer
+residue pairs of circular distance at most
+ R = ceil(den*epsilon)+2*X^6*w
+          +ceil(14*den/(24*Y^2))+2.
+Let V be the maximum v_5(p-1) among selected primes and
+W_D=5^(5V); write each weight as integer w_p/W_D with
+w_p=W_D-W_D/5^(5*v_5(p-1)).
+Let Z_I=sum w_p and Z_I,<Y the corresponding small sum.
+Compute B_R=sum_{p,q>=Y; distance_den(r_p,r_q)<=R}w_p*w_q.
+If R<den/2 it can be computed exactly by sorting the bulk
+residues, duplicating them at +den, and summing forward
+arcs of length R from each point. Count the diagonal once
+and each unordered distinct pair once, then double the
+latter. For distinct residues at most one circular direction
+has length <=R; for equal residues use the sort order.
+The forward sum excludes the starting point. The integer
+weights can be accumulated with a moving-window sum.
+Thus
+ F_{L,X}(n) <= 2*Z_I,<Y/Z_I + B_R/Z_I^2
+                      +(1-2*epsilon)^(n-1).
+This finite bound retains the explicit leading harmonic
+correction; it is independent of any rationality hypothesis
+and makes no assumption about convergence to the limiting law.
+
+BX-AR60: ACTUAL FINITE COLLISION TESTS THROUGH X=10^7 [!!].
+Fix L=120, four integer cutoffs X, Y=floor(sqrt(X)),
+n=floor(X^(2/3)) and epsilon=6/n. Here n>=120, so
+ (1-12/n)^(n-1)<=exp(-12*(n-1)/n)<=exp(-119/10)<1/100000.
+The final strict inequality was checked without floating
+point by sum_{i=0}^24 (119/10)^i/i! >100000.
+The actual primes were enumerated by the Eratosthenes
+sieve, and the AR18 N=256 enclosure was used in AR58/59.
+All bounds below are upper bounds for the ACTUAL finite
+F_{120,X}(n), rounded upward in units 10^(-9).
+ X         Y     n      prime count   integer arc max   integer bound   corrected prime bound
+ 10000     100   464        35               12           342951807          51439930
+ 100000    316   2154       286              26            97934734          16526367
+ 1000000   1000  10000      2426             47            21037390           3239809
+ 10000000  3162  46415      20672            113            6445285           1284740
+At X=10^7 this gives
+ F_{120,10000000}(46415) < 0.001284740.
+For verification the exact integer weight sums and corrected
+near-pair numerators at the four cutoffs are:
+ X=10000: Z_I=1067851543748, Z_I,<Y=0,
+ W_D=30517578125, B_R=58645904922790605468752.
+ X=100000: Z_I=27268157490203124, Z_I,<Y=95336914062500,
+ W_D=95367431640625, B_R=7081459828681060314422724609376.
+ X=1000000: Z_I=722818839812441365620,
+ Z_I,<Y=595951049804687500, W_D=298023223876953125,
+ B_R=825939396821609304319333267395185546880.
+ X=10000000: Z_I=187962630125494587611144980465624,
+ Z_I,<Y=90932005084753036499023437500,
+ W_D=9094947017729282379150390625,
+ B_R=10852849092802094417022471620442856921032071114158630380859376.
+At X=10000 and 100000, the sorting/window results for
+both the integer arc count and weighted near-pair count
+were independently rechecked by exhaustive pair enumeration.
+All four finite upper bound calculations passed exactly.
+
+Combine with the rational-case lower bound AR51 on the
+upper half of the cutoff (Y replaced by X/2 there). Its
+mass Bhalf=Z_[X/2,X]/Z and the Bernoulli inequality give
+ F_{120,X}(n) >= Bhalf^2*[1-4*(n-1)/X]/Q
+for hypothetical rational alpha=a/b, Q=b/gcd(b,120).
+The factor in brackets is positive at all tested cutoffs.
+Using the rounded corrected upper bounds, exact arithmetic
+gives respectively Q>5, Q>12, Q>66, Q>173.
+These finite quotient exclusions are much weaker than
+AR23's existing Farey bound; their purpose is to verify
+an actual finite collision-based certificate route with no
+assumed effective equidistribution estimate.
+The observed decreasing finite upper bounds are not proof
+of their eventual decay to zero. In fact the particular
+choice epsilon=6/n used for finite tests leaves a constant
+kernel-tail estimate, so a separate vanishing-tail choice
+such as AR57's is necessary for asymptotic work.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic. No Lean execution.)
+from math import isqrt
+from fractions import Fraction as F
+def ceildiv(a,b):
+    return (a+b-1)//b
+def enclosure(N):
+    U=1<<20;B=N+20
+    w=(1<<N)-1;binom=1;A=0
+    for m in range(N):
+        term=U*w//(m+1)**5
+        A+=term if m%2==0 else -term
+        binom=binom*(N-m)//(m+1)
+        w-=binom
+    assert w==0
+    return 16*(A-N//2),16*(A+N//2+U),15*(1<<B)
+low,up,den=enclosure(256)
+width=up-low
+s=F(0);term=F(1)
+for i in range(25):
+    if i:term*=F(119,10*i)
+    s+=term
+assert s>100000
+Xmax=10**7
+prime=bytearray(b'\x01')*(Xmax+1)
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(Xmax)+1):
+    if prime[p]:
+        prime[p*p::p]=b'\x00'*((Xmax-p*p)//p+1)
+def v5(n):
+    v=0
+    while n%5==0:n//=5;v+=1
+    return v
+def P(m):
+    return m**5*(m-1)
+def icbrt(n):
+    a,b=0,1
+    while b**3<=n:b*=2
+    while b-a>1:
+        m=(a+b)//2
+        if m**3<=n:a=m
+        else:b=m
+    return a
+def arcmax(rs,W):
+    rs=sorted(rs);m=len(rs)
+    c=rs+[r+den for r in rs]
+    j=best=0
+    for i in range(m):
+        j=max(j,i)
+        while j<i+m and c[j]-c[i]<=W:j+=1
+        best=max(best,j-i)
+    return best
+def near_sum(points,R):
+    p=sorted(points);m=len(p)
+    c=p+[(r+den,w) for r,w in p]
+    j=0;ws=total=0
+    for i,(r,w) in enumerate(p):
+        while j<i+m and c[j][0]-r<=R:
+            ws+=c[j][1];j+=1
+        total+=w*(ws-w)
+        ws-=w
+    return sum(w*w for r,w in p)+2*total
+expected=[
+ (10000,35,12,342951807,51439930,5),
+ (100000,286,26,97934734,16526367,12),
+ (1000000,2426,47,21037390,3239809,66),
+ (10000000,20672,113,6445285,1284740,173)]
+for X,cnt,C0,u1,u2,q0 in expected:
+    Y=isqrt(X);n=icbrt(X*X)
+    assert n>=120
+    ps=[p for p in range(121,X+1,120) if prime[p]]
+    assert len(ps)==cnt
+    WD=5**(5*max(v5(p-1) for p in ps))
+    def wt(p):
+        return WD-WD//5**(5*v5(p-1))
+    Z=sum(wt(p) for p in ps)
+    small=sum(wt(p) for p in ps if p<Y)
+    W=ceildiv(2*den*(6*Y+n),n*Y)+2*X**6*width
+    assert W<den
+    rs=[low*P(m)%den for m in range(1,X+1,120)]
+    C=arcmax(rs,W)
+    assert C==C0
+    U1=F(2*small+WD*C,Z)+F(1,100000)
+    assert ceildiv(10**9*U1.numerator,U1.denominator)==u1
+    points=[((low*P(p)+5*den//(12*p))%den,wt(p))
+            for p in ps if p>=Y]
+    R=ceildiv(6*den,n)+2*X**6*width+ceildiv(14*den,24*Y*Y)+2
+    assert 2*R<den
+    B_R=near_sum(points,R)
+    U2=F(2*small,Z)+F(B_R,Z*Z)+F(1,100000)
+    assert U2<U1
+    assert ceildiv(10**9*U2.numerator,U2.denominator)==u2
+    if X<=100000:
+        assert C==max(sum((z-r)%den<=W for z in rs) for r in rs)
+        assert B_R==sum(w*v for r,w in points for z,v in points
+                         if min((z-r)%den,(r-z)%den)<=R)
+    Bh=sum(wt(p) for p in ps if 2*p>=X)
+    lower=F(Bh*Bh,Z*Z)*F(X-4*(n-1),X)/F(u2,10**9)
+    assert lower>=q0
+    print(X,Y,n,len(ps),C,u1,u2,q0)
+print("ROUND10 EXACT FINITE COLLISION CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. No actual residue enclosure obtained. Finite
+sublinear-window upper bounds do not determine their limit.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR55--57 reduce a sufficient
+vanishing argument to ordinary integer polynomial concentration
+and give a quantitative good-approximant transfer. The
+cofinal good-approximant premise is equivalent to irrationality;
+it is not independently proved. AR58--60 give actual finite
+collision certificates without any conjectural input.
+No proof of cofinality or irrationality is established.
+Next structural target: an independent upper concentration
+bound along an unbounded sequence, or a mechanism forcing
+unbounded approximation denominators without presuming
+irrationality. Avoid circular use of Weyl equidistribution
+or Dirichlet approximation with unbounded denominators.
+CX: None introduced. AX: AR12/18/50/51/52, fixed-modulus
+PNT, classical degree-6 Weyl inequality, Erdos--Turan,
+Dirichlet approximation, elementary integer arc counting.
+BX-AR55..60 paper derivations; exact four-cutoff tests,
+two independent exhaustive rechecks and finite quotient
+tests executed. Weyl and discrepancy constants are not
+explicitly numerically evaluated. No external novelty
+assessment, Lean verification or actual residue enclosure
+claimed. Only this dossier updated.
+Remaining WX endpoints: 2
