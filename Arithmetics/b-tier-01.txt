@@ -2882,3 +2882,359 @@ explicitly numerically evaluated. No external novelty
 assessment, Lean verification or actual residue enclosure
 claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 11 / VERSION 1.10 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+alpha=zeta(5), P(x)=x^5(x-1), f(m)=alpha*P(1+L*m).
+Fix L divisible by 120. A block of H indices means
+m=s,s+1,...,s+H-1 for any nonnegative integer s.
+A circle arc of radius eta means distance to its center <=eta;
+use 0<=eta<1/2 below. These are polynomial phases (the
+common shift -E(1) is irrelevant). AR55 transfers appropriate
+concentration bounds to the original harmonic phases.
+No modification of the canonical BKQRH definition.
+
+BX-AR61: SEVEN-POINT ARITHMETIC INVERSE THEOREM [!!].
+For seven distinct ordered integers m_0<...<m_6, define
+ d_i=product_{j!=i}(m_i-m_j),
+ D=lcm(|d_0|,...,|d_6|), gamma_i=D/d_i (signed integers).
+The degree-six Lagrange interpolation identity states
+ sum_i m_i^v/d_i=0 for 0<=v<6, and =1 for v=6.
+Indeed the Lagrange interpolation polynomials have leading
+coefficient 1/d_i; compare the leading coefficients when
+interpolating the monomials of degree <=6.
+As f has leading coefficient L^6*alpha, this gives
+ sum_i gamma_i=0, sum_i gamma_i*f(m_i)=D*L^6*alpha.
+If the seven circle phases lie in a common arc of radius eta,
+write f(m_i)=theta+z_i+epsilon_i with z_i integral and
+|epsilon_i|<=eta. The theta contribution cancels exactly.
+Hence
+ ||D*L^6*alpha|| <= eta*sum_i |gamma_i|,
+and for some integer a,
+ |alpha-a/(D*L^6)| <= eta/L^6 * sum_i 1/|d_i|.
+If the indices belong to a block of H, D divides their
+positive Vandermonde product prod_{i<j}(m_j-m_i):
+each |d_i| divides that product, so their lcm does as well.
+Consequently D*L^6 <= L^6*(H-1)^21.
+Also |d_i|>=i!*(6-i)!, and hence
+ sum_i 1/|d_i| <= 2^6/6! =4/45.
+If consecutive selected indices have gaps at least h>=1,
+the same argument improves this bound by a factor h^(-6).
+Thus the rational approximation forced by the concentration
+has reduced denominator at most L^6*(H-1)^21 and error at
+most 4*eta/(45*L^6*h^6). No dependence on the block starting
+index remains. The forced rational is a consequence of the
+hypothetical concentration, not an assumed representation of alpha.
+
+BX-AR62: SIXTH FINITE-DIFFERENCE AP OBSTRUCTION [!!].
+If the indices are m,m+h,...,m+6h with integer h>=1,
+the sixth forward difference of f is
+ sum_{i=0}^6 (-1)^(6-i)*binom(6,i)*f(m+i*h)
+   =720*L^6*h^6*alpha.
+This also follows from AR61 since D=720*h^6 in this case
+(each i!*(6-i)! divides 720 and the endpoint equals 720).
+If the seven phases lie in a common radius-eta arc, then
+ ||720*L^6*h^6*alpha|| <=64*eta.
+Therefore a certified strict lower bound on this scalar
+distance excludes EVERY translated 7-term progression
+of that step from a common arc of sufficiently small radius.
+This is stronger than merely verifying phases of a finite
+list of starting indices. The denominator budget for an
+AP with h<=H is 720*L^6*H^6 (rather than a degree-21
+Vandermonde budget). The resulting forced approximation
+has error <=4*eta/(45*L^6*h^6).
+
+BX-AR63: ADAPTIVE FAREY SEPARATION AT A DENOMINATOR BUDGET [!!].
+Use any strict rational enclosure low/den<alpha<up/den.
+Given integer budget B>=1, seek adjacent fractions a/b,c/d
+with b,d<=B, b+d>B, b*c-a*d=1, and
+ a/b<low/den<up/den<c/d.
+Then define
+ sigma_B=min(low/den-a/b, c/d-up/den)>0.
+Every rational x of reduced denominator <=B lies outside
+the open interval (a/b,c/d): the Farey determinant argument
+of AR04 gives denominator >=b+d for any rational strictly
+inside. Therefore |alpha-x|>sigma_B for every such x.
+This strengthens a mere denominator exclusion to a
+uniform positive distance from ALL budget-bounded rationals.
+Such a certificate can be constructed by Stern--Brocot
+jumps (AR20) with each jump truncated to keep the updated
+denominator <=B. Starting at 1/1 and 2/1, if the mediant
+denominator exceeds B, stop. Otherwise if the mediant is
+strictly below low/den, update a,b with
+ t=min(floor((low*b-a*den-1)/(c*den-low*d)),
+       floor((B-b)/d)).
+The analogous update on c,d if the mediant is strictly
+above up/den is
+ t=min(floor((c*den-up*d-1)/(up*b-a*den)),
+       floor((B-d)/b)).
+Every allowed jump has t>=1, preserves the determinant,
+strict bracketing and both denominator caps. The sum of
+denominators increases until termination, unless a mediant
+lies in the input enclosure with denominator <=B, in
+which case this certificate algorithm reports failure.
+The previous AR20 enclosure and Farey separation ensure
+the budgets tested below are feasible. Final exact
+inequalities, rather than the search trace alone, verify
+each resulting distance certificate.
+
+BX-AR64: TRANSLATION-UNIFORM OCCUPANCY BOUND [!!].
+Take B=L^6*(H-1)^21, H>=7, and suppose an AR63
+certificate sigma_B>0 has been obtained.
+If eta<= (45/4)*L^6*sigma_B, no arc of radius eta
+can contain seven phases from ANY block of H indices:
+AR61 would give a budget-bounded rational approximant
+with error <=sigma_B, contradicting strict separation.
+More generally, if K>=7 phases in a block are in one arc,
+put h=floor((K-1)/6)>=1 and choose the first, the
+(h+1)-th, ..., the (6h+1)-th phase in index order.
+Their index gaps are at least h. AR61/63 yield
+ h^6 < 4*eta/(45*L^6*sigma_B).
+Consequently for any eta>=0 the block occupancy satisfies
+ K <= min(H,6*max(1,ceil((4*eta/(45*L^6*sigma_B))^(1/6)))).
+The max with 1 also handles eta=0; if K<7 the bound is
+automatic. This is a finite arithmetic inverse bound
+valid for all translations, including indices much larger
+than those used to compute the rational enclosure.
+For N_L(X) progression integers up to X, partition the
+index interval into blocks of length H (with last block
+extended if needed). The concentration function from AR55
+therefore satisfies
+ A_{L,X}(eta) <= K_bound*ceil(N_L(X)/H)
+for every X. This has no approximation dependence on the
+size of the starting index; only the fixed budget and
+arc radius appear.
+
+EXACT LARGE-BUDGET CERTIFICATES.
+Use the AR18 N=20000 fixed-point enclosure (round 04),
+with L=120. For H=10^h, the following exact Farey
+calculations verified sigma_B>=10^(-s) and the radius
+10^(-r) <= (45/4)*L^6*sigma_B. All 14 final determinant,
+denominator-cap and strict endpoint checks passed.
+The integer columns give decimal exponents, not approximate
+computations of logarithms. For arbitrary blocks the
+budget is L^6*(H-1)^21:
+ h    digits(B)    s       r       jumps
+ 1       33        67      54        64
+ 2       55       110      96       102
+ 3       76       151     138       143
+ 6      139       278     264       272
+20      433       867     853       861
+50     1063      2125    2112      2004
+100    2113      4225    4212      4069
+142    2995      5990    5977      5744
+Each row certifies at most six phases per block in
+every arc of radius 10^(-r), independently of the block's
+starting index. For APs with h_step<=10^h use instead
+budget 720*L^6*(10^h)^6. The same radius comparison
+suffices by AR62 (using h_step>=1):
+ h    digits(B)    s       r       jumps
+ 6       52       104      90        98
+20      136       272     258       267
+50      316       631     617       634
+100     616      1232    1219      1198
+250    1516      3031    3018      2895
+497    2998      5994    5981      5748
+Thus, for example, no 7-term AP with step <=10^497
+can have all seven phases within one arc of radius
+10^-5981. This is a conservative budget-wide bound;
+sparse finite-difference testing below gives stronger
+practical radii at much smaller steps.
+
+BX-AR65: EXACT SPACING-PATTERN AND AP TESTS [!!].
+Use L=120 and the smaller AR18 enclosure N=256.
+For any positive integer M, set
+ r=(M*low) mod den, u=r+M*(up-low).
+If 0<r<=u<den then the exact lower bound on
+||M*alpha|| is min(r,den-u)/den, strictly below
+the actual distance since alpha is strictly enclosed.
+If the interval wraps or touches an integer, use zero.
+For APs test M=720*L^6*h^6 for EVERY h=1,...,1000000.
+All one million distances were certified positive.
+The following table gives the worst certified lower
+distance and radius after division by 64. Values in the
+last two columns are rounded DOWN, in units 10^(-18).
+ H_max      minimizing step     distance lower     radius lower
+ 1000             273           698517844045613    10914341313212
+ 10000           6273             3318927141841       51858236591
+ 100000          6273             3318927141841       51858236591
+ 1000000       191381              274082500270        4282539066
+In particular for every translated 7-term AP of step
+<=10^6, its seven polynomial phases cannot belong to
+any common arc of radius 4*10^-9. This uses actual
+finite zeta enclosures, not hypothetical rational surrogates.
+
+For arbitrary patterns in a block of H indices, translate
+the minimum index to zero and enumerate the other six
+indices in {1,...,H-1}. Their d_i and D are independent
+of translation. Calculate the strict lower distance
+for M=L^6*D and divide it by sum_i D/|d_i| as in AR61.
+Cache lower distances by D; still check every pattern.
+All 106137 patterns across H=7,10,16,24 were certified.
+Here are exact worst lower bounds, rounded DOWN in
+units 10^(-18), and patterns attaining the computed
+minimum (these need not attain the true minimum):
+ H   patterns   distinct D   radius lower        minimizing indices
+ 7       1            1      5931300344541979     0,1,2,3,4,5,6
+10      84           15        44234718088336     0,1,2,3,4,5,9
+16    5005          370           49631888122     0,3,5,9,10,11,15
+24  100947         6231               5179891     0,1,5,14,17,20,23
+For example at most six polynomial phases from ANY
+block of 24 indices can be in one arc of radius
+5*10^-12. The AP tests also cover starting indices
+outside the enumerated numerical range, because the
+sixth-difference coefficient is exactly translation
+invariant. These are actual finite arithmetic tests
+of all listed multipliers and patterns, not direct
+evaluation of every translated sequence.
+
+BX-AR66: FINITE COLLISION CONSEQUENCE AND PRECISE LIMITATION [!].
+For the large-block AR64 certificate H=10^142 we have
+sigma_B>=10^-5990. At radius eta=10^-5500,
+ 4*eta/(45*120^6*sigma_B) <= 10^480,
+as verified by the elementary integer inequality
+4*10^10 <=45*120^6.
+Hence every block has occupancy <=6*10^80 at this
+larger radius, i.e. a proportion <=6*10^-62.
+In particular, for ALL X,
+ A_{120,X}(10^-5500)
+    <= 6*10^80*ceil(N_120(X)/10^142).
+The much smaller radius 10^-5977 has the at-most-six
+bound from AR64. Substitution of either bound into
+AR55 is a finite certificate for F_{L,X}(n) whenever
+epsilon+1/Y does not exceed the corresponding radius.
+For example choose epsilon=(1/2)*10^-5500 and
+Y>=2*10^5500 in the larger-radius estimate, whenever
+the cutoff X>=Y. Then the concentration term of AR55
+is at most 6*10^80*ceil(N_120(X)/10^142)/Z_L(X).
+The new bounds need not enumerate primes or phases
+at that enormous cutoff, although the normalization
+and small-prime mass still enter the finite inequality.
+CORRECTION: this is NOT an asymptotically vanishing
+bound for all X. With fixed H and radius, the ratio
+N_L(X)/Z_L(X) has order log X by fixed-modulus PNT.
+Moreover any finite denominator exclusion remains
+compatible with hypothetical rationals of larger
+denominator. One cannot infer cofinality by taking
+H to infinity while retaining this fixed finite
+Farey separation. A new uniform arithmetic input
+would be necessary to close WX-AR02.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact integer arithmetic; no Lean).
+Reuse enclosure(N) from round 10, with long-integer display
+compatibility from round 04. All displayed exponent
+comparisons below are integer comparisons.
+from math import gcd,lcm,prod,factorial
+from itertools import combinations
+L6=120**6
+low,up,den=enclosure(20000)
+def bracket(B):
+    a,b,c,d=1,1,2,1
+    steps=0
+    while b+d<=B:
+        m,n=a+c,b+d
+        if m*den<low*n:
+            t=min((low*b-a*den-1)//(c*den-low*d),(B-b)//d)
+            assert t>=1
+            a,b=a+t*c,b+t*d
+        elif m*den>up*n:
+            t=min((c*den-up*d-1)//(up*b-a*den),(B-d)//b)
+            assert t>=1
+            c,d=c+t*a,d+t*b
+        else:
+            raise AssertionError("budget mediant in enclosure")
+        steps+=1
+    assert b<=B and d<=B and b+d>B and b*c-a*d==1
+    assert a*den<low*b and up*d<c*den
+    sl,sr=low*b-a*den,c*den-up*d
+    sn,sd=(sl,den*b) if sl*d<=sr*b else (sr,den*d)
+    return sn,sd,steps
+blocks=[(1,67,54,64),(2,110,96,102),(3,151,138,143),
+        (6,278,264,272),(20,867,853,861),
+        (50,2125,2112,2004),(100,4225,4212,4069),
+        (142,5990,5977,5744)]
+aps=[(6,104,90,98),(20,272,258,267),(50,631,617,634),
+     (100,1232,1219,1198),(250,3031,3018,2895),
+     (497,5994,5981,5748)]
+for kind,rows in (("block",blocks),("AP",aps)):
+    for h,s,r,steps in rows:
+        H=10**h
+        B=L6*(H-1)**21 if kind=="block" else 720*L6*H**6
+        sn,sd,n=bracket(B)
+        assert n==steps
+        assert sn*10**s>=sd and sn*10**(s-1)<sd
+        assert 45*L6*sn*10**r>=4*sd
+        assert 45*L6*sn*10**(r-1)<4*sd
+        print(kind,h,len(str(B)),s,r,n)
+assert 4*10**10<=45*L6
+low,up,den=enclosure(256)
+width=up-low
+def distance(M):
+    r=M*low%den;u=r+M*width
+    return min(r,den-u) if u<den else 0
+best=den;hbest=0
+expected_ap={1000:(273,698517844045613,10914341313212),
+             10000:(6273,3318927141841,51858236591),
+             100000:(6273,3318927141841,51858236591),
+             1000000:(191381,274082500270,4282539066)}
+for h in range(1,1000001):
+    dist=distance(720*L6*h**6)
+    assert dist>0
+    if dist<best:best,hbest=dist,h
+    if h in expected_ap:
+        assert (hbest,best*10**18//den,
+                best*10**18//(64*den))==expected_ap[h]
+expected_blocks=[
+ (7,1,1,5931300344541979),(10,84,15,44234718088336),
+ (16,5005,370,49631888122),(24,100947,6231,5179891)]
+count_all=0
+for H,c0,d0,r0 in expected_blocks:
+    mn,mc=den,1;count=0;cache={}
+    for tail in combinations(range(1,H),6):
+        xs=(0,)+tail
+        ds=[prod(abs(x-y) for j,y in enumerate(xs) if i!=j)
+            for i,x in enumerate(xs)]
+        D=lcm(*ds);coef=sum(D//d for d in ds)
+        if D not in cache:cache[D]=distance(L6*D)
+        dist=cache[D]
+        assert dist>0
+        if dist*mc<mn*coef:mn,mc=dist,coef
+        count+=1
+    assert (count,len(cache),mn*10**18//(mc*den))==(c0,d0,r0)
+    count_all+=count
+assert count_all==106137
+print("ROUND11 EXACT FINITE-DIFFERENCE AND FAREY CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. No actual residue enclosure obtained. AR61--66
+bound local concentration uniformly in block translation,
+not the actual inner or outer limits.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR63 gives a budget-limited
+positive separation from rational approximants; AR64 gives
+a corresponding explicit finite block bound. The budget
+cannot be made unbounded using one finite enclosure, and
+the fixed-block transfer to prime averages does not prove
+asymptotic decay. The exact finite-difference tests reveal
+arithmetic obstructions to short-arc clusters but no
+uniform-in-budget theorem forcing their global disappearance.
+No irrationality or cofinality proof is established.
+CX: None introduced. AX: AR18/20/55, elementary Lagrange
+interpolation, sixth finite differences, Farey determinant
+and integer arithmetic. BX-AR61..66 paper derivations;
+14 exact budget certificates, 1,000,000 AP distance
+checks, and 106,137 exact seven-point pattern checks
+executed. No Lean verification, actual residue enclosure,
+or literature novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
