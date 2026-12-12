@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.6
+VERSION: 2.7
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -5689,5 +5689,422 @@ ranges were investigator-selected. One combined computation
 timed out; the completed independent tests alone are recorded.
 No claim of literature novelty, Lean verification or final
 certification. BX02-01..89 are paper endpoints awaiting Lean
+verification, with separately evaluated exact finite arithmetic tests.
+Round 17 remaining WX endpoints: 1
+
+ROUND 18 / VERSION 2.7 / SHARP DYADIC LOCALIZATION AND MELLIN READOUT
+====================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary scale and Mellin readouts do not redefine canonical BKQRH.
+
+BX02-90 / ZETA5-SPECIFIC HIGH-PRECISION DENOMINATOR EXCLUSION [!!]
+Apply the signed Euler evaluator of BX02-51 with J=32768
+and order 5 only. Let S=2^J, E=(J+2)*S/2, A the signed
+weighted floor sum and Q=15*S^2, L=16*(A-E), U=16*(A+E).
+The actual zeta(5) lies in [L/Q,U/Q].
+Take B=10^4900. The exact integer recurrence and adjacent
+rational endpoint check succeeded:
+    9444 convergents processed;
+    final semiconvergent multiplier 4;
+    both bounding denominators have 4900 decimal digits,
+    with leading digits 88997693487961916478 (lower)
+    and 18904031721348349602 (upper);
+    their sum has 4901 digits, prefix 10790172520931026608;
+    determinant exactly 1;
+    each denominator positive and <=B, their sum >B;
+    strict enclosure of the ENTIRE certified zeta interval.
+As in BX02-34/51, if r/u<v/w have determinant v*u-r*w=1,
+any fraction A0/b strictly between them satisfies
+    b=w*(A0*u-r*b)+u*(v*b-A0*w)>=u+w.
+Thus, without assuming either arithmetic case,
+    zeta(5)=A0/b reduced => b>10^4900.
+This is a fixed finite exclusion specific to zeta(5).
+The universal cutoff for all other odd orders remains
+10^900 from BX02-79. No literature record claim.
+
+The actual normalized outer collision is therefore <10^(-4900),
+and the exact quadratic identity of BX02-49 yields
+    0<=ctilde_2(3)-1/3 <(2/3)*10^(-9800).
+The index-2 soft-residue contribution is
+    0<=a_2*r_2<a_2*10^(-4900).
+These do not imply exact zero or an improved global soft-residue
+bound of the same order, because other indices are unresolved.
+
+Reproducer (JavaScript BigInt; the exact computation executed):
+const J=32768,S=1n<<BigInt(J),E=BigInt(J+2)*S/2n,B=10n**4900n;
+let A=0n,ch=1n,rem=S,weightSum=0n;
+for(let m=0;m<J;m++){
+ rem-=ch;weightSum+=rem;
+ const v=rem*(S/(BigInt(m+1)**5n));A+=m%2?-v:v;
+ ch=ch*BigInt(J-m)/BigInt(m+1);
+}
+if(rem!==1n||weightSum!==BigInt(J)*S/2n)throw Error("weights");
+const Q=15n*S*S,L=16n*(A-E),U=16n*(A+E),M=16n*A;
+if(2n*B*B*16n*E>=Q)throw Error("precision");
+let x=M,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+while(y){
+ let t=x/y,p=t*p1+p0,q=t*q1+q0;
+ if(q>B)break;
+ [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+}
+const t=(B-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;
+let lo=[p1,q1],hi=[p2,q2];
+if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+if(hi[0]*lo[1]-lo[0]*hi[1]!==1n||
+   lo[1]<=0n||hi[1]<=0n||lo[1]>B||hi[1]>B||
+   lo[1]+hi[1]<=B||lo[0]*Q>=L*lo[1]||U*hi[1]>=hi[0]*Q)
+ throw Error("Farey");
+const digits=(v)=>({digits:v.toString().length,prefix:v.toString().slice(0,20)});
+let e=BigInt(B.toString(2).length-1);
+if(n!==9444||t!==4n||e!==16277n||
+   (1n<<e)>B||B>=(1n<<(e+1n)))throw Error("count/scale");
+console.log({J,B:"10^4900",n,t:t.toString(),lowerDen:digits(lo[1]),
+ upperDen:digits(hi[1]),sum:digits(lo[1]+hi[1]),floorLog2:e.toString()});
+
+BX02-91 / IMPROVED SEPARATED DYADIC THRESHOLD [!!]
+Use the nonnegative conductor coefficients A_d of BX02-70
+and the filter of BX02-85:
+    Gamma(r)=sum_d A_d*g(r^d),
+    g(x)=2*x*(1-x)/[(1+x)*(1+x^2)].
+Recall 0<=g<=1/3 globally and g>=4/15 on [1/4,1/2].
+
+First, for every b>=1,
+    J2(b)/b^2=prod_(p|b)(1-1/p^2)>3/5.
+Indeed the reciprocal finite product, expanded geometrically,
+is at most zeta(2). By a finite sum and an integral tail,
+    zeta(2)<sum_(m=1)^6 1/m^2 + 1/6
+            =5969/3600<5/3.
+Thus J2(b)/b^2>=1/zeta(2)>3/5. No finite-field or RH
+input is needed.
+
+Second, put a_2=zeta(5)-1, T2=sum_(k>=3)a_k.
+The geometric summation of BX02-01 gives
+    T2=sum_(m>=2) 1/[m^5*(m^2-1)].
+For S0=10^20 and N0=64 use the scaled integers
+    A0=sum_(m=2)^64 floor(S0/m^5),
+    T0=sum_(m=2)^64 floor(S0/[m^5*(m^2-1)]).
+Then S0*a_2>=A0, and
+    S0*T2<=U0=T0+63+ceil(4*S0/(18*64^6)).
+The latter integral tail follows from
+1/(m^2-1)<=4/(3*m^2) and
+sum_(m>64)m^(-7)<=integral_64^infty x^(-7) dx.
+The executed exact integer results were
+    A0=3692774070180775727,
+    U0=1101534169795542627,
+    10*U0<3*A0.
+Consequently T2<3*a_2/10. These stronger constants do
+not require approximating the actual rationality bits.
+
+For r_n=2^(-1/2^n), define the strengthened positive
+threshold to be Gamma(r_n)>3*a_2/20 (the previous
+a_2/8 criterion of BX02-86 remains valid).
+If zeta(5) is irrational, Apery's theorem and the tail
+bound give rho<=T2<3*a_2/10 and hence Gamma(r)<a_2/10
+for every r. If rational with reduced denominator b,
+choose n=floor(log_2 b). Then r_n^b belongs to (1/4,1/2],
+and A_b>=a_2*J2(b)/b^2>3*a_2/5. Nonnegativity of all
+other terms gives Gamma(r_n)>4*a_2/25.
+Therefore
+    zeta(5) rational iff some n>=0 has
+        Gamma(r_n)>3*a_2/20.
+Certified absolute errors <=a_2/200 in Gamma(r_n)
+preserve absence of all positive witnesses in the
+irrational case and existence of a positive witness
+in the rational case. For localization of an individual
+positive scale below, use a certified LOWER bound
+strictly above the exact threshold, rather than a
+mere approximate crossing. This distinction prevents
+a near-threshold rounding ambiguity at other scales.
+
+BX02-92 / FINITE DENOMINATOR BAND FROM A POSITIVE SCALE [!!]
+For any b>=1 define its unit-mass scale contribution
+    G_b(r)=b^(-2)*sum_(d|b) J2(d)*g(r^d).
+By the conductor decomposition and positive rearrangement,
+    Gamma(r)=sum_b omega_b*G_b(r).
+Write t=-log r>0 and c=b*t.
+Since phi(x)=2/(1+exp x) has |phi'(x)|<=1/2 for x>=0
+(use (1+exp x)^2>=4*exp x), and
+g(exp(-u))=phi(u)-phi(2u), the mean value theorem gives
+g(exp(-u))<=u/2. With d<=b and sum_(d|b) J2(d)=b^2,
+    G_b(r)<=c/2.
+A second bound follows by the argument of BX02-87,
+now retaining its sharper integral and maximum estimate:
+    G_b(r)<=2*sum_(v>=1) v^(-2)*exp(-c/v)
+            <=2/c+2/c^2.
+The first inequality uses J2(d)<=d^2, g(x)<=2*x and
+v=b/d, then enlarges the positive divisor sum.
+For the second, f(x)=x^(-2)*exp(-c/x) is unimodal,
+has integral 1/c and maximum 4/(exp(2)*c^2)<1/c^2.
+The sum of its positive integer samples is at most
+the integral plus the maximum by the superlevel
+interval argument of BX02-87. This holds for every c>0.
+
+Suppose Gamma(r_n)>3*a_2/20. BX02-91 first implies that
+zeta(5) is rational; write b for its reduced denominator.
+Split off the index-2 contribution:
+    Gamma(r_n)=a_2*G_b(r_n)+higher-index contribution.
+The latter is <a_2/10 by T2<3*a_2/10 and g<=1/3.
+Thus G_b(r_n)>1/20. The two bounds above imply
+    c>1/10 and c<41.
+For the upper implication use
+2/41+2/41^2=84/1681<1/20, since 1680<1681;
+the upper bound decreases for c>0.
+Also
+    2/3<log(2)<3/4.
+The lower bound follows from log(2)=2*integral_0^(1/3)
+(1-u^2)^(-1) du; the upper from strict convexity of
+1/x and its trapezoidal chord on [1,2].
+Since c=b*log(2)/2^n, we obtain the explicit band
+    2^n/8 < b < 62*2^n.
+Indeed b> (2/15)*2^n and b<(123/2)*2^n already follow.
+This is a necessary localization for every exact positive
+strengthened-threshold scale, not only the guaranteed
+witness n=floor(log_2 b).
+
+CORRECTION: A certified positive scale now reduces full
+denominator recovery to a finite rational reconstruction
+problem; it is unnecessary to examine infinitely many
+denominators or dilation values. Let D=62*2^n. Given a
+certified lower bound for Gamma(r_n) above the threshold,
+the actual zeta(5) is known rational with denominator <=D.
+Compute an exact rational zeta enclosure of width <1/D^2.
+Distinct reduced fractions of denominators <=D have
+distance >=1/D^2 by their nonzero integer cross determinant.
+Hence exactly one such reduced fraction lies in the interval.
+A finite enumeration of fractions between 1 and 2, or a
+continued-fraction rational reconstruction, recovers it.
+The existence of a fraction is justified by the certified
+positive witness, not by an interval overlap alone.
+Conversely, to certify that a chosen scale cannot be
+positive, it suffices to exclude every reduced denominator
+in the stated finite band. Shrinking computable enclosures
+eventually proves this exclusion whenever no such fraction
+equals the actual zeta(5). One may exclude all denominators
+<=D by the simpler determinant-one check. This procedure
+is only a sufficient negative certificate: if a rational
+denominator lies in the band, it need not halt, even at a
+scale whose exact Gamma happens to be below threshold.
+No actual positive witness has been obtained.
+
+BX02-93 / EXTENDED ACTUAL SCALE EXCLUSION AND SPARSITY
+The exact comparison
+    62*2^16271 < 10^4900 < 62*2^16272
+was executed. BX02-90 and BX02-92 therefore exclude every
+positive strengthened-threshold witness with 0<=n<=16271:
+    Gamma(r_n)<=3*a_2/20.
+This gives 16272 initial scale exclusions for the new
+threshold. The previous 2983 exclusions for the weaker
+threshold a_2/8 remain unchanged; do not identify the two
+thresholds or claim their excluded ranges are identical.
+All positive strengthened-threshold scales, if any, are
+also sparse. The exact telescoping identity of BX02-86 gives
+    sum_(n>=0) Gamma(r_n)=rho-Bf(1/4)<=rho
+                        <=a_2+T2<13*a_2/10.
+Nine positive scales would contribute strictly more than
+9*(3*a_2/20)=27*a_2/20>13*a_2/10, a contradiction.
+Therefore at most eight scales can cross this threshold.
+No finite upper bound on the locations of all possible
+witnesses, no uniform stopping index, and no proof of
+irrationality follows from this sparsity.
+
+BX02-94 / EXACT MELLIN TRANSFER AND FRACTIONAL MOMENT OBSTRUCTION [!!]
+Let q(u)=g(exp(-u))=2/(exp u+1)-2/(exp(2*u)+1), u>=0.
+The exact scale profile is
+    Gamma(exp(-t))=sum_(d>=1) A_d*q(d*t), t>0.
+Here q(u) is positive for u>0, <=u/2 by BX02-92,
+and <=2*exp(-u). Thus its Mellin kernel
+    K(s)=integral_0^infty u^(s-1)*q(u) du
+is absolutely convergent and holomorphic on Re(s)>-1,
+with real logarithms in the complex power. Uniform
+integrable domination on compact subsets follows from
+the two bounds; log factors for differentiation are
+integrable as well. This kernel is strictly positive
+on the real interval (-1,infinity).
+
+Use the conductor series L(s)=sum_d A_d*d^(-s) of BX02-72.
+For Re(s)>0, absolute integration and rearrangement
+are justified by sum_d A_d*d^(-Re(s))<=rho and the
+integrability of the kernel. Substitution u=d*t gives
+    integral_0^infty t^(s-1)*Gamma(exp(-t)) dt = K(s)*L(s).
+For Re(s)>0, expand 1/(exp u+1) into its alternating
+exponential series. Its finite partial sums in absolute
+value are at most exp(-u), by the alternating monotone
+series estimate at u>0. Dominated convergence against
+u^(s-1) and the standard gamma integral give
+    integral_0^infty u^(s-1)/(exp u+1) du
+       = Gamma_Euler(s)*eta(s),
+where eta(s)=sum_(m>=1)(-1)^(m-1)*m^(-s).
+The factor from u->2*u yields the exact multiplier
+    K(s)=2*(1-2^(-s))*Gamma_Euler(s)*eta(s).
+Equivalently eta(s)=(1-2^(1-s))*zeta(s), initially on
+Re(s)>1 and then with its established continuation.
+The displayed Mellin transfer does not posit any RH
+input, and no division by a kernel zero is needed.
+
+At s=0, compute directly:
+    K(0)=integral_0^infty [phi(u)-phi(2*u)] du/u=log 2.
+On a truncated interval [eps,R] substitute v=2*u in the
+second term; the result is the integral of phi(u)/u over
+[eps,2*eps] minus that over [R,2*R]. The former tends to
+log 2 because phi(0)=1, and the latter to zero by
+exponential decay. Since the conductor masses are
+nonnegative, Tonelli gives the exact log-scale mass law
+    integral_0^infty Gamma(exp(-t)) dt/t = rho*log 2.
+This recovers the binary residue by a positive integral
+of the bounded scale profile, not an actual evaluation.
+
+More generally for real 0<v<1, Tonelli and substitution
+give the extended nonnegative identity
+    integral_0^infty Gamma(exp(-t))*t^(-1-v) dt
+        = K(-v)*sum_d d^v*A_d,
+allowing +infinity. In particular this integral is finite
+iff sum_b omega_b*b^v is finite. Indeed
+    (3/5)*sum_b omega_b*b^v
+       <=sum_d d^v*A_d <=sum_b omega_b*b^v,
+using the d=b term, J2(b)/b^2>3/5, and d<=b.
+Weak non-strict inequalities here include the empty set.
+For v=1/2 a simple explicit kernel lower bound is
+    K(-1/2)>7/90.
+To see this, on u in [3/4,4/3] one has
+log 2<u<2*log 2 by the elementary log bounds above.
+Thus q(u)>=4/15; also u^(-3/2)>= (4/3)^(-3/2)>1/2.
+Integrate over the interval of length 7/12.
+If zeta(5) is rational, then A_b>(3/5)*a_2 and
+b>10^4900 by BX02-90. With a_2>1/32 we deduce
+    integral_0^infty Gamma(exp(-t))*t^(-3/2) dt
+       > (7/90)*(3/5)*(1/32)*10^2450
+       > 10^2447.
+An independent upper bound at most 10^2447 for this
+fractional scale moment would imply zeta(5) irrational.
+No such bound, or even actual finiteness of the moment,
+has been established. The implication is an exact
+sufficient route to WX02-01, not a new CX assumption.
+
+BX02-95 / EXACT LOCALIZATION TESTS AND REPRODUCER
+The finite arithmetic checks certify the sharper tail
+ratio, Jordan bound, scale cutoff and localization on
+single-denominator surrogate profiles. They do not
+evaluate the actual unknown Gamma profile.
+For each n=0,...,11, bracket the algebraic dyadic root
+r_n by adjacent multiples l/S and h/S, S=2^32, using
+exact integer power comparisons 2*l^(2^n)<=S^(2^n)
+and 2*h^(2^n)>S^(2^n). Iterate fixed-point multiplication
+with outward rounding to bound every r_n^d, d<=512.
+If x in [a/S,c/S], use monotonicity of f(x)=2*x/(1+x)
+in the exact formula g(x)=f(x)-f(x^2):
+    f(a/S)-f((c/S)^2)<=g(x)<=f(c/S)-f((a/S)^2).
+Round the rational endpoints outwards at scale S and
+intersect with the established nonnegative global bound.
+Sum with the exact Jordan divisor weights to obtain
+certified bounds for G_b(r_n) for each 2<=b<=512.
+Test the lower bound >4/25 in its guaranteed witness
+window 2^n<=b<2^(n+1), and the upper bound <1/20
+outside the localization band. All tests passed:
+    512 Jordan totient and mass comparisons;
+    12 exact root brackets;
+    6132 local model comparisons;
+    511 certified guaranteed witness lower bounds;
+    502 lower-side and 1122 upper-side band exclusions.
+The same test verifies the exact scale cutoff constants.
+
+Reproducer A (tail and scalar comparisons, exact integers):
+const S=10n**20n,N=64n;let A=0n,T=0n;
+for(let m=2n;m<=N;m++){A+=S/m**5n;T+=S/(m**5n*(m*m-1n))}
+const ceil=(n,d)=>(n+d-1n)/d;
+const U=T+(N-1n)+ceil(4n*S,18n*N**6n);
+if(10n*U>=3n*A||20n*(2n*41n+2n)>=41n**2n||
+   3n*5969n>=5n*3600n)throw Error("constant");
+console.log({A:A.toString(),TU:U.toString()});
+
+Reproducer B (JavaScript BigInt; exact local tests executed):
+const S=1n<<32n,MAXB=512,MAXN=11;
+const ceil=(a,b)=>(a+b-1n)/b;
+function J2(n){
+ let r=BigInt(n)**2n,t=n;
+ for(let p=2;p*p<=t;p++)if(t%p===0){
+  r=r/BigInt(p*p)*BigInt(p*p-1);while(t%p===0)t/=p;
+ }
+ if(t>1)r=r/BigInt(t*t)*BigInt(t*t-1);
+ return r;
+}
+const J=Array.from({length:MAXB+1},(_,d)=>d?J2(d):0n);
+const divs=Array.from({length:MAXB+1},()=>[]);
+for(let d=1;d<=MAXB;d++)for(let b=d;b<=MAXB;b+=d)divs[b].push(d);
+let jordan=0,local=0,witnesses=0,outsideLow=0,outsideHigh=0,roots=0;
+for(let b=1;b<=MAXB;b++){
+ let B=BigInt(b);
+ if(5n*J[b]<=3n*B*B||divs[b].reduce((v,d)=>v+J[d],0n)!==B*B)
+  throw Error("Jordan");
+ jordan++;
+}
+function fL(x,y){return 2n*x*S/(y+x)}
+function fU(x,y){return ceil(2n*x*S,y+x)}
+for(let n=0;n<=MAXN;n++){
+ const k=1n<<BigInt(n),target=S**k;
+ let l=0n,h=S;
+ while(h-l>1n){
+  let m=(l+h)/2n;if(2n*m**k<=target)l=m;else h=m;
+ }
+ if(2n*l**k>target||2n*h**k<=target)throw Error("root");
+ roots++;
+ let gl=[0n],gu=[0n],a=S,c=S;
+ for(let d=1;d<=MAXB;d++){
+  a=a*l/S;c=ceil(c*h,S);
+  const x=fL(a,S)-fU(c*c,S*S),y=fU(c,S)-fL(a*a,S*S);
+  gl.push(x>0n?x:0n);gu.push(y<S/3n+1n?y:S/3n+1n);
+  if(gl[d]>gu[d])throw Error("kernel interval");
+ }
+ for(let b=2;b<=MAXB;b++){
+  const B=BigInt(b),D=S*B*B;
+  let L=0n,U=0n;
+  for(let d of divs[b]){L+=J[d]*gl[d];U+=J[d]*gu[d]}
+  if(L<0n||L>U||U>D/3n+B*B)throw Error("local");
+  if(B>=k&&B<2n*k){
+   if(25n*L<=4n*D)throw Error("witness "+n+" "+b);
+   witnesses++;
+  }
+  if(8n*B<=k){
+   if(20n*U>=D)throw Error("low "+n+" "+b);
+   outsideLow++;
+  }
+  if(B>=62n*k){
+   if(20n*U>=D)throw Error("high "+n+" "+b);
+   outsideHigh++;
+  }
+  local++;
+ }
+}
+const B=10n**4900n;
+if(!(62n*(1n<<16271n)<B&&62n*(1n<<16272n)>B))throw Error("early");
+if(jordan!==512||roots!==12||local!==6132||witnesses!==511||
+   outsideLow!==502||outsideHigh!==1122)throw Error("count");
+console.log({jordan,roots,local,witnesses,outsideLow,outsideHigh,
+ earlyLast:16271,earlyCount:16272});
+The root and kernel bounds use integers only; small divisor
+indices and factorization counters use exact Number integers.
+All ranges and precision choices are investigator-selected.
+The Mellin identity and band theorem are on-paper derivations,
+not numerical integral approximations.
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; LOCALIZED SCALE ROUTE)
+The actual zeta(5) reduced denominator if rational exceeds
+10^4900. Its normalized outer quadratic excess is bounded by
+(2/3)*10^(-9800). The strengthened dyadic threshold has a finite
+denominator band for every positive scale, at most eight possible
+positive scales, and no positive witness at the first 16272 scales.
+The exact Mellin transform expresses the positive scale profile
+through the conductor Dirichlet series; a sufficiently small
+independent fractional scale moment bound would exclude zeta(5)
+rationality. No actual upper bound on that moment, positive witness,
+unbounded denominator exclusion or stopping scale has been found.
+The universal denominator exclusion for other orders remains
+10^900. Canonical BKQRH remains unchanged. No new WX or CX.
+No claim of literature novelty, Lean verification or final
+certification. BX02-01..95 are paper endpoints awaiting Lean
 verification, with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
