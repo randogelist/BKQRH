@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.23 | 2026-12-12 | branch main
+Version 1.24 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -7645,4 +7645,558 @@ theorems are conditional where BKQRH is invoked; no
 conditional implication is an unconditional proof of
 the active bit. No Lean verification, evidence promotion
 or novelty assessment.
+
+ROUND 23 — 2026-12-12
+Meso unchanged. Exact derivative spectrum of the aggregate density,
+its nested subsum Cantor geometry, geometric edge renormalization,
+log-periodic Laplace spectrum, and three exact rationality-defect
+readouts. Continue ROUND 22's conditional structural investigation.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No Lean, Lake, CI or worker operation.
+All numerical tests below were executed in exact BigInt arithmetic.
+The ordinary finite arithmetic is not Lean verification. No hashing,
+new zeta relation precision, or literature novelty assessment.
+The auxiliary geometric comparison weights and observables were
+chosen within the existing research scope.
+
+CX SCOPE: retain the explicitly local BKQRH assumption of ROUND 22
+ONLY for specializations to I=N. All general identities below hold
+for the actual set I of irrational odd-zeta indices without CX.
+Its infinitude follows from established AX-04.06. The classical RH
+part of BKQRH is unused. Do not assume I=N in the active WX proof.
+
+BX-04.107 — BKQRH_EXACT_DERIVATIVE_SPECTRUM (!!)
+Use the aggregate law R22.1 and its smooth left-centered density f
+from BX-04.104. Assume I is infinite, as it is for the actual odd
+zeta family by AX-04.06. Enumerate I as k_1<k_2<... and put
+ w_l=a_(k_l), T_n=sum_(l>n)w_l.
+The superincreasing inequality of BX-04.01 implies
+ w_i>3*sum_(l>i)w_l, since the latter is a subtail of the
+full sequence. Let f_n denote the density of the tail sum
+sum_(l>n)w_l*U_l. It is smooth, has support [0,T_n], and is
+strictly positive in its interior: the first tail uniform
+factor convolved with the remaining probability gives density
+equal to 1/w_(n+1) times the probability of an interval, which
+has positive mass whenever it meets the interior of the
+remaining support [0,T_(n+1)]. The support assertion follows
+as in BX-04.101. In particular
+ ||f_n||_infinity=1/w_(n+1).
+Indeed the remaining support is shorter than w_(n+1);
+on [T_(n+1),w_(n+1)] the interval contains that entire
+remaining support, so the upper bound is attained.
+
+Distributionally differentiate the first n uniform factors
+once each. Their derivatives are (delta_0-delta_(w_l))/w_l.
+Convolution with f_n gives the exact pointwise identity
+ f^(n)(x)=(prod_(l<=n)w_l)^(-1) *
+   sum_(J subset {1,...,n})(-1)^|J| f_n(x-sum_(l in J)w_l).
+                                                               (R23.1)
+The 2^n translated supports in R23.1 are pairwise DISJOINT.
+For two distinct subsets, take their first differing index i;
+their shift separation is at least
+ w_i-sum_(i<l<=n)w_l
+ =w_i-sum_(l>i)w_l+T_n > T_n.
+Thus there is no cancellation or superposition at any point.
+Consequently
+ ||f^(n)||_infinity =1/prod_(l=1)^(n+1)w_l,              (R23.2)
+ ||f^(n)||_1=2^n/prod_(l<=n)w_l,
+ ||f^(n)||_p^p=2^n*||f_n||_p^p/(prod_(l<=n)w_l)^p
+                                          for 1<=p<infinity.
+This replaces the coarse factor 2^n in the earlier upper
+bound R22.9. The derivative sign on each translated interior
+is (-1)^|J|, and the support of f^(n) is exactly the union
+of the 2^n disjoint intervals of length T_n, so
+ Lebesgue_measure(supp f^(n))=2^n*T_n.                   (R23.3)
+All statements include n=0 with the empty product convention.
+
+The entire sequence of derivative supremum norms determines
+the individual irrationality pattern:
+ w_1=1/||f||_infinity,
+ w_(n+1)=||f^(n-1)||_infinity/||f^(n)||_infinity, n>=1.
+The a_k are strictly decreasing (each positive summand
+decreases with k), so every recovered w_l determines k_l.
+This is an exact inverse readout, not a way to compute
+the actual norms from finitely many prime samples.
+
+Put b_k=2^(-2k-1)=(1/2)*4^(-k), and let
+ C_all=prod_(k>=1)(b_k/a_k).
+The product is strictly positive by the summable relative
+error proved in BX-04.109 below. Under local CX BKQRH,
+w_l=a_l and prod_(k=1)^(n+1)b_k^(-1)=2^((n+1)*(n+3)).
+Therefore the exact normalized derivative limit is
+ lim_(n->infinity) 2^(-(n+1)*(n+3))*||f^(n)||_infinity
+                = C_all.                                (R23.4)
+More precisely the normalized value is the partial product
+through n+1 and is C_all*(1+O((4/9)^(n+2))).
+The rigorous interval for C_all in BX-04.109 is
+ 0.46628291525377705479 < C_all < 0.46628291525377705481.
+This gives a full asymptotic equivalent, improving the
+logarithmic derivative law R22.11. The constant itself
+is well-defined unconditionally; the specialization
+R23.4 assumes BKQRH explicitly.
+
+BX-04.108 — BKQRH_NESTED_DERIVATIVE_CANTOR_GEOMETRY (!!)
+Define the binary subsum set
+ K_I={sum_(k in I) e_k*a_k : e_k in {0,1}}.
+It is compact, as the continuous image of the compact binary
+product space by a uniformly convergent sum. In the increasing
+enumeration of I, the intervals in R23.3 form nested families:
+a child adds either zero or w_(n+1) to the left endpoint,
+and its length T_(n+1) satisfies
+ w_(n+1)+T_(n+1)=T_n.
+Distinct children are disjoint by superincreasingness.
+The interval lengths tend to zero. Consequently
+ K_I=intersection_(n>=0) supp f^(n).                     (R23.5)
+For the inclusion from right to left, each point has a unique
+compatible sequence of binary prefix intervals and is their
+limiting sum. The other inclusion is immediate. The set
+has measure zero, since 2^n*T_n<=2^n*(4^(-k_n)/3)
+<=2^(-n)/3 for n>=1.
+
+Let A_I(N)=#{k<=N:k in I}. Write lower_d(I) and upper_d(I)
+for the liminf and limsup of A_I(N)/N. The geometric dimension
+identities are
+ dim_H K_I = lower_box_dim K_I = lower_d(I)/2,
+ upper_box_dim K_I = upper_d(I)/2.                       (R23.6)
+Proof: use the original index cutoff N and epsilon=4^(-N).
+There are 2^A_I(N) prefix cylinders, each of diameter at
+most sum_(k>N)4^(-k)=epsilon/3, by R22.4.
+Distinct cylinders are separated by at least epsilon/3:
+if i<=N is their first differing index, even including
+their infinite tails the distance is at least
+ a_i-sum_(k>i)a_k > (2/3)*a_i >=epsilon/3.
+Thus a cover by intervals of length epsilon needs at least
+2^A_I(N)/4 intervals (each meets at most four cylinders),
+and at most 2^A_I(N). Interpolating between consecutive
+geometric scales, which differ by factor four, gives
+the two box dimensions.
+For Hausdorff dimension the same covers along a subsequence
+realizing the lower density give the upper bound. For the
+lower bound take the uniform binary product measure on
+K_I. Every prefix cylinder has mass 2^(-A_I(N)).
+Every interval of length epsilon meets at most four such
+cylinders, so has mass <=4*2^(-A_I(N)).
+For each s<lower_d(I)/2, eventually 2^(-A_I(N))<=epsilon^s.
+Interpolation of scales gives a uniform interval mass
+bound O(length^s). Any interval cover then has total
+s-cost bounded below by a positive constant, proving the
+Hausdorff lower bound. If the lower density is zero it
+is automatic. Thus R23.6 holds without assuming existence
+of a natural density.
+In particular under BKQRH all three dimensions equal 1/2.
+This adds a fractal realization of the arithmetic density
+to the analytic density duality of ROUND 22.
+
+We also need the exact CRITICAL Hausdorff-measure comparison.
+Let K_I^b be the binary subsum set with a_k replaced by b_k.
+The map F_I:K_I^b -> K_I matching binary addresses is a
+bijection since both sets have unique binary addresses.
+Write a_k=b_k*(1+delta_k). BX-04.109 proves
+0<=delta_k<=(5/3)*(4/9)^k. If two addresses first differ
+at k, the difference between their signed a-distance and
+b-distance is bounded in absolute value by
+ sum_(j>=k)(a_j-b_j)<=C*b_k*(4/9)^k.
+Their absolute b-distance is >=(2/3)*b_k, by the
+geometric tail bound. Thus their distance ratio tends
+to one uniformly as k->infinity. On sufficiently small
+distances k->infinity uniformly (a bounded k gives a
+positive minimum separation); the same is true in
+the inverse direction by the a-separation.
+It follows directly from the definition of Hausdorff
+measure via covers of arbitrarily small diameter that
+ H^s(K_I)=H^s(K_I^b) for every s>0.                      (R23.7)
+For a detailed covering justification: restrict covers to
+subsets of the respective compact set (intersect the cover
+with that set). On subsets with sufficiently small diameter
+the map and its inverse increase diameters by at most
+1+eta. Apply the induced covers, let the mesh tend to
+zero, then eta tend to zero. This also applies if either
+measure is zero or infinite.
+Use the convention with cover cost diameter^s; the ratio
+below is independent of constant normalization.
+Write K_b=K_N^b. The above prefix covering and mass
+bounds with all indices present show
+ 0<H^(1/2)(K_b)<infinity.
+If the missing set N without I has finite cardinality m,
+take N beyond its last index (any N if m=0).
+Then K_I^b is a disjoint union of 2^(N-m) translates of
+4^(-N)*K_b. Hausdorff measure is additive on these disjoint
+compact separated sets, and a scale factor 4^(-N) gives
+measure factor 2^(-N) at exponent 1/2. Thus
+ H^(1/2)(K_I^b)=2^(-m)*H^(1/2)(K_b).
+If there are infinitely many missing indices, the N-prefix
+covers have total 1/2-cost <=(1/sqrt(3))*2^(A_I(N)-N),
+which tends to zero. Hence the same formula holds with
+m=infinity and 2^(-infinity)=0. Combining with R23.7,
+ H^(1/2)(K_I)/H^(1/2)(K_b)=2^(-m),
+ m=#{k>=1:k not in I}.                                   (R23.8)
+This distinguishes all-irrationality from density one:
+even a single missing index halves the critical measure,
+and infinitely many missing indices force measure zero,
+whether or not their density is zero.
+
+BX-04.109 — BKQRH_GEOMETRIC_EDGE_RENORMALIZATION (!!)
+Let b_k=(1/2)*4^(-k), q0=4/9, and delta_k=a_k/b_k-1.
+Then
+ delta_k=sum_(m>=3)(2/m)^(2k+1),
+ delta_(k+1)<=q0*delta_k,
+ delta_k<=(5/3)*q0^k.
+The last inequality follows by bounding the m>=3 sum
+by the m=3 term plus the integral from 3 to infinity,
+so its ratio to the m=3 term is <=1+3/(2*k)<=5/2.
+Consequently sum delta_k<infinity and
+ C_I=prod_(k in I)b_k/a_k
+is positive. The product converges for every I,
+with uniform tail deficit <=3*q0^(N+1) after index N.
+
+Put X_a=sum_(k in I)a_k U_k and X_b=sum_(k in I)b_k U_k.
+Let F_a(eps),F_b(eps) be their respective lower-edge CDFs.
+For all eps>0 these are positive by the finite-coordinate
+small-box event and the uniformly bounded tail.
+Use the product probability space of the variables
+X_k uniform on [0,a_k]. Let E be the downward closed
+event sum X_k<=eps, and A the event X_k<=b_k for all k in I.
+By independent coordinates Pr(A)=C_I. Moreover the
+conditional law on A is the product of uniforms on [0,b_k].
+For a finite-cylinder event this follows first by conditioning
+on finitely many constraints, then by continuity of probability
+as all constraints are imposed. Thus
+ Pr(E and A)=C_I*F_b(eps).
+For each k the conditional probability of X_k>b_k given E
+is <=(a_k-b_k)/a_k. Indeed the conditional density of X_k
+is proportional on [0,a_k] to the nonincreasing function
+x -> Pr(sum_(j!=k) X_j<=eps-x). Integrating it over the
+upper subinterval shows its relative mass cannot exceed
+the relative interval length (compare the average of a
+nonincreasing function on each of the two subintervals).
+If b_k>=eps this conditional probability is zero.
+By the countable union bound, put
+ tau_I(eps)=sum_(k in I:b_k<eps)(1-b_k/a_k).
+Then for tau_I(eps)<1 we have the exact two-sided comparison
+ C_I*F_b(eps)<=F_a(eps)<=C_I*F_b(eps)/(1-tau_I(eps)).
+                                                               (R23.9)
+Let eta=log(9/4)/log4>0. Since b_k<eps implies
+ k>log(1/(2*eps))/log4, the geometric sum bound yields
+ tau_I(eps)<=3*(2*eps)^eta for eps sufficiently small.
+Hence uniformly in all I,
+ F_a(eps)/F_b(eps)=C_I*(1+O(eps^eta)), eps downarrow 0.   (R23.10)
+This is a multiplicative asymptotic equivalent at the edge,
+not merely a leading logarithmic exponent.
+Under BKQRH the reference I=N is the full geometric
+uniform convolution; the constant is C_all of R23.4.
+
+The analogous Laplace statement is also exact to a
+power-decaying relative error. Write
+ L_a(s)=E exp(-s*X_a), L_b(s)=E exp(-s*X_b), s>0.
+The product formula gives
+ log[L_a(s)/L_b(s)]-log C_I
+ =sum_(k in I) log[(1-exp(-s*a_k))/(1-exp(-s*b_k))].
+Every summand is nonnegative and at most
+ delta_k*x/(exp(x)-1), x=s*b_k,
+by integrating the decreasing derivative of log(1-exp(-x))
+over [x,x*(1+delta_k)]. It is therefore bounded by
+ C*s^(-eta)*x^(eta+1)/(exp(x)-1).
+The sum of x^(eta+1)/(exp(x)-1) over a geometric sequence
+x=s*b_1*4^(-j) is bounded uniformly in s: below x=1 use
+the geometric sum of x^eta, above x=1 use the exponentially
+decaying bound over the successive fourfold scales.
+Consequently uniformly in I
+ L_a(s)/L_b(s)=C_I*(1+O(s^(-eta))), s->infinity.          (R23.11)
+No Tauberian inference of a CDF ratio from Laplace ratio
+is required: R23.10 was proved directly.
+
+The correction constant itself gives a second separated
+arithmetic code: d_k=log(a_k/b_k)>0 satisfies
+ d_k>sum_(j>k)d_j.
+For k>=2, delta_k<=delta_2<=755/3888<2/5, and
+ log(1+delta_k)>=delta_k-delta_k^2/2>4*delta_k/5,
+whereas sum_(j>k)d_j<=sum_(j>k)delta_j
+<=delta_k*q0/(1-q0)=4*delta_k/5.
+For k=1, use delta_1>=x=13103/27000, the terms m=3,4,5;
+delta_2<=y=755/3888 by terms m=3,4 and the integral
+from 4 to infinity. The exact rational comparisons
+ x-x^2/2 > (9/5)*y and y<2/5
+were executed. Therefore d_1>=log(1+x)>(9/5)*y
+>=sum_(j>=2)d_j. In particular -log C_I=sum_(k in I)d_k
+uniquely determines I by the first differing index.
+This is an exact coding identity, not an independent
+procedure to determine the true I, since the comparison
+model F_b in R23.10 uses that same index set.
+
+Actual product enclosure C_all: use the directed positive
+Euler transform of BX-04.36, now at N=512 for odd orders
+g=3,5,...,129 (64 terms of the weight product, not an
+increase to the prior scalar relation precision).
+For each k=1,...,64 obtain exact bounds A_lo,A_hi
+for a_k from those eta enclosures. All 64 checks
+0<b_k<=A_lo<=A_hi passed. Thus
+ prod b_k/A_hi <= prod_(k<=64)b_k/a_k <= prod b_k/A_lo.
+The remaining product lies between
+ 1-3*(4/9)^65 and 1, using prod(1-u)>=1-sum u for
+u_k=1-b_k/a_k in [0,1] and passage to the limit.
+The exact rational products and comparisons give
+ 0.46628291525377705479 < C_all < 0.46628291525377705481.
+This is the constant in R23.4, R23.10 and R23.11 when
+all indices are included. No irrationality assumption
+is needed for computing that constant.
+
+BX-04.110 — BKQRH_LOG_PERIODIC_LAPLACE_ZETA_SPECTRUM (!!)
+Specialize the reference model of BX-04.109 to I=N.
+Let c=log4, r=s/8=s*b_1, u=log(r)/c,
+n=floor(u), theta=u-n for r>=1. Define ell(x)=
+log[(1-exp(-x))/x], x>0. The geometric reference satisfies
+ log L_b(s)=sum_(j>=0)ell(r*4^(-j)).
+For j<=n split ell(x)=-log x+log(1-exp(-x)).
+Summing the -log terms explicitly gives
+ -log(r)^2/(2*c)-log(r)/2-c*theta*(1-theta)/2.
+For the remaining terms shift the index by n. Define
+ P(theta)=-c*theta*(1-theta)/2
+    +sum_(l>=0)log(1-exp(-4^(theta+l)))
+    +sum_(l>=1)ell(4^(theta-l)).                         (R23.12)
+Both series and their derivatives converge locally
+uniformly on the real axis: the first at large l
+superexponentially, the second geometrically by the
+analytic expansion of ell at zero. They are real
+analytic locally (the complex extensions are analytic
+and uniformly convergent on a sufficiently narrow
+complex neighborhood of any real compact interval).
+Shifting theta to theta+1 changes the quadratic term
+by c*theta, the first series loses
+log(1-exp(-4^theta)), the second gains ell(4^theta);
+these three changes sum to zero. Thus P is periodic
+of period one.
+The only difference from the exact finite split of
+log L_b is the omitted first-series tail l>n,
+whose terms start at x=4*r; its absolute value is
+O(exp(-4*r)). Combining with R23.11 yields under
+local CX BKQRH:
+ log E exp(-s*Y) =
+ -[log(s/8)]^2/(2*log4) - log(s/8)/2
+ +log C_all + P(log_4(s/8)) +O(s^(-eta)).                (R23.13)
+Here rho=0 and I=N, and the error is along real s->infinity.
+This supplies the bounded oscillatory term beyond the
+leading and first-order logarithmic Laplace asymptotic.
+
+The nonconstant periodic profile has an explicit
+classical zeta spectrum on the line Re z=1. Use the
+Fourier convention P_hat(m)=integral_0^1
+P(theta)*exp(-2*pi*i*m*theta)dtheta. For nonzero m
+put tau=2*pi*m/c. Then
+ P_hat(m)=Gamma(1-i*tau)*zeta(1-i*tau)/(2*pi*i*m).
+                                                               (R23.14)
+Proof: put g(u)=ell(4^u) and F(x)=x/(exp(x)-1).
+Differentiation gives
+ g'(u)=c*(F(4^u)-1),
+ g''(u)=c^2*4^u*F'(4^u).
+Differentiating R23.12 twice gives
+ P''(theta)=c+sum_(l in Z)g''(theta+l)
+because the removed linear logarithm has zero second
+derivative. This bilateral series is absolutely uniformly
+convergent on [0,1]. Therefore for m!=0,
+ -(2*pi*m)^2*P_hat(m)
+  = integral_R g''(u)*exp(-2*pi*i*m*u)du
+  = c*integral_0^infinity F'(x)*x^(-i*tau)dx.
+For Re z>0 integration by parts and the standard
+Gamma--zeta integral give
+ integral_0^infinity F'(x)*x^z dx
+       = -z*Gamma(1+z)*zeta(1+z).
+The integral is holomorphic for Re z>-1 since F' is
+bounded near zero and decays exponentially at infinity.
+Analytic continuation to z=-i*tau is legitimate
+(the pole at z=0 on the right is removable).
+Substitution and c*tau=2*pi*m prove R23.14 with
+the displayed sign and Fourier convention.
+The classical nonvanishing of zeta on Re z=1 and the
+nonvanishing of Gamma imply P_hat(m)!=0 for every
+nonzero integer m. These are standard established
+analytic inputs, not CX; no RH is used. Thus the
+log-periodic correction is genuinely nonconstant.
+The profile is a universal property of the geometric
+reference model; the new BKQRH transfer is R23.13
+with its actual zeta-weight correction C_all. This
+is not an assertion that the Mellin calculation itself
+is novel, or that it establishes RH.
+
+BX-04.111 — BKQRH_TRIPLE_EXACT_RATIONALITY_DEFECT_INDEX (!!)
+Let m=#{k>=1:zeta(2k+1) rational}, allowing m=infinity.
+Use the actual aggregate density and actual irrational
+index set I, which is infinite by AX-04.06. All three
+following readouts are unconditional identities.
+
+(A) Derivative defect:
+ define D_n=log ||f^(n)||_infinity
+                         -(n+1)*(n+3)*log2.
+By R23.2 and a_k=b_k*(1+delta_k),
+ D_n=c*sum_(l=1)^(n+1)(k_l-l)
+                    -sum_(l=1)^(n+1)log(1+delta_(k_l)).
+The last sum is uniformly bounded because sum delta_k
+converges. The nondecreasing integer sequence k_l-l
+counts the missing indices through k_l. It tends to
+m (or to infinity). Its Cesaro averages have that same
+limit in the extended nonnegative reals. Consequently
+ lim_(n->infinity) D_n/(c*(n+1))=m.                     (R23.15)
+In particular the normalized derivative norms in R23.4
+tend to infinity if ANY index is missing, since then
+k_l-l>=1 for all sufficiently large l. A finite limit
+of those normalized norms is equivalent to O and then
+the limit equals C_all.
+
+(B) Laplace defect:
+ let L_I(s)=E exp(-s*(Y-rho)) for the actual weights
+on I, and L_geom(s) the geometric reference for all
+positive indices. By R23.11,
+ log[L_I(s)/L_geom(s)]
+   =log C_I +sum_(k not in I)[-ell(s*b_k)]+O(s^(-eta)).
+Every term of the missing-index sum is nonnegative.
+For a fixed missing k, -ell(s*b_k)=log s+log b_k+o(1).
+If the missing set is finite, summation yields the
+exact constant term
+ log[L_I(s)/L_geom(s)]
+       =m*log s+log(C_I*prod_(k not in I)b_k)+o(1).
+If it is infinite, any finite subfamily of m0 missing
+indices gives a lower bound m0*log s+O(1); as m0 is
+arbitrary the ratio to log s tends to infinity.
+Therefore in all cases
+ lim_(s->infinity) log[L_I(s)/L_geom(s)]/log s=m.         (R23.16)
+
+(C) Critical fractal defect:
+ by R23.8 exactly
+ -log_2[H^(1/2)(K_I)/H^(1/2)(K_b)]=m,                  (R23.17)
+with -log_2(0)=infinity.
+This is the SAME arithmetic integer (or infinity) as
+both analytic limits. All three distinguish full odd
+zeta irrationality from density one. They recover the
+number of rational values, not just its density.
+In particular each of their zero-defect statements
+is equivalent to O. Under local CX BKQRH all are zero
+and R23.4 and R23.13 hold in their sharp forms.
+No proof of any of the actual zero-defect statements
+without the CX has been obtained.
+
+BX-04.112 — EXACT_GEOMETRIC_EDGE_AND_DERIVATIVE_TEST (!)
+Executed exact finite tests using the two-term synthetic
+weights a_k^test=b_k+3^(-2k-1), k=1,...,8, and the same
+b_k as above. For each of 256 subsets I and eight edge
+scales eps=4^(-m), evaluated both finite uniform CDFs
+exactly by the inclusion-exclusion formula in BX-04.106.
+All 2048 cases satisfied the two inequalities R23.9
+(4096 comparisons), with tau_I<1.
+For every subset of size d>=2 and all derivative orders
+0<=n<=d-2, generated the prefix subset-sum shifts and
+checked their support intervals were disjoint. All
+2256 consecutive interval separation comparisons passed
+across 769 derivative-order cases. At the midpoint
+of the plateau of each translated tail density, evaluated
+the derivative directly by the differentiated finite
+inclusion-exclusion polynomial formula. All 3025 exact
+signed plateau evaluations matched R23.1--.2.
+These tests use finite synthetic convolutions; no unknown
+actual rationality pattern is assumed. The analytic proofs
+cover the infinite aggregate. Also executed the 64
+actual weight enclosure checks for C_all and the two
+rational superincreasing-log comparisons of BX-04.109.
+The Mellin/Fourier, Hausdorff and limiting defect identities
+are proved on paper above, not inferred from finite tests.
+
+Reproduction (Python exact integer/Fraction equivalent
+to the executed BigInt arithmetic):
+from math import factorial,prod
+from fractions import Fraction as F
+def subs(w):
+    out=[(0,1)]
+    for a in w:
+        out+= [(s+a,-sign) for s,sign in out]
+    return out
+def cdf(w,e):
+    if not w: return F(1)
+    d=len(w)
+    return F(sum(sign*max(e-s,0)**d for s,sign in subs(w)),
+             factorial(d)*prod(w))
+K=8
+S=2*4**K*3**(2*K+1)
+b=[S//(2*4**k) for k in range(1,K+1)]
+a=[x+S//3**(2*k+1) for k,x in enumerate(b,1)]
+edge=deriv=sep=orders=0
+for mask in range(2**K):
+    I=[i for i in range(K) if mask>>i&1]
+    A=[a[i] for i in I]; B=[b[i] for i in I]
+    C=prod(F(b[i],a[i]) for i in I)
+    for m in range(1,K+1):
+        e=S//4**m
+        fa,fb=cdf(A,e),cdf(B,e)
+        tau=sum(F(a[i]-b[i],a[i]) for i in I if b[i]<e)
+        assert tau<1 and C*fb<=fa and (1-tau)*fa<=C*fb
+        edge+=1
+    # Double integer weight units so each plateau midpoint
+    # used in the test is an exact integer.
+    W=[2*x for x in A]
+    d=len(W); allsubs=subs(W)
+    for n in range(d-1):
+        tail=sum(W[n:]); after=sum(W[n+1:])
+        x0=(W[n]+after)//2
+        shifts=sorted(subs(W[:n]))
+        assert after<=x0<=W[n]
+        for (u,_),(v,_) in zip(shifts,shifts[1:]):
+            assert v-u>tail
+            sep+=1
+        e=d-1-n
+        expected=factorial(e)*prod(W[n+1:])
+        for shift,sign in shifts:
+            x=x0+shift
+            val=sum(s*max(x-z,0)**e for z,s in allsubs)
+            assert val==sign*expected
+            deriv+=1
+        orders+=1
+assert (edge,deriv,sep,orders)==(2048,3025,2256,769)
+x=F(13103,27000);y=F(755,3888)
+assert x-x*x/2>F(9,5)*y and y<F(2,5)
+
+# Product enclosure, using the existing positive Euler
+# transform with directed integer floors:
+N=512
+T=2**N
+lo=hi=F(1)
+for k in range(1,65):
+    g=2*k+1
+    tail=T-1;c0=1;S0=0
+    for m in range(N):
+        S0+=((-1)**m*tail)//(m+1)**g
+        c0=c0*(N-m)//(m+1)
+        tail-=c0
+    assert tail==0
+    f=2**(g-1);D=(f-1)*T
+    A=f*S0-D;B=f*(S0+N+1)-D
+    assert 0<D<=A*2**g and A<=B
+    lo*=F(D,2**g*B)
+    hi*=F(D,2**g*A)
+lo*=1-3*F(4,9)**65
+Q=10**20
+assert lo*Q>=46628291525377705479
+assert hi*Q<=46628291525377705481
+assert lo*Q<hi*Q
+
+SIGNIFICANCE / CORRECTION:
+The exact disjoint-support derivative identity is stronger
+than the prior logarithmic norm growth law. The resulting
+fractal critical measure and the two analytic defect limits
+give an exact three-way invariant of the number of rational
+odd-zeta values, even when their density is zero.
+The edge renormalization and log-periodic Laplace spectrum
+give a sharper connection to classical zeta values on Re=1.
+This combined structural direction is a plausible
+!!!-CANDIDATE for further research, not a promoted exceptional
+literature theorem. The elementary convolution, Cantor,
+geometric-product and Mellin mechanisms are classical,
+and no literature priority check was available.
+Classify the five mathematical endpoints !! and the
+finite arithmetic test !. Prior labels are unchanged.
+Updated totals: 112 BX, !:29, !!:83, !!!:0, !!!!:0.
+The local BKQRH assumption is used only for the explicit
+all-index specializations. No new CX beyond that local
+conditional scope, no Lean verification, and no evidence
+promotion. WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The individual zeta(5) bit is unchanged. The new readouts
+do not establish their actual zero-defect values without
+assuming all-odd-zeta irrationality.
 Remaining WX endpoints: 1
