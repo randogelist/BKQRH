@@ -4809,3 +4809,461 @@ and signed-gcd diagnostics are recorded above. No Lean
 verification, canonical residue enclosure or literature
 novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 15 / VERSION 1.14 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS / SCOPE
+Retain AR77--89 notation: g=2k+1, alpha_k=zeta(g),
+a_k=alpha_k-1, and fixed L divisible by 2, g and the
+coefficient denominators of E_k unless explicitly corrected
+below. Write B_(k,L)(d) for the mass of shifted points of
+exact FINITE torsion order d. For a hypothetical reduced
+rational alpha_k=a/b, Q=b/gcd(b,L) and sum_d B(d)=1;
+in the irrational case all these masses are zero.
+For every fixed k,L the Dirichlet polynomial
+ F_(k,L)(s)=sum_(d>=1) B_(k,L)(d)*d^(-s)
+is entire in either case. In particular for real r>0,
+F(-r) is the positive r-th moment of the FINITE-ORDER
+SUBMEASURE. Infinite-order points contribute zero to this
+quantity; it is not the expectation of an order function
+that is assigned +infinity at infinite-order points.
+The global sum at negative s may diverge and is then
+understood as an extended nonnegative sum.
+None of these auxiliary transforms redefines canonical BKQRH.
+
+BX-AR92: EXACT LOCAL RECIPROCAL-ORDER SIMPLIFICATION [!!].
+At prime-power ell^e||b, condition on weight level i
+with modulus M_i=lcm(L,g^i) and v=v_ell(M_i).
+The local transforms of AR84 evaluated at s=1 give
+ T_(ell,e,v)(1)=[1+d*(1-1/ell)]/ell^d if v>=1,
+                 d=max(e-v,0);
+ T_(ell,e,0)(1)=(e+1)/ell^e.
+Proof: in the first case phi(ell^j)/ell^j=1-1/ell
+for each j>=1 and the j=0 term is 1. In the second,
+the numerator in AR84 is
+ 1+(e-1)*(1-1/ell)+(ell-2)/ell
+   =(e+1)*(1-1/ell);
+divide by phi(ell^e). This is valid for composite g as
+well, since the local law is evaluated at a fixed level.
+Let Q_i=b/gcd(b,M_i), with Q=Q_1 since g|L.
+The product of local s=1 factors is at most tau(Q_i)/Q_i.
+Also Q_i|Q and Q/Q_i<=M_i/L. Since g|L, M_i and L have
+identical prime support and phi(M_i)=phi(L)*M_i/L.
+Use the normalized level weights lambda_i of AR84:
+ F_(k,L)(1)
+ <=sum_i lambda_i*tau(Q_i)/Q_i
+ <=tau(Q)/Q * sum_i lambda_i*(M_i/L)
+ =tau(Q)/[Q*phi(L)*z_g(L)]
+ <=tau(Q)/[(1-g^-5)*Q].
+The last step follows from the uniform lower bound
+W_k(p)>=1-g^-5 on the progression p=1 mod L.
+This removes the extra totient-product loss in AR88.
+CORRECTION: for s=1 use this exact simplification rather
+than bounding every order coefficient separately by
+phi(d)*A(1). The latter remains useful at other s.
+In particular AR88's exact divisor bound
+tau(Q)<10^27*Q^(1/12), together with AR87's Q>10^E,
+gives the improved ACTUAL auxiliary pole-residue bounds
+ 0<=F_(k,L_k)(1)<10^-2731 for k=2,...,6 (E=3009);
+ 0<=F_(k,L_k)(1)<10^-2730 for k=7,...,10 (E=3008).
+In the rational case apply
+F(1)<(3125/3124)*10^(27-11*E/12), since g>=5.
+The final comparisons were checked with integers:
+ 3125^12 < 10^(11E-12*27-12*R)*3124^12,
+where (E,R)=(3009,2731),(3008,2730).
+In the irrational case F(1)=0. These are positive-width
+bounds on the auxiliary pole residues, not on canonical rho.
+
+BX-AR93: MAXIMAL-ORDER MASS AND POSITIVE-MOMENT GAP [!!].
+In the hypothetical rational case, at level i=1
+(M_1=L) the shifted phase order is the order of x-1
+for an admissible unit x mod b, by AR78.
+For a prime ell with e=v_ell(b), v=v_ell(L) and
+e>v>=1, the probability of its full residual order
+ell^(e-v) is 1-1/ell. Indeed x-1 is uniform over the
+subgroup of multiples of ell^v modulo ell^e, and the
+full order occurs precisely when its valuation is v.
+For e>=1, v=0, the local full-order probability is
+(ell-2)/(ell-1): both x and x-1 must be units mod ell,
+which excludes exactly two residue classes.
+Such a rough prime is odd since 2|L. For odd ell>=3,
+ (ell-2)/(ell-1) >= (1-1/ell)^2,
+because ell^2-3*ell+1>0. The smooth factor 1-1/ell
+also dominates its square. Primes already absorbed
+by L have local residual order 1 with probability 1.
+Independence of the CRT components at level 1 gives
+conditional full-order probability >=(phi(Q)/Q)^2.
+The normalized weight of level 1 is
+ lambda_1=(1-g^-5)/(phi(L)*z_g(L))>=1-g^-5.
+Other levels contribute nonnegative masses. Therefore
+  B_(k,L)(Q)>0,
+  B_(k,L)(Q)>=(1-g^-5)*(phi(Q)/Q)^2,
+  F_(k,L)(-r)>=(1-g^-5)*Q^r*(phi(Q)/Q)^2 (r>0).
+This lower bound is for an actual maximal-order atom
+in the order distribution, not a particular phase atom.
+It applies for all denominators, including composite
+weight bases g and denominators with rough prime factors.
+Also F(-1)*F(1)>=1 by Cauchy--Schwarz in the rational
+case (sum B=1); in the irrational case both factors zero.
+
+Use AR88's exact product over odd primes below 200000,
+bounded by 12, and include a possible factor 2.
+For primes >=200000 use AR76's bound
+ell/(ell-1)<ell^(1/10^6). Thus, for all Q>=1,
+ Q/phi(Q)<24*Q^(1/10^6).
+For g>=5, 24^2*3125/3124<577, so in the rational case
+ F_(k,L)(-r)> Q^(r-2/10^6)/577.
+In particular with r=1 and Q>10^E from AR87,
+F(-1)>10^E/[577*(101/100)^2]>10^(E-3), since
+(10^E)^(1/10^6)<101/100 for E=3008,3009 (AR76)
+and 577*101^2<1000*100^2.
+This gives the following unconditional two-branch statement:
+ k=2,...,6: F(-1)=0 or F(-1)>10^3006;
+ k=7,...,10: F(-1)=0 or F(-1)>10^3005.
+In each case the zero branch is exactly irrationality.
+The moment is always finite for each fixed k,L, but its
+actual value is not known. These are gap statements,
+not upper bounds on the positive moment.
+For example in a hypothetical uniform dyadic Q=2^m grid,
+ F(-1)=(2*Q^2+1)/(3*Q),
+which diverges with Q; all these cases still have F(0)=1.
+Proof: sum phi(2^j)*2^j/Q over j=0,...,m.
+Thus no uniform upper bound for F(-1) over arbitrary
+hypothetical denominators is available from the mere
+fact that the law is a probability law.
+
+BX-AR94: BOUNDED HIGH-ORDER MASS GAP AND FINITE-ROOT CRITERION [!!].
+For k=2,...,10 use AR89's actual bound
+ A_(k,L_k)(1)<13*10^-3008.
+Let H=10^1500 and define the actual bounded observable
+ T_k(H)=sum_(d>H) B_(k,L_k)(d), counting only finite orders.
+By AR85, B(d)<=phi(d)*A(1)<=d*A(1).
+Therefore
+ sum_(d<=H) B(d)<13*10^-3008*H*(H+1)/2<7*10^-8.
+The last strict comparison was checked exactly.
+If alpha_k is rational, the total order mass is 1 and
+T_k(H)>1-7*10^-8; if alpha_k irrational, T_k(H)=0.
+This is a fixed, bounded observable with a large
+conditional separation, rather than a tiny positive
+pole residue. In particular
+ alpha_k irrational iff T_k(H)<1/2.
+No procedure for evaluating T_k(H) independently from
+the finite harmonic samples is established. The torsion
+indicator (or its high-order restriction) is discontinuous
+and cannot simply be passed through weak convergence.
+
+Define the finite aggregate positive moment
+ G_10=sum_(k=2)^10 a_k*F_(k,L_k)(-1).
+Every a_k>2^(-21)>10^-7 for 2<=k<=10.
+By AR93, if any of these nine values is rational,
+ G_10>10^2998; if all are irrational, G_10=0.
+Thus
+ G_10<=10^2998 iff all zeta(5),zeta(7),...,zeta(21)
+                         are irrational.
+An independently established upper bound at this threshold
+would imply rho<=sum_(k>10)a_k<1.599*10^-7 by AR89
+and Apery's theorem. In particular this would close the
+zeta(5) specialization of WX-AR01. Already the weaker
+single bound F_(2,120)(-1)<=10^3006 would imply zeta(5)
+irrational by AR93. NO such actual upper bound has been
+obtained here; this is a sufficient alternative target,
+not an admission of either inequality.
+CORRECTION: a large arithmetic gap is now available
+for positive-order observables, but weak convergence
+of finite rational harmonic phases does not give the
+required upper bound. One must control the order
+observable on the limiting law by an independent argument.
+
+BX-AR95: CORRECTED PHASE / ECONOMICAL MODULUS [!!].
+For every k>=1, let
+  tilde_t_k(p)=t_k(p)+E_k(p) mod 1
+with E_k the rational Euler--Maclaurin polynomial of
+PROOF.md. Its phase differs from alpha_k*P_k(p) by a
+real O_k(1/p), so the two weighted limiting measures
+coincide at every fixed modulus.
+Unlike the constant-anchor construction AR77, this
+explicitly corrects each prime's phase by its own E_k(p).
+We can therefore take the economical fixed modulus
+  tilde_L_k=2*g=2*(2k+1),
+which need not clear the denominators of E_k.
+The canonical weights W_k and phase-law proof remain
+unchanged. For irrational alpha_k, the corrected limiting
+law is Haar, by the same irrational-leading-coefficient
+polynomial equidistribution at primes as PROOF.md.
+For hypothetical rational alpha_k=a/b, its law is the
+finite weighted polynomial law of alpha_k*P_k(p).
+For primes coprime to b, the order of its phase is
+b/gcd(b,p-1). The density, level mixture and exact
+order identities AR77/78/84 apply with L=2g and with
+anchor 0. In particular the proofs AR92/93 apply as
+well, since they only need 2|L, g|L and that order law.
+Denote the corresponding finite-order masses by
+tilde_B_k(d), and transform by
+ tilde_F_k(s)=sum_(d>=1) tilde_B_k(d)*d^(-s).
+This is an AUXILIARY corrected observable; it does not
+replace the original BKQRH function or change its limit
+order. We do not identify tilde_F_k with F_(k,L_k)
+for the previous, possibly different, fixed modulus.
+The correction is useful because the new modulus grows
+only linearly in the odd-zeta order g.
+
+BX-AR96: GLOBAL NEGATIVE-MOMENT BARRIER [!!].
+Define
+ tilde_B(d)=sum_k a_k*tilde_B_k(d),
+ tilde_F(s)=sum_k a_k*tilde_F_k(s)
+           =sum_d tilde_B(d)*d^(-s) for Re(s)>=0.
+All coefficients are nonnegative and their total is
+rho, by the same rational/irrational case proof as AR86.
+The series is continuous on Re(s)>=0 and holomorphic
+on Re(s)>0 by uniform absolute convergence there.
+For negative real arguments interpret the nonnegative
+sum in the extended sense; the two expressions agree
+by Tonelli even if divergent.
+
+For a hypothetical rational alpha_k=a/b reduced,
+a_k=alpha_k-1>=1/b. With L=2g, its residual denominator
+Q=b/gcd(b,2g) satisfies
+ Q>=b/(2g)>=1/(2g*a_k).
+For every g>=3, integral comparison yields
+ 2^-g<a_k<=2^-g+2^(1-g)/(g-1)<=2^(1-g).
+The following elementary product bound is useful:
+for every eps>0 there exists finite C_eps>=1 such that
+ Q/phi(Q)<=C_eps*Q^eps for all positive integers Q.
+Indeed for all sufficiently large primes ell,
+ log(ell/(ell-1))<=1/(ell-1)<=eps*log(ell),
+and the product of ell/(ell-1) over the finitely many
+smaller primes is a valid C_eps; multiply only once per
+prime divisor and use each exponent >=1.
+AR93, with 1-g^-5>=1-3^-5, then gives
+ tilde_F_k(-r)>=(1-3^-5)/C_eps^2 * Q^(r-2eps)
+for every r>0 in the rational case.
+Fix ANY real r>1 and choose eps=(r-1)/4, so
+ t=r-2eps=(r+1)/2>1. Along every hypothetical rational
+index k,
+ a_k*tilde_F_k(-r)
+ >= [(1-3^-5)/C_eps^2]*(2g)^(-t)*a_k^(1-t)
+ >= [(1-3^-5)/C_eps^2]*(2g)^(-t)*
+                                      2^((g-1)*(t-1)).
+The right side tends to +infinity with k, since an
+exponential in g dominates any fixed power of g.
+Consequently if infinitely many odd zeta values are
+rational, the terms of this global nonnegative moment
+do not even tend to zero; its sum diverges to infinity.
+If at most finitely many are rational, the global
+transform is a finite sum of finite Dirichlet
+polynomials and every real moment is finite.
+Hence the exact equivalence, for EVERY real r>1:
+  sum_k a_k*tilde_F_k(-r)<infinity
+    iff only finitely many odd zeta values (g>=3) are rational.
+Equivalently it suffices that the sum be finite for
+some real r>1. This concerns the eventual irrationality
+of odd zeta values, not the stronger universal
+irrationality assertion. No such global moment bound
+is proved, and no assertion about r=1 is made.
+The small-modulus correction is essential to this
+argument: using arbitrary coefficient-clearing moduli
+L_k might absorb too much of b to obtain the displayed
+exponential lower bound on Q. No unknown denominator
+upper bound is assumed.
+
+BX-AR97: REAL SINGULARITY / EVENTUAL IRRATIONALITY CRITERION [!!].
+If only finitely many odd zeta values are rational,
+tilde_F(s) is a finite Dirichlet polynomial, hence entire.
+Otherwise, since the coefficients tilde_B(d)>=0,
+let sigma_c be the abscissa of convergence on the real
+axis (infimum of real s at which the positive sum is
+finite). AR96 gives sigma_c>=-1, and convergence at zero
+gives sigma_c<=0. In this case sigma_c is finite.
+The series is holomorphic for Re(s)>sigma_c: uniform
+absolute convergence on compact subsets follows by
+majorization at a smaller real point of convergence.
+We show directly the positive-coefficient singularity
+principle here (a Landau-type argument) to avoid any
+additional unproved analytic input.
+Suppose it extended holomorphically through the real
+point sigma_c, agreeing with the series on the
+right-hand side, on a disk of radius delta>0.
+Take real s0=sigma_c+delta/4 and t=delta/3.
+The extension is holomorphic on the disk of radius
+delta/2 about s0 (contained in the assumed disk).
+For each integer j>=0, termwise differentiation at
+s0 is justified by absolute majorization at a smaller
+real point of convergence, yielding
+ (-1)^j*tilde_F^(j)(s0)
+    =sum_d tilde_B(d)*(log d)^j*d^(-s0)>=0.
+Taylor expansion at s0-t thus has all nonnegative
+terms, and Tonelli gives
+ tilde_F(s0-t)
+ =sum_j (t^j/j!)*sum_d tilde_B(d)*(log d)^j*d^(-s0)
+ =sum_d tilde_B(d)*d^(-(s0-t)).
+The Taylor series converges to a finite number, while
+s0-t<sigma_c, contradicting the definition of the
+abscissa. Hence the real point sigma_c is a genuine
+singularity of the Dirichlet-series branch.
+Consequently the corrected auxiliary transform obeys
+the dichotomy:
+ - finitely many rational odd zeta values:
+   finite Dirichlet polynomial / entire;
+ - infinitely many rational odd zeta values:
+   real singularity at some sigma_c in [-1,0].
+In particular holomorphic continuation of tilde_F
+from its defining half-plane to Re(s)>-1-delta for any
+delta>0 is equivalent to only finitely many rational
+odd zeta values. It cannot be inferred merely from
+the existing continuity at zero. A continuation through
+one point of the imaginary axis would not necessarily
+give the whole required half-plane.
+This is a rigorous auxiliary analytic reformulation
+and an obstruction to eventual rationality patterns,
+NOT a claimed continuation or an irrationality theorem.
+The canonical rho and BKQRH conjecture remain unchanged.
+
+BX-AR98: EXACT ARITHMETIC CHECKS [!].
+Tested the nine g=5,7,...,21, each at BOTH the existing
+coefficient-clearing L_k of AR87 and the corrected
+modulus 2g, and the 16 hypothetical denominators
+ (1,16,27,25,81,125,225,343,441,875,1225,1925,3125,
+  3969,9261,117649).
+This gives 288 hypothetical rational phase-law cases.
+At every changing weight level, enumerate admissible
+units x modulo b and compute the shifted polynomial
+phase order directly as b/gcd(b,P_k(x)), using modular
+integer powers. Check equality with b/gcd(b,x-1)
+at every enumerated unit (1,538,270 comparisons).
+For each case compute the exact rational weighted
+order histogram and compare moments at s=-3,-2,-1,0,1
+to the product of the local transforms AR84.
+All 1,440 global moment comparisons passed.
+All 622 local reciprocal-moment simplification
+comparisons passed. The improved cap AR92, full-order
+mass lower bound and positive-moment inequalities AR93
+were checked for all 288 cases. Also 200 exact uniform
+dyadic moment identities (m=1,...,200) passed.
+For example at g=5,L=120,b=343:
+ F(1)=4/343, F(-1)=14356/49, B(Q)=5/6.
+At b=117649=7^6:
+ F(1)=1/16807, F(-1)=1688966593/16807, B(Q)=5/6.
+At g=15,L=30 (corrected), b=875:
+ Q=175, F(1)=674681102831282/22705609130859375,
+ F(-1)=27039134921006218/216243896484375,
+ B(Q)=22781248/34171875.
+At g=21,L=42 (corrected), b=9261:
+ Q=441, F(1)=46586912603728201/3243919932521508681,
+ F(-1)=6413130607054959923/22067482534159923.
+The actual arithmetic comparisons for decimal thresholds
+in AR92--94 also passed with exact integers.
+These tests concern hypothetical rational phase laws,
+not the actual values of their limiting moments.
+AR95--97 are on-paper derivations, not finite tests
+of analytic continuation or of the actual rationality bits.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact integer arithmetic; no Lean execution).
+Reuse factors, val, phi, density(g,L), Hg, term and
+Lk from round 13, and long integer display setting
+from round 04. All orders and moments in this test
+are computed using integers and Fraction.
+from math import gcd,lcm,prod
+from fractions import Fraction as F
+from collections import defaultdict,Counter
+def local_moment(p,e,v,s):
+    d=max(0,e-v)
+    if v:
+        return sum(F(phi(p**j),p**d)*F(p)**(-s*j)
+                   for j in range(d+1))
+    return (sum(phi(p**j)*F(p)**(-s*j) for j in range(e))
+            +(p-2)*p**(e-1)*F(p)**(-s*e))/phi(p**e)
+gs=list(range(5,22,2))
+Ls=(120,84,72,660,936,420,4080,684,840)
+bs=(1,16,27,25,81,125,225,343,441,875,1225,1925,
+    3125,3969,9261,117649)
+cases=unit_checks=local_checks=moment_checks=0
+for g,L0 in zip(gs,Ls):
+    k=(g-1)//2
+    for L in (L0,2*g):
+        Z=density(g,L)
+        for b in bs:
+            Q=b//gcd(b,L);H=Hg(g,L,b)
+            hist=defaultdict(F)
+            ss=(-3,-2,-1,0,1);mix=[F(0)]*len(ss)
+            for i in range(1,H+1):
+                M=lcm(L,g**i);a=gcd(M,b)
+                wt=term(g,L,i)/Z
+                if i==H:wt/=1-F(1,g**6)
+                C=Counter()
+                for x in range(b):
+                    if gcd(x,b)!=1 or (x-1)%a:continue
+                    y=pow(x,3*k-1,b)*(x-1)%b
+                    o=b//gcd(b,y)
+                    assert o==b//gcd(b,x-1)
+                    C[o]+=1;unit_checks+=1
+                T=sum(C.values())
+                for d,n in C.items():hist[d]+=wt*F(n,T)
+                fs=factors(b)
+                for p,e in fs:
+                    v=val(M,p);d=max(0,e-v)
+                    simple=F(p+d*(p-1),p**(d+1)) if v else F(e+1,p**e)
+                    assert simple==local_moment(p,e,v,1)
+                    local_checks+=1
+                for j,s in enumerate(ss):
+                    mix[j]+=wt*prod(local_moment(p,e,val(M,p),s)
+                                    for p,e in fs)
+            assert sum(hist.values())==1 and all(Q%d==0 for d in hist)
+            moms=[sum(w*F(d)**(-s) for d,w in hist.items()) for s in ss]
+            assert moms==mix and moms[3]==1
+            tauQ=prod(e+1 for p,e in factors(Q))
+            assert moms[4]<=F(tauQ,Q*phi(L))/Z
+            assert hist[Q]>=(1-F(1,g**5))*F(phi(Q),Q)**2
+            assert moms[2]>=Q*hist[Q] and moms[2]*moms[4]>=1
+            cases+=1;moment_checks+=len(ss)
+assert (cases,unit_checks,local_checks,moment_checks)==(
+        288,1538270,622,1440)
+for m in range(1,201):
+    Q=2**m
+    assert sum(F(phi(2**j)*2**j,Q) for j in range(m+1))==F(2*Q*Q+1,3*Q)
+assert 24**2*3125<577*3124
+assert 577*101**2<1000*100**2
+for E,R in ((3009,2731),(3008,2730)):
+    assert 3125**12<10**(11*E-12*27-12*R)*3124**12
+H=10**1500
+assert 13*H*(H+1)*10**8<14*10**3008
+assert 2**21<10**7
+print("ROUND15 EXACT POSITIVE ORDER AND LOCAL MOMENT CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR93/94 give new alternative sufficient
+positive-order upper-bound targets, including the
+single F_(2,120)(-1)<=10^3006 and the finite aggregate
+G_10<=10^2998. No actual such upper bound is proved.
+The improved reciprocal-pole enclosures AR92 are not
+upper bounds for rho. No canonical residue enclosure.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR93--94 give large
+conditional separations for exact order observables;
+AR96--97 reduce eventual odd-zeta irrationality to a
+global moment/holomorphic-continuation condition. That
+weaker eventual assertion is not established, and does
+not by itself give universal irrationality. The next
+structural requirement remains an independently justified
+upper bound on the positive order moment of the actual
+limiting zeta(5) law, or another exact-zero/unbounded
+denominator exclusion theorem. No such proof is claimed.
+CX: None introduced. AX: canonical PROOF.md, AR23/76--89,
+elementary CRT, totient/divisor identities, positive
+series estimates, Cauchy--Schwarz, uniform absolute
+convergence and Taylor expansion. BX-AR92..98 derived
+on paper; exact finite comparisons executed as specified.
+The corrected phase and eventual irrationality criterion
+are auxiliary extensions, not project-goal changes.
+No Lean verification, actual residue enclosure or
+literature novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
