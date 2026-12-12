@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.6
+VERSION: 1.7
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -761,8 +761,119 @@ All new arithmetic tests are finite model or bound checks; they do not evaluate 
 CORRECTION / AUDIT OF VERSION 1.5
 In BX03-19 for p>=23, the induction must use the already proved general ratio bound A_{p,e+1}/A_{p,e}<=1+1/e<=2, hence its fourth power <=16<23. The expression ((e+2)/(e+1))^4 in the previous wording was not a justified upper bound for the actual ratio at every e. The stated induction conclusion holds with this corrected simpler bound. For p in {7,11,13,17,19}, the existing two checked base cases and ratio <=3/2 for e>=2 remain valid. No previous quantitative conclusion or evidence status changes.
 
-30. ACTIVE WX
+30. BX03-27 — NATIVE FINITE HARMONIC PHASE SEPARATION
+Fix k>=1, g=2k+1 and d=3k-1. Unlike the preceding hypothetical rational coefficient models, this section works directly with the original finite rational harmonic phases t_k(p)=p^d*(p-1)*sum_{m=1}^{p-1} m^(-g).
+For each prime p>=5 write r(p) for its immediate predecessor prime. Bertrand's postulate applied at (p-1)/2>=2 gives (p-1)/2<r(p)<p. Thus among 1,...,p-1 only m=r(p) is divisible by r(p). The harmonic sum has valuation -g at r(p): its r(p)^(-g) term has strictly smaller valuation than all other terms. Also r(p) does not divide p(p-1), since r(p) is odd, r(p)<p and 2*r(p)>p-1. Consequently
+  v_{r(p)}(t_k(p))=-g.
+For any prime q<p, q<=r(p), every denominator of the harmonic sum defining t_k(q) has prime factors <q, so v_{r(p)}(t_k(q))>=0.
+The two initial phases satisfy t_k(2)=2^d in Z and t_k(3)=3^d*(2^g+1)/2^(g-1), with 2-adic valuation -(g-1)<=-2.
+For distinct primes p>q, if p>=5 the above valuations show v_{r(p)}(t_k(p)-t_k(q))=-g. If p=3, the same statement with 2-adic valuation -(g-1) follows from the initial formulas. Therefore t_k(p)-t_k(q) is never integral. In particular every native finite phase is distinct on R/Z.
+
+Stronger statement: all unsigned circle distances between distinct unordered prime pairs are distinct and in (0,1/2). Indeed a distance of 0 or 1/2 would give 2*(t_k(p)-t_k(q)) integral, which is impossible by the same valuations (r(p) odd for p>=5, and g-1>=2 for p=3). If two distances coincide, their directed differences are equal modulo 1 up to sign. If the largest primes of the pairs differ, the predecessor-prime witness of the larger one is absent from every smaller phase, so the resulting congruence is impossible. If the largest prime p is the same, arrange both differences as t_k(p)-t_k(q), t_k(p)-t_k(u). A positive-sign equality implies t_k(q)=t_k(u) mod 1 and hence q=u. A negative-sign equality would give 2*t_k(p)-t_k(q)-t_k(u) integral, which is impossible if p>=5 by the odd predecessor-prime witness. For p=3 only one unordered pair with maximum 3 exists. This proves pair-distance uniqueness.
+Dependencies: Bertrand's postulate and elementary valuations of rational sums. No PNT, equidistribution, RH, irrationality assumption or asymptotic estimate is needed for this finite separation theorem.
+
+31. BX03-28 — MAXIMAL FINITE HANKEL RANK AND SHORT RELATION LAW
+At any finite cutoff X, let S be the primes selected at any factorial level j with positive weights. Assume M=|S|>=1. Put w_p=W_k(p)/Z_{k,j}(X) for p in S, so all w_p>0 and their sum is 1. The finite pair-distance random variable Y=1-2||t_k(p)-t_k(q)|| has one diagonal atom at 1 of mass d_X=sum_p w_p^2. Every unordered off-diagonal pair has a distinct atom in (0,1) of positive mass 2*w_p*w_q, by BX03-27. Therefore the exact finite support cardinality is
+  R_X=1+binom(M,2).
+By the Vandermonde factorization of BX03-11, the Hankel matrix of the finite moments has rank min(N,R_X) for every size N, and its leading determinant is positive iff N<=R_X. This applies to actual native harmonic data for every k and j, not only to hypothetical rational polynomial coefficients. It does NOT prove infinite rank of the limiting Hankel matrix, because a weak limit can merge arbitrarily many distinct finite atoms.
+
+A more general valuation consequence is a bounded-integer-relation law. For a finite set S of primes >=5 put r0=min_{p in S} r(p). If integers b_p satisfy |b_p|<r0^g and sum_{p in S} b_p*t_k(p) is integral, then every b_p=0. Otherwise take the largest p with b_p!=0. At its predecessor prime r(p), the contribution b_p*t_k(p) has negative valuation, because 0<|b_p|<r0^g<=r(p)^g implies v_{r(p)}(b_p)<g. Every smaller contribution is integral at r(p), a contradiction. This also proves uniqueness modulo 1 of unordered m-term sums with repetition, for 1<=m<r0^g: a difference of two sums has coefficients of absolute value <=m, so equality implies matching multiplicities.
+
+Frequency-averaged finite Fourier energy: Let Q be any common positive denominator of the phases and define S_X(h)=sum_{p in S} w_p exp(2*pi*i*h*t_k(p)). For 1<=m<r0^g,
+  (1/Q)sum_{h=0}^{Q-1}|S_X(h)|^(2m)
+   =sum_{(u_p)>=0, sum u_p=m} (m!/product u_p!)^2 * product w_p^(2*u_p)
+   <= m!*(sum_p w_p^2)^m.
+Proof: expand the power and apply finite cyclic orthogonality, which selects sums differing by an integer. The bounded-relation law forces equality of the two multisets. The inequality follows from multinomial coefficient <=m! and the multinomial expansion of (sum w_p^2)^m. Hence the fraction of frequencies modulo Q with |S_X(h)|>=lambda is <=m!*(sum w_p^2)^m/lambda^(2m) for lambda>0. This average is over an entire denominator-dependent period; it does not bound any specified fixed frequency as X->infinity. No equidistribution or irrationality follows from this finite energy alone.
+
+32. BX03-29 — EXACT MOMENT-LIMIT NONUNIFORMITY DEFECT
+Let F_{k,j,X}(n) be the original finite normalized pair moment in README.md, for n>=1 and Z>0. Write C_{k,j}(n)=lim_{X->infinity}F_{k,j,X}(n), whose existence is inherited from PROOF.md. All these moments lie in [0,1] and are nonincreasing in n, including the convention F(1)=C(1)=1.
+For fixed X, by BX03-27 no off-diagonal pair has distance zero, so
+  lim_{n->infinity}F_{k,j,X}(n)=d_X=sum_p W_k(p)^2/Z^2.
+Since 0<=W<=1, d_X<=1/Z. At fixed k,j, Z->infinity by the fixed-progression PNT on primes 1 modulo lcm(j!,g), for which W>=1-g^(-5)>0. Thus d_X->0. Consequently
+  lim_{X->infinity}lim_{n->infinity}F_{k,j,X}(n)=0.
+On the other hand lim_{n->infinity}C_{k,j}(n)=c_{k,j}, the collision probability of the limiting phase law (BX03-13, which applies to every k,j). This quantity is zero iff zeta(2k+1) is irrational, by the inherited uniform-versus-finite phase law.
+
+Abstract lemma: If f_X(n), f(n) are nonnegative and nonincreasing on positive integers, f_X(n)->f(n) for every fixed n, lim_n f_X(n)=d_X->0, and lim_n f(n)=c, then
+  lim_{X->infinity} sup_{n>=1}|f_X(n)-f(n)|=c.
+For the lower bound on the limit inferior, the supremum is at least lim_n |f_X(n)-f(n)|=|d_X-c|, which tends to c. For the upper bound, given epsilon>0 choose N with f(N)<=c+epsilon. For sufficiently large X, convergence on the finite set n<=N gives |f_X(n)-f(n)|<=epsilon there, and f_X(N)<=c+2*epsilon. For n>=N both f_X(n) and f(n) belong to [0,c+2*epsilon], so their absolute difference is <=c+2*epsilon. Take the limit superior and then epsilon->0.
+Apply this lemma to the actual native moments:
+  lim_{X->infinity} sup_{n>=1}|F_{k,j,X}(n)-C_{k,j}(n)|=c_{k,j}.
+Thus for any fixed k,j, odd-zeta irrationality is equivalent to uniform convergence of the moments over ALL n>=1, and also to commutation of the two iterated limits in n and X.
+Using c_{k,j}->b_k as j->infinity (in the irrational case identically zero; in the rational case eventually the phase law is a point mass by PROOF.md), positivity and dominated convergence with sum_k a_k=1/4 yield
+  rho=lim_{j->infinity} sum_{k>=1} a_k *
+          lim_{X->infinity} sup_{n>=1}|F_{k,j,X}(n)-C_{k,j}(n)|.
+This is an exact weighted nonuniformity representation of the canonical residue. The X limit is INSIDE the k sum, with j fixed, and no new joint-limit interchange is asserted. It differs from the monotone anchor representation of BX03-26. Neither representation evaluates rho.
+
+For the anchored single-phase moments of BX03-23 at k=2,j>=5, no selected finite prime has exact phase -5/12 modulo 1. In fact for p>=5, v_{r(p)}(t_2(p))=-5, whereas v_{r(p)}(5/12)>=-1 because r(p) is odd; thus t_2(p)+5/12 is not integral. At j>=5 all selected primes are >=5. Hence the finite anchored moment limit as n->infinity is exactly zero at every finite X with Z>0. The abstract lemma then gives
+  lim_{X->infinity} sup_{n>=1}|U_{j,X}(n)-U_j(n)|=A_j,
+where U_{j,X} is the finite normalized single-phase prime average of BX03-23. This is the analogous anchor nonuniformity defect.
+
+Explicit finite boundary scale: put L_X=lcm(1,...,floor X) and Q_X=L_X^g. Every native t_k(p) with p<=X has denominator dividing Q_X. Each nonzero pair distance is therefore >=1/Q_X. For n>=2,
+  0<=F_{k,j,X}(n)-d_X<=(1-d_X)*(1-2/Q_X)^(n-1).
+Here X>=2, so Q_X>=2. For the explicit integer choice n(X)=1+Q_X^2, this difference is <=exp(-2Q_X), by 1-u<=exp(-u). It follows that F_{k,j,X}(n(X))->0 at fixed k,j, unconditionally. If the limiting phase law has positive collision c_{k,j}, then C_{k,j}(n(X))->c_{k,j}, so their difference on this particular diagonal tends to c_{k,j}. In the irrational case the difference tends to zero. This supplies a concrete sequence realizing the uniform convergence defect, without determining the limiting moments on that sequence.
+CORRECTION: Neither exact absence of finite phase collisions nor maximal finite Hankel rank, nor a finite diagonal limit with rapidly growing moment order, implies irrationality. The only possible missing step in that inference is uniform control of the X limit over n, and its precise defect is the collision residue itself.
+Significance: !! The native arithmetic is fully separated at every finite stage, and the precise analytic obstruction is identified as nonuniformity of convergence. This does not close either WX.
+
+33. BX03-30 — EXACT NATIVE ARITHMETIC TESTS
+The following finite tests were executed using exact BigInt arithmetic. No Python, Lean, native worker, CI, repository-script execution or explicit hashing was used. To avoid numerical phase ambiguity, every phase was represented by its integer numerator modulo a common denominator Q=lcm(1,...,X)^g. Ordered comparisons and sorting were used for equality/uniqueness. No claim is made that any unknown limiting moment was evaluated.
+
+Test A: For X=503, all 96 primes <=503 and k=1,...,6, compute the native harmonic phases via the modular running sum of Q/m^g. For each prime p>=3, reduce the denominator using gcd and verify its exponent at the predecessor prime: g for p>=5 and g-1 for p=3. All 570 valuation tests passed. At each k there are 96 distinct phases and 4560 distinct positive pair distances; none is 1/2. All 27360 pair comparisons by exact uniqueness sorting passed. The full unweighted 96-prime empirical Hankel rank is 4561 by BX03-28; the actual weighted factorial subcollections have the corresponding smaller M-dependent rank. No determinant of order 4561 was evaluated.
+For k=2, also check exact anchor nonmembership for all primes p>=5 in this range: zero hits at -5/12 modulo 1.
+For the 12 primes from 5 through 43, enumerate all unordered triple sums with repetition for each k. All 364 sums per k are distinct modulo 1 (2184 sums total).
+
+Test B: Independently enumerate all ordered 2-term and 3-term sums for these 12 primes, for every k=1,...,6, now with common denominator lcm(1,...,43)^g. Count ordered equal-sum pairs modulo 1 by the sum of squares of the multiplicities of each sorted residue run. The exact counts at every k were:
+  m=2: 144 ordered sums, 276 ordered equalities;
+  m=3: 1728 ordered sums, 9120 ordered equalities.
+These agree with the multinomial formula for equal weights before dividing by 12^(2m): for m=2, 12+4*binom(12,2)=276; for m=3, 12+9*12*11+36*binom(12,3)=9120. All 12 comparisons passed.
+
+Equivalent reproducible ordinary Python arithmetic (not executed in this batch):
+from math import gcd,lcm,isqrt,comb
+from itertools import combinations_with_replacement,product
+from collections import Counter
+def phases(k,X):
+    ps=[p for p in range(2,X+1) if all(p%d for d in range(2,isqrt(p)+1))]
+    g=2*k+1; Q=lcm(*range(1,X+1))**g
+    S=0; i=0; out=[]
+    for m in range(1,X):
+        S=(S+Q//m**g)%Q
+        if m+1==ps[i]:
+            p=ps[i]; n=p**(3*k-1)*(p-1)*S%Q
+            out.append((p,n)); i+=1
+    assert len(out)==len(ps)
+    return Q,out
+for k in range(1,7):
+    Q,rows=phases(k,503); g=2*k+1
+    assert len(rows)==96
+    for i,(p,n) in enumerate(rows):
+        if i==0: continue
+        r=rows[i-1][0]; d=Q//gcd(Q,n); v=0
+        while d%r==0: d//=r; v+=1
+        assert v==(g-1 if p==3 else g)
+    nums=sorted(n for p,n in rows)
+    assert all(a<b for a,b in zip(nums,nums[1:]))
+    ds=[]
+    for i,(p,n) in enumerate(rows):
+        for q,m in rows[:i]:
+            z=abs(n-m); z=min(z,Q-z)
+            assert 0<2*z<Q
+            ds.append(z)
+    ds.sort()
+    assert len(ds)==4560 and all(a<b for a,b in zip(ds,ds[1:]))
+    if k==2:
+        assert all((12*n+5*Q)%(12*Q)!=0 for p,n in rows if p>=5)
+    short=[n for p,n in rows if 5<=p<=43]
+    triples=sorted(sum(t)%Q for t in combinations_with_replacement(short,3))
+    assert len(triples)==364 and all(a<b for a,b in zip(triples,triples[1:]))
+    Q2,r2=phases(k,43); short=[n for p,n in r2 if p>=5]
+    for m,want in [(2,276),(3,9120)]:
+        counts=Counter(sum(t)%Q2 for t in product(short,repeat=m))
+        assert sum(c*c for c in counts.values())==want
+The Counter in this equivalent reproduction is for ordinary multiplicity counting, not explicit digest calculation; the executed BigInt test used sorted runs.
+
+Evidence status: paper derivations and exact finite integer checks. No new CX. No changes to the canonical goal, provider pin, or evidence classification. Provider patch notes NOTE-0051 through NOTE-0053 read prior to this batch. The focus is actual finite harmonic arithmetic and the order-of-limits obstruction rather than further increasing the 2048-term denominator certificate.
+
+34. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-26 are partial progress. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-30 are partial progress. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
