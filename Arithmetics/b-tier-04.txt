@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.22 | 2026-12-12 | branch main
+Version 1.23 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -7240,4 +7240,409 @@ No new independent endpoint is created by this explanatory note.
 The active WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE;
 its goal is the individual zeta(5) irrationality bit, not the
 stronger transcendence-degree research program.
+
+ROUND 22 — 2026-12-12
+Meso unchanged. Conditional structural consequences of BKQRH:
+countable aggregate phase law, entire-function zero density, sharp
+small deviations, exact derivative growth, and inverse-moment
+entire function. These are new derived structures relative to
+the current dossier; literature priority is NOT asserted.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No Lean, Lake, CI or worker operation.
+All numerical tests in this round were actually executed in exact
+BigInt arithmetic. The tests concern finite synthetic uniform
+convolutions and are checks of the elementary inequalities, not
+evidence that the conjecture holds. The aggregate observable and
+test weights are auxiliary research choices within the existing
+goal. No new zeta digits, hashes, or literature novelty assessment.
+
+CX-04.01-LOCAL — BKQRH (explicit requested conditional scope).
+For the conditional specializations in this round only assume
+the canonical full-strip BKQRH conjecture. PROOF.md gives its
+implication O = every odd zeta value of order >=3 is irrational.
+Only O is used below; the classical RH consequence is unused.
+The general aggregate identities hold without CX. This local
+conditional analysis is not an admission of BKQRH into the
+active individual zeta(5) proof, and does not close WX-04.01.
+
+BX-04.101 — BKQRH_INFINITE_WEIGHTED_PHASE_AGGREGATE (!!)
+Let a_k=zeta(2k+1)-1, sum_(k>=1) a_k=1/4 by PROOF.md,
+I={k>=1: zeta(2k+1) irrational}, and rho=sum_(k not in I)a_k.
+For each finite set K use the joint phase model of BX-04.63
+with its finite product weight and common fixed progression.
+First let the prime cutoff X tend to infinity. Then let j tend
+to infinity (all finite-K correction denominator and weight
+conditions eventually hold). For the rational coordinates
+their residual denominators eventually equal one, so their
+difference coordinates are zero. The irrational difference
+coordinates are independent Haar by R15.1. Applying the
+continuous pair-kernel map x -> 1-2||x|| makes each Haar
+coordinate uniform on [0,1] and each zero coordinate equal
+one. Therefore the exact finite-dimensional pair-kernel law
+after these two limits is the product of:
+ U_k uniform on [0,1] for k in I,
+ U_k=1 deterministically for k not in I.
+These finite-dimensional laws are consistent as K increases,
+although the original finite-X joint product weights need
+not be marginally consistent. Use the resulting countable
+product probability space (equivalently the consistent
+limits of finite partial aggregate sums). No infinite
+product of weights is imposed on any single finite prime.
+
+Define the new aggregate observable
+ Y=sum_(k>=1) a_k U_k = rho+sum_(k in I)a_k U_k.          (R22.1)
+Absolute convergence and uniform tail control follow
+from 0<=U_k<=1 and sum a_k=1/4. It is the limit in law
+of the finite weighted aggregates, taking X then j at
+each finite K, then exhausting K. There is NO assertion
+of an interchangeable or quantitative joint prime limit.
+The support of Y is exactly [rho,1/4]. To see that every
+point of this interval is supported, choose a common
+value u in [0,1] for all the random coordinates so
+rho+u*sum_I a_k equals that point. Require finitely
+many independent coordinates to lie sufficiently near u;
+the remaining tail is uniformly small. This event has
+positive probability. The endpoints and empty I case
+are included. In particular inf supp Y=rho.
+
+For every complex z, by independence and dominated
+convergence (the entire sum is bounded),
+ E exp(zY)=exp(z*rho)*prod_(k in I)
+                      [(exp(z*a_k)-1)/(z*a_k)].        (R22.2)
+Use continuous value one at zero. The product converges
+locally uniformly: its factors are 1+O_R(a_k) for |z|<=R,
+and sum a_k<infinity. This also follows from the entire
+moment generating function of a bounded real variable.
+E Y=(1/4+rho)/2. Under BKQRH use I=N and rho=0 in
+R22.1--.2. This is a new aggregate observable, not a
+claim that the underlying zeta values are statistically
+independent or algebraically independent.
+
+BX-04.102 — BKQRH_ENTIRE_ZERO_COUNTING_TRANSFER (!!)
+For the centered aggregate from R22.1 define
+ Phi(z)=E exp(i*z*(Y-EY)).
+By R22.2,
+ Phi(z)=prod_(k in I) sinc(a_k*z/2),                     (R22.3)
+where sinc(w)=sin(w)/w and sinc(0)=1.
+For each bounded complex disk the factors differ from one
+by O(a_k^2), summably. A convergent product with summable
+deviations from one is nonzero at a point whenever all
+its factors there are nonzero: beyond finitely many
+factors the logarithms can be chosen near zero and are
+absolutely summable. Only finitely many factors have
+a zero on a fixed disk. Thus the zeros of Phi are precisely
+the real points 2*pi*n/a_k for nonzero integers n and
+k in I, with multiplicities added at coincidences.
+The empty product has no zeros. This real-zero property
+holds without BKQRH; it is not a proof of RH.
+
+Write N_Phi(R) for the number of positive zeros <=R
+with multiplicity. Then EXACTLY
+ N_Phi(R)=sum_(k in I) floor(R*a_k/(2*pi)).
+We will use the elementary inequalities
+ (1/2)*4^(-k)<=a_k<=4^(-k), k>=1.                       (R22.4)
+Indeed the m=2 term supplies the lower bound. The
+remaining sum is at most the integral from 2 to infinity
+of x^(-2k-1), giving the upper bound
+ (1/2+1/(2k))*4^(-k)<=4^(-k).
+For x=R/(2*pi)>=1 put n=floor(log_4 x).
+For indices <=n the floor error is <1; for all k>n
+the total possible floor error is bounded by
+ x*sum_(k>n)4^(-k)=x*4^(-n)/3<4/3.
+Consequently
+ 0<= (R/(2*pi))*(1/4-rho)-N_Phi(R)
+      <= floor(log_4(R/(2*pi)))+4/3.
+It follows that the positive-zero density is
+ d_Phi=lim_(R->infinity)N_Phi(R)/R
+      =(1/4-rho)/(2*pi).                               (R22.5)
+By PROOF.md the ORIGINAL canonical Dirichlet series
+continuation is therefore recovered exactly by
+ B(s)=2*pi*d_Phi*zeta(s)+(1/4-2*pi*d_Phi)*zeta(s-1).
+This is a zero-counting transfer identity between two
+different functions. The centered entire characteristic
+function is not itself the canonical B.
+
+There is also an exact exponential-type version. Put
+ A=sum_(k in I)a_k=1/4-rho. The centered variable has
+support [-A/2,A/2]. Thus |Phi(z)|<=exp(A*|z|/2).
+Along the imaginary ray z=iR, any positive-mass
+neighborhood of the left endpoint gives a lower
+exponential rate arbitrarily close to A/2. Hence its
+exponential type is exactly A/2 (zero for A=0), and
+d_Phi equals that type divided by pi.
+In particular under BKQRH,
+ N_Phi(R)=R/(8*pi)+O(log R), type(Phi)=1/8.
+Maximal zero density 1/(8*pi), or maximal type 1/8,
+is equivalent to O, NOT to the full BKQRH without RH.
+
+BX-04.103 — BKQRH_SHARP_SMALL_DEVIATION_AND_DENSITY_DUALITY (!!)
+Retain the general law R22.1 and define
+ F_I(epsilon)=Pr(Y-rho<=epsilon), c=log 4,
+ n_I(x)=#{k in I:k<=x},
+ A_I(t)=sum_(k in I) max(t-c*k,0).
+There is a UNIFORM structural estimate for every I:
+ -log F_I(exp(-t)) =
+ A_I(t)+n_I(t/c)*log(max(1,n_I(t/c)))+O(t+1), t>=1.      (R22.6)
+The absolute implied constant is independent of I.
+
+Proof by two elementary volume bounds. Put epsilon=exp(-t),
+N=floor(t/c), n=n_I(N), n'=n_I(N+2). The joint density
+of the n independent variables a_k U_k for k in I,k<=N
+is (prod a_k)^(-1) on its rectangular box. Dropping
+the other variables and dropping the upper face constraints,
+the simplex volume gives
+ F_I(epsilon)<=epsilon^n/(n!*prod_(k in I,k<=N)a_k).
+The empty-n bound is one. Conversely the tail after N+2
+is bounded deterministically by 4^(-N-2)/3<=epsilon/12,
+since epsilon>4^(-N-1) (and the exact integer boundary
+also satisfies this bound). For k<=N+2, (R22.4) implies
+ a_k>=4^(-N-2)/2>=epsilon/32.
+If n'>0, require each of these n' coordinates a_k U_k
+to be <=epsilon/(32*n'). This is feasible and makes
+their sum <=epsilon/32, so together with the tail it
+implies the desired small-deviation event. Independence
+gives
+ F_I(epsilon)>=(epsilon/(32*n'))^n'/
+                       prod_(k in I,k<=N+2)a_k.
+If n'=0 the event is certain. Taking negative logs of
+the bounds, use log a_k=-c*k+O(1) from R22.4,
+log(n!)=n*log(max(1,n))+O(n+1), and 0<=n'-n<=2.
+The extra two terms t-c*k have absolute size <=2*c.
+Replacing n'*log(max(1,n')) by n*log(max(1,n))
+costs O(log(t+2)); all remaining errors are O(t+1).
+This proves R22.6, including finite and empty I.
+
+Under BKQRH, n=floor(t/c) and
+ A_I(t)=n*t-c*n*(n+1)/2=t^2/(2*c)+O(t+1).
+Also n*log n=(t/c)*log t+O(t+1). Hence
+ log Pr(Y<=exp(-t)) =
+       -t^2/(2*c)-(t/c)*log t+O(t), t->infinity.        (R22.7)
+This is a sharp two-term logarithmic small-deviation law,
+not just a positive-width concentration bound.
+
+There is a converse arithmetic density interpretation.
+For arbitrary I the error from A_I(t) in R22.6 is
+O((t+1)*log(t+2)), and
+ A_I(c*x)=c*integral_0^x n_I(u) du.
+If I has natural density delta=lim n_I(x)/x,
+then the integral divided by x^2 tends to delta/2,
+so
+ lim_(t->infinity) [-log F_I(exp(-t))]/t^2
+                      =delta/(2*c).                  (R22.8)
+Conversely suppose the limit on the left exists, say gamma.
+The integrated count satisfies
+ integral_0^x n_I(u)du / x^2 -> c*gamma.
+For 0<h<1, monotonicity of n_I bounds n_I(x)/x below
+by the integral over [(1-h)x,x] divided by h*x^2,
+and above by the integral over [x,(1+h)x] divided
+by h*x^2. The corresponding limiting bounds are
+ c*gamma*(2-h) and c*gamma*(2+h). Let h decrease to zero.
+Thus the natural density exists and equals 2*c*gamma.
+This proves an exact equivalence between existence of
+the edge logarithmic exponent and existence of natural
+density of irrational odd-zeta orders. No existing
+positive-density theorem or additional CX is assumed.
+Density one is weaker than O, so R22.8 with delta=1
+alone would not prove BKQRH.
+
+BX-04.104 — BKQRH_SHARP_DENSITY_DERIVATIVE_GROWTH (!!)
+For the centered-at-left-endpoint sum X0=Y-rho,
+assume I infinite. For the actual odd-zeta tuple this
+infinitude is also a consequence of AX-04.06; under
+BKQRH it is immediate. Its law admits a C-infinity
+density f supported on [0,sum_I a_k].
+Proof: take any n+2 distinct uniform summands.
+Distributionally differentiate the uniform densities
+of the first n factors once each, obtaining the
+signed measures (delta_0-delta_a)/a. The convolution
+of the next two uniform densities is continuous and
+bounded, and convolution with the remaining probability
+measure preserves continuity. Hence the nth distributional
+derivative has a continuous density for every n>=0;
+the original density is C-infinity. Equivalently apply
+this construction for each order successively using
+the elementary characterization of a continuous
+distributional derivative. With increasing enumeration
+k_1<k_2<... of I the same calculation bounds
+ ||f^(n)||_infinity<=2^n/prod_(l=1)^(n+1) a_(k_l).       (R22.9)
+One of the two undifferentiated uniform factors is
+bounded by 1/a_(k_(n+1)); convolution with probabilities
+does not increase this bound. This proof includes n=0.
+
+All derivatives vanish at the left endpoint zero
+because f is smooth and zero on the negative half-line.
+Taylor's integral formula therefore gives, for n>=1,
+ F_I(epsilon)<=||f^(n)||_infinity*epsilon^(n+1)/(n+1)!.
+If I has positive natural density delta, k_l~l/delta.
+Taking logs of R22.9, with R22.4,
+ limsup_(n->infinity) n^(-2)*log ||f^(n)||_infinity
+                              <= c/(2*delta).
+For the opposite bound use R22.8 and set
+ t=c*(n+1)/delta, epsilon=exp(-t).
+The Taylor inequality gives
+ log ||f^(n)||_infinity >= log F_I(exp(-t))
+                             +(n+1)*t+log((n+1)!).
+The first term is -(delta/(2*c)+o(1))*t^2,
+and the factorial term is o(n^2). This proves
+ lim_(n->infinity) n^(-2)*log ||f^(n)||_infinity
+                              =c/(2*delta).            (R22.10)
+Under BKQRH, all indices occur. The sharper two-term
+estimate R22.7 and t=c*(n+1) make the Taylor lower
+bound c*(n+1)^2/2+O(n) (the n*log n terms cancel
+against log((n+1)!)). In R22.9 the upper log is
+ c*(n+1)*(n+2)/2+O(n). Hence under BKQRH the sharp
+derivative growth is
+ log ||f^(n)||_infinity=(log 2)*n^2+O(n).                (R22.11)
+In particular this compactly supported C-infinity
+density does not lie in any global finite-order
+Gevrey class: a bound C*R^n*(n!)^s for fixed positive
+C,R,s would have logarithm O(n*log(n+2)), contrary
+to R22.11. The derivative result concerns the new
+aggregate density, not derivatives of the zeta function.
+This is a second analytic encoding of arithmetic density.
+
+BX-04.105 — BKQRH_INVERSE_MOMENT_ENTIRE_ORDER_AND_TYPE (!!)
+For infinite I, X0=Y-rho is positive almost surely:
+a single positive uniform component is positive
+almost surely. Its upper bound is <=1/4. Set
+ T0=-log X0>=0.
+The negative-moment transform
+ M_I(z)=E[X0^(-z)]=E exp(z*T0)
+is entire. For any positive integer n, retain n
+independent uniform summands and use their simplex
+volume to bound F_I(epsilon)<=C_n*epsilon^n.
+Since n is arbitrary, all exponential moments of T0
+are finite. On any compact complex z disk all the
+integrands are dominated by such a finite positive
+moment (and polynomial factors in T0 by a slightly
+higher moment), proving holomorphy.
+
+Suppose I has positive natural density delta. By R22.8
+log Pr(T0>=t)=-(gamma+o(1))*t^2, gamma=delta/(2*c)>0.
+For r>0, positivity and Tonelli give
+ M_I(r)=1+r*integral_0^infinity exp(r*t)*Pr(T0>t) dt.
+The distribution has no atoms (one independent uniform
+already ensures that), so the strict/non-strict
+threshold makes no difference. For 0<eta<gamma
+bound the tail above by C_eta*exp(-(gamma-eta)*t^2).
+Completing the square in the Gaussian integral gives
+ limsup_(r->infinity) r^(-2)*log M_I(r)<=1/(4*(gamma-eta)).
+For the lower bound use
+ M_I(r)>=exp(r*t)*Pr(T0>=t)
+at t=r/(2*(gamma+eta)), with the corresponding lower
+Gaussian tail estimate for large t. This gives
+ liminf_(r->infinity) r^(-2)*log M_I(r)>=1/(4*(gamma+eta)).
+Let eta decrease to zero. Since T0>=0,
+ max_(|z|=r)|M_I(z)|=M_I(r).
+Thus this entire function has exact order 2 and type
+ c/(2*delta):
+ lim_(r->infinity) r^(-2)*log max_(|z|=r)|M_I(z)|
+                             =c/(2*delta).             (R22.12)
+In particular under BKQRH the type is log 2, the same
+constant as the density derivative growth in R22.11.
+This inverse-moment transform is distinct from both the
+entire characteristic function Phi and the canonical B.
+The type identity is a conditional consequence of the
+joint arithmetic phase architecture and a standard
+Laplace estimate, not a newly established zeta
+transcendence theorem.
+
+BX-04.106 — EXACT_AGGREGATE_VOLUME_AND_ZERO_COUNT_TEST (!)
+Executed exact integer tests on a finite synthetic family
+of rational weights
+ w_k=(1/2)*4^(-k)+3^(-2k-1), k=1,...,8.
+These are two-term truncations of a_k and satisfy R22.4.
+All eight weight inequalities passed.
+For each of the 256 subsets I of these indices and each
+epsilon=4^(-m), m=1,...,8, evaluate the CDF of the
+finite sum of the independent uniforms exactly using
+inclusion-exclusion of the upper faces of the simplex:
+ F(epsilon)=sum_(J subset I)(-1)^|J|
+                   max(epsilon-sum_(k in J)w_k,0)^|I|
+               /(|I|!*prod_(k in I)w_k)
+for nonempty I; use F=1 for empty I.
+All 2048 exact CDF cases satisfied both the upper simplex
+and lower rectangle inequalities in BX-04.103 (4096
+inequalities), including the eight empty cases. The
+deterministic tail and rectangle feasibility were also
+checked at every case. Separately for every subset
+and x=4^m, m=0,...,10, all 2816 exact floor-count
+deficit inequalities 0<=x*sum_I w_k-sum_I floor(x*w_k)
+<=m+1/3 passed. This is the special geometric scale
+version of the zero-count bound in BX-04.102.
+No test of an unknown actual irrationality pattern
+or transcendence claim is implied.
+
+Reproduction (Python integer equivalent to executed BigInt
+checks; no Lean, floating point or hashing):
+from math import factorial,prod
+K=8
+S=2*4**K*3**(2*K+1)
+w=[S//(2*4**k)+S//3**(2*k+1) for k in range(1,K+1)]
+assert all(S<=2*a*4**k and a*4**k<=S
+           for k,a in enumerate(w,1))
+cdf=checks=zero=0
+for mask in range(2**K):
+    I=[i for i in range(K) if mask>>i&1]
+    d=len(I)
+    D=factorial(d)*prod(w[i] for i in I)
+    for m in range(1,K+1):
+        eps=S//4**m
+        num=0
+        if d==0: num=D
+        else:
+            for sub in range(2**d):
+                J=[I[i] for i in range(d) if sub>>i&1]
+                u=max(eps-sum(w[i] for i in J),0)
+                num+=(-1)**len(J)*u**d
+        assert 0<=num<=D
+        left=[i for i in I if i+1<=m]
+        n=len(left)
+        assert num*factorial(n)*prod(w[i] for i in left)<=D*eps**n
+        right=[i for i in I if i+1<=m+2]
+        n=len(right)
+        lowD=(32*max(n,1))**n*prod(w[i] for i in right)
+        assert num*lowD>=D*eps**n
+        assert 12*sum(w[i] for i in I if i+1>m+2)<=eps
+        assert all(eps<=32*w[i] for i in right)
+        cdf+=1
+        checks+=2
+    for m in range(K+3):
+        x=4**m
+        deficit=x*sum(w[i] for i in I)-S*sum(x*w[i]//S for i in I)
+        assert 0<=3*deficit<=(3*m+1)*S
+        zero+=1
+assert (cdf,checks,zero)==(2048,4096,2816)
+
+SIGNIFICANCE / CORRECTION:
+The global aggregate law supplies actual derived theorems
+under the requested BKQRH hypothesis, rather than only
+relabeling an individual open irrationality bit. The
+strongest combined structural result is the arithmetic
+density / small-deviation / derivative-growth / entire
+order-and-type correspondence. It is a possible
+!!! research direction, not a claimed exceptional new
+literature theorem: the underlying product, simplex,
+Fourier and Laplace arguments are classical, and no
+novelty search was available. All five new mathematical
+endpoints are classified !!, the exact tests !.
+The previous !!!-CANDIDATE for BX-04.100 is retained
+without promotion. BKQRH proves individual irrationality,
+not by the present argument algebraic independence or
+positive transcendence degree. An independent actual
+monomial-dimension growth theorem is still needed for
+that stronger program. The local BKQRH CX is used only
+to specialize the aggregate theorems and is not used
+to close the original conjecture or its individual bit.
+
+Updated significance totals: 106 BX, !:28, !!:78,
+!!!:0, !!!!:0. Prior Version 1.21 inventory remains a
+historical snapshot; ROUND 22 appends six graded entries.
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The new structural
+theorems are conditional where BKQRH is invoked; no
+conditional implication is an unconditional proof of
+the active bit. No Lean verification, evidence promotion
+or novelty assessment.
 Remaining WX endpoints: 1
