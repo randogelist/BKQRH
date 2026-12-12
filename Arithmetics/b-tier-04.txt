@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.18 | 2026-12-12 | branch main
+Version 1.19 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -6236,4 +6236,411 @@ that a particular odd zeta value is irrational. A new
 pointwise vanishing or unbounded individual denominator
 obstruction remains necessary. No new CX assumptions,
 Lean verification or literature novelty assessment.
+
+ROUND 20 — 2026-12-12
+Meso unchanged. Replace exhaustive mixed-form coefficient enumeration
+by exact small-dimensional lattice certificates, with quantitative
+separation from every rational constant in a large height range.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests below were actually executed in the assistant
+workspace with Python exact integers and Fraction arithmetic.
+The exact lattice reduction used rational Gram--Schmidt updates;
+the resulting bases were then independently verified by determinant,
+lattice-congruence and Gram-minor comparisons. An initial local
+streaming invocation was unavailable, and a first arithmetic script
+failed because an integer division in Gram--Schmidt inadvertently
+attempted floating conversion. It was corrected to explicit Fraction
+arithmetic before the successful calculations. Neither failed attempt
+supplies evidence. No new zeta precision beyond N=2048 of ROUND 19,
+hashes, or remote compiler work. The chosen supports and height bounds
+are auxiliary arithmetic research, not changes of the active goal.
+No literature novelty assessment.
+
+BX-04.91 — BKQRH_EXACT_LATTICE_SEPARATION_CERTIFICATE (!!)
+Let alpha=(alpha_1,...,alpha_d) be real numbers with rigorously
+enclosed integer approximants z_i at an integer scale Q:
+ 0 <= Q*alpha_i-z_i < 1.
+Define the full-rank integer lattice
+ L_Q={ (a_1,...,a_d, sum_i a_i*z_i-b*Q):
+                          a_i,b in Z } subset Z^(d+1).
+Its evident row basis consists of (e_i,z_i), i=1,...,d,
+and (0,...,0,Q), so its determinant in absolute value is Q.
+An arbitrary integer square matrix R certifies another basis
+of this SAME lattice if
+ |det R|=Q,
+ R_(i,d+1) == sum_j R_(i,j)*z_j mod Q for every row i.
+The congruences give inclusion of the row lattice in L_Q,
+and equality of determinants makes its index one. Thus
+the verification does not require trusting the algorithm
+which found R or even checking its LLL reduction conditions.
+
+Write r_i^* for its orthogonal Gram--Schmidt rows. Every
+nonzero lattice vector has squared Euclidean norm at least
+ min_i ||r_i^*||^2.
+Proof: write it as an integer row combination, let i be
+the largest index with nonzero coefficient, and take its
+orthogonal projection perpendicular to the earlier rows.
+That projection is a nonzero integer multiple of r_i^*.
+Taking norms proves the bound.
+
+For an exact independent certificate, let G=R*R^T and
+g_i=det of the leading i-by-i principal block of G, g_0=1.
+Gram--Schmidt triangular orthogonalization gives
+ ||r_i^*||^2=g_i/g_(i-1), with all g_i>0.
+So the entire shortest-vector lower bound follows from
+integer determinants and cross-multiplication.
+
+Let H,E be positive integers satisfying
+ g_i > [d*H^2+(d*H+E)^2]*g_(i-1)
+ for every i. Then for EVERY nonzero a in Z^d with
+ ||a||_infinity<=H and EVERY b in Z,
+ |a.dot(alpha)-b|>E/Q.                                  (R20.1)
+Otherwise its lattice vector in L_Q would have first d
+coordinates bounded by H and last coordinate bounded by
+ |sum a_i*z_i-bQ|<=Q*|a.dot(alpha)-b|+sum |a_i|
+                  <=E+d*H.
+Its squared norm is at most d*H^2+(d*H+E)^2, contradicting
+the verified Gram lower bound.
+
+There is an immediate rational-height version. For every
+nonzero h in Z^d, every integer A and positive integer B
+with B*||h||_infinity<=H,
+ |h.dot(alpha)-A/B|> E/(B*Q).                            (R20.2)
+Apply R20.1 to a=B*h and b=A. In particular if a mixed
+linear form is rational in lowest terms, its denominator B
+satisfies B*||h||_infinity>H. This excludes every rational
+constant satisfying the joint height restriction; the
+numerator A is not bounded separately.
+The result is a FINITE height separation theorem, not
+unbounded rational-linear independence.
+
+BX-04.92 — BKQRH_ACTUAL_HIGH_HEIGHT_LATTICE_CERTIFICATES (!!)
+Use the actual zeta values and the rigorous positive Euler
+transform of BX-04.36 and .88 at the SAME N=2048, T=2^N.
+For an odd order g set f=2^(g-1),
+ C_m=sum_{l=m+1}^N binom(N,l),
+ S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g).
+The established enclosures are
+ L_g/D_g <= zeta(g) <= U_g/D_g,
+ L_g=f*S_g, U_g=f*(S_g+N+1), D_g=(f-1)*T.
+Take the fixed integer scale Q=10^600 and set
+ z_g=floor(Q*L_g/D_g).
+For every g in {3,5,7,9,11} the exact comparisons
+ z_g*D_g <= Q*L_g <= Q*U_g < (z_g+1)*D_g
+passed, so the hypotheses of BX-04.91 hold. The following
+four supports were chosen, with the largest coefficient
+height and separation exponents here selected by verified
+Gram comparisons rather than assumed asymptotic LLL estimates.
+
+ S (orders)           H=10^e   E=10^f   E/Q
+ 5,7                   199      199      10^(-401)
+ 5,7,9                 149      148      10^(-452)
+ 5,7,9,11              119      119      10^(-481)
+ 3,5,7,9,11             99       98      10^(-502)
+
+For each of these supports use its actual zeta vector in
+R20.1--.2. The lattice-reduction calculation returned
+the following exact minimum Gram--Schmidt norm lower
+integers, here recorded by their decimal digit count
+and leading 16 digits (the entire bound is independently
+reproducible by the code below):
+ S                    digits     leading 16 digits
+ 5,7                   200        5466019933870574
+ 5,7,9                 150        4280439580659297
+ 5,7,9,11              120        6898966079170008
+ 3,5,7,9,11            100        5874075696334677
+The integer in question is floor(sqrt(min_i g_i/g_(i-1))).
+All four lattice determinants had absolute value exactly
+10^600; all 18 row-congruence checks and all 18 strict
+Gram-minor inequalities in BX-04.91 passed.
+
+In particular the following is an unconditional theorem
+about the ACTUAL five-value vector:
+ for every nonzero a in Z^5, ||a||_infinity<=10^99,
+ and every b in Z,
+ |a_1*zeta(3)+a_2*zeta(5)+a_3*zeta(7)
+        +a_4*zeta(9)+a_5*zeta(11)-b| >10^(-502).        (R20.3)
+For the four unknown odd values alone the corresponding
+statement reaches height 10^119, with separation
+10^(-481); for the chosen pair zeta(5),zeta(7) the
+height reaches 10^199, with separation 10^(-401).
+The denominator trade-off from R20.2 is exact:
+ if h.dot(alpha) is rational, then B*||h||_infinity>H.
+For example, for the four unknown orders and
+||h||_infinity<=10^50, a rational mixed form must have
+reduced denominator B>10^69. This is a much broader
+coefficient-height range than the exhaustive ROUND 19
+box. It does NOT improve the earlier >8*10^304
+denominator certificate for vectors of height <=2.
+The two tests are complementary and both remain valid.
+
+BX-04.93 — BKQRH_HIGH_HEIGHT_SYNCHRONIZED_SPECTRAL_EXCLUSION (!!)
+Use the ACTUAL synchronized five-order projection of
+BX-04.85--.86, with common multiplier Kmax=5 and j>=16.
+The support-specific lattice certificates in BX-04.92
+apply by restricting the nonzero coordinates of h to the
+indicated orders, without changing the common multiplier
+or the product-weighted synchronized model.
+Put M=j!. By R19.2 its projected Fourier coefficient
+at h is one iff M*h.dot(alpha) is an integer.
+But applying R20.1 to a=M*h shows this is impossible
+whenever
+ 0<||h||_infinity<=floor(H/j!)
+ and support(h) is contained in the chosen S. In fact
+ dist(M*h.dot(alpha),Z)>E/Q in that entire finite box.
+Consequently the synchronized projection is EXACTLY
+Haar on every trigonometric-polynomial test supported
+on any such finite frequency box (constant coefficient
+retained, every other tested coefficient zero).
+
+Exact integer factorial comparisons gave:
+ S                  j=16 uniform power box       largest j
+                    |h_i|<=                       with H>=j!
+ 5,7                10^185                       120
+ 5,7,9              10^135                       95
+ 5,7,9,11           10^105                       80
+ 3,5,7,9,11         10^85                        69.
+Here the power box is the largest integer power of 10
+not exceeding floor(H/16!) for the indicated H.
+The general statement holds at every allowed j with
+floor(H/j!)>=1, not just at the displayed levels.
+For the full five-dimensional box at j=16 this covers
+(2*10^85+1)^5-1 nonzero integer frequency vectors
+without enumerating them. This is an exact finite
+spectral exclusion for the synchronized model, not
+the degree-separated projection.
+
+The high-height test and the earlier ROUND 19 low-height
+test can be combined by taking their union. In particular
+the previous 3124 nonzero vectors of height <=2 still
+vanish through j=169; the present lattice method
+provides vastly wider height boxes at earlier levels.
+It does not imply exclusion at every factorial level,
+since a rational relation with sufficiently large
+denominator or coefficients remains compatible with
+all these finite certificates.
+
+BX-04.94 — EXACT_LATTICE_GENERATION_AND_INDEPENDENT_VERIFICATION (!)
+The basis-generation algorithm is rational LLL with
+delta=3/4, using exact Gram--Schmidt coefficients and
+squared norms. A size reduction uses the integer
+floor(mu+1/2), including ties. An adjacent swap updates
+the rational orthogonal data by the algebraic formulas
+in the following reproduction. Final GSO data were
+recomputed from the returned integer rows, and every
+size-reduction and Lovasz comparison passed.
+Observed reduction statistics (main loop iterations,
+adjacent swaps, nonzero size reductions):
+ S                   iterations    swaps    reductions
+ 5,7                  1210          936      1087
+ 5,7,9                2361          1610     1972
+ 5,7,9,11             3644          2314     2972
+ 3,5,7,9,11           5313          3199     4118.
+These are algorithm counts, not a proof of the lower
+bound without the subsequent certificate checks.
+
+Independently used fraction-free Bareiss determinants
+on each reduced integer basis and its Gram matrix.
+All four determinant and 18 row-lattice congruence
+checks passed; all 18 successive Gram-minor cross-
+multiplications passed and the final Gram determinant
+was Q^2 in each case. The recovered minimum GSO norm
+floors matched the independently computed rational GSO
+data exactly. This independent certificate does NOT
+rely on the LLL theorem as a mathematical hypothesis,
+on floating approximations, or on an asserted basis
+being short merely because a reduction routine returned.
+No Lean verification is claimed.
+
+Reproduction (standalone Python 3 integer and Fraction
+arithmetic, no third-party numerical library needed).
+The basis-generation routine is the one actually executed;
+the verifier uses the independent Bareiss/Gram checks
+which were also executed. All outputs below are asserted
+or printed from the exact comparisons. No source download,
+file write, or remote operation is required.
+
+from fractions import Fraction as F
+from math import factorial,isqrt
+
+def approximants(orders,N,Q):
+    T=2**N
+    z=[]
+    for g in orders:
+        tail=T-1
+        c=1
+        S=0
+        for m in range(N):
+            S+=((-1)**m*tail)//(m+1)**g
+            c=c*(N-m)//(m+1)
+            tail-=c
+        assert tail==0
+        f=2**(g-1)
+        L,U,D=f*S,f*(S+N+1),(f-1)*T
+        a=Q*L//D
+        assert a*D<=Q*L<=Q*U<(a+1)*D
+        z.append(a)
+    return z
+
+def dot(x,y):
+    return sum(a*b for a,b in zip(x,y))
+
+def gs(B):
+    n=len(B)
+    mu=[[F(0)]*n for _ in range(n)]
+    norm=[]
+    for i in range(n):
+        for j in range(i):
+            mu[i][j]=(dot(B[i],B[j])-sum(
+                mu[i][t]*mu[j][t]*norm[t]
+                for t in range(j)))/norm[j]
+        v=F(dot(B[i],B[i]))-sum(
+            mu[i][t]**2*norm[t] for t in range(i))
+        assert v>0
+        norm.append(v)
+    return mu,norm
+
+def reduce_exact(B):
+    n=len(B)
+    B=[r[:] for r in B]
+    mu,norm=gs(B)
+    k=1
+    swaps=steps=reductions=0
+    while k<n:
+        steps+=1
+        for j in range(k-1,-1,-1):
+            q=(mu[k][j]+F(1,2)).__floor__()
+            if q:
+                reductions+=1
+                B[k]=[x-q*y for x,y in zip(B[k],B[j])]
+                for i in range(j):
+                    mu[k][i]-=q*mu[j][i]
+                mu[k][j]-=q
+        x=mu[k][k-1]
+        if norm[k]>=(F(3,4)-x*x)*norm[k-1]:
+            k+=1
+        else:
+            a,b=norm[k-1],norm[k]
+            c=b+x*x*a
+            for i in range(k-1):
+                mu[k-1][i],mu[k][i]=mu[k][i],mu[k-1][i]
+            mu[k][k-1]=x*a/c
+            norm[k-1],norm[k]=c,a*b/c
+            for i in range(k+1,n):
+                y=mu[i][k]
+                z=mu[i][k-1]-x*y
+                mu[i][k]=z
+                mu[i][k-1]=y+mu[k][k-1]*z
+            B[k-1],B[k]=B[k],B[k-1]
+            swaps+=1
+            k=max(k-1,1)
+    assert (mu,norm)==gs(B)
+    assert all(abs(mu[i][j])<=F(1,2)
+               for i in range(n) for j in range(i))
+    assert all(norm[i]>=(F(3,4)-mu[i][i-1]**2)*norm[i-1]
+               for i in range(1,n))
+    return B,(steps,swaps,reductions)
+
+def det(A):
+    n=len(A)
+    if n==0: return 1
+    B=[list(row) for row in A]
+    prev=sign=1
+    for k in range(n-1):
+        if not B[k][k]:
+            v=next((i for i in range(k+1,n) if B[i][k]),None)
+            if v is None: return 0
+            B[k],B[v]=B[v],B[k]
+            sign=-sign
+        pivot=B[k][k]
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                x=B[i][j]*pivot-B[i][k]*B[k][j]
+                assert x%prev==0
+                B[i][j]=x//prev
+        for i in range(k+1,n):
+            B[i][k]=0
+        prev=pivot
+    return sign*B[-1][-1]
+
+N=2048
+Q=10**600
+cases=[
+ ((5,7),199,199,200,"5466019933870574",(1210,936,1087),185,120),
+ ((5,7,9),149,148,150,"4280439580659297",(2361,1610,1972),135,95),
+ ((5,7,9,11),119,119,120,"6898966079170008",(3644,2314,2972),105,80),
+ ((3,5,7,9,11),99,98,100,"5874075696334677",(5313,3199,4118),85,69)]
+rowchecks=gramchecks=0
+for orders,e,f,digits,leading,want,box,jmax in cases:
+    z=approximants(orders,N,Q)
+    d=len(orders)
+    B=[[int(i==j) for j in range(d)]+[z[i]]
+       for i in range(d)]+[[0]*d+[Q]]
+    R,stats=reduce_exact(B)
+    assert stats==want
+    # Verifier: basis membership, lattice index, Gram lower bound.
+    assert abs(det(R))==Q
+    for v in R:
+        assert (v[-1]-dot(v[:-1],z))%Q==0
+        rowchecks+=1
+    H,E=10**e,10**f
+    C=d*H**2+(d*H+E)**2
+    G=[[dot(v,w) for w in R] for v in R]
+    old=1
+    norms=[]
+    for i in range(1,len(R)+1):
+        new=det([r[:i] for r in G[:i]])
+        assert new>C*old
+        norms.append(F(new,old))
+        old=new
+        gramchecks+=1
+    assert old==Q**2
+    assert norms==gs(R)[1]
+    mn=min(norms)
+    low=isqrt(mn.numerator//mn.denominator)
+    assert len(str(low))==digits and str(low).startswith(leading)
+    assert factorial(jmax)<=H<factorial(jmax+1)
+    assert factorial(16)*10**box<=H<factorial(16)*10**(box+1)
+    print(orders,e,600-f,box,jmax,low)
+assert (rowchecks,gramchecks)==(18,18)
+
+BX-04.95 — BKQRH_CERTIFICATE_COMPLEXITY_AND_LIMITATION (!)
+The determinant/Gram verification requires only d+1 basis
+rows, d+1 congruences and d+1 Gram-minor comparisons.
+For d=5 the single six-dimensional verified basis supplies
+the simultaneous exclusion of every nonzero integer vector
+in the height box, with any rational constant under the
+trade-off in R20.2. No enumeration of h is required.
+Increasing N and Q changes the finite certificate;
+without an additional theorem about the actual zeta vector
+one cannot infer that valid Gram lower bounds eventually
+exclude every fixed relation. If an exact integer relation
+a.dot(alpha)=b existed, the integer vector in L_Q would
+have all coordinates bounded independently of Q as long
+as the directed approximants have error below one unit.
+Thus an unbounded sequence of VERIFIED shortest-vector
+lower bounds would exclude every such relation, but
+existence of that sequence is not proved by the present
+four finite lattice computations. This is the precise
+missing cofinality in the lattice formulation.
+
+CORRECTION: Exhaustive small coefficient-box Farey tests
+are unnecessary for broad finite-height relation exclusion.
+One verified lattice basis gives simultaneous quantitative
+separation, including arbitrary rational numerators under
+a denominator/coefficient-height product restriction.
+The earlier small-box Farey lower bounds remain stronger
+in their own narrow coefficient range. No unbounded
+separation follows from finite lattice reduction.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The high-height
+certificates and exact synchronized spectral boxes do not
+establish unbounded rational denominator exclusion,
+rational-linear independence, or vanishing of the scalar
+BKQRH plateau. A new pointwise arithmetic mechanism
+remains necessary. No new CX assumptions, Lean verification
+or literature novelty claim.
 Remaining WX endpoints: 1
