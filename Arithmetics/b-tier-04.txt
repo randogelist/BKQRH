@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.26 | 2026-12-12 | branch main
+Version 1.27 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -9178,4 +9178,488 @@ particular BKQRH) where specified, and the relative
 rigidity theorem gives equivalences, not new knowledge
 of the actual pattern. The canonical BKQRH goal has
 not been changed.
+
+ROUND 26 — 2026-12-12
+Meso unchanged. Sharp UNWEIGHTED horizontal pole-row counting,
+including the logarithmic correction and an explicit constant
+term, via an elementary generalized-prime convolution argument.
+Also transfer this count to growing two-dimensional pole windows.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No Lean, Lake, CI or worker operation.
+All finite arithmetic checks below were actually executed in
+standalone Python integer/Fraction arithmetic in the assistant
+workspace. No hashes or new zeta digits. The finite count cutoffs
+and enclosure precision are auxiliary research choices.
+One exploratory constant test used an incorrect guessed final
+interval (0.20,0.30) and failed at that last assertion. Its
+corrected directed enclosure test was executed successfully;
+only the latter is counted as a passing constant certificate.
+The asymptotic proofs below do not rely on empirical fitting.
+No literature novelty verification.
+
+CX SCOPE: retain ROUND 22's explicit local BKQRH assumption
+only for the identification of the monoid with the actual
+spectral pole geometry and its full vertical frequency grid.
+The counting theorems about Q itself are unconditional, and
+horizontal identification needs only infinite eventual
+periodicity of I by BX-04.120. No twin-prime conjecture is used.
+The active zeta(5) WX is not proved by these conditional
+specializations.
+
+AX-04.08 — CLASSICAL_QUANTITATIVE_PRIME_NUMBER_THEOREM
+Use the classical unconditional quantitative prime number
+theorem in the following weak forms:
+ theta(x)=sum_(p<=x) log p=x+O(x/log^2 x),
+ pi(x)=x/log x+O(x/log^2 x).
+These follow, for example, from the classical de la Vallee
+Poussin zero-free-region version of PNT. This established
+literature input is used explicitly, not assumed as CX.
+Its original sources were not independently retrieved or
+verified here. No RH or prime-correlation conjecture is
+required for these weak error bounds.
+
+BX-04.126 — BKQRH_GENERALIZED_CHEBYSHEV_CONVOLUTION (!)
+Let Q be the free monoid of R25.1, with generators
+ G={2} union {p/2:p odd prime}.
+For x>=1 define
+ N(x)=#{L in Q:L<=x},
+ B(T)=sum_(L<=exp T)1/L,
+ A(T)=exp(-T)*N(exp T), T>=0.
+The sums are finite by local finiteness of Q.
+Put K=1/(2*C2), a=2*log2, where C2 is the positive
+Euler-product constant of BX-04.122.
+The prior weighted counting law R25.8 gives
+ B(T)~(K/2)*T^2.                                       (R26.1)
+Define the generalized Chebyshev function
+ Psi_Q(x)=sum_(g in G,h>=1:g^h<=x) log g.
+Free factorization gives
+ sum_(L<=x) log L
+   =sum_(g^h<=x) log g*N(x/g^h)
+   =sum_(L<=x) Psi_Q(x/L).                              (R26.2)
+Indeed each occurrence of a generator in log L is counted
+once for each positive power of that generator dividing L.
+All these sums are finite. The generalized prime first
+powers p/2 have total log weight
+ sum_(3<=p<=2*x) log(p/2)
+  =theta(2*x)-(log2)*pi(2*x);
+the p=2 summand in the right-hand expression is zero.
+The powers of generator 2 contribute O(log x).
+For the remaining h>=2 the total is O(sqrt(x)*log x):
+for each h the condition implies p<=2*x^(1/h),
+the log weights are <=log p, and theta(y)=O(y);
+there are O(log x) possible h since g>=3/2.
+By AX-04.08,
+ Psi_Q(x)=2*x-2*log2*x/log x+O(x/log^2 x).
+With v>=0 put f(v)=exp(-v)*Psi_Q(exp v). Then f is
+bounded, locally Riemann integrable (only finitely many
+jumps per compact interval), and
+ f(v)=2-a/(1+v)+h(v),
+ h(v)=O((1+v)^(-2)),                                    (R26.3)
+where the use of 1+v instead of v absorbs an O(v^-2)
+error and defines h also near zero.
+
+Stieltjes integration by parts on the counting measure,
+including the unit L=1 at log L=0, gives exactly
+ B(T)=A(T)+F(T), F(T)=integral_0^T A(y)dy.
+Divide R26.2 by exp T and integrate its left side by
+parts to obtain
+ T*A(T)-J0(T)=integral_[0,T] f(T-y)dB(y),
+ J0(T)=integral_0^T exp(-(T-y))*A(y)dy.                   (R26.4)
+Here dB includes the atom of mass one at y=0.
+For any C^1 kernel g on [0,T], another integration by
+parts, substituting B=A+F, gives the useful identity
+ integral_[0,T] g(T-y)dB(y)
+ =g(0)*A(T)+integral_0^T [g(T-y)+g'(T-y)]*A(y)dy.        (R26.5)
+These are exact generalized-integer analogues of standard
+Chebyshev convolution identities; no Tauberian inference
+from a singularity alone is used in the next proof.
+
+BX-04.127 — BKQRH_SHARP_UNWEIGHTED_POLE_COUNT (!!)
+In fact the full THREE-TERM asymptotic holds:
+ N(X)=K*X*log X+a*K*X*log log X+C_Q*X+o(X),
+ C_Q=K*[a-3-integral_0^infinity h(v)dv].                 (R26.6)
+The integral converges absolutely by R26.3.
+Here and below X->infinity through real cutoffs. The
+proof deals with the step function itself, not just
+a smoothed counting function.
+
+Step 1: get the leading local count from the prior
+weighted law. Since f is bounded, R26.4 and
+0<=J0(T)<=F(T)<=B(T) imply
+ T*A(T)<= (1+sup f)*B(T)=O(T^2).
+Thus A(T)=O(T+1), also for small T by local finiteness.
+In particular J0(T)=O(T+1).
+For any fixed V>0, the dB mass in [T-V,T] is O_V(T+1),
+by B=A+F and the preceding A bound (allow the left
+endpoint atom). On [0,T-V] the difference f(T-y)-2
+is bounded in magnitude by sup_(v>=V)|f(v)-2|, which
+tends to zero as V grows. Hence
+ integral f(T-y)dB(y)=2*B(T)+o(T^2).
+Use R26.1 and R26.4 to conclude
+ A(T)~K*T, F(T)~(K/2)*T^2.                              (R26.7)
+
+Step 2: obtain a first error bound that is strong enough
+to justify local convolution expansions. Write
+ J(T)=integral_[0,T] dB(y)/(1+T-y),
+ R(T)=integral_[0,T] h(T-y)dB(y).
+R26.5 with g(v)=1/(1+v) and A(T)=O(T+1) gives
+ J(T)=O((T+1)*log(T+2)).
+For R(T), the mass of dB in any interval [u,u+1]
+inside [0,T] is O(T+1): use B=A+F and the A bound.
+Cover by such intervals in the variable v=T-y;
+h(v)=O((1+v)^-2) is summable over their suprema.
+This gives R(T)=O(T+1). The exact relation R26.4 now is
+ (T-2)*A(T)=2*F(T)-a*J(T)+R(T)+J0(T)
+           =2*F(T)+O(T*log T) for large T.              (R26.8)
+F is locally absolutely continuous and F'=A almost
+everywhere. For T>2, divide its differential equation:
+ (F(T)/(T-2)^2)'=O(T*log T/(T-2)^3).
+The limit of the expression being differentiated is K/2
+by R26.7. Integrate the derivative from T to infinity
+to obtain F(T)/(T-2)^2=K/2+O(log T/T).
+Returning to the EXACT pointwise identity R26.8 gives
+ A(T)=K*T+O(log(T+2)).                                  (R26.9)
+Thus no regularity or derivative of the discrete
+counting function A has been assumed.
+
+Step 3: refine the inhomogeneous term to o(T) error.
+Inserting A(y)=K*y+O(log(y+2)) into R26.5 with
+g(v)=1/(1+v) gives
+ J(T)=K*integral_0^T (1+y)/(1+T-y)dy+O(log^2(T+2))
+     =K*((T+2)*log(1+T)-T)+O(log^2(T+2))
+     =K*T*log T-K*T+o(T).
+For the first equality the model B for A(y)=K*y is
+K*y+K*y^2/2; its Stieltjes density is K*(1+y).
+The error bound follows directly from R26.5:
+its endpoint error is O(log T), and the integral
+kernel has L1 norm O(log(T+2)).
+The exponential kernel in J0 gives J0(T)=K*T+o(T).
+
+For the remainder R(T), set H0=integral_0^infinity h(v)dv.
+On each fixed compact interval of v>=0, the reflected
+measures T^-1*dB(T-v) converge locally weakly to K*dv.
+More explicitly, for fixed 0<=u<v,
+ [B(T-u)-B(T-v)]/T -> K*(v-u)
+by B=A+F and R26.9; the endpoint jump masses divided
+by T tend to zero by the same uniform A estimate (or
+by bounding them by arbitrarily short intervals).
+Thus the integral of the bounded locally Riemann
+integrable h against these measures converges on each
+compact interval to the integral against K*dv.
+This can be justified by step function approximations
+to h; it has only finitely many jumps on each compact.
+For the rest of the integral use the interval mass
+bound O(T+1) above and the summable (1+v)^-2 envelope.
+The normalized contribution from v>=V is O(1/V)
+uniformly as T->infinity. Let V grow to conclude
+ R(T)=K*T*H0+o(T).
+Consequently the exact pointwise R26.8 becomes
+ (T-2)*A(T)=2*F(T)-a*K*T*log T+D*T+o(T),
+ D=K*(a+H0+1).                                        (R26.10)
+Again divide by (T-2)^3 to express the derivative
+of F(T)/(T-2)^2 and integrate to infinity, using
+F(T)/(T-2)^2 -> K/2. Elementary integration gives
+ integral_T^infinity v*log v/(v-2)^3 dv
+      =(log T+1)/T+O(log T/T^2),
+ integral_T^infinity v/(v-2)^3 dv=1/T+O(T^-2).
+The integral of o(v)/(v-2)^3 is o(1/T) by a uniform
+tail bound. We obtain
+ F(T)=K*T^2/2+a*K*T*log T+(a*K-D-2*K)*T+o(T).
+Substitute into R26.10 and divide by T-2:
+ A(T)=K*T+a*K*log T+2*a*K-D-2*K+o(1).
+The constant is K*(a-H0-3), exactly R26.6.
+This proves the claimed three-term unweighted count.
+
+In particular the first two terms are
+ N(X)=X*log X/(2*C2)
+           + (log2/C2)*X*log log X +O(X).
+Under BKQRH (or any infinite eventually periodic I),
+N(2^T) is exactly the number of distinct pole rows
+with -T<=Re s<=0 by BX-04.120. Thus
+ N(2^T)= (log2/(2*C2))*2^T*
+                 [T+2*log T+O(1)].
+The arithmetic row count itself is unconditional.
+The interpretation as the actual BKQRH-related spectral
+pole count has the explicit periodicity hypothesis.
+This is not a twin-prime-count asymptotic.
+
+BX-04.128 — BKQRH_EXPLICIT_POLE_COUNT_CONSTANT (!!)
+We can replace the integral in R26.6 by a convergent
+prime sum and classical constants. Retain the function
+B(u) in the logarithmic Euler-product factorization
+of BX-04.122, but denote it here by J_E(u) to avoid
+confusing it with the counting B(T) of BX-04.126.
+Thus for Re u>1,
+ log E(u)=2^u*log zeta(u)+J_E(u),
+ J_E(1)=log K.
+The normal convergence proof in BX-04.122 gives
+holomorphy of J_E in Re u>1/2. Differentiating its
+absolutely convergent local terms at u=1 gives, with
+ell=log2,
+ J_E'(1)=ell-2*ell^2
+  +sum_(p odd prime)[2*ell*(log(1-1/p)+1/(p-2))
+                         -2*log p/((p-1)*(p-2))].      (R26.11)
+Indeed the local odd-prime logarithm is
+2^u*log(1-p^-u)-log(1-(2/p)^u).
+The derivative at 1 simplifies to the summand above.
+It is absolutely summable, as O(log p/p^2).
+Use the standard expansion
+ (u-1)*zeta(u)=1+gamma*(u-1)+O((u-1)^2),
+ where gamma is Euler's constant.
+Expanding R25.7 one order further gives for t down to 0
+ E(1+t)=K/t^2+
+   K*[a*log(1/t)+J_E'(1)+2*gamma]/t+O(log^2 t).
+On the other hand the exact counting relation is
+ E(1+t)=(1+t)*integral_0^infinity exp(-t*T)*A(T)dT.
+Insert the already proved R26.6, equivalently
+A(T)=K*T+a*K*log T+C_Q+o(1) as T->infinity.
+The bounded initial compact interval contributes O(1)
+(the model log T is integrable near zero); a remainder
+o(1) at infinity contributes o(1/t).
+The elementary Laplace integral of log T is
+ [log(1/t)-gamma]/t, obtained by differentiating
+the gamma integral at exponent one. Hence
+ E(1+t)=K/t^2+
+ [a*K*log(1/t)+C_Q+K-a*K*gamma]/t+o(1/t).
+Equating these two expansions proves
+ C_Q=K*[J_E'(1)+(2+2*log2)*gamma-1].                    (R26.12)
+This computation IDENTIFIES the constant in an already
+proved pointwise asymptotic. It does not infer a local
+counting expansion from Abelian asymptotics alone.
+
+The reciprocal-weighted count also has the sharpened
+three-term expansion, by B(T)=A(T)+F(T) and integration
+of R26.6:
+ sum_(L<=X)1/L =
+ (K/2)*(log X)^2+a*K*(log X)*log log X
+ +(C_Q+K-a*K)*log X+o(log X).                          (R26.13)
+The integral of an o(1) remainder in A is o(T);
+all smaller terms from A(T) itself are o(T) after
+retaining its leading K*T. This extends R25.8.
+
+Explicit directed enclosure: use the first 1228 odd
+primes p<=10000, the C2 bounds of BX-04.122, and
+integer-scaled rational logarithm enclosures.
+For x=n/d in [1,2], put v=(n-d)/(n+d)<=1/3 and
+ log x=2*sum_(j>=0) v^(2*j+1)/(2*j+1).
+At scale Q0=10^22 retain J=32 terms, flooring each.
+The tail is <=3*(1/3)^(2*J+1)<1/Q0, since the
+exact comparison 3*Q0<=3^(2*J+1) holds. The lower
+scaled integer sum and upper sum plus J+1 thus give
+a directed enclosure. Reduce any positive integer
+argument by powers of two to the interval [1,2].
+For log(1-1/p) negate the enclosure of log(p/(p-1)).
+For every p>=3,
+ 0<log(1-1/p)+1/(p-2)<=2/(p*(p-2)),
+using the bounds -1/(p-1)<=log(1-1/p)<=-1/p
+from integrating 1/(1-x). For p>=4 and ell<1,
+the summand in R26.11 lies between
+ -8*log p/p^2 and 8/p^2.
+Thus the prime sum tail beyond M0=10000 lies between
+ -8*(log M0+1)/M0 and 8/M0,
+by comparison with integrals of the decreasing
+functions over all integer arguments. For gamma use
+ 0<H_(M0)-log M0-gamma<1/M0,
+from the elementary harmonic-sum integral comparison,
+with outward rounding of the harmonic sum.
+
+The successful exact rational arithmetic run gave
+directed decimal enclosures:
+ -0.87924068 <= J_E'(1) <= -0.87027240,
+  0.57716566 <= gamma <= 0.57726567,
+  0.05696438 <= C_Q <= 0.06401648.
+In particular
+              0.0569 < C_Q < 0.0641.                  (R26.14)
+These are deliberately conservative bounds, sufficient
+to identify the positive third-order coefficient. The
+earlier guessed interval (0.20,0.30) was rejected by
+the arithmetic and is not retained. The final strict
+comparisons were rerun successfully with exact Fractions.
+No floating approximate value is used as certificate.
+
+BX-04.129 — BKQRH_RECTANGULAR_POLE_COUNT_TRANSFER (!)
+Under local CX BKQRH, all candidate pole coordinates
+of Z_I in Re s<=0 lie on
+ s=-log_2 L+2*pi*i*n/c, L in Q, n integer, c=log4.
+All these candidate poles are simple if present, by
+BX-04.114; the classical zeta factor is holomorphic
+in this region. By BX-04.120 for each row L>1, at most
+deg(P_L)+1 <= floor(log L/log(3/2))+1 of the candidate
+points can be canceled on the entire row, including a
+possible real trivial-zeta zero. The row L=1 has none
+canceled. Hence if P(T,H) counts genuine poles in the
+rectangle -T<=Re s<=0, |Im s|<=H (with boundary
+included), T,H>=0, then
+ 0 <= (2*floor(c*H/(2*pi))+1)*N(2^T)-P(T,H)
+    <= (T*log2/log(3/2)+1)*N(2^T).
+Consequently
+ P(T,H)=(c/pi)*H*N(2^T)+O((1+T)*N(2^T)).              (R26.15)
+In particular as T->infinity with H/T->infinity,
+ P(T,H)~ ((log2)^2/(pi*C2))*H*T*2^T.
+If H/T^2->infinity the cancellation error in
+R26.15 is o(H*2^T), so the entire three-term
+asymptotic R26.6 transfers:
+ P(T,H)=(c/pi)*H*2^T*
+ [K*(log2)*T+a*K*log T+C_Q+a*K*log(log2)+o(1)].
+No such relative error is proved for a fixed imaginary
+height as T grows. For a general eventually periodic
+I the finer grid and the active Fourier modes of
+BX-04.123 must be accounted for; the displayed
+rectangular formula assumes BKQRH's all-index case.
+
+BX-04.130 — EXACT_ROW_COUNT_AND_CONSTANT_CERTIFICATE_TEST (!)
+Actual executed arithmetic checks:
+A. Enumerated the free monoid at X=8192 by nondecreasing
+odd-prime factors, followed by multiplication by powers
+of 2. There were 78351 distinct rational rows and the
+largest possible odd-generator length was 22. All rows
+were encoded exactly as integers scaled by 2^22; no
+duplicate occurred. At each of ten cutoffs X=2^m,
+m=4,...,13, independently checked R26.2 by comparing
+the INTEGER coefficients of each formal log generator:
+the sum of generator exponents on the left equals the
+sum of counts N(X/g^h) on the right. All 4184 coefficient
+checks passed. The exact counts were:
+ X       N(X)
+ 16      62
+ 32      146
+ 64      333
+ 128     754
+ 256     1668
+ 512     3669
+ 1024    7952
+ 2048    17136
+ 4096    36747
+ 8192    78351
+These are finite synthetic counts of the unconditional
+arithmetic monoid Q; they do not prove an asymptotic
+or determine the actual I.
+B. The directed rational evaluation of R26.11--.12
+with 1228 primes and M0=10000 passed the final strict
+enclosure comparisons R26.14. A preliminary guessed
+interval assertion failed, as disclosed above; no
+result from that failed comparison is claimed.
+
+Reproduction (executed Python 3 integer equivalent,
+excluding optional printed floating diagnostics):
+from math import isqrt
+from bisect import bisect_right
+from collections import Counter
+X=8192
+s=bytearray(b'\x01')*(2*X+1)
+s[:2]=b'\x00\x00'
+for p in range(2,isqrt(2*X)+1):
+    if s[p]:
+        s[p*p::p]=b'\x00'*(((2*X-p*p)//p)+1)
+ps=[p for p in range(3,2*X+1,2) if s[p]]
+H=0
+while 3**(H+1)<=X*2**(H+1): H+=1
+S=2**H
+rows=[]; vecs=[]
+def visit(n,h,start,exps):
+    v=n*(S>>h); j=0
+    while v<=X*S:
+        rows.append(v)
+        vecs.append((v,j,tuple(exps)))
+        v*=2;j+=1
+    cap=(X*2**(h+1))//n
+    for i in range(start,bisect_right(ps,cap)):
+        visit(n*ps[i],h+1,i,exps+[ps[i]])
+visit(1,0,0,[])
+rows.sort()
+assert len(rows)==len(set(rows))==78351 and H==22
+checks=0; observed=[]
+for x in [16,32,64,128,256,512,1024,2048,4096,8192]:
+    left=Counter()
+    for v,j,e in vecs:
+        if v<=x*S:
+            left[2]+=j; left.update(e)
+    right=Counter()
+    den=2
+    while den<=x:
+        right[2]+=bisect_right(rows,(x*S)//den)
+        den*=2
+    for p in ps:
+        if p>2*x: break
+        n=p; d=2
+        while n<=x*d:
+            right[p]+=bisect_right(rows,(x*S*d)//n)
+            n*=p;d*=2
+    assert left==right
+    checks+=len(right)
+    observed.append(bisect_right(rows,x*S))
+assert checks==4184
+assert observed==[62,146,333,754,1668,3669,7952,17136,36747,78351]
+
+# Executed directed constant verification.
+from fractions import Fraction as F
+Q0=10**22; M0=10000; J=32
+def log_unit(n,d):
+    assert d<=n<=2*d
+    x=n-d;y=n+d;a=x;b=y;lo=0
+    for j in range(J):
+        lo+=2*Q0*a//(b*(2*j+1))
+        a*=x*x;b*=y*y
+    assert 3*Q0<=3**(2*J+1)
+    return F(lo,Q0),F(lo+J+1,Q0)
+l2,u2=log_unit(2,1)
+def log_int(n):
+    j=n.bit_length()-1
+    l,u=log_unit(n,2**j)
+    return l+j*l2,u+j*u2
+ps=[p for p in range(3,M0+1,2)
+    if all(p%d for d in range(2,isqrt(p)+1))]
+assert len(ps)==1228
+B_lo=l2-2*u2*u2;B_hi=u2-2*l2*l2
+for p in ps:
+    lp,up=log_int(p);ll,ul=log_unit(p,p-1)
+    v=F(1,p-2)-ul;w=F(1,p-2)-ll
+    assert 0<v<=w
+    lo=2*l2*v-2*up/F((p-1)*(p-2))
+    hi=2*u2*w-2*lp/F((p-1)*(p-2))
+    B_lo+=F((Q0*lo).__floor__(),Q0)
+    B_hi+=F(-(-Q0*hi).__floor__(),Q0)
+llM,ulM=log_int(M0)
+B_lo-=8*(ulM+1)/M0;B_hi+=F(8,M0)
+hlo=sum(Q0//n for n in range(1,M0+1))
+Hlo=F(hlo,Q0);Hhi=F(hlo+M0,Q0)
+glo=Hlo-ulM-F(1,M0);ghi=Hhi-llM
+assert glo>0
+Klo=1/(2*F(66016830,10**8))
+Khi=1/(2*F(66013528,10**8))
+Dlo=B_lo+(2+2*l2)*glo-1
+Dhi=B_hi+(2+2*u2)*ghi-1
+assert Dlo>0
+Clo=Klo*Dlo;Chi=Khi*Dhi
+assert F(569,10000)<Clo<=Chi<F(641,10000)
+S0=10**8
+for l,u,expected in [(B_lo,B_hi,(-87924068,-87027240)),
+                     (glo,ghi,(57716566,57726567)),
+                     (Clo,Chi,(5696438,6401648))]:
+    assert ((S0*l).__floor__(),-(-S0*u).__floor__())==expected
+
+SIGNIFICANCE / CORRECTION:
+The weighted row-counting law alone does not justify
+unweighted local asymptotics by differentiation.
+The generalized-prime convolution identity plus PNT
+supplies that missing local control, yielding the
+X*log log X term and a genuine constant-times-X term.
+The arithmetic count is a theorem for the free monoid
+regardless of BKQRH; its interpretation as the spectral
+pole-row count needs the earlier periodicity hypothesis.
+The twin-prime constant is an Euler-product factor, not
+evidence for the twin-prime conjecture. The two main
+asymptotic endpoints are graded !!; the supporting
+convolution, rectangular transfer and tests are graded !.
+The combined prime spectral geometry remains a
+!!!-CANDIDATE, with literature novelty unverified.
+Updated totals: 130 BX, !:34, !!:96, !!!:0, !!!!:0.
+No CX beyond the explicit local conditional scope;
+no Lean verification or evidence promotion.
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The individual zeta(5) bit is unchanged. The new
+counting theorems do not establish the actual
+periodicity hypothesis or any new irrationality.
+The canonical BKQRH goal has not been changed.
 Remaining WX endpoints: 1
