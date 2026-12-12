@@ -3,27 +3,39 @@ BKQRH_EQUIVALENCE_ATLAS
 DATE: 2026-12-12
 BRANCH: main
 MODE: A-Tier
-STATUS: SUBMITTED; NATIVE RESULT UNKNOWN
+STATUS: CONDITIONAL_FORMAL_CLOSURE; NATIVE WORK PASS
 
 SOURCE
 Repository: randogelist/attack-on-stokes
 Commit: 8daa59e93eb331cc6c5c39a718ff6dca74c32d1d
 Package: BKQRH_OZI
 Target: +BKQRH_OZI.RHRamanujan.OddZeta.Atlas.main:leanArts
-Worker: leaner-e-03
+Worker: leaner-e-03 / Leaner-03
 
-SUBMISSION
+SUBMISSION AND RESULT BINDING
 Scheduler: randogelist/test/main
 Request: bkqrh-equiv-atlas-8daa59e-e03-r1
 Request commit: 1e986dbd651cbf1f0ee95ea202d86aff1595dc9c
+Workflow run: 49001323137
+Native job: 150718574095
+State: FINISHED
+Phase: build
+Exit code: 0
+Build count: 8752/8752
+
+BUILT MODULES
+  BKQRH_OZI.RHRamanujan.OddZeta.Atlas.Spine.Equivalences
+  BKQRH_OZI.RHRamanujan.OddZeta.Atlas.main
 
 FORMAL SCOPE
-The atlas is a propositional closure of the already native-work-passed
-conditional interfaces CanonicalBKQRData and CanonicalBKQROddData. It does not
-supply those structures or prove BKQRH, RH, OZI, Ramanujan, or universal
-odd-zeta irrationality unconditionally.
+The atlas is a propositional closure of the explicit theorem-input structures
+CanonicalBKQRData and CanonicalBKQROddData. It does not construct those
+structures or prove BKQRH, RH, OZI, Ramanujan, or universal odd-zeta
+irrationality unconditionally. The exact conditional inputs remain the
+paper-closed fields recorded in those structures, including the direct
+AllOddIrrational -> rho=0 provider.
 
-PUBLIC CLAIMS
+PUBLIC CHECKED CLAIMS
 1. OZI IFF AllOddIrrational.
 2. (RHZeta AND RAM_BKQR) IFF (RHZeta AND OZI).
 3. (RHZeta AND RAM_BKQR) IFF (RHZeta AND AllOddIrrational).
@@ -44,12 +56,49 @@ PUBLIC CLAIMS
 18. CanonicalBKQREquivalenceAtlas packages the six global equivalences.
 19. BKQRRHFiberAtlas packages the six pairwise equivalences on the RH fiber.
 
-MODULES
-BKQRH_OZI/RHRamanujan/OddZeta/Atlas/Spine/Equivalences.lean
-BKQRH_OZI/RHRamanujan/OddZeta/Atlas/main.lean
+PUBLIC DECLARATIONS AUDITED
+  BKQ.RHRamanujan.OZI_IFF_ALL_ODD_IRRATIONAL
+  BKQ.RHRamanujan.RH_AND_RAMANUJAN_IFF_RH_AND_OZI
+  BKQ.RHRamanujan.RH_AND_RAMANUJAN_IFF_RH_AND_ALL_ODD_IRRATIONAL
+  BKQ.RHRamanujan.RH_AND_OZI_IFF_RH_AND_ALL_ODD_IRRATIONAL
+  BKQ.RHRamanujan.BKQRH_COMPONENTS
+  BKQ.RHRamanujan.BKQRH_IFF_RAMANUJAN_UNDER_RH
+  BKQ.RHRamanujan.BKQRH_IFF_OZI_UNDER_RH
+  BKQ.RHRamanujan.BKQRH_IFF_ALL_ODD_IRRATIONAL_UNDER_RH
+  BKQ.RHRamanujan.BKQRH_IFF_RH_UNDER_RAMANUJAN
+  BKQ.RHRamanujan.BKQRH_IFF_RH_UNDER_OZI
+  BKQ.RHRamanujan.BKQRH_IFF_RH_UNDER_ALL_ODD_IRRATIONAL
+  BKQ.RHRamanujan.NOT_BKQRH_IFF_NOT_RH_OR_NOT_RAMANUJAN
+  BKQ.RHRamanujan.NOT_BKQRH_IFF_NOT_RH_OR_NOT_OZI
+  BKQ.RHRamanujan.NOT_BKQRH_IFF_NOT_RH_OR_NOT_ALL_ODD_IRRATIONAL
+  BKQ.RHRamanujan.NOT_BKQRH_IFF_NOT_RAMANUJAN_UNDER_RH
+  BKQ.RHRamanujan.NOT_BKQRH_IFF_NOT_OZI_UNDER_RH
+  BKQ.RHRamanujan.NOT_BKQRH_IFF_NOT_ALL_ODD_IRRATIONAL_UNDER_RH
+  BKQ.RHRamanujan.CANONICAL_BKQR_EQUIVALENCE_ATLAS
+  BKQ.RHRamanujan.BKQRH_RH_FIBER_EQUIVALENCE_ATLAS
+
+AXIOMS AUDIT
+Every audited declaration reports exactly:
+  [propext, Classical.choice, Quot.sound]
+No additional named project axiom appears in the printed audit.
+
+CLOSURE SIGN
+conditional-formal-closure
+
+BRIDGES
+!=! OZI IFF AllOddIrrational
+!=! RHZeta AND RAM_BKQR IFF RHZeta AND OZI
+!=! RHZeta AND RAM_BKQR IFF RHZeta AND AllOddIrrational
+!=! RHZeta AND OZI IFF RHZeta AND AllOddIrrational
+!=! BKQRH component extraction
+!=! RH-fiber equivalence atlas
+!=! arithmetic-fiber equivalences with RH
+!=! failure decompositions
+!=! global equivalence atlas package
 
 EVIDENCE BOUNDARY
-The source and immutable request are published. A matching request-bound
-FINISHED receipt with compiler exit code and diagnostics is required before
-emitting conditional-formal-closure for this atlas. A native work pass would
-still not be final certification, database admission, or binary publication.
+The matching native E request finished with exit code 0 and the stated axioms
+audits. This is a native work pass for the exact source, worker, request and
+target above. It is not final certification, database admission, authorized
+binary publication, or an unconditional proof of BKQRH, RH, OZI, Ramanujan,
+or universal odd-zeta irrationality.
