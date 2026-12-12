@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.4
+VERSION: 1.5
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -514,8 +514,118 @@ for j,q in cases:
 All are hypothetical rational-phase models, not estimates of actual zeta(5) limiting quantities. Exact arithmetic tests corroborate the paper formulas; no Lean verification is claimed.
 This batch prioritizes the nonsmooth collision arithmetic rather than increasing the previously certified 300-factorial bound. It changes no canonical conjecture or target and adds no assumptions. The provider active notes 0051--0053 were read before work; no provider pin adopted, no CI submission, native worker assignment, or explicit hashing.
 
-20. ACTIVE WX
+20. BX03-19 — UNIFORM COLLISION DECAY FOR ARBITRARY REDUCED DENOMINATORS
+Keep j>=5, L=j!, and hypothetically alpha=zeta(5)=a/q reduced. Put D=q/gcd(q,L), c_j=Res_{s=2} A_{2,j}(s). The rational-case factorization of BX03-16 implies two uniform bounds:
+  c_j <= D^(-3/4);
+  c_j^9 <= K_j / D^8,
+where K_j is the finite rational product defined below. These estimates hold for arbitrary q, without any smoothness restriction. They are unconditional implications, not assumptions of rationality.
+
+At a nonsmooth prime p^e||q (p>j>=5), set
+  g(p)=gcd(5,p-1)+gcd(6,p-1),
+  B_{p,e}=(e+1)*(p-1)+1-g(p),
+  A_{p,e}=p*B_{p,e}/(p-1)^2.
+The local collision factor is c_{p,e}=A_{p,e}/p^e. Since the two groups of roots of unity intersect only at 1, g(p)<=p; also g(p)>=2. Hence
+  e*(p-1)<=B_{p,e}<=(e+1)*(p-1),
+  A_{p,e}<=p*(e+1)/(p-1),
+  A_{p,e+1}/A_{p,e}<=1+1/e.
+For every prime p>=23, (2p/(p-1))^4<=p: this holds at 23 by the exact integer inequality (2*23)^4<=23*22^4 and the left side decreases as p increases. Moreover ((e+2)/(e+1))^4<= (3/2)^4<23 for e>=1. Induction therefore gives A_{p,e}^4<=p^e. For p in {7,11,13,17,19}, exact integer comparisons verify A_{p,e}^4<=p^e for e=1,2. For e>=2, the growth ratio satisfies (A_{p,e+1}/A_{p,e})^4<=(3/2)^4<7<=p, proving the same bound at every larger e. Thus c_{p,e}^4<=p^(-3e).
+
+At smooth primes other than 5, the collision factor is exactly the reciprocal of the residual prime power, so it satisfies the same estimate. At 5, the local factor is 5^(-e5)*(1+eta_j) with eta_j<2*10^(-8) and eta_j=0 for e5=0. When e5>=1, (1+eta_j)^4<5<=5^e5, so the estimate again holds. Multiplying proves c_j<=D^(-3/4).
+
+For the stronger finite-product bound, define for primes p>=7
+  T_p=max(1, max_{1<=e<=5} A_{p,e}^9/p^e).
+For e>=5, (A_{p,e+1}/A_{p,e})^9<=(6/5)^9<7<=p, hence the ratio A_{p,e}^9/p^e decreases thereafter. For p>=521, (2p/(p-1))^9<=p by the integer check (2*521)^9<=521*520^9 and monotonicity of the two sides. Also (A_{p,e+1}/A_{p,e})^9<=2^9=512<521 for all e>=1. It follows that A_{p,e}^9<=p^e for every e>=1 at p>=521. Therefore define the finite rational constant
+  K_j=product_{p prime, j<p<521} T_p.
+At smooth primes other than 5 the local ninth-power estimate has constant 1. At 5, (1+eta_j)^9<= (101/100)^9<5 when e5>=1, and e5=0 is trivial. Applying the estimates to each prime power of D and multiplying gives c_j^9*D^8<=K_j. The empty product is 1. These proofs use only BX03-16 and integer inequalities; no new CX.
+
+21. BX03-20 — UNCONDITIONAL ACTUAL FIXED-LEVEL RESIDUE BOUNDS
+The previous J=2048 exact Euler/Farey certificate in BX03-14 established that if the actual zeta(5) is rational with reduced denominator q, then q>10^308. Thus D>10^308/j!. In the irrational case the actual c_j is zero by BX03-13. Combining the two exhaustive cases with BX03-19 gives the following unconditional bounds on the ACTUAL fixed-level auxiliary collision residues.
+Exact rational computation of K_j yields:
+j | number of T_p>1 factors | K_j upper bound | strict upper bound on actual c_j
+5 | 93 | 10^44 | 10^(-267)
+10 | 92 | 10^42 | 10^(-263)
+20 | 88 | 10^34 | 10^(-253)
+50 | 81 | 10^26 | 10^(-213)
+100 | 71 | 10^19 | 10^(-131)
+150 | 61 | 10^13 | 10^(-38)
+All inequalities are checked by integer cross multiplication. In particular 10^43<K_5<10^44 and
+  10^44 * (120)^8 * 10^2403 < 10^2464.
+Therefore, if zeta(5) is rational, c_5^9<=K_5/D^8<10^(-2403), and if irrational, c_5=0. In either case
+  0<=Res_{s=2} A_{2,5}(s)<10^(-267).
+Also the simpler 3/4 estimate gives the unconditional c_5<10^(-229).
+Significance: !! This bounds an actual project-defined analytic quantity, not merely a hypothetical-model residue. It is not a bound of this size on the canonical outer-limit rho. A small positive c_j remains compatible with a rational zeta(5) whose c_j becomes 1 at a much later factorial level. Neither WX is thereby closed.
+
+22. BX03-21 — UNCONDITIONAL HANKEL POSITIVITY TO EXPLICIT ORDER
+At j=5, suppose zeta(5) is rational. Write M for the number of phase atoms of mu_{2,5}, each of positive weight. Cauchy-Schwarz gives 1<=M*c_5. By BX03-20, M>10^267. Fix a phase atom x0. Each positive unsigned circle distance from x0 has at most two phase atoms realizing it, and zero distance is realized by exactly x0. The pair-distance law has R distinct atoms, including all the distances from x0, since every phase atom has positive weight. Thus M<=2R-1 and R>5*10^266. The Hankel rank theorem BX03-11 then implies positivity for every N<=5*10^266. In the irrational case, all Hankel matrices are Hilbert matrices and every leading determinant is strictly positive.
+Consequently, unconditionally for the actual k=2, j=5 moments:
+  det H_N^(2,5)>0 for every integer 1<=N<=5*10^266.
+This is a proof of finite-order positivity by structural inference, not an assertion that the huge determinants were evaluated. It does not imply infinite rank or irrationality. The exact limiting moments themselves have not been independently computed.
+More generally any certified upper bound c_j<1/B, B>0, gives positivity through every integer N<=B/2 by the same two-case argument.
+
+23. BX03-22 — FINITE-OBSERVATION OBSTRUCTION AND EXPLICIT DYADIC MODEL
+Consider the auxiliary family of fixed-progression polynomial phase laws with the leading coefficient alpha allowed to vary over real numbers, and the same polynomial P_2, correction E_2, and weights as in BKQRH. This is a model family, not a redefinition of the actual finite harmonic phases in README.md.
+For a reduced dyadic alpha=a/2^m with a odd and j>=5, if m>v_2(j!), every denominator prime already divides L. The residual group order is D_j=2^(m-v_2(j!)) and the 5-weight correction vanishes. The phase law is exactly uniform on a translated grid of order D_j (BX03-09), and its collision probability is 1/D_j. For any n>=2 the kernel K_n(x)=(1-2||x||)^(n-1) on [0,1] is Lipschitz with constant 2(n-1) by the distance and power Lipschitz estimates. Comparing its average on the uniform D_j-grid with its integral on each mesh interval of length 1/D_j gives
+  |C_j(n)-1/n| <= (n-1)/D_j.
+Indeed the absolute difference on each interval is bounded after integration by 2(n-1)/(2D_j^2); sum over D_j intervals. For n=1 both moments equal 1 exactly.
+
+For any finite set of factorial levels and moment orders, and any prescribed positive approximation tolerances, choose m large enough that these bounds and 1/D_j are all within their respective tolerances. Odd dyadic numerators approximate any prescribed irrational alpha to distance <=2^(-m), so all finitely many strict interval-enclosure tests on alpha with positive slack can be preserved as well. Yet the model is rational, and for all sufficiently large j the outer-limit collision is 1 rather than 0. Thus there is no uniform finite-precision decision of the rationality bit in this general polynomial-phase model class based solely on these finite observations. Exact equality or an independent arithmetic theorem could still settle the actual zeta value; no impossibility theorem specific to the zeta function is claimed.
+
+The same fact is witnessed explicitly within the most recent certified zeta(5) interval, without relying only on an existence argument:
+  J=2048, A=A_J, B=B_J as in BX03-06;
+  q0=2^2050;
+  a0=least odd integer strictly greater than q0*A.
+The exact rational calculation (see reproduction below) gives
+  A<a0/q0<B, gcd(a0,q0)=1, q0>10^308.
+This hypothetical rational leading coefficient therefore lies strictly inside the certified zeta(5) enclosure. Its denominator has 618 digits. Since v_2(300!)=296, q0 does not divide any j! for j<=300. It passes the entire factorial noncollapse exclusion through j=300; it also satisfies all six new small-collision upper bounds of BX03-20 (its actual model c_j=2^(-2050+v_2(j!))). All six comparisons were independently checked by integer arithmetic.
+This does NOT assert that zeta(5) equals the constructed rational. It demonstrates that the existing interval exclusions and small positive fixed-level bounds do not by themselves exclude rationality. The auxiliary model's phase law is computed from its substituted coefficient, not from evaluating the native harmonic sums as if their zeta limit were this rational.
+CORRECTION: Increasing the precision of small-residue bounds at a finite collection of levels cannot alone close WX03-01 or WX03-02. The outer limit distinguishes rational from irrational despite the possible arbitrarily good finite-level agreement. A structural exact-zero result, or justified uniform control over later levels for the actual zeta value, is still needed.
+
+24. EXACT ARITHMETIC RECEIPT / REPRODUCTION
+This batch executed exact BigInt calculations in the available arithmetic reasoning environment. No floating point decision, Python execution, Lean, native worker assignment, CI, repository script execution, or explicit hashing was used. Reproduction code below is equivalent ordinary Python arithmetic, not a claim that Python was run.
+- Ten local inequalities for exponent 3/4 (five primes, two exponents), checked, and the rational cutoff comparisons for the induction.
+- Exact finite products for m=8,9,10,11,12 in the general bound c_j^m<=K_{j,m}/D^(m-1), testing the analogous finite-cutoff construction. The selected m=9 gives the best strict power-of-ten c_5 bound among those five tested exponents (267 versus 264,266,263,256 for m=8,10,11,12 respectively). No global optimality over all possible estimates is claimed.
+- K_j for the six reported levels, all checked by exact cross multiplication. K_5 in (10^43,10^44).
+- Independently recomputed the J=2048 rational enclosure using integer finite differences, every leading difference positive and <= its common denominator. Constructed a0/q0 as above, checked strict containment and odd numerator; verified 300-factorial noncollapse and all six new small-residue bounds in this model.
+Equivalent reproducible code for BX03-19/20:
+from math import gcd, factorial
+from fractions import Fraction as F
+def A(p,e):
+    return F(p*((e+1)*(p-1)+1-gcd(5,p-1)-gcd(6,p-1)),(p-1)**2)
+assert (2*23)**4<=23*22**4
+assert 3**4<7*2**4
+for p in (7,11,13,17,19):
+    for e in (1,2): assert A(p,e)**4<=p**e
+assert (2*521)**9<=521*520**9
+assert 2**9<521
+assert 6**9<7*5**9
+assert F(101,100)**9<5
+ps=[p for p in range(7,521) if all(p%d for d in range(2,int(p**0.5)+1))]
+T={p:max([F(1)]+[A(p,e)**9/p**e for e in range(1,6)]) for p in ps}
+for j,b,k,cnt in [(5,267,44,93),(10,263,42,92),(20,253,34,88),(50,213,26,81),(100,131,19,71),(150,38,13,61)]:
+    K=F(1)
+    for p,t in T.items():
+        if p>j: K*=t
+    assert sum(t>1 for p,t in T.items() if p>j)==cnt
+    assert 10**(k-1)<K<10**k
+    assert K*factorial(j)**8*10**(9*b)<10**2464
+assert 10**44*120**8*10**2403<10**2464
+assert 120**3*10**916<10**924
+Equivalent reproducible code for the dyadic witness: use the exact finite difference enclosure of BX03-06/07 with J=2048 and name its endpoints A0,B0 (to avoid confusing them with the local factor function A above), then
+q0=2**2050
+a0=(q0*A0).numerator//(q0*A0).denominator+1
+if a0%2==0: a0+=1
+assert A0<F(a0,q0)<B0 and gcd(a0,q0)==1
+assert q0>10**308
+assert all(factorial(j)*a0%q0!=0 for j in range(5,301))
+assert sum(300//2**h for h in range(1,10))==296
+for j,b in [(5,267),(10,263),(20,253),(50,213),(100,131),(150,38)]:
+    v=sum(j//2**h for h in range(1,10))
+    assert 2**(2050-v)>10**b
+
+Evidence status: paper derivations and exact finite integer checks only. The inherited J=2048 denominator lower bound is the dependency for the actual residue estimate. No new CX. No changes to the canonical target, provider pin or evidence classification. Provider patch notes NOTE-0051 through NOTE-0053 read prior to this batch. The focus is actual fixed-level bounds and finite-observation limitations rather than extending the previous factorial exclusion to higher j.
+
+25. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-18 are independent partial progress. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-22 are partial progress. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
