@@ -3238,3 +3238,427 @@ checks, and 106,037 exact seven-point pattern checks
 executed. No Lean verification, actual residue enclosure,
 or literature novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 12 / VERSION 1.11 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+Fix L divisible by 120 and alpha=zeta(5), P(x)=x^5(x-1).
+Use the limiting canonical phase law mu_L of round 08.
+For integer r>=2, let D^[r](L) be the probability that r
+independent draws from mu_L all coincide on the circle.
+Equivalently D^[r](L)=sum_x mu_L({x})^r, where the sum
+is over its atoms. Thus D^[2](L)=D(L).
+This notation is distinct from the original kernel moment
+C_{2,j}(n) (in particular D^[3] is NOT C_{2,j}(3)).
+Define M(L)=sup_x mu_L({x}), the largest atom mass
+(or zero if there are no atoms). In the irrational case
+all D^[r] and M are zero by the canonical phase-law theorem.
+In the hypothetical rational case alpha=a/b reduced, they
+are finite rational values. The auxiliary higher-collision
+hierarchy does NOT redefine the original BKQRH function.
+
+BX-AR67: ALL-ORDER PRIME-POWER COLLISION FORMULA [!!].
+For prime ell>=7, e>=1, and positive integer r, let
+N^(r)_(ell,e) count ordered r-tuples of units modulo ell^e
+whose P values are all equal modulo ell^e.
+Let c=5/6 in F_ell, v_c=P(c), and n_v the count of regular
+unit preimages of v modulo ell (exclude the unique
+critical residue c). Put u=n_(v_c). By the degree-six
+polynomial root bound, every n_v<=6; since c is a double
+root of P(x)-P(c) modulo ell, u<=4. AR28 proves that at
+each modulus ell^e the fiber count is
+ n_(y mod ell)+#{z mod ell^e: ell|z,
+                   P(c_e)+3*c_e^4*z^2=y mod ell^e},
+where c_e=5/6 mod ell^e and the lift at c is the quadratic
+chart. The critical outputs all reduce to v_c.
+For the critical contribution, z^2=0 modulo ell^e has
+ell^floor(e/2) roots, all divisible by ell. For any
+s>=1 with 2*s<e, a target of exact valuation 2*s
+has either zero or 2*ell^s critical roots. Exactly
+(phi(ell^(e-2*s)))/2 such targets occur, since the
+squaring map on the units at the odd prime power has
+kernel of size 2 (factor x^2-1 and use oddness), and
+each unit square has 2 roots which lift to ell^s
+choices each for z. Multiplication by the quadratic
+chart unit and the shift do not alter these counts.
+These cases exhaust the nonzero critical fiber sizes.
+Consequently
+ N^(r)_(ell,e)
+ = ell^(e-1)*sum_v n_v^r
+   +(u+ell^floor(e/2))^r-u^r
+   +sum_(s=1)^floor((e-1)/2)
+        [(ell-1)*ell^(e-2*s-1)/2]*[(u+2*ell^s)^r-u^r].
+This follows by summing the r-th powers of all fiber
+sizes, starting from the regular fiber counts and adding
+the difference of the powers at each critical output.
+The formula includes e=1, with critical multiplicity 1
+at the unique critical residue. It includes r=1, giving
+phi(ell^e), and r=2, giving the count of AR27.
+It is independent of the unit numerator multipliers
+in the rational phase law.
+
+BX-AR68: EXACT MAXIMUM PRIME-POWER ATOM [!!].
+Write m_(ell,e) for the largest fiber size of P on units
+modulo ell^e. At e=1,
+ m_(ell,1)=max_v(n_v+1_{v=v_c}).
+For e>=2 the exact formula is
+ m_(ell,e)=u+ell^(e/2) if e even,
+           u+2*ell^((e-1)/2) if e odd.
+Indeed the largest critical multiplicity is ell^(e/2)
+when e even (the zero target), and 2*ell^((e-1)/2)
+when e odd>=3 (targets of valuation e-1). Both exceed
+the upper bound 6 on regular fiber counts because ell>=7.
+All these sizes are attained, as proved in AR67.
+Thus the largest atom mass of the local normalized
+rough unit law is exactly m_(ell,e)/phi(ell^e).
+The distinction between even and odd exponents is
+essential: the quadratic critical fiber grows like
+ell^(e/2) in the even case, whereas the odd case
+has a smaller maximum relative to that scale.
+
+BX-AR69: GLOBAL WEIGHTED COLLISION HIERARCHY [!!].
+In the hypothetical rational case retain AR29's b=B*R,
+S=B/gcd(B,L), Q=S*R, r_5=v_5(L)>=1 and d=v_5(S).
+Here B contains the prime powers supported on L, R is
+coprime to L, and gcd(S,R)=1. Use the collapsed grid
+level probabilities lambda_0,...,lambda_d of AR24,
+with tails T_0=1, T_i=tau_(r_5)*5^(-6(i-1)) for
+1<=i<=d, T_(d+1)=0 and lambda_i=T_i-T_(i+1).
+Let
+ a_i=(1/S)*sum_(h=0)^i lambda_h*5^h,
+ n_i=S/5^i-S/5^(i+1) for 0<=i<d, n_d=S/5^d.
+The smooth component of the law has exactly n_i
+points of mass a_i in each layer (if two masses
+coincide they may be combined, but not necessary).
+Indeed the nested subgroups G_(S/5^i) of the S-grid
+give layers of these sizes. A point in layer i is in
+exactly the grids of levels 0 through i, and each
+grid contributes its uniform probability times its
+mixture weight. Thus the exact smooth r-collision is
+ A_r(S,r_5,d)=sum_(i=0)^d n_i*a_i^r,
+with largest atom a_d. Also, by geometric tail
+summation,
+ a_d=(1/S)*(1+4*tau_(r_5)*sum_(i=0)^(d-1)5^(-5i)).
+The empty sum for d=0 is zero.
+By the CRT convolution decomposition AR29, the smooth
+component and the rough prime-power laws are independent
+on coprime group orders; addition of their circle
+coordinates is injective on the product of those finite
+grids. Thus probabilities multiply (the common phase
+shift and CRT unit multipliers merely permute points).
+It follows exactly that, for every integer r>=2,
+ D^[r](L)=A_r(S,r_5,d) *
+            product_(ell^e||R) N^(r)_(ell,e)/phi(ell^e)^r,
+ M(L)=a_d * product_(ell^e||R) m_(ell,e)/phi(ell^e).
+The formulas also give 1 for the r=1 sum in the
+rational case. All factors are numerator-independent.
+The case r=2 agrees with AR30; this is a genuine
+extension to the entire hierarchy, not another
+hypothetical uniform-grid assumption.
+
+BX-AR70: ACTUAL MAXIMUM-ATOM CERTIFICATE [!!].
+For j>=100 and L=j!, the rough primes ell>100.
+In the rational case, for e=1 the local largest atom
+is at most 6/(ell-1)<=ell^(-1/2), since
+(ell-1)^2>=36*ell for ell>=101.
+For e odd>=3, using AR68 and u<=4, the normalized
+maximum times ell^(e/2) is
+ (2+u/ell^((e-1)/2))*sqrt(ell)/(ell-1)
+ <=3*sqrt(ell)/(ell-1)<=1.
+For e even>=2 the same product is
+ (1+u/ell^(e/2))/(1-1/ell) <= (ell+4)/(ell-1).
+The smooth maximum a_d < (1001/1000)/S follows from
+tau_(r_5)<1/15000 and the geometric sum with ratio
+5^-5. Hence, denoting by E the set of rough primes
+with positive even denominator exponent,
+ M(L) < (1001/1000) * Q^(-1/2) *
+                     product_(ell in E)(ell+4)/(ell-1).
+Here S^-1<=S^-1/2 was used; Q=S*R.
+We now give a finite explicit bound valid for EVERY
+hypothetical rational denominator, however large.
+The exact prime product over 100<ell<3300 satisfies
+ product_(ell prime, 100<ell<3300)(ell+4)/(ell-1) <159/10.
+There are 438 primes in this product. The exact
+integer comparison 3304^5000<3300*3299^5000 proves
+ (3304/3299)<3300^(1/5000).
+The left ratio (ell+4)/(ell-1) decreases in ell,
+while ell^(1/5000) increases. Thus for ell>=3300
+and even e>=2,
+ (ell+4)/(ell-1)<ell^(1/5000)<=ell^(e/10000).
+Multiplying over E and using (1001/1000)*(159/10)<16
+gives the universal rational-case bound
+ M(j!) <16*Q^(-4999/10000), j>=100.
+AR23 proved the exact actual quotient exclusion
+Q_100>10^2931 if zeta(5) is rational.
+The exact comparison 16^10000<10^12069 now gives
+ M(100!)<10^-1464, because
+ 2931*4999-1464*10000=12069.
+In the irrational case M(100!)=0. Hence unconditionally,
+for EVERY point theta of the actual phase law,
+  0<=mu_(100!)({theta})<=M(100!)<10^-1464.
+This improves the previous implicit bound
+M<=sqrt(D^[2])<10^(-1334.5) from AR38.
+This is a statement about the actual limiting law;
+it requires no smooth-denominator condition and no
+increase in the zeta enclosure precision. The bound
+still has positive width and does not prove M=0.
+
+For r>=2, D^[r](L)<=M(L)^(r-2)*D^[2](L) follows
+termwise from the sum of atom powers (r=2 is simply
+equality, without using a zero-to-zero convention).
+Combining AR38 and AR70 gives the unconditional hierarchy
+ D^[r](100!) <10^[-2669-1464*(r-2)], r>=2.
+In particular D^[3](100!)<10^-4133 and
+D^[4](100!)<10^-5597. The bounds hold simultaneously
+for all finite collision orders, but their decay as
+r grows does not prove absence of atoms: any fixed
+finite nontrivial probability law with maximum atom
+less than one also has decaying high-order collisions.
+For a rational law on a translated Q-grid,
+D^[r](L)>=Q^(1-r) by convexity, so every finite-order
+collision remains positive in that case.
+
+BX-AR71: ALL-ORDER CRITICAL-SCALE LIMIT [!!].
+Extend the round 09 finite pair average to a star
+kernel over r independent selected weighted primes:
+ F^[r]_(L,X)(n)
+ = E[product_(i=2)^r K_n(t_2(p_i)-t_2(p_1))],
+where each prime draw has probability W_2(p)/Z_L(X).
+For r=2 this is exactly F_(L,X)(n). For fixed r>=2
+and any integer n(X)->infinity with n(X)/X->lambda
+in [0,infinity] (extended reals), we obtain
+ lim_(X->infinity) F^[r]_(L,X)(n(X))
+      = D^[r](L)*T_r(lambda),
+ T_r(lambda)=integral_[0,1]^r exp[-(5/6)*lambda*
+                 sum_(i=2)^r |1/u_i-1/u_1|] du.
+Null coordinate endpoints have arbitrary integrand
+values, and T_r(0)=1, T_r(infinity)=0.
+
+Proof: In the irrational case the nonnegative star
+kernel is bounded by the first pair kernel (all other
+factors<=1). AR52 or its fixed-order monotonicity proof
+therefore gives limit zero. In the hypothetical
+rational case, use the class/time product weak
+convergence in AR52 for each independent prime draw:
+the limiting class has masses pi_c, and p_i/X is
+independent uniform on [0,1]. For finite lambda,
+first restrict to p_i>=epsilon*X for every i. The
+omitted total probability has limsup at most r*epsilon.
+If any polynomial phase class differs from that of
+p_1, its pair kernel tends uniformly to zero on the
+bulk, since n(X)->infinity and the distinct classes
+are separated by at least 1/Q. Otherwise every pair
+has circle distance given by the absolute difference
+of the Euler--Maclaurin corrections delta_(p_i), and
+AR50/52 show uniformly on the bulk that each factor
+converges to exp[-(5/6)*lambda*|1/u_i-1/u_1|].
+The product converges uniformly there since r is fixed.
+Weak convergence with boundary of zero limiting mass,
+then epsilon->0, gives the displayed integral times
+sum_c pi_c^r=D^[r](L). For lambda=infinity, use
+F^[r]<=F^[2] and the superlinear conclusion of AR52.
+This avoids any unsupported exchange of limits in r,
+X or n. In the sublinear window n(X)=o(X), the
+simultaneous limit is exactly D^[r](L). Thus each
+fixed r>=2 yields the same zero criterion, not
+an independent proof of its vanishing.
+
+BX-AR72: UNIVERSAL HIGHER-ORDER CROSSOVER CONSTANT [!].
+Let s=5*lambda/6. Under the change of variables
+a_i=1/u_i, the a_i have density a^(-2) on [1,infinity).
+Define g_s(a)=integral_1^infinity exp(-s*|a-b|)*b^(-2) db.
+Then T_r(lambda)=integral_1^infinity a^(-2)*g_s(a)^(r-1) da.
+For fixed a>1, s*g_s(a)->2*a^(-2) as s->infinity:
+substitute v=s*(b-a), extend the integrand by zero
+outside b>=1, and apply dominated convergence with
+majorant exp(-|v|). Moreover s*g_s(a)<=2 for every
+a>=1, since b^(-2)<=1. Dominated convergence against
+a^(-2) gives
+ lim_(s->infinity) s^(r-1)*T_r(6s/5)
+      = 2^(r-1)*integral_1^infinity a^(-2r) da
+      = 2^(r-1)/(2r-1).
+Equivalently
+ lim_(lambda->infinity) lambda^(r-1)*T_r(lambda)
+      = (12/5)^(r-1)/(2r-1).
+This recovers the round 09 coefficient 4/5 at r=2.
+For r=3 the coefficient is 144/125, and r=4 gives
+1728/875. The profile is strictly positive at finite
+lambda and strictly decreasing from 1 to 0 by the
+same dominated-convergence and null-diagonal argument.
+This crossover is an iterated statement after the
+X limit; no uniform rate in X or r is claimed.
+
+BX-AR73: EXACT ARITHMETIC CHECKS [!].
+Enumerate all units modulo ell^e for ell in
+(7,11,13,17,19,23,31,41,61,101,103,127),
+1<=e<=5, ell^e<=180000. This gives 39 prime-power
+histograms. Compare every largest fiber against AR68
+and every integer collision count at r=1,...,6 against
+AR67. All 39 maximum and 234 moment checks passed,
+including the r=2 consistency with AR27.
+Selected exact local examples (ell,e,u,max,N^(3)):
+ (7,1,0,1,6), (7,2,0,7,378), (7,3,0,14,8820),
+ (11,1,1,2,22), (11,2,1,12,1892), (11,3,1,23,64372),
+ (101,1,0,4,472), (101,2,0,101,1077872).
+Enumerate the full weighted canonical law in 26
+hypothetical denominator cases with arbitrary smooth
+and rough factors, using the collapsed exact geometric
+weights from AR24. Compare the direct global r-th
+mass power sum (r=1,...,6) and largest mass with AR69.
+All 156 global moment and 26 maximum-atom checks passed.
+For example at L=120, b=49 gives
+ M=1/6, D^[2]=1/21, D^[3]=1/196.
+At b=343 gives M=1/21, D^[2]=1/98, D^[3]=5/14406.
+At b=7^6 gives M=1/294, D^[2]=1/16807,
+D^[3]=625/10169108964.
+The 438-factor product bound, cutoff comparison,
+smooth constant and final decimal bound in AR70 were
+also checked with exact integers. These are computations
+of local or hypothetical rational phase laws and a
+universal product certificate. Only the resulting
+AR70 upper enclosures apply to the actual zeta(5) law;
+they are not direct evaluations of its limiting atoms.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic this round; no Lean).
+from fractions import Fraction as F
+from collections import Counter,defaultdict
+from math import gcd,isqrt
+def factors(n):
+    z=[];p=2
+    while p*p<=n:
+        if n%p==0:
+            e=0
+            while n%p==0:n//=p;e+=1
+            z.append((p,e))
+        p+=1
+    if n>1:z.append((n,1))
+    return z
+def val(n,p):
+    e=0
+    while n%p==0:n//=p;e+=1
+    return e
+def P(x,q):
+    return pow(x,5,q)*(x-1)%q
+def local(p,e,r):
+    c=5*pow(6,-1,p)%p;vc=P(c,p)
+    n=Counter(P(x,p) for x in range(1,p) if x!=c)
+    u=n[vc];assert u<=4
+    N=p**(e-1)*sum(w**r for w in n.values())
+    N+=(u+p**(e//2))**r-u**r
+    for s in range(1,(e-1)//2+1):
+        N+=(p-1)*p**(e-2*s-1)//2*((u+2*p**s)**r-u**r)
+    m=max(n[v]+(v==vc) for v in range(p)) if e==1 else (
+        u+(p**(e//2) if e%2==0 else 2*p**(e//2)))
+    return N,m
+checks=mc=0
+for p in (7,11,13,17,19,23,31,41,61,101,103,127):
+    for e in range(1,6):
+        q=p**e
+        if q>180000:continue
+        C=Counter(P(x,q) for x in range(1,q) if x%p)
+        for r in range(1,7):
+            N,m=local(p,e,r)
+            assert N==sum(v**r for v in C.values())
+            assert m==max(C.values())
+            if r==2:
+                assert N==p**(e-1)*(e*(p-1)+p-gcd(5,p-1)-gcd(6,p-1))
+            checks+=1
+        mc+=1
+assert (checks,mc)==(234,39)
+def tau(r):
+    return F(781,3906*5**(5*r)-3125)
+def tail(r,d,i):
+    return F(1) if i==0 else (tau(r)/5**(6*(i-1)) if i<=d else F(0))
+def direct(L,b):
+    g=gcd(L,b);r=val(L,5);d=max(0,val(b,5)-r)
+    out=defaultdict(F)
+    for i in range(d+1):
+        C=Counter(P(x,b) for x in range(b)
+                  if gcd(x,b)==1 and (x-1)%(g*5**i)==0)
+        T=sum(C.values())
+        w=tail(r,d,i)-tail(r,d,i+1)
+        for x,n in C.items():out[x]+=w*F(n,T)
+    assert sum(out.values())==1
+    return list(out.values())
+def global_formula(L,b,r):
+    S=R=1
+    for p,e in factors(b):
+        v=val(L,p)
+        if v:S*=p**max(0,e-v)
+        else:R*=p**e
+    d=val(S,5);v=val(L,5)
+    mass=F(0);C=F(0)
+    for i in range(d+1):
+        w=tail(v,d,i)-tail(v,d,i+1)
+        mass+=w*F(5**i,S)
+        n=S//5**i-(S//5**(i+1) if i<d else 0)
+        C+=n*mass**r
+    M=mass
+    for p,e in factors(R):
+        N,m=local(p,e,r)
+        phi=(p-1)*p**(e-1)
+        C*=F(N,phi**r);M*=F(m,phi)
+    return C,M
+cases=[(120,b) for b in (1,16,32,25,125,625,7,49,343,77,112,
+ 175,875,1225,2800,3150,117649,144,2500,945,735,2401,242)]
+cases += [(720,1925),(3628800,17875),(600,3125)]
+n=mc=0
+for L,b in cases:
+    values=direct(L,b);m=max(values)
+    for r in range(1,7):
+        C,M=global_formula(L,b,r)
+        assert C==sum(x**r for x in values) and M==m
+        n+=1
+    mc+=1
+assert (n,mc)==(156,26)
+T=3300
+prime=bytearray(b'\x01')*T
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(T-1)+1):
+    if prime[p]:prime[p*p::p]=b'\x00'*((T-1-p*p)//p+1)
+A=B=1;n=0
+for p in range(101,T):
+    if prime[p]:A*=p+4;B*=p-1;n+=1
+assert n==438 and 10*A<159*B
+assert 3304**5000<3300*3299**5000
+assert 159*1001<16*10000
+assert 16**10000<10**12069
+assert 4*1000*3125<15000*3124
+assert 36*101<=100**2 and 9*101<=100**2
+assert 2931*4999-1464*10000==12069
+print("ROUND12 EXACT HIGHER COLLISION AND MAXIMUM-ATOM CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR70 provides actual maximum-atom and
+higher-order collision upper bounds but no exact zero.
+The outer factorial limit and actual residue remain
+uncontrolled.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR67--72 describe the
+whole collision hierarchy, its arithmetic singularities
+and correct scaling window. No argument forces even
+one actual limiting collision to vanish, or rules out
+every positive maximum atom. Decrease as the collision
+order grows is not such an argument. An independent
+uniform-in-budget arithmetic obstruction or exact
+zero theorem remains necessary. Neither irrationality
+nor cofinality has been proved.
+CX: None introduced. AX: AR23/24/28/29/30/38/50/52,
+elementary root counts, CRT, geometric sums, convexity
+and bounded/dominated convergence. BX-AR67..73 derived
+on paper; 234 local moment checks, 39 local maximum
+checks, 156 global moment checks, 26 global maximum
+checks and exact product comparisons executed. No
+Lean verification, actual residue enclosure or
+literature novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
