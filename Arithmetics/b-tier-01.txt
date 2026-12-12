@@ -7097,3 +7097,670 @@ no !!! or !!!! promoted). The five prior conditional certificate
 entries remain separate. No Lean verification, evidence promotion
 or new goal claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 19 / VERSION 1.18 / BKQRH_URH_JUNCTION / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization
+zeta(5). This round extends the auxiliary junction from Dirichlet
+characters to the complete Dedekind and finite-image Artin sectors.
+No new active target or WX endpoint is adopted. Prior work retained.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission or Lean execution.
+URH scope remains the selected tagged family specified in round 18.
+Do not identify the finite-image Artin/Dedekind sectors with every
+represented Hecke, automorphic or motivic object.
+
+DEFINITIONS
+Write xi_m for a primitive m-th root of unity (not a Riemann
+zeta value). Fix a finite Galois extension K/Q containing
+C=Q(xi_120). Inside a fixed algebraic closure define
+ K_j=K(xi_(5^(j+1))), j>=0, n_j=[K_j:Q].
+Thus K_0=K, and the tower is nested but repetitions are allowed.
+Write D_F=|disc(F)| and n_F=[F:Q] for any number field F.
+For finite Galois F/Q let Split(F) mean rational primes that
+split completely in F, with no ramified primes included.
+Use exactly the original k=2 canonical weight
+ W(p)=1-5^(-5*v_5(p-1)).
+For fields F containing C let
+ theta_F(X)=sum_{p<=X,p in Split(F)} log p,
+ Z_F(X)=sum_{p<=X,p in Split(F)} W(p)*log p.
+The original canonical BKQRH pair coefficients and conjecture
+are unchanged. These are auxiliary logarithmic normalizers.
+The symbol rho is reserved for the original residue at s=2;
+symbols omega will denote individual Dedekind zeros.
+
+BX-AR119: COMPLETELY-SPLIT PRIME TOWER INVERSION [!!].
+For any prime p split completely in K, p=1 mod 120
+and hence v=v_5(p-1)>=1. Since the Frobenius restrictions
+to two Galois subfields determine whether it is the
+identity in their compositum,
+ p in Split(K_j) iff p in Split(K) and v>=j+1.
+More generally, on the tower, Split(K_j) intersect
+Split(K_i)=Split(K_max(i,j)). The criterion is valid
+also at all primes excluded by ramification: if p
+splits completely in both fields it is unramified
+in their compositum and has trivial Frobenius there.
+The cyclotomic splitting criterion supplies the
+condition v>=j+1. Repeated fields cause no issue.
+
+Define a_i=(1-5^-5)*5^(-5i), i>=0 (here these are
+weight-level coefficients, not the odd-zeta a_k in
+the original B(s)). Then W(p)=sum_(i=0)^(v-1) a_i.
+For any finite prime test function f(p),
+ Z^f_(K_j)(X)=sum_(i>=0) a_i*theta^f_(K_max(i,j))(X),
+where theta^f means sum of f(p) over split primes,
+and Z^f its W-weighted counterpart. The finite
+prime sums on the right eventually vanish.
+The unconditional fixed-field prime ideal theorem
+(or the completely-split Chebotarev density theorem
+and partial summation) gives theta_F(X)/X->1/n_F
+for every fixed finite Galois F/Q. Because each
+split sum is bounded by the ordinary theta_Q(X)
+and theta_Q(X)/X is bounded for X>=2, the positive
+summable level coefficients permit dominated passage
+to the limit. Consequently
+ z_(K_j)=lim_X Z_(K_j)(X)/X
+        =sum_(i>=0) a_i/n_max(i,j)>0.
+No uniform prime-distribution error is assumed.
+
+Set W_v=1-5^(-5v). For j,t>=0 define
+ c_(j,0)=1/W_(j+1),
+ c_(j,t)=1/W_(j+t+1)-1/W_(j+t) for t>=1.
+For p split in K_j the product
+ W(p)*sum_(t=0)^(v-j-1) c_(j,t)=1
+by telescoping. Thus theta^f_(K_j)=sum_(t>=0)
+ c_(j,t)*Z^f_(K_(j+t)) exactly at every finite cutoff.
+The same coefficient argument as AR112 gives
+ |c_(j,t)|<2*5^(-5t),
+ sum_(t>=0)c_(j,t)^2*5^(5t)<5.
+Passing to the log-weighted main terms by dominated
+convergence (each Z_F<=theta_Q, fixed summable coefficients)
+gives 1/n_j=sum_(t>=0)c_(j,t)*z_(K_(j+t)).
+Write
+ e_(K_j)(X)=theta_(K_j)(X)-X/n_j,
+ E_(K_j)(X)=Z_(K_j)(X)-z_(K_j)*X.
+The centered exact inversion is therefore
+ e_(K_j)(X)=sum_(t>=0)c_(j,t)*E_(K_(j+t))(X),
+with absolute convergence for every fixed X.
+In particular the finite main-term inversion at j=0 is
+ sum_(t=0)^H c_(0,t)*z_(K_t)
+   =1/n_0-1/n_(H+1)+z_(K_(H+1))/W_(H+1).
+This follows also by splitting the selected primes
+into v<=H+1 and v>=H+2: the effective finite multiplier
+is 1 on the first set and W(p)/W_(H+1) on the latter.
+The identity is valid without assumptions about tower
+degree ratios. For K=Q(xi_L) with 120|L, its initial
+weighted normalizer agrees exactly with AR112--115's
+progression-1 normalizer. Thus this is a genuine
+extension of the existing canonical weight construction.
+
+BX-AR120: NONABELIAN FROBENIUS DETERMINANT AND ZERO POLE [!!].
+Let F/Q be any finite Galois field, G=Gal(F/Q), n=|G|.
+For rational prime p choose a prime of F over p, and
+its decomposition group D_p and inertia group I_p.
+Put e_p=|I_p| and f_p=|D_p/I_p|, the residue degree.
+The finite residue field Galois group D_p/I_p is cyclic
+generated by arithmetic Frobenius; choose a representative
+a_p in D_p of that generator. The group acts on its
+complex regular representation V=C[G] by left multiplication.
+The inertia-invariant subspace V^(I_p) has a basis of
+the orbit sums indexed by the left I_p-orbits I_p*x.
+Since a_p normalizes I_p, it permutes those orbits.
+Every cycle has length f_p: a_p^m I_p*x=I_p*x iff
+a_p^m is in I_p, by cancellation of x and normalization.
+There are n/e_p orbit sums, so the determinant is exactly
+ det(I-z*R_(a_p)|V^(I_p))
+     =(1-z^f_p)^(n/(e_p*f_p)).
+This also covers unramified p (I_p trivial, e_p=1).
+The exponent n/(e_p*f_p) is the number of primes of F
+over p. Thus the scalar Euler product of inverse local
+determinants at z=p^-s equals the Dedekind zeta function
+zeta_F(s) in Re(s)>1, including ramified factors.
+No globally multiplicative choice of Frobenius matrices,
+noncommutative global matrix Dirichlet series, or
+Artin holomorphy is needed for this identity.
+
+The Euler logarithmic derivative is therefore
+ -(1/n)*zeta_F'(s)/zeta_F(s)
+     =sum_p (log p)/e_p * sum_(m>=1) p^(-m*f_p*s)
+     =P_F(s)+H_F(s),
+where
+ P_F(s)=sum_{p in Split(F)} log(p)*p^-s.
+The other unramified prime terms have m*f_p>=2;
+their sum is holomorphic on Re(s)>1/2 by comparison
+on compact sub-half-planes with
+ sum_p log(p)*p^(-1-2*delta)/(1-p^(-1/2-delta)).
+The finitely many ramified prime sums are holomorphic
+on Re(s)>0. Thus H_F is holomorphic on Re(s)>1/2.
+No assumption on the actual zeros is needed.
+
+For Re(s)>1 define
+ M_F(s)=integral_1^infinity e_F(X)*X^(-s-1)dX,
+where e_F=theta_F-X/n. Partial summation gives
+ M_F(s)=P_F(s)/s-1/[n*(s-1)].
+The expression and log-derivative identity meromorphically
+continue M_F to Re(s)>1/2; the pole at 1 cancels
+because zeta_F has a simple pole at 1. At every
+zero omega of zeta_F with 1/2<Re(omega)<1,
+ Res_{s=omega} s*M_F(s)=-mult_F(omega)/n,
+ Res_{s=omega} M_F(s)=-mult_F(omega)/(n*omega).
+Both residues are nonzero. A single completely-split
+prime count detects every such zero, with no cancellation
+among nonabelian Artin factors. This proves the claimed
+Mellin pole detector without assuming their holomorphy.
+
+BX-AR121: EXACT GALOIS-TOWER ENERGY CRITERION [!!].
+For real sigma put ||f||_sigma^2=
+ integral_2^infinity |f(X)|^2 X^(-2*sigma-1)dX,
+with infinite values permitted. For the tower of AR119
+define the scalar energy
+ Energy_K(sigma)=sum_(j>=0)5^(-5j)*||E_(K_j)||_sigma^2.
+The exact theorem is
+ [RH(zeta_(K_j)) for every j>=0]
+  iff [Energy_K(sigma)<infinity for every sigma>1/2].
+The right side only involves the original canonical
+arithmetic weight and completely-split rational primes.
+
+REVERSE: suppose Energy_K(sigma)<infinity at some fixed
+sigma>1/2. Pointwise Cauchy--Schwarz on the finite
+partial sums of the inverse series AR119, followed
+by integration and Fatou's lemma, gives for every j
+ ||e_(K_j)||_sigma^2
+  <=5*sum_(t>=0)5^(-5t)*||E_(K_(j+t))||_sigma^2
+  <=5*5^(5j)*Energy_K(sigma).
+As in AR115 the defining Mellin integral M_(K_j)(s)
+is then holomorphic on Re(s)>sigma. Cauchy--Schwarz
+with the integral of X^(-2*(Re(s)-sigma)-1) proves
+locally uniform absolute convergence there; the
+finite interval from 1 to 2 contributes an entire
+function. By AR120 no zero of zeta_(K_j) in the open
+critical strip can have real part >sigma.
+A zero omega with Re(omega)=sigma>1/2 is also
+impossible: along s=omega+t, t>0, the integral is
+O(1)+O(||e_(K_j)||_sigma*t^(-1/2)), whereas the
+nonzero simple Mellin pole has magnitude asymptotic
+to mult_(K_j)(omega)/(n_j*|omega|*t). Thus an off-line
+zero with beta=Re(omega)>1/2 forces
+ Energy_K(sigma)=infinity for every 1/2<sigma<=beta.
+Finiteness for all sigma>1/2 excludes all right-hand
+zeros of every tower field. Their Dedekind functional
+equations and conjugation exclude all left-hand ones.
+
+FORWARD: assume RH for the Dedekind zeta of every
+tower field ONLY for this direction of the biconditional.
+Use the classical conditional prime ideal theorem
+in a deliberately nonoptimal uniform form, for X>=2:
+ |psi_F(X)-X|
+   <= C*sqrt(X)*(log D_F+n_F*log(2X))^2.
+Here psi_F is the prime-ideal Mangoldt summatory
+function and C is absolute. This is a standard
+consequence of the GRH explicit-formula estimate
+O(sqrt(X)*log(2X)*log(D_F*(2X)^n_F)).
+The hypothesis is the RH for zeta_F, not Artin
+holomorphy. We are using this conditional theorem
+as a classical AX implication, not assuming its
+hypothesis in the desired BKQRH-to-URH transport.
+For a Galois F/Q, the Euler factors in AR120 imply
+psi_F(X)/n_F equals theta_F(X) plus the prime-power
+and ramified contributions. The unramified terms
+with m*f_p>=2 are bounded by sqrt(X)*log X:
+only p<=sqrt(X) occur and their sum per p is <=log X.
+The ramified terms are bounded by
+ (# rational ramified primes)*log X
+ <= (log D_F/log 2)*log X.
+(The last bound is zero when D_F=1.)
+It follows from the uniform conditional theorem that
+ |e_F(X)| <= C'*sqrt(X)*n_F*
+                 (1+(log D_F)/n_F)^2*log^2(2X).
+
+For the specific cyclotomic tower we have
+ n_j<=n_0*5^j,
+ (log D_(K_j))/n_j <= (log D_K)/n_0+(j+1)*log 5.
+For the degree bound, K contains xi_5 and each added
+cyclotomic layer has degree at most 5. For the
+discriminant bound, let h(T) be the minimal monic
+polynomial of xi_(5^(j+1)) over K. Both h and the
+complementary monic factor of T^(5^(j+1))-1 have
+coefficients in O_K, since they are integral over
+O_K and lie in K. Evaluating the differentiated
+factorization at the root shows h'(xi) divides
+5^(j+1)*xi^(-1) in O_(K_j).
+The relative different for an integral primitive
+generator extension divides the principal ideal
+generated by h'(xi) (the order discriminant/different
+bound). Thus the relative different of K_j/K divides
+(5^(j+1)) in O_(K_j). The norm and the tower
+discriminant formula give the displayed inequality.
+This proof works for arbitrary intersections and
+repeated layers. No linear disjointness is assumed.
+
+Put A=1+log D_K>=1. Absorbing fixed log 5 factors,
+ |e_(K_j)(X)| <= C''*sqrt(X)*n_0*5^j*
+                         (A+j)^2*log^2(2X).
+The centered positive expansion from AR119 is
+ E_(K_j)(X)=sum_(i>=0)a_i*e_(K_max(i,j))(X).
+The sum is absolutely convergent at fixed X.
+Using the preceding conditional error estimate,
+the terms i<=j are bounded by the j-level bound,
+and the geometric tail i>j has the same upper
+bound up to an absolute constant:
+ sum_(i>j)5^(-5i)*5^i*(A+i)^2
+ <=C*5^(-4j)*(A+j)^2 <=C*5^j*(A+j)^2.
+Therefore uniformly in j and K,
+ |E_(K_j)(X)| <= C'''*sqrt(X)*n_0*5^j*
+                             (A+j)^2*log^2(2X).
+For fixed sigma>1/2, integration uses the finite
+integral of X^(-2*sigma)*log^4(2X) on [2,infinity).
+Consequently
+ Energy_K(sigma)
+ <= C_sigma*n_0^2*sum_(j>=0)5^(-3j)*(A+j)^4
+ <= C'_sigma*n_0^2*A^4.
+This proves forward finiteness including its
+dependence on the base field; it is not a new
+unconditional prime-counting rate.
+The fieldwise criterion and off-line divergence
+statement have now both been proved.
+
+BX-AR122: SINGLE SCALAR ENERGY FOR ALL DEDEKIND RH [!!].
+Fix an exhaustive sequence (K_m)_(m>=1) of finite
+Galois extensions of Q containing C=Q(xi_120),
+inside a fixed algebraic closure. Such a sequence
+can be obtained by taking splitting fields of all
+monic integer polynomials and adjoining C, allowing
+repetitions. Every Galois field containing C is
+included (use an integral primitive generator).
+Define the single scalar
+ Energy_Ded(sigma)=sum_(m>=1)
+   [2^-m/(n_(K_m)^2*(1+log D_(K_m))^4)]*
+                  Energy_(K_m)(sigma).
+Every weight is positive. Under RH for all
+Dedekind zeta functions, the uniform estimate
+at the end of AR121 gives finite Energy_Ded(sigma)
+for every sigma>1/2.
+Conversely, finiteness at all those sigma implies
+all individual energies are finite; by AR121 RH
+holds for each represented Galois field and tower.
+For an arbitrary number field E/Q choose a finite
+Galois extension F/Q containing E and C (normal
+closure composited with C). This appears among K_m.
+The extension F/E is Galois. By the classical
+Aramata--Brauer theorem, zeta_F/zeta_E is entire.
+In particular every zero of zeta_E in the open
+critical strip is a zero of zeta_F, with at least
+the same multiplicity. Thus RH(zeta_F) implies
+RH(zeta_E), without an Artin holomorphy assumption.
+It follows exactly that
+ DedekindRH_all
+   iff [for every sigma>1/2, Energy_Ded(sigma)<infinity].
+A countable sequence sigma=1/2+1/m, m>=1, suffices
+by monotonicity of the integral weights. Equivalently
+one can omit the outer weighted enumeration and
+require the separate tower energies for every K.
+Every actual off-line Dedekind zero yields divergence
+of Energy_Ded at and below its real part in this
+range, by the same normal closure argument and AR121.
+The choice of enumeration does not change the
+equivalence, because the forward bound is uniform
+after the displayed normalization, and every field
+has a positive weight.
+This is the promised nonabelian extension of AR115.
+It does not prove that the original BKQRH hypothesis
+makes this energy finite.
+
+BX-AR123: CANONICAL IDEAL-COEFFICIENT BKQRH JUNCTION [!!].
+Retain the original odd-zeta a_k=zeta(2k+1)-1,
+canonical pair coefficients c_k(n) and
+ b(n)=sum_k a_k*c_k(n)=(1/4-rho)/n+rho.
+For any number field F define A_F(n) as the number
+of nonzero integral ideals in O_F of absolute norm n.
+The actual arithmetic Dirichlet series
+ B_F(s)=sum_(n>=1) A_F(n)*b(n)*n^(1-s)
+converges absolutely on Re(s)>2 and has exactly
+ B_F(s)=(1/4-rho)*zeta_F(s)+rho*zeta_F(s-1).
+This uses the original b(n), not new pair coefficients
+or a conjecture about zeta_F's special values.
+For F=Q it is the original canonical B(s).
+The formula gives meromorphic continuation and
+under CX-BKQRH, B_F=zeta_F/4 for every F. Define
+DedekindBKQRH to mean that every zero of every B_F
+in the open critical strip lies on the critical line.
+Since F=Q is included, DedekindBKQRH implies the
+original BKQRH and hence rho=0. The remaining fields
+then give all Dedekind RH. Conversely BKQRH and
+DedekindRH_all give DedekindBKQRH by the same identity.
+Thus
+ DedekindBKQRH iff (BKQRH AND DedekindRH_all)
+               iff (rho=0 AND for all sigma>1/2,
+                              Energy_Ded(sigma)<infinity).
+In the last equivalence, DedekindRH_all includes
+ordinary RH and the canonical equivalence in
+PROOF.md identifies BKQRH with RH plus rho=0.
+The formula isolates precisely the family-wide
+missing transport. Merely naming the larger family
+does not extend the original BKQRH critical-line
+hypothesis to its other functions.
+Under the original BKQRH alone the exact determinant
+in AR120 also gives the Euler factors of 4*B_F(s)
+for finite Galois F. No Euler product is asserted
+for the deformed sum at arbitrary rho.
+
+BX-AR124: FINITE-IMAGE ARTIN SECTOR WITHOUT ARTIN HOLOMORPHY [!!].
+Use the classical Artin formalism, Brauer induction
+of finite group characters, abelian class field
+theory and the analytic continuation/holomorphy of
+finite-order Hecke L-functions. These are established
+AX inputs, not a new conjecture of Artin holomorphy.
+For any complex finite-image representation V of
+Gal(F/Q), Brauer induction writes its character as
+an integral combination of characters induced
+from one-dimensional finite-order characters of
+subgroups. The Artin L-function is therefore a
+meromorphic product of integer powers of the
+corresponding one-dimensional Artin/finite-order
+Hecke L-functions over intermediate number fields E.
+For each such one-dimensional character, its cyclic
+class field extension E'/E has Dedekind zeta
+factorization into all characters of the cyclic
+group, including the trivial one. The factors
+are holomorphic on the open critical strip; even
+the trivial factor zeta_E has no pole there.
+If DedekindRH_all holds, the product zeta_(E')
+has no zero off the line in that strip. Consequently
+none of the factors has a zero there, since there
+are no poles to cancel a zero. This applies to
+every one-dimensional factor in Brauer induction.
+The integer-power product defining L(s,V) is then
+holomorphic and nonzero everywhere off the line
+inside the strip, even if some powers are negative.
+The gamma and conductor completion factors do not
+alter this conclusion in the open strip.
+Conversely if every finite-image Artin L-function
+over Q has no zero or pole off the line in the open
+strip, take the permutation representation induced
+from the trivial representation of Gal(F/E), with
+F/Q finite Galois containing the arbitrary number
+field E. Artin formalism gives its L-function as
+zeta_E. Thus DedekindRH_all follows.
+Hence all-field Dedekind RH is equivalent to the
+off-line zero/pole-freeness of this finite-image
+Artin family. No holomorphy on the critical line
+or at every complex argument is proved by this
+argument, so Artin's holomorphy conjecture has NOT
+been derived.
+Combining with AR122, the single energy detects this
+finite-image sector as well as all Dedekind zeta
+functions. The selected URH includes a literal
+Dedekind sector by the fixed coverage architecture
+in round 18. Accordingly its genuine all-field
+Dedekind specialization implies energy finiteness.
+The converse does not transport to arbitrary
+represented Hecke, automorphic, or motivic tags.
+The proposed BKQRH=>Energy_Ded finiteness remains
+unproved; neither direction of full BKQRH/URH
+equivalence has been established.
+CORRECTION: this extends the exact missing-energy
+formulation beyond the abelian sector; it is not
+a proof of the missing estimate. As AR117 shows,
+normalized limiting phase information alone cannot
+yield that estimate. No additional equidistribution
+theorem on Chebotarev subsequences is claimed here.
+
+BX-AR125: EXACT NONABELIAN FIELD AND GROUP ARITHMETIC CHECKS [!].
+All tests are ordinary exact integer or rational arithmetic.
+Use L in (120,600,3000,840) and seven types of field:
+ Q(xi_L) alone, or its compositum with the splitting
+ field of T^d-a for d=3,4 and a=2,3,5.
+There are 28 fields in these tests. To justify the
+degree formulas used in the verification:
+T^3-a is Eisenstein at prime a, its splitting field
+is Q(a^(1/3),xi_3) of degree 6 with group S3 and
+maximal abelian subfield Q(xi_3). Intersecting with
+the abelian cyclotomic field containing xi_3 gives
+exactly that quadratic subfield, so the compositum
+degree is 3*phi(L).
+T^4-a is Eisenstein, and its splitting field is
+Q(a^(1/4),i) of degree 8 with group D4 (dihedral
+of order 8). Its maximal abelian subfield is
+Q(i,sqrt(a)), which lies in Q(xi_120) for a=2,3,5.
+Thus the intersection is that degree-four field and
+the compositum degree is 2*phi(L).
+All these statements follow from the action on the
+roots, the real radical field and the abelianizations
+of S3 and D4. The same degree factors apply at all
+tower levels. In these examples n_j=m*phi(L)*
+5^max(0,j+1-v_5(L)) with m=1,3,2 respectively.
+This includes repeated initial tower fields.
+For all selected p=1 mod L, p is unramified in
+these radical extensions. Complete splitting of
+the radical component is equivalent to
+ a^((p-1)/d)=1 mod p, since xi_d is present and
+x^d=a has all roots precisely when it has one.
+For all p<=20000 in the six radical cases, compare
+against enumeration of all roots modulo p: 528 tests.
+For p<=10000, p not dividing d*a, compare the
+Frobenius order predicted by the elementary radical
+root action with the first positive t<=d such that
+d|(p^t-1) and a^((p^t-1)/d)=1 mod p.
+If p=1 mod d, the order equals that of
+a^((p-1)/d) in F_p^*. If p!=1 mod d it equals 2:
+for d=3,4 the Frobenius action on root indices is
+j->c-j, an involution, and it does not fix xi_d.
+All 7364 residue-degree checks passed. These tests
+verify the finite residue field criterion, not
+analytic zero positions.
+
+At j=0,...,8 for each field check its degree
+formula, and check z_(K_j) by the exact geometric
+sum in AR119 versus
+ z_(K_j)=[1-(3125/3906)*5^(-5v)]/n_j,
+ v=max(j+1,v_5(L)).
+Also check the finite main-term inversion for
+H=0,...,8. All 252 degree and 504 density comparisons
+passed. The closed z formula is particular to
+these towers and is not assumed for arbitrary K.
+Sieve all primes through 10^6 and compute the
+actual split prime sets of these fields using the
+modular criteria above. At X=10^4,10^5,10^6 and
+f(p)=1,p,p mod 19 minus 9, check at every applicable
+j<=3 the exact finite weight inversion, positive
+expansion and valuation partition. All 942 checks
+of each of these three identities passed.
+For example at L=120 and X=10^6 the selected
+split prime counts (field degree in parentheses) are
+ cyclotomic only: 2426 (32)
+ T^3-2: 808 (96), T^3-3: 810 (96), T^3-5: 790 (96)
+ T^4-2: 1188 (64), T^4-3: 1208 (64), T^4-5: 1181 (64).
+No uniform density estimate is inferred from these counts.
+
+For the groups S3,D4,A4,S4 enumerate every element,
+its order, its left regular multiplication cycles,
+det(t*I-R_a) for t=2,3 by exact Bareiss elimination,
+and trace(R_a^m) for m=1,...,12.
+All 50 regular cycle, 100 determinant and 600
+trace checks passed. Additionally enumerate every
+distinct cyclic subgroup I in each group (37 total),
+and every a normalizing I. On the left I-orbits
+check every cycle length against the least f>=1
+with a^f in I. All 214 coset actions passed, with
+428 determinant and 2568 trace comparisons.
+These latter tests include nontrivial inertia-like
+subgroups and verify the exact algebra of AR120
+even in the nonabelian setting. A cyclic inertia
+subgroup is used in the tests for convenience;
+the proof of AR120 applies to arbitrary inertia.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic this round; no Lean).
+Reuse phi, v5, W and det from round 18, with the
+prime sieve through 10^6. Write F for Fraction.
+from fractions import Fraction as F
+from math import gcd,isqrt
+from collections import Counter
+def coef(i):
+    return 1/W(1) if i==0 else 1/W(i+1)-1/W(i)
+def alev(i):return F(3124,5**(5*(i+1)))
+def degree(L,m,j):
+    return phi(L)*m*5**max(0,j+1-v5(L))
+def zd(L,m,j):
+    v=max(v5(L),j+1)
+    return (1-F(3125,3906*5**(5*v)))/degree(L,m,j)
+def zm(L,m,j):
+    H=max(j,v5(L)-1)
+    return sum(alev(i)/degree(L,m,max(i,j))*
+               (1/(1-F(1,5**6)) if i==H else 1)
+               for i in range(H+1))
+N=10**6
+prime=bytearray(b'\x01')*(N+1)
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(N)+1):
+    if prime[p]:prime[p*p::p]=b'\x00'*((N-p*p)//p+1)
+res=0
+for d in (3,4):
+    for a in (2,3,5):
+        for p in range(2,10001):
+            if not prime[p] or gcd(p,d*a)!=1:continue
+            if p%d!=1:f=2
+            else:
+                z=pow(a,(p-1)//d,p);u=z;f=1
+                while u!=1:u=u*z%p;f+=1
+                assert f<=d
+            assert f==next(t for t in range(1,d+1)
+              if (p**t-1)%d==0 and pow(a,(p**t-1)//d,p)==1)
+            res+=1
+assert res==7364
+roots=degrees=dens=inv=expansion=part=cases=0
+for L in (120,600,3000,840):
+    for d,a,m in ((1,1,1),(3,2,3),(3,3,3),(3,5,3),
+                  (4,2,2),(4,3,2),(4,5,2)):
+        ps=[];cases+=1
+        for p in range(L+1,N+1,L):
+            if not prime[p]:continue
+            split=d==1 or (gcd(p,d*a)==1 and
+                             pow(a,(p-1)//d,p)==1)
+            if p<=20000 and d!=1:
+                assert split==(sum(pow(x,d,p)==a%p
+                                      for x in range(p))==d)
+                roots+=1
+            if split:ps.append(p)
+        for j in range(9):
+            n=degree(L,m,j)
+            assert phi(L)*m<=n<=phi(L)*m*5**j
+            if j:assert n==degree(L,m,j-1)*(5 if j+1>v5(L) else 1)
+            degrees+=1
+            assert zd(L,m,j)==zm(L,m,j);dens+=1
+        for H in range(9):
+            z=sum(coef(j)*zm(L,m,j) for j in range(H+1))
+            assert z==F(1,degree(L,m,0))-F(1,degree(L,m,H+1))+zm(L,m,H+1)/W(H+1)
+            assert z>F(1,degree(L,m,0));dens+=1
+        for X in (10**4,10**5,10**6):
+            pp=[p for p in ps if p<=X]
+            V=max([1]+[v5(p-1) for p in pp])
+            for f in (lambda p:1,lambda p:p,lambda p:p%19-9):
+                A=[sum(f(p) for p in pp if v5(p-1)>=j+1)
+                        for j in range(V+1)]
+                B=[sum(W(v5(p-1))*f(p) for p in pp if v5(p-1)>=j+1)
+                        for j in range(V+1)]
+                for j in range(min(3,V)+1):
+                    assert sum(coef(i)*B[max(i,j)] for i in range(V))==A[j]
+                    inv+=1
+                    assert sum(alev(i)*A[max(i,j)] for i in range(V))==B[j]
+                    expansion+=1
+                    assert sum(A[i]-A[i+1] for i in range(j,V))==A[j]
+                    part+=1
+assert (cases,roots,degrees,dens,inv,expansion,part)==(
+   28,528,252,504,942,942,942)
+
+def comp(a,b):return tuple(a[i] for i in b)
+def group(n,gens):
+    e=tuple(range(n));out=[e];seen={e}
+    for b in out:
+        for a in gens:
+            x=comp(a,b)
+            if x not in seen:out.append(x);seen.add(x)
+    return out
+regular=rdet=rtrace=subgroups=actions=dets=traces=0
+for n,gens,N in (
+ (3,((1,0,2),(1,2,0)),6),
+ (4,((1,2,3,0),(0,3,2,1)),8),
+ (4,((1,2,0,3),(1,0,3,2)),12),
+ (4,((1,0,2,3),(1,2,3,0)),24)):
+    G=group(n,gens);e=G[0];assert len(G)==N
+    subs=set()
+    for a in G:
+        S={e};b=a
+        while b!=e:S.add(b);b=comp(a,b)
+        subs.add(frozenset(S))
+    for I in subs:
+        subgroups+=1;reps=[];ci={}
+        for x in G:
+            if x in ci:continue
+            for h in I:ci[comp(h,x)]=len(reps)
+            reps.append(x)
+        M=len(reps);assert M*len(I)==N
+        for a in G:
+            if not all(ci[comp(a,h)]==ci[a] for h in I):continue
+            f=1;b=a
+            while b not in I:b=comp(a,b);f+=1
+            assert M%f==0
+            perm=[ci[comp(a,x)] for x in reps]
+            seen=set();cycles=0
+            for i in range(M):
+                if i in seen:continue
+                k=0;j=i
+                while True:
+                    seen.add(j);j=perm[j];k+=1
+                    if j==i:break
+                assert k==f;cycles+=1
+            assert cycles==M//f
+            actions+=1;regular+=int(len(I)==1)
+            for t in (2,3):
+                A=[[t*int(i==j)-int(i==perm[j])
+                    for j in range(M)] for i in range(M)]
+                assert det(A)==(t**f-1)**(M//f)
+                dets+=1;rdet+=int(len(I)==1)
+            h=e
+            for r in range(1,13):
+                h=comp(a,h)
+                assert sum(ci[comp(h,x)]==i for i,x in enumerate(reps))==(
+                    M if r%f==0 else 0)
+                traces+=1;rtrace+=int(len(I)==1)
+assert (regular,rdet,rtrace)==(50,100,600)
+assert (subgroups,actions,dets,traces)==(37,214,428,2568)
+print("ROUND19 EXACT NONABELIAN TOWER AND FROBENIUS CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently establish the actual canonical residue
+threshold or an equivalent zeta(5) criterion without BKQRH.
+WX-AR02: independently establish cofinal/unbounded arithmetic
+denominator exclusion without BKQRH.
+Both remain open. No actual rho upper bound or unconditional
+irrationality proof obtained this round.
+Auxiliary junction gap (not adopted as a new active WX target):
+derive Energy_Ded(sigma)<infinity for every sigma>1/2 from
+BKQRH without assuming the missing RH hypotheses. AR119--124
+identify the exact all-Dedekind/finite-image Artin connection.
+The forward implication to this energy and further transport
+to the complete selected URH family, as well as the reverse
+URH=>BKQRH direction, remain open.
+CX: BKQRH only in explicitly conditional canonical reduction
+and proposed transport. Dedekind RH is used only as hypothesis
+of the forward direction of its energy biconditional, not
+as an input to a purported BKQRH=>DedekindRH derivation.
+AX: canonical PROOF.md, AR112--117, classical Dedekind Euler
+factors/functional equation, fixed-field prime ideal theorem,
+conditional prime ideal theorem with uniform bound as stated
+in AR121, discriminant/different bound for integral generators,
+Aramata--Brauer, Artin formalism, Brauer induction, finite-order
+Hecke L-functions and abelian class field theory, elementary
+finite Galois theory, regular representation determinants,
+Cauchy--Schwarz/Fatou, Mellin convergence and geometric sums.
+Web search unavailable; no literature novelty verification.
+BX-AR119..124 [!!] and AR125 [!] paper derivations / exact
+finite checks executed as specified. Cumulative arithmetic
+endpoints:125 (98 rated !!,27 rated !,none !!! or !!!!).
+Five prior conditional certificate entries remain separate.
+No Lean verification, evidence promotion or goal change.
+Only this dossier updated.
+Remaining WX endpoints: 2
