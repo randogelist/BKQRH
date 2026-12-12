@@ -6101,3 +6101,470 @@ The original active unconditional WX endpoints remain:
  denominator exclusion without BKQRH.
 No evidence promotion, root closure or goal change.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 17 / VERSION 1.16 / BKQRH_STRUCTURAL_FRONTIER / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization
+zeta(5). BKQRH_STRUCTURAL_FRONTIER is a proposed auxiliary
+architecture name, not a change to the canonical conjecture or
+a claim of field-changing novelty. Prior rounds, significance
+register and conditional master certificate retained verbatim.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission or Lean execution.
+CX: BKQRH is used ONLY for the explicitly conditional consequences.
+The structural derivations themselves are unconditional.
+
+BX-AR106: SCALAR CERTIFICATE PRECISION COMPLEXITY [!!].
+For g=2k+1>=3 let alpha=zeta(g). Use the exact even-N
+Euler-transform enclosure of AR87 and BX-CERT-02:
+  l_N=lo_(g,N)/D_(g,N), u_N=hi_(g,N)/D_(g,N),
+  l_N<alpha<u_N,
+  u_N-l_N=[2^(g-1)/(2^(g-1)-1)]*(1+N/2^20)*2^-N.
+For any integer q>=1 define C_g(q) as the least even N>=2
+for which some integer m satisfies
+  m*D_(g,N)<q*lo_(g,N)<q*hi_(g,N)<(m+1)*D_(g,N).
+If no such N exists put C_g(q)=infinity. This is the
+scalar analogue of the factorial-budget certificate, using
+q directly rather than q!. Under CX-BKQRH all C_g(q) are
+finite. Without CX, C_g(q)<infinity iff q*alpha is not an
+integer, by convergence of the strict enclosure.
+The individual integer tests are unconditional.
+
+A two-sided endpoint error estimate makes this a quantitative
+arithmetic invariant, not merely a termination formulation.
+Let eta_N be the first N terms of the positive Euler
+transform of eta(g)=(1-2^(1-g))*alpha. By the integral proof
+of AR87, its positive remainder is
+ R_N=2^-N/(g-1)! * integral_0^infty
+      x^(g-1)*exp(-x)*(1-exp(-x))^N/(1+exp(-x)) dx.
+This formula follows by summing the geometric series starting
+at index N inside the nonnegative integral. The lower
+bound on eta from the signed rounding calculation is at
+most eta_N, and the upper bound is at least eta_N+2^-N.
+For even N>=2, restrict the integral for R_N to
+[log(2N),log(2N)+1]. On that interval x>=1,
+exp(-x)>=1/(2eN), (1-exp(-x))^N>=1/2 by Bernoulli's
+inequality, and 1/(1+exp(-x))>=1/2. Thus
+ R_N>=2^-N/[8eN*(g-1)!]>2^-N/[24N*(g-1)!].
+Also (1-exp(-x))^N/(1+exp(-x))<=1-exp(-x), so
+ R_N<=2^-N*(1-2^-g), by the two elementary gamma integrals.
+After multiplying by the positive eta-to-zeta factor,
+these estimates give, with c_g=min(1/[24*(g-1)!],2^-g)>0,
+  min(alpha-l_N,u_N-alpha)>=c_g*2^-N/N.
+Both endpoint distances are at most the enclosure width,
+which is <=C'_g*(1+N)*2^-N for a constant C'_g.
+No irrationality assumption occurs in these inequalities.
+
+Now set delta_q=||q*alpha||. If delta_q>0, put
+ B_q=log_2(q/delta_q)>=1. A successful strict integer
+certificate forces delta_q>c_g*q*2^-N/N, since both
+scaled endpoints are strictly inside the same unit interval.
+Thus N+log_2(N)>B_q+log_2(c_g).
+Conversely if q*(u_N-l_N)<delta_q, both scaled endpoints
+lie strictly inside the unit interval containing q*alpha.
+It suffices that C'_g*(1+N)*2^(B_q-N)<1.
+Choose N the least even integer at least
+ B_q+2*log_2(B_q+2)+C, with C a sufficiently large
+constant depending only on g. The last inequality holds
+uniformly in B_q>=1: the linear growth of 1+N in B_q
+and C is dominated by (B_q+2)^2*2^C.
+Combining this upper bound on the minimum C_g(q) with
+the necessary lower inequality gives the exact asymptotic
+  C_g(q)=log_2(q/||q*alpha||)
+         +O_g(log_2(log_2(q/||q*alpha||)+2))
+for delta_q>0, with constants independent of q.
+The statement bounds the minimal enclosure precision N,
+not the actual machine runtime of a particular algorithm.
+It does not prove a uniform polynomial-in-q gap for alpha.
+
+BX-AR107: CERTIFICATE COMPLEXITY / IRRATIONALITY EXPONENT [!!].
+For irrational real alpha=zeta(g), let mu(alpha) denote its
+usual irrationality exponent, i.e. the supremum of real
+t such that |alpha-a/q|<q^-t holds for infinitely many
+reduced rational a/q. Equivalently
+  mu(alpha)=limsup_(q->infinity)
+               log(q/||q*alpha||)/log(q).
+To see that allowing nonreduced a/q does not change this
+limsup, reduce such a fraction: its denominator decreases,
+so a bound with positive exponent t persists. Infinitely
+many original denominators giving error tending to zero
+cannot reduce to a fixed finite set of rational fractions
+when alpha is irrational. Conversely reduced fractions
+are included in the original approximation search. The
+nearest numerator attains the distance ||q*alpha||.
+By AR106,
+  limsup_(q->infinity) C_g(q)/log_2(q) = mu(alpha),
+including value +infinity.
+Indeed if the right-hand limsup is finite then B_q=O(log q)
+and the additive error in AR106 divided by log q tends
+to zero. If the right-hand limsup is infinite, the necessary
+inequality C_g(q)+log_2 C_g(q)>B_q+log_2 c_g rules out a
+bounded ratio C_g(q)/log_2 q on a subsequence where
+B_q/log_2 q tends to infinity.
+Thus, conditional on irrationality,
+  finite irrationality exponent
+    iff C_g(q)=O_g(log q) as q->infinity.
+The same statement can be phrased without an initial
+irrationality hypothesis by requiring all C_g(q) finite
+and a uniform bound C_g(q)<=A_g log_2(q+1)+B_g.
+CX-BKQRH guarantees the finiteness of every certificate
+precision, but no finite irrationality exponent or logarithmic
+precision bound has been deduced from it. The general
+implication from irrationality to a finite exponent is
+false (Liouville numbers); that observation is not a
+claim of logical independence from the special BKQRH conjecture.
+FRONTIER TARGET (research direction, not a new active WX):
+ BKQRH => for every k>=1, mu(zeta(2k+1))<infinity,
+or equivalently the above logarithmic precision complexity
+for each k. Stronger still would be explicit uniform
+constants and exponent bounds as functions of k.
+This quantitative target goes beyond the existing proof
+of conditional cofinal certificate existence.
+
+BX-AR108: UNIVERSAL RATIONAL-RESONANCE BLOW-UP [!!].
+Let k>=1, g=2k+1, d=3k, L a fixed even positive multiple
+of g, and P_k(p)=p^d-p^(d-1). For a real parameter a,
+use the auxiliary corrected polynomial phase a*P_k(p)
+modulo 1 with the unchanged canonical weights W_k(p).
+Write nu_a for its weighted limiting circle law at L.
+By the same polynomial-prime equidistribution and
+fixed-modulus PNT proof as PROOF.md and AR95, nu_a is
+Haar if a is irrational and a finite residue law if
+a is rational. For a=a_k^*=zeta(2k+1) it is the actual
+corrected limiting BKQRH phase law; the general a is
+an auxiliary parameter, not another assumed zeta value.
+Let nu_(a,X) denote the corresponding finite weighted
+law. For any fixed real a and any real sequence a_X
+such that X^d*(a_X-a)->lambda in R, the exact limit is
+  nu_(a_X,X) => nu_a * Kappa_(d,lambda),
+  Kappa_(d,lambda)=Law(lambda*U^d mod 1),
+  U uniform on [0,1].
+Here * is convolution on the circle and => is weak
+convergence. The distribution of (a*P_k(p) mod 1,p/X)
+under the selected prime weights tends to
+nu_a tensor Lebesgue_[0,1]. For proof, for every continuous
+circle test f and 0<u<=1, its weighted integral restricted
+to p<=uX equals the weighted phase average at cutoff uX
+times Z(uX)/Z(X); the two limits are integral f dnu_a and
+u respectively. Approximate continuous functions of both
+variables by finite sums of circle tests times step
+functions of the time coordinate, using uniform
+continuity and the fact the time marginal has no atoms.
+This proves product weak convergence. Since
+ P_k(p)/X^d=(p/X)^d-X^-1*(p/X)^(d-1)
+uniformly differs from (p/X)^d by at most 1/X, the phase
+perturbation converges uniformly to lambda*(p/X)^d.
+Continuity of circle addition and the product weak limit
+prove the asserted convolution law.
+The same result holds if each auxiliary phase includes
+the actual corrected harmonic remainder
+ r_k(p)=t_k(p)+E_k(p)-zeta(g)*P_k(p)=O_k(1/p).
+For any fixed small time cutoff, this remainder tends
+uniformly to zero on the bulk; omitted weighted mass
+tends to the cutoff. This recovers the actual corrected
+harmonic law at the central parameter, without altering
+the canonical BKQRH definition.
+
+In particular the Fourier multiplier of this blow-up is
+  nuhat_limit(h)=nuhat_a(h)*int_0^1 exp(2*pi*i*h*lambda*u^d)du.
+The sign convention for Fourier coefficients is chosen
+positive here. For lambda=0 the profile is the original
+law nu_a. For lambda!=0 the real variable lambda*U^d
+has an integrable density on its interval of length
+|lambda|, hence its law modulo one is absolutely continuous.
+The convolved law therefore has no atoms even if nu_a is
+atomic. For each fixed h!=0 its multiplier is
+ O_d((|h*lambda|)^(-1/d)) as |lambda|->infinity:
+if t=2*pi*|h*lambda|>=1 split the integral at t^-1/d;
+the initial length is t^-1/d and integration by parts
+on the remaining interval, with monotone phase derivative,
+gives at most 3*t^-1/d/d. Thus the blow-up profile
+approaches Haar as |lambda| grows (after the X limit).
+There is NO assertion of a uniform X-limit for arbitrary
+unbounded lambda_X. This is a fixed-resonance asymptotic,
+not a new uniform prime distribution theorem.
+It identifies X^(-3k) as the macroscopic rational-phase
+perturbation scale. The phase-law discontinuity at a
+rational base is resolved by a full convolution profile
+instead of an abrupt dichotomy in this rescaled window.
+
+BX-AR109: EXACT THIRD-MOMENT RESONANCE CUSP [!!].
+Define the blow-up kernel response
+  C_n^a(lambda)=int int K_n(x-y) d(nu_a*Kappa_(d,lambda))(x)
+                                  d(nu_a*Kappa_(d,lambda))(y)
+for n=2,3, with the original K_n.
+This is the limit of finite perturbed kernel averages
+at fixed n by AR108 and product weak convergence.
+Suppose a=A/b reduced rational and put Q=b/gcd(b,L).
+The law nu_a is supported on the Q-grid (a translation
+would not affect difference kernels).
+Write D_a=Pr(X_1=X_2) and H_a=Pr(X_1-X_2=1/2 mod 1)
+for independent draws X_i from nu_a.
+For all real lambda with |lambda|<=1/(2Q) the exact
+identities are
+ C_2^a(lambda)=C_2^a(0)
+     -[4*d/((d+1)*(d+2))]*|lambda|*(D_a-H_a),
+ C_3^a(lambda)=C_3^a(0)
+     -[8*d/((d+1)*(d+2))]*|lambda|*D_a
+     +8*lambda^2*[1/(2*d+1)-1/(d+1)^2].
+Proof: use independent uniform U,V on [0,1] and let
+z=lambda*(U^d-V^d). Its mean is zero, and
+ E|z|=2*d*|lambda|/((d+1)*(d+2)),
+ E z^2=2*lambda^2*(1/(2*d+1)-1/(d+1)^2).
+The first identity follows by integrating the difference
+of powers over 0<=v<=u<=1 and multiplying by 2.
+The second is twice the variance of U^d.
+For a nonzero grid difference not equal to 1/2,
+the interval of perturbations cannot cross either
+piecewise-linear corner of K_2: its distance from
+these corners is at least 1/(2Q). The expected change
+is zero by E z=0. At difference zero K_2=1-2|z|;
+at difference 1/2 it is 2|z|. These facts give the
+first formula. For K_3, on the full open unit interval
+K_3(x)=(1-2x)^2, so the expected change at any nonzero
+grid difference is 4 E z^2 (including 1/2);
+the perturbation cannot cross an integer. At difference
+zero K_3(z)=1-4|z|+4z^2. Average over the grid differences
+to obtain the second formula.
+For irrational a, nu_a is Haar and hence C_n^a(lambda)=1/n
+for every real lambda, since convolution with a probability
+measure preserves Haar.
+
+Consequently, for every real a and fixed k,L, the exact
+one-sided cusp formula is
+  (C_3^a)'(0+) = -8*d/((d+1)*(d+2))*D_a,
+  (C_3^a)'(0-) = +8*d/((d+1)*(d+2))*D_a.
+Here D_a=0 in the irrational case and D_a>0 in the
+rational case. In particular
+  a irrational iff C_3^a differentiable at lambda=0.
+For zeta(5) (d=6), the right derivative is -(6/7)*D_a.
+This gives a geometric readout of the arithmetic atom
+mass, through the exact coefficient of the |lambda|
+term in the critical perturbation profile. The second
+kernel can be blind when D_a=H_a; the third kernel
+has no such cancellation.
+Under CX-BKQRH, for every k the actual zeta parameter
+has an identically constant C_3 profile (value 1/3).
+No independent differentiability proof for the actual
+unknown irrationality cases has been supplied.
+FRONTIER TARGET: control the actual third-moment cusp
+by a theorem uniform in the perturbation parameter and
+prime cutoff, sufficient to establish differentiability
+at zero without assuming irrationality. This is a
+precise equivalent obstruction, not its resolution.
+
+BX-AR110: TWO-SCALE HARMONIC / RESONANCE COLLISION LAW [!!].
+For k=2, L divisible by 120, use the actual auxiliary
+corrected phase at parameter a_X:
+ theta_X(p)=a_X*P_2(p)+delta_p mod 1,
+ delta_p=t_2(p)+E_2(p)-zeta(5)*P_2(p)
+        =5/(12p)+O(p^-2) from AR50.
+Fix a real base parameter a. Let n(X) be integers tending
+to infinity with n(X)/X->lambda in [0,infinity) finite,
+and suppose n(X)*X^6*(a_X-a)->beta in R.
+Write F_X for the corresponding weighted ordered-pair
+kernel mean of K_(n(X)) on theta_X differences.
+Then exactly
+ lim_(X->infinity) F_X =
+   D_a * int_0^1 int_0^1 exp(-2*|beta*(u^6-v^6)
+                         +(5*lambda/12)*(1/u-1/v)|) du dv.
+Null boundary coordinates can be assigned any integrand
+value. In the rational case, first restrict both
+primes to p,q>=epsilon*X for fixed epsilon>0. The
+omitted pair probability has limsup at most 2*epsilon.
+Distinct polynomial phase classes of a are separated
+by a fixed positive grid distance; the perturbations
+and correction vanish uniformly on the bulk, so the
+kernel tends uniformly to zero there on distinct classes.
+For equal classes, multiply the real difference of
+the perturbation plus corrections by n(X). The result
+converges uniformly on the bulk to
+ beta*(u^6-v^6)+(5*lambda/12)*(1/u-1/v).
+Since the unscaled difference tends to zero and the
+scaled difference is bounded, the logarithm expansion
+(n-1)*log(1-2|difference|) yields the displayed exponent.
+Use the class/time weak product limit from AR108, then
+let epsilon tend to zero. The equal-class mass is D_a.
+For irrational a, at every fixed n_0 the perturbed
+weighted pair mean tends to 1/n_0 by AR108 with
+X^6*(a_X-a)->0. Eventually n(X)>=n_0, so monotonicity
+bounds the limsup by 1/n_0; let n_0 tend to infinity.
+This proves the zero branch without a growing-frequency
+equidistribution estimate.
+At beta=0 this is exactly the critical-scale harmonic
+profile of AR52. At lambda=0 it gives a pure resonance
+collision profile with kernel-scale width 1/(n*X^6).
+The two competing scales are therefore made explicit.
+No statement about unbounded beta or lambda jointly
+with the X limit is made.
+
+BX-AR111: EXACT FINITE STRUCTURAL CHECKS [!].
+First test the exact minimum even enclosure precision
+C_g(q) of AR106 for g in (3,5,7,9,11,13,15,17,19,21)
+and q in
+ (1,2,3,7,10,120,1000,10000,100000,1000000,1234567,10^9,10^12).
+All 130 scalar certificates succeeded. For each one,
+every smaller positive even N was explicitly checked
+and failed the strict certificate test, so the following
+are actual minima for this specified enclosure scheme.
+Rows in the q order above:
+ g=3:  4,4,4,4,10,10,14,16,20,24,24,32,42
+ g=5:  6,6,6,6,6,8,12,16,18,22,22,34,42
+ g=7:  8,8,8,8,8,16,12,16,18,22,22,32,42
+ g=9:  10,10,10,10,10,10,18,18,18,22,22,32,44
+ g=11: 12,12,12,12,12,12,12,14,18,24,24,32,44
+ g=13: 14,14,14,14,14,14,14,16,20,22,22,32,42
+ g=15: 16,16,16,16,16,16,16,16,22,22,22,32,42
+ g=17: 18,18,18,18,18,18,18,18,18,22,22,34,42
+ g=19: 20,20,20,20,20,20,20,20,20,22,22,34,42
+ g=21: 22,22,22,22,22,22,22,22,22,22,22,30,40
+The exact integers were computed without assuming BKQRH.
+These samples do not imply a bound at all q or a finite
+irrationality exponent.
+
+Next verify the exact piecewise-quadratic and piecewise-linear
+identities in AR109 using finite rational time laws instead
+of the continuous uniform time variable. For each of
+k in (1,2,4,7,10), L=2*(2*k+1), b in
+ (1,16,25,27,49,77,81,125,175,343), enumerate the weighted
+polynomial law at hypothetical a=1/b with the canonical
+weight mixture. The 50 cases include composite g.
+Replace U,V by independent uniform points of
+{1/5,2/5,3/5,4/5,1}. Test both signs of lambda=1/(4Q).
+The exact formulas are C_2=C_2(0)-2*E|z|*(D_a-H_a),
+C_3=C_3(0)-4*E|z|*D_a+4*E z^2, now using the finite
+rational time moments. All 200 comparisons passed, with
+158550 nonzero weighted difference/time-pair terms evaluated.
+For example at k=2,L=10,b=49:
+ Q=49, D_a=1/21, H_a=0, C_2(0)=529/1029,
+ C_3(0)=1087/3087, and at lambda=1/(4Q) for this discrete
+time law C_3(lambda)=1325695262804/3768310546875.
+For b=16,Q=8, D_a=H_a=1/8, so the exact second-moment
+response is constant on the tested perturbations; the
+third-moment response has the nonzero cusp coefficient.
+These tests verify the finite algebraic kernel expansions,
+not the continuous prime-cutoff asymptotic or actual
+rationality status. AR108/110 are derived on paper.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to exact arithmetic executed this round; no Lean).
+Reuse factors, val, density(g,L), Hg and term from AR77
+reproduction. All kernel computations are rational.
+from fractions import Fraction as F
+from collections import Counter,defaultdict
+from math import gcd,lcm
+def enclosure(g,N):
+    U=1<<20
+    w=(1<<N)-1;choose=1;A=0
+    for m in range(N):
+        A+=(-1)**m*(U*w//(m+1)**g)
+        choose=choose*(N-m)//(m+1)
+        w-=choose
+    assert w==0
+    c=2**(g-1)
+    return c*(A-N//2),c*(A+N//2+U),(c-1)*2**(N+20)
+qs=(1,2,3,7,10,120,1000,10000,100000,1000000,1234567,10**9,10**12)
+expected=[
+[4,4,4,4,10,10,14,16,20,24,24,32,42],
+[6,6,6,6,6,8,12,16,18,22,22,34,42],
+[8,8,8,8,8,16,12,16,18,22,22,32,42],
+[10,10,10,10,10,10,18,18,18,22,22,32,44],
+[12,12,12,12,12,12,12,14,18,24,24,32,44],
+[14,14,14,14,14,14,14,16,20,22,22,32,42],
+[16,16,16,16,16,16,16,16,22,22,22,32,42],
+[18,18,18,18,18,18,18,18,18,22,22,34,42],
+[20,20,20,20,20,20,20,20,20,22,22,34,42],
+[22,22,22,22,22,22,22,22,22,22,22,30,40]]
+checks=0
+for g,row in zip(range(3,22,2),expected):
+    found={}
+    for N in range(2,4097,2):
+        l,u,D=enclosure(g,N)
+        assert u-l==2**(g-1)*(N+(1<<20))
+        for q in qs:
+            if q in found:continue
+            m=q*l//D
+            if m*D<q*l<q*u<(m+1)*D:found[q]=N;checks+=1
+        if len(found)==len(qs):break
+    assert [found[q] for q in qs]==row
+assert checks==130
+
+def gridlaw(k,L,b):
+    g=2*k+1;H=Hg(g,L,b);Z=density(g,L)
+    d0=gcd(L,b);Q=b//d0;out=defaultdict(F)
+    for i in range(1,H+1):
+        M=lcm(L,g**i);a=gcd(M,b)
+        w=term(g,L,i)/Z
+        if i==H:w/=1-F(1,g**6)
+        C=Counter()
+        for x in range(b):
+            if gcd(x,b)!=1 or (x-1)%a:continue
+            y=(pow(x,3*k-1,b)*(x-1))%b
+            assert y%d0==0
+            C[y//d0]+=1
+        T=sum(C.values())
+        for y,n in C.items():out[y]+=w*F(n,T)
+    assert sum(out.values())==1
+    return Q,out
+
+checks=cases=terms=0
+for k in (1,2,4,7,10):
+    L=2*(2*k+1);d=3*k
+    us=[F(i,5)**d for i in range(1,6)]
+    for b in (1,16,25,27,49,77,81,125,175,343):
+        Q,w=gridlaw(k,L,b)
+        C=defaultdict(F)
+        for x,u in w.items():
+            for y,v in w.items():C[(x-y)%Q]+=u*v
+        D=C[0];H=C[Q//2] if Q%2==0 else F(0)
+        def ker(x):
+            z=x%1
+            return 1-2*min(z,1-z)
+        C2=sum(w0*ker(F(r,Q)) for r,w0 in C.items())
+        C3=sum(w0*ker(F(r,Q))**2 for r,w0 in C.items())
+        for sign in (-1,1):
+            lam=F(sign,4*Q)
+            zs=[lam*(u-v) for u in us for v in us]
+            Eabs=sum(abs(z) for z in zs)/25
+            Esquare=sum(z*z for z in zs)/25
+            s2=s3=F(0)
+            for r,w0 in C.items():
+                if not w0:continue
+                for z in zs:
+                    a=ker(F(r,Q)+z)
+                    s2+=w0*a/25;s3+=w0*a*a/25;terms+=1
+            assert s2==C2-2*Eabs*(D-H)
+            assert s3==C3-4*Eabs*D+4*Esquare
+            checks+=2
+        cases+=1
+assert (cases,checks,terms)==(50,200,158550)
+print("ROUND17 EXACT CERTIFICATE COMPLEXITY AND RESONANCE CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently establish the actual canonical residue
+threshold or an equivalent zeta(5) criterion without BKQRH.
+AR109 supplies an exact third-moment differentiability criterion
+equivalent to irrationality, but no actual independent zero-cusp
+bound. No actual canonical residue upper enclosure obtained.
+WX-AR02: independently establish cofinal/unbounded arithmetic
+denominator exclusion. AR106/107 quantify the required precision
+and identify its sharp relation to the irrationality exponent;
+AR108--110 describe the critical resonance boundary. Neither
+unconditional cofinality nor finite irrationality exponent for
+zeta(5) is proved. The proposed stronger conditional quantitative
+frontier is an auxiliary research direction, not an additional
+active target or a silently admitted hypothesis.
+CX: BKQRH only in explicitly conditional corollaries; no new
+conjectural input. AX: canonical PROOF.md, AR50/52/77/87/95,
+positive Euler transform, elementary gamma integrals, CRT,
+fixed-modulus PNT, polynomial-prime equidistribution, weak
+convergence, elementary piecewise-polynomial integration.
+BX-AR106..110 [!!] and AR111 [!] paper derivations / exact
+finite checks as specified. Cumulative arithmetic endpoints:111
+(86 rated !!,25 rated !,none !!! or !!!!; previous five
+BX-CERT conditional supplement entries remain separate).
+No Lean verification, actual residue enclosure or literature
+novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
