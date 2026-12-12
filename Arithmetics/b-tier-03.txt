@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.0
+VERSION: 1.1
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -95,8 +95,76 @@ All seven comparisons passed. No computation of the actual rho or actual s_B was
 5. CORRECTION / SCOPE
 A finite interval for a hypothetical mixture parameter, or a zero computed after choosing rho, cannot decide the actual odd-zeta indicators. The actual residue is defined by a double limiting prime-pair process. Its evaluation is not supplied by the analytic continuation formula because that formula contains the unknown indicators. No inference from finite prime-pair moments to their infinite-limit values is justified without a certified modulus of convergence. No change to BKQRH's canonical definition or evidence classification.
 
-6. ACTIVE WX
+6. BX03-05 — FIXED-FACTORIAL COLLAPSE CRITERION (ZETA(5))
+Let C_j(n) denote the inner X->infinity limit of the original k=2 prime-pair coefficient at fixed j, without the outer j limit. For j>=5, n>=2,
+  C_j(n)=1 iff j!*zeta(5) is an integer.
+In particular, if zeta(5)=a/q in lowest terms, then
+  C_j(n)=1 iff q divides j!.
+
+Proof. In PROOF.md, P_2(x)=x^5(x-1) and E_2(x)=(x-1)(x/4+1/2)+5/12. For p=1 mod j!, j>=5, E_2(p)=E_2(1) mod 1 and W_2(p)>=1-5^(-5)>0. The vanishing O(1/p) phase error has no effect on the inner limiting law. In the irrational case the inherited Weyl/Rhin argument gives C_j(n)=1/n<1. In the rational case, PNT in fixed progressions shows that every unit residue r modulo lcm(q,j!) with r=1 mod j! has positive mass in the limiting weighted phase law; the positive lower bound on W_2 ensures this, and finitely many primes dividing the modulus contribute zero limiting mass. The phases on these classes are (a/q)P_2(r)-E_2(1) modulo 1. For n>=2 the pair kernel is <=1 with equality precisely at zero circle difference, so C_j(n)=1 iff the law is a single point mass. The class r=1 mod lcm(q,j!) gives phase -E_2(1), so all classes must satisfy q|P_2(r). Since gcd(a,q)=gcd(r,q)=1 and P_2(r)=r^5(r-1), this means q|(r-1) for every such compatible unit r.
+If q|j!, the condition is immediate. Otherwise select a prime ell with e=v_ell(q)>v=v_ell(j!). If v>=1, use r=1+ell^v mod ell^e; if v=0, ell is odd (j! even), use r=-1 mod ell^e. At all other prime powers of lcm(q,j!) use r=1. CRT gives a compatible unit r that is not 1 mod q. This contradicts the condition and proves both implications.
+Dependencies: inherited BX03-D01 (fixed progression phase reduction and Weyl/Rhin/PNT), AX03-01, elementary CRT. No RH or other CX. The test detects divisibility of a hypothetical reduced denominator, not irrationality from finitely many j.
+
+7. BX03-06 — EXACT EULER ENCLOSURE AND FAREY DENOMINATOR CERTIFICATE
+For m>=0, 1/(m+1)^5 = (1/24) integral_0^1 x^m*(-log x)^4 dx.
+Let H_t=sum_{m=0}^t (-1)^m binom(t,m)/(m+1)^5. The integral identity gives
+H_t=(1/24) integral_0^1 (1-x)^t*(-log x)^4 dx, hence 0<H_t<=1.
+Expand 1/(1+x)=sum_{t>=0} (1-x)^t/2^(t+1) under the positive integral. The eta relation eta(5)=(15/16)zeta(5) gives
+  A_J=(16/15)sum_{t=0}^{J-1} H_t/2^(t+1),
+  A_J <= zeta(5) <= B_J=A_J+16/(15*2^J).
+The eta integral follows by integrating the finite geometric alternating series and taking its dominated limit. All endpoints are rational; no numerical floating-point evidence is used.
+At J=512, exact integer arithmetic verifies that [A_J,B_J] lies strictly between the two fractions a/b and c/d below, with bc-ad=1, and contains their mediant:
+a=56204271006206713027369515206232237704270313383609502379254431362878431152987
+b=54202687436441199052141208145325968594231452233245053944668341695112467262868
+c=48040303663789042477607666155222182585892336942222039009226597298439711866636
+d=46329460683735667884025912461346646594658257480141122578561595049527938032381
+If a/b<p/q<c/d, then q=b(cq-dp)+d(bp-aq)>=b+d. Thus if zeta(5) is rational its denominator is at least
+  Q=b+d=100532148120176866936167120606672615188889709713386176523229936744640405295249
+  (>10^77).
+This is a finite denominator bound, not a proof of irrationality. The bound is exact for this interval since its mediant is in the interval. Independently verified 57!<Q<=58!; this alone excludes denominator divisibility for j<=57.
+
+8. BX03-07 — STRONGER FACTORIAL GRID CERTIFICATE
+The same exact J=512 interval gives a stronger result than its minimum denominator:
+Let
+N=99744942358601846236440979623089927843478842548557845314911719542473215837542086650709319504607628427137103598383290139344545374850929069026554110571387.
+Exact rational comparisons give
+  N+712/1000 < 97!*A_J <= 97!*B_J < N+720/1000.
+Consequently 97!*zeta(5) is not integral, and no j! with j<=97 can multiply zeta(5) to an integer, since j! divides 97!.
+Combine BX03-05: for every 5<=j<=97 and n>=2, C_j(n)<1 unconditionally.
+If zeta(5) is rational with denominator q, then q does not divide 97!, so some prime-power factor of q exceeds the corresponding valuation of 97! (not necessarily a prime >97). The earliest possible fixed factorial collapse is j>=98. At j=98 the enclosure permits exactly one lattice candidate; this is an unresolved possibility, not evidence for equality.
+Significance: !! exact denominator detection by the inner limit and explicit finite exclusion of full collapse. Finite exclusion alone cannot bound the double-limit residue, because rational q could divide a later factorial.
+
+Reproducible ordinary arithmetic certificate (Python, no Lean):
+from fractions import Fraction as F
+from math import lcm, factorial
+J=512
+D=lcm(*range(1,J+1))**5
+v=[D//i**5 for i in range(1,J+1)]
+num=0
+for t in range(J):
+    assert 0<v[0]<=D
+    num+=v[0]<<(J-t-1)
+    v=[x-y for x,y in zip(v,v[1:])]
+A=F(16*num,15*D*(1<<J))
+B=A+F(16,15*(1<<J))
+a=56204271006206713027369515206232237704270313383609502379254431362878431152987
+b=54202687436441199052141208145325968594231452233245053944668341695112467262868
+c=48040303663789042477607666155222182585892336942222039009226597298439711866636
+d=46329460683735667884025912461346646594658257480141122578561595049527938032381
+assert b*c-a*d==1
+assert F(a,b)<A<=F(a+c,b+d)<=B<F(c,d)
+assert factorial(57)<b+d<=factorial(58)
+N=99744942358601846236440979623089927843478842548557845314911719542473215837542086650709319504607628427137103598383290139344545374850929069026554110571387
+assert N+F(712,1000)<factorial(97)*A<=factorial(97)*B<N+F(720,1000)
+lo=factorial(98)*A
+hi=factorial(98)*B
+assert -((-lo.numerator)//lo.denominator)==hi.numerator//hi.denominator
+
+Evidence: exact rational arithmetic evaluated in assistant reasoning, not a native worker run. Previous seven threshold inequalities independently recalculated; all reported outward-rounded bounds matched. No project script, Lean, CI, or kernel execution was undertaken. Provider patch notes NOTE-0051 through NOTE-0053 read before this batch; no provider pin changed.
+CORRECTION: The denominator-divisibility criterion is stronger than merely q|j! being sufficient. For k=2 and j>=5 it is necessary as well. A finite set of noncollapse witnesses cannot be promoted to a uniform noncollapse statement.
+
+9. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-07 are independent partial progress.
 Remaining WX endpoints: 2
