@@ -1,0 +1,187 @@
+BKQRH ARITHMETICS — B-TIER 04
+Version 1.0 | 2026-12-12 | branch main
+Meso: exact residue coding and finite separated rationality-prefix certificates.
+Macro: arithmetic investigation of BKQRH; conjecture remains open.
+Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
+Source: README.md, PROOF.md, DISK.md in BKQRH (main observed at
+8e46a6fa385522cc7021e93bbe1dba593f99be40).
+Provider main observed read-only at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+no adopted consumer pin found in the initial BKQRH root listing.
+No new pin, CI submission, Lean, worker operation or evidence promotion.
+The arithmetic comparisons below were computed directly with exact integers,
+not with a compiler or a remote worker. The reproduction is standalone.
+
+AX-04.01 (project paper dependency)
+The canonical continuation in PROOF.md is
+ B(s)=(1/4-rho) zeta(s)+rho zeta(s-1),
+ rho=sum_{k>=2} e_k a_k,
+ a_k=zeta(2k+1)-1, e_k=1 iff zeta(2k+1) is rational.
+Apery's theorem removes k=1. These are existing paper results, not
+Lean-verified dependencies.
+AX-04.02 (project paper dependency)
+DISK.md and PROOF.md give beta=Re s_B, beta=1/2 for rho=0 and
+ (80/19)rho < beta-1/2 < (80/11)rho for rho>0.
+AX-04.03 (standard)
+Positive-series summation and integral comparison.
+CX: None newly assumed. In particular neither classical RH nor BKQRH
+nor irrationality of any unknown odd zeta value is assumed.
+
+BX-04.01 — BKQRH_RESIDUE_SUPERINCREASING (!!)
+For every k>=2 define T_k=sum_{j>k}a_j.
+By nonnegative interchange of sums,
+ T_k=sum_{m>=2}1/[m^(2k+1)(m^2-1)].
+Since 1/(m^2-1)<=1/3, strictly for m>2,
+ 0<T_k<a_k/3, a_k-T_k>(2/3)a_k>(1/3)4^(-k).
+All bounds are unconditional. They also imply that a_k is strictly
+decreasing and that the tail tends to zero.
+For two distinct binary sequences e,f indexed by k>=2, let k be
+their first differing index and assume e_k=1, f_k=0. Then
+ rho(e)-rho(f)=a_k+sum_{j>k}(e_j-f_j)a_j >=a_k-T_k>0.
+So rho encodes the entire rationality sequence uniquely, and the ordering
+of residues agrees with lexicographic ordering of the bits. This is a
+theorem about the candidate code set, not a calculation of the actual rho.
+Its proof uses AX-04.03 and the definition of a_k only.
+
+BX-04.02 — BKQRH_PREFIX_GAP_DECODER (!!)
+For any depth K>=2 and any prefix e_2,...,e_K, set
+ P(e)=sum_{k=2}^K e_k a_k, I(e)=[P(e),P(e)+T_K].
+Every candidate residue belongs to its prefix cylinder I(e). If two
+prefixes first differ at k<=K, their cylinder separation is at least
+ a_k-sum_{j=k+1}^K a_j-T_K=a_k-T_k>(1/3)4^(-k)
+ >=(1/3)4^(-K).
+Hence a certified enclosure of the actual rho of diameter at most
+(1/3)4^(-K) can intersect at most one cylinder, and since one must contain
+rho, identifies all bits through K. No actual enclosure is supplied.
+Equivalent greedy recovery: at step k, subtract the exact known prefix.
+The remainder lies in [0,T_k] for e_k=0 and [a_k,a_k+T_k] for e_k=1.
+Use any threshold strictly between T_k and a_k, e.g. a_k/2.
+This describes an effective procedure with a certified rho-enclosure
+oracle and computable a_k. It does NOT supply that oracle.
+Proof: BX-04.01.
+
+BX-04.03 — BKQRH_ZETA5_ZERO_THRESHOLD (!!)
+For the actual residue, e_2=0 implies rho<=T_2, whereas e_2=1 implies
+rho>=a_2. The exact numerical enclosures below imply
+ T_2<0.011015341697036,
+ a_2>0.036927755143369.
+With AX-04.02, if e_2=0 then beta<0.580111575979; if e_2=1 then
+beta>0.655485284814. The zero case rho=0 also satisfies the first bound.
+In particular:
+ zeta(5) irrational iff Re s_B<3/5.
+ zeta(5) rational iff Re s_B>3/5.
+The intervening open gap contains no admissible actual beta, given the
+canonical paper dependencies. Strict outer rounded inequalities are
+verified by the integer comparisons below. This is not a determination
+of either branch. No RH axiom is used.
+
+BX-04.04 — EXACT INTEGER TEST THROUGH k=20 (!)
+Set Q=10^30 and M=4096. For k=2,...,20 take
+ L_a=sum_{m=2}^M floor(Q/m^(2k+1)),
+ U_a=L_a+(M-1)+ceil(Q/(2k*M^(2k))).
+ L_t=sum_{m=2}^M floor(Q/[m^(2k+1)(m^2-1)]),
+ U_t=L_t+(M-1)+ceil(2Q/[(2k+2)*M^(2k+2)]).
+Then L_a/Q<=a_k<=U_a/Q and L_t/Q<=T_k<=U_t/Q.
+The first upper bound follows from the decreasing-function integral
+tail. For the second, 1/(m^2-1)<=2/m^2 for m>=2, so the tail is at
+most 2 integral_M^infinity x^(-2k-3) dx. The M-1 rounding units bound
+all finite summands rounded down. These are rigorous rational
+enclosures, not floating-point estimates.
+
+Selected verified intervals (all endpoints exact decimal rationals):
+k=2:
+ a=[0.036927755143369038586538420729,
+    0.036927755143369926764958124950]
+ T=[0.011015341697035788268861082779,
+    0.011015341697035788268931672953]
+k=3:
+ a=[0.008349277381922826839762280642,
+    0.008349277381922826839797577777]
+ T=[0.002666064315112961429098800857,
+    0.002666064315112961429098804956]
+k=4:
+ a=[0.002008392826082214417852767920,
+    0.002008392826082214417852772017]
+ T=[0.000657671489030747011246032634,
+    0.000657671489030747011246036730]
+k=5:
+ a=[0.000494188604119464558702282214,
+    0.000494188604119464558702286310]
+ T=[0.000163482884911282452543750307,
+    0.000163482884911282452543754403]
+k=13:
+ a=[0.000000007450711789835429491975,
+    0.000000007450711789835429496071]
+ T=[0.000000002483543261505795065576,
+    0.000000002483543261505795069672]
+k=20:
+ a=[0.000000000000454747378304215400,
+    0.000000000000454747378304219496]
+ T=[0.000000000000151582453722694883,
+    0.000000000000151582453722698979]
+
+Actual exact-integer test results:
+ - L_a>3 U_t for all 19 tested indices (k=2,...,20).
+ - Enumerated all 4096 binary prefixes through k=13 (zeta(27)).
+   Each interval was widened using the exact directed enclosures.
+ - All 4095 adjacent interval gaps were strictly positive.
+ - Minimum certified adjacent gap:
+   0.000000004967167640151179384082.
+ - Outward upper bound for (80/11)T_2:
+   0.080111575978442096501321257840.
+ - Outward lower bound for (80/19)a_2:
+   0.155485284814185425627530192543.
+ - Certified separation in beta between the two zeta(5) branches:
+   at least 0.075373708835743329126208934703.
+The enumeration tests geometry of all candidate prefixes, not which
+prefix is true. Not every arbitrary binary sequence is claimed
+arithmetically realizable.
+
+Reproduction (Python 3, integer arithmetic; equivalent to executed
+BigInt comparisons, not a claim that a native Lean job ran):
+
+Q=10**30
+M=4096
+def ceildiv(a,b): return (a+b-1)//b
+A,T={},{}
+for k in range(2,21):
+    a=sum(Q//(m**(2*k+1)) for m in range(2,M+1))
+    t=sum(Q//(m**(2*k+1)*(m*m-1)) for m in range(2,M+1))
+    A[k]=(a,a+M-1+ceildiv(Q,2*k*M**(2*k)))
+    T[k]=(t,t+M-1+ceildiv(2*Q,(2*k+2)*M**(2*k+2)))
+    assert A[k][0]>3*T[k][1]
+intervals=[(0,0)]
+for k in range(2,14):
+    intervals=[v for lo,hi in intervals
+               for v in [(lo,hi),(lo+A[k][0],hi+A[k][1])]]
+gaps=[intervals[i][0]-intervals[i-1][1]-T[13][1]
+      for i in range(1,len(intervals))]
+assert len(intervals)==4096 and len(gaps)==4095
+assert min(gaps)==4967167640151179384082
+b0=ceildiv(80*T[2][1],11)
+b1=80*A[2][0]//19
+assert b0==80111575978442096501321257840
+assert b1==155485284814185425627530192543
+assert b0*10**12<80111575979*Q
+assert b1*10**12>155485284814*Q
+assert b0<Q//10<b1
+print("4096 separated candidate cylinders; zeta(5) branch gap verified")
+
+WX-04.01 — ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE
+Obtain an independently justified enclosure for the actual rho or
+actual beta which decides the first unresolved bit. The above
+intervals are bounds on known weights and hypothetical residue
+cylinders, not on the unknown bit pattern. The canonical definition
+uses iterated X then j limits. A finite prime-pair sample has no
+proved error bound to those limits in this dossier. A qualitative
+equidistribution theorem and a numerical evaluation of zeta(g) cannot
+replace that missing bound. Do not equate solving a simulated mixture
+with locating the true BKQRH zero. Work next on a one-sided or
+two-sided rigorous enclosure from the prime-pair definition itself.
+
+STATUS
+BX entries are paper-closed identities/finite comparisons awaiting
+formal verification; AX project dependencies retain their original
+paper status. No claim of A-Tierability for the active research target.
+No claim of a proof of zeta(5) irrationality or BKQRH.
+Literature novelty is not assessed; no external literature search.
+Remaining WX endpoints: 1
