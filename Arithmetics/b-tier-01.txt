@@ -5916,3 +5916,188 @@ The index is not a new derivation or an external novelty assessment.
 WX-AR01: actual canonical residue threshold not established.
 WX-AR02: cofinal/unbounded denominator exclusion not established.
 Remaining WX endpoints: 2
+
+=====================================================================
+BKQRH_ARITHMETIC_MASTER_CERTIFICATE / CONDITIONAL SUPPLEMENT
+=====================================================================
+Version 1.15-index.2 / 2026-12-12 / branch main
+User-directed conditional statement of the certificate consequences
+of AR01--AR105. Prior derivations and significance register retained.
+This supplement does NOT introduce a new unconditional arithmetic
+result or replace the active research target.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read; no pin change, CI submission or Lean execution.
+
+CX-BKQRH (sole conjectural input in this supplement):
+ For every complex s, if 0<Re(s)<1 and canonical B(s)=0,
+ then Re(s)=1/2.
+This is the canonical full-strip BKQRH of README.md and PROOF.md.
+It is assumed ONLY in the conditional implications below, not
+in the ongoing unconditional arithmetic work of AR01--AR105.
+The inherited paper results BKQRH_B-TIER BX-01..06 and their
+standard AX dependencies are used, not promoted to Lean evidence.
+In particular no separate RH, GRH or odd-zeta irrationality
+hypothesis is admitted.
+
+BX-CERT-01 / MASTER IMPLICATION (conditional, paper).
+ BKQRH => RH_zeta AND (for every integer k>=1, zeta(2k+1)
+                       is irrational).
+Indeed PROOF.md, using DISK.md, supplies a zero s_B in
+the open critical strip and shows
+  Re(s_B)=1/2 iff rho=0
+where rho=Res_(s=2) B(s)=sum_{k:alpha_k rational} a_k,
+alpha_k=zeta(2k+1), a_k=alpha_k-1>0.
+CX-BKQRH forces that zero onto the line, so rho=0.
+Positivity excludes all rational indices. The continuation
+then reduces to B(s)=zeta(s)/4, and CX-BKQRH gives classical RH.
+Conversely RH_zeta together with universal odd-zeta irrationality
+implies BKQRH, as already proved in PROOF.md.
+
+BX-CERT-02 / EXACT COFINAL FINITE INTEGER CERTIFICATE.
+For k>=1, g=2k+1 and even N>=2 set U=2^20, c=2^(g-1),
+ w_m=sum_(j=m+1)^N binom(N,j),
+ A_g,N=sum_(m=0)^(N-1) (-1)^m*floor(U*w_m/(m+1)^g),
+ D_g,N=(c-1)*2^(N+20),
+ lo_g,N=c*(A_g,N-N/2),
+ hi_g,N=c*(A_g,N+N/2+U).
+These are explicitly computable integers. The Euler-transform
+tail and signed-rounding proof AR87 (valid for every g>1)
+gives the strict enclosure
+  lo_g,N/D_g,N < alpha_k < hi_g,N/D_g,N,
+whose width tends to zero as even N tends to infinity at
+every fixed g.
+Conditional finite certificate statement:
+ BKQRH => for every k>=1 and every positive integer J,
+ there exist even N>=2 and integer m such that
+   m*D_g,N < J!*lo_g,N
+            < J!*hi_g,N < (m+1)*D_g,N.           (CERT)
+Proof: BX-CERT-01 implies J!*alpha_k is not an integer.
+Its distance to the two consecutive integers containing it
+is positive. The two enclosure endpoints after multiplication
+by J! converge to it, so for some even N both are strictly
+inside that same unit interval. Take m=floor(J!*alpha_k).
+The certificate consists only of integers k,J,N,m and the
+deterministically defined Euler-transform integer computation
+and strict inequalities. Its verification uses finite exact
+arithmetic. No unknown limiting quantity needs to be evaluated
+by the verifier.
+It excludes every reduced rational representation alpha_k=a/b
+with b|J!, in particular all positive b<=J. If all the stated
+certificates exist for every k,J, any hypothetical rational
+alpha_k=a/b contradicts the certificate at J>=b. Thus
+  universal CERT existence iff universal odd-zeta irrationality.
+Together with classical RH this is equivalent to canonical BKQRH.
+Under CX-BKQRH, increasing even N and testing the integer
+inequalities terminates for each fixed input k,J. No explicit
+uniform runtime bound or unconditional termination theorem
+is supplied; a finite set of successes is not universal
+certificate existence. The certificate is conditional in its
+cofinal existence, while each successfully verified finite
+inequality is unconditional arithmetic evidence.
+
+BX-CERT-03 / PRIME-PROGRESSION DENOMINATOR WITNESS.
+Let L be any positive even multiple of g, and Y>=1 a prescribed
+lower cutoff. Put P_k(x)=x^(3k-1)*(x-1).
+Under CX-BKQRH, for every k,L,Y there exist distinct primes
+Y<=p<q with p=q=1 mod L, an even N>=2 and an integer m,
+such that, with Delta=P_k(q)-P_k(p)>0 and the AR87 enclosure,
+ (4*m+1)*D_g,N < 4*Delta*lo_g,N
+               < 4*Delta*hi_g,N < (4*m+3)*D_g,N.   (PAIR)
+Indeed alpha_k is irrational by BX-CERT-01. The corrected
+polynomial phases alpha_k*P_k(p) are equidistributed on the
+circle in each fixed progression, by the canonical phase-law
+proof (Rhin, Weyl and fixed-modulus progression weights).
+Choose p in a sufficiently small arc around zero and a larger
+q in a sufficiently small arc around 1/2, both exceeding Y.
+Each arc has positive limiting mass, hence contains arbitrarily
+large eligible primes. Then the fractional part of Delta*alpha_k
+is strictly between 1/4 and 3/4. The convergent rational enclosure
+supplies N and m establishing (PAIR). The primes and the displayed
+integer inequalities are finitely checkable; the certificate
+excludes b|L because L divides Delta. To exclude every b<=J
+take L=lcm(2,g,J!).
+The analogous existence of arbitrarily late ORIGINAL harmonic
+phase pairs with ||t_k(p)-t_k(q)||>1/4 follows from the same
+uniform limiting law. To use the original harmonic phases alone
+for a denominator certificate, one additionally clears the
+coefficients of E_k in the chosen L and bounds the
+Euler--Maclaurin error at the two primes. (PAIR) avoids that
+additional correction step.
+No quantitative prime search bound is asserted.
+
+BX-CERT-04 / EXACT SPECTRAL AND LIMIT READOUTS.
+Under CX-BKQRH every fixed-modulus canonical weighted phase
+law mu_(k,L) is Haar probability measure. Here one may take
+any fixed positive even multiple L of g; the canonical j!
+laws at every fixed j are Haar as well by PROOF.md.
+Thus for all k>=1, fixed such L and integer h!=0:
+  muhat_(k,L)(h)=0,
+  lim_(X->infinity) F_(k,L,X)(n)=1/n for each integer n>=1,
+  c_k(n)=1/n.
+Here F_(k,L,X)(n) is the original weighted ordered-pair kernel
+mean with K_n(x)=(1-2||x||)^(n-1), K_1=1.
+Also
+  lim_(X->infinity) sup_(n>=1)|F_(k,L,X)(n)-1/n|=0.
+Proof of uniformity: given epsilon>0, take m large with
+1/m<epsilon/2. For sufficiently large X, convergence at
+m ensures F_(k,L,X)(m)<epsilon. Monotonicity in n bounds
+both nonnegative terms by epsilon for every n>=m; for the
+finite set n<m use pointwise convergence. This extends the
+irrational branch of AR49 to every k without a new estimate.
+It implies F_(k,L,X)(n(X))->0 for every integer-valued
+n(X)->infinity, without restriction on n(X)/X.
+Every fixed-order limiting star collision with r>=2 and
+n(X)->infinity vanishes, by bounding it by the first pair
+kernel. At fixed L all self and mixed collision probabilities,
+maximum atoms and higher-order exact collisions are zero.
+For each fixed h>=1 the limiting anchored one-point kernel
+has mean 1/n at fixed n, because multiplication by h and
+translation preserve Haar measure. Its limit is also zero
+for every n(X)->infinity by the same monotonicity argument.
+No uniformity over growing h, L or k or effective cutoff
+rate is asserted.
+
+BX-CERT-05 / ANCHORED, DIRICHLET AND HEIGHT READOUTS.
+Under CX-BKQRH, for every k>=1, L allowed in AR77 or
+the individually corrected law of AR95, every h,d>=1:
+ A_(k,L)(h)=0, B_(k,L)(d)=0.
+Every auxiliary Dirichlet polynomial F_(k,L)(s) and
+Acal_(k,L)(s) is identically zero by AR82.
+The global F_all(s) and corrected tilde_F(s) are likewise
+zero (entire zero continuations). The positive-order
+moments in AR93, the bounded high-order mass in AR94,
+and all Jordan-compensated moments Psi_(k,L)(r)
+for r>=0 and logarithmic moments Lambda_(k,L) vanish.
+For the corrected height sum of AR102, H_N=0 and R_N=0
+for every N. All factorial-frequency residue readouts
+R_m of AR78 vanish, and the original rho is zero.
+In particular
+ Lambda_(2,120)=0<=6900,
+ Psi_(2,120)(1)=0<=10^3009,
+ F_(2,120)(-1)=0<=10^3006,
+ Re(s_B)=1/2<3/5.
+These are conditional exact values, stronger than the
+earlier unconditional positive-width bounds.
+They do not require inferring exact zero from those bounds.
+AR16's prime-difference gcd identity and AR103's
+finite harmonic denominator growth remain unconditional
+structural facts, not claims that finite denominators
+vanish or cease growing under BKQRH. Formulae requiring
+a hypothetical reduced rational denominator describe
+the excluded alternative under CX-BKQRH; ratios such as
+D(ell*L)/D(L) are then undefined (0/0), not one or ell.
+
+EVIDENCE AND SCOPE
+The five certificate statements are derived on paper under
+the explicitly stated CX, using canonical PROOF.md and
+the indicated prior AR endpoints. This supplement is not
+a new arithmetic computation or a Lean-verified proof,
+nor a new unconditional closure. Existing significance
+ratings of AR01--AR105 are unchanged. BKQRH itself is open.
+The original active unconditional WX endpoints remain:
+ WX-AR01: independently establish the actual canonical residue
+ threshold or an equivalent zeta(5) criterion without BKQRH.
+ WX-AR02: independently establish cofinal/unbounded arithmetic
+ denominator exclusion without BKQRH.
+No evidence promotion, root closure or goal change.
+Remaining WX endpoints: 2
