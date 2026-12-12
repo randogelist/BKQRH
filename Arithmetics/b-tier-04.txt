@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.21 | 2026-12-12 | branch main
+Version 1.22 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -7191,4 +7191,53 @@ finite tests and certificates, not 100 distinct novel theorems.
 Total graded BX endpoints: 100. AX inputs and the active WX are not graded here.
 No exceptional or field-changing endpoint has been assigned.
 WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+
+SIGNIFICANCE ASSESSMENT — BX-04.100 — 2026-12-12
+Internal research assessment: plausible !!! candidate as a research
+PROGRAM, not promoted as a proved exceptional result.
+Provider PATCH-NOTES.json reread at observed main 65bf1f1591988e0fb3b73260a2bee50ab815506d.
+No new CX, Lean, CI, provider pin change or novelty verification.
+
+The growth identity R21.4 is a standard filtered-algebra dimension
+principle, realized here through the auxiliary corrected harmonic
+monomial projection. For a finite tuple alpha of length d let
+V_D=span_Q{alpha^v: |v|<=D}, H(D)=dim_Q V_D=s_D+1, and
+t=trdeg_Q Q(alpha). Then H(D)=Theta(D^t) by BX-04.100.
+In the single-coordinate case, if alpha has algebraic degree m,
+H(D)=min(D+1,m): the powers 1,...,alpha^(m-1) are independent
+and higher powers reduce by the minimal polynomial.
+If alpha is transcendental, H(D)=D+1. Thus
+  zeta(5) transcendental iff s_D=D for all D>=1
+                       iff s_D is unbounded.
+A proved positive dimension-growth exponent for any actual finite
+odd-zeta tuple would establish transcendence of at least one value
+in that tuple. Full exponent d would establish algebraic independence.
+These would be major results, not consequences already obtained.
+
+Standard stronger perspective (Hilbert--Serre theorem, not used
+as a new CX): the graded algebra A=sum_(D>=0) V_D*T^D in
+Q(alpha)[T] is generated in degree one by T,alpha_1*T,...,alpha_d*T.
+It is a finitely generated standard graded domain whose fraction
+field is Q(alpha)(T), so its Krull dimension is t+1.
+Its degree-D Hilbert function H(D) therefore agrees eventually
+with a polynomial of degree t, with positive leading coefficient.
+For t=0 its eventual constant is [Q(alpha):Q].
+This general algebraic fact clarifies that the bare dimension-growth
+identity is not an exceptional new transcendence theorem.
+No independent literature novelty search was available.
+The potentially exceptional contribution would be a new arithmetic
+mechanism, expressed through the harmonic projections, that controls
+the ACTUAL monomial dimensions at unbounded degrees, or proves
+a new nontrivial transcendence consequence. The previous finite
+height lattice certificates do not determine H(D), even at a
+fixed degree, because coefficients of exact relations might exceed
+their verified heights.
+
+Keep BX-04.100 at !!; record !!!-CANDIDATE as an assessment only,
+not a significance promotion or evidence change. The 100 graded
+BX entries retain the counts !:27, !!:73, !!!:0, !!!!:0.
+No new independent endpoint is created by this explanatory note.
+The active WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE;
+its goal is the individual zeta(5) irrationality bit, not the
+stronger transcendence-degree research program.
 Remaining WX endpoints: 1
