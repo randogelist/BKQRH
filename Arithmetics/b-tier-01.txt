@@ -4315,3 +4315,497 @@ arithmetic target, not a change to the canonical function.
 No Lean verification, actual residue enclosure or literature
 novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 14 / VERSION 1.13 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+For k>=1, g=2k+1, alpha_k=zeta(g), use fixed L divisible by
+2, g, and the coefficient denominators of E_k (AR77).
+Let A_(k,L)(h) and B_(k,L)(d) be the actual limiting shifted
+torsion return and exact-order mass, respectively, from
+AR77/78. Define the auxiliary transforms
+  F_(k,L)(s)=sum_(d>=1) B_(k,L)(d)*d^(-s),
+  Acal_(k,L)(s)=sum_(h>=1) A_(k,L)(h)*h^(-s).
+These are NOT the canonical BKQRH function or its residue
+rho. Powers d^(-s)=exp(-s*log(d)) use real log(d).
+If alpha_k irrational, both transforms are zero. If rational,
+alpha_k=a/b reduced, Q=b/gcd(b,L), B has positive masses
+at exactly the divisors of Q (AR78); its sum is 1.
+
+BX-AR82: ANCHORED DIRICHLET FACTORIZATION AND POLE CRITERION [!!].
+For Re(s)>1 the series Acal converges absolutely because
+0<=A_(k,L)(h)<=1. By AR78 and absolute rearrangement,
+ Acal_(k,L)(s)
+ =sum_h h^(-s)*sum_(d|h) B_(k,L)(d)
+ =zeta(s)*F_(k,L)(s).
+For each fixed k,L, F is an entire Dirichlet polynomial in
+the rational case and identically zero in the irrational
+case. Thus the product gives meromorphic continuation of
+Acal; its only possible pole is the simple pole at s=1.
+There the residue is F_(k,L)(1)=sum_d B_(k,L)(d)/d, positive
+in the rational case, zero in the irrational case.
+Consequently
+ alpha_k irrational iff Acal_(k,L) is holomorphic at s=1.
+This criterion uses the established anchored law and the
+classical simple pole of Riemann zeta, not classical RH.
+It does not evaluate the actual residue or establish its
+vanishing.
+
+BX-AR83: UNIFORM FREQUENCY-MEAN ERROR CERTIFICATE [!!].
+For every integer H>=1, by the finite divisor rearrangement,
+ (1/H)*sum_(h=1)^H A_(k,L)(h)
+   =sum_d B_(k,L)(d)*floor(H/d)/H.
+Since 0<=1/d-floor(H/d)/H<1/H, and sum B<=1,
+ 0 <= F_(k,L)(1)-(1/H)*sum_(h<=H) A_(k,L)(h) <= 1/H.
+The estimate is independent of the hypothetical denominator,
+modulus L, and k. It is an effective mean in FREQUENCY after
+the prime limits have been taken, not an effective prime
+cutoff bound. In particular no exact prime-limit values
+are obtained by this rearrangement.
+
+BX-AR84: EXPLICIT FINITE EULER-POLYNOMIAL MIXTURE [!!].
+Hypothetically alpha_k=a/b reduced. At weight level i>=1,
+put M_i=lcm(L,g^i). Its normalized mixture weight is
+ lambda_i=(1-g^-5)*g^(-5(i-1))/(phi(M_i)*z_g(L)),
+where z_g(L) is the positive weighted density AR77.
+Conditional on that level, prime classes modulo b are uniform
+on the units congruent to 1 mod gcd(b,M_i), and by CRT their
+prime-power components are independent. The shifted phase
+order at such a unit x is b/gcd(b,x-1) (AR78).
+For ell^e||b let v=v_ell(M_i), d=max(0,e-v).
+The local order transform is
+ T_(ell,e,v)(s)
+   =ell^(-d)*sum_(j=0)^d phi(ell^j)*ell^(-j*s)  if v>=1;
+   =[sum_(j=0)^(e-1) phi(ell^j)*ell^(-j*s)
+          +(ell-2)*ell^(e-1)*ell^(-e*s)]/phi(ell^e) if v=0.
+Use phi(1)=1.
+For the first formula, x-1 is uniform over the multiples of
+ell^min(e,v) modulo ell^e, hence its order distribution is
+uniform-grid with phi(ell^j) elements of order ell^j.
+For the second, x runs over all units; for j<e the elements
+x-1 of order ell^j are all divisible by ell and correspond
+bijectively to phi(ell^j) units x. At j=e, x-1 is a unit
+and x must also be a unit, excluding the residue x-1=-1
+mod ell; the count is (ell-2)*ell^(e-1).
+Here any ell with v=0 is odd because 2|L.
+Taking products of independent local order transforms gives
+ F_(k,L)(s)=sum_(i>=1) lambda_i *
+                    product_(ell^e||b) T_(ell,e,v_ell(M_i))(s).
+If H'=max(1,max_(ell|g) ceil(max(v_ell(L),v_ell(b))/v_ell(g))),
+all conditional order laws for i>=H' agree and their weights
+have ratio g^-6. Thus this is a finite sum of Euler polynomials
+with one explicit geometric tail. It applies without alteration
+to composite g, where the mixture need not itself factor over
+primes. No numerator appears.
+
+BX-AR85: EXACT-ORDER MASS DOMINATION [!!].
+For every k,L and d>=1,
+ B_(k,L)(d) <= phi(d)*A_(k,L)(1).
+In the irrational case both sides are zero. For rational
+alpha_k, at each weight level M_i every admissible reduced
+unit residue x mod b has the same conditional mass. The
+class x=1 is admissible at every level. The order of x-1 in
+Z/bZ equals d for at most phi(d) classes, since translation
+x -> x-1 is a bijection on Z/bZ and the cyclic group has
+phi(d) elements of order d if d|b, otherwise none.
+The bound at each level therefore follows by comparing
+to the mass of x=1. Summing with the nonnegative mixture
+weights proves the inequality, including composite g.
+Consequently, for real sigma>2,
+ F_(k,L)(sigma)<= A_(k,L)(1)*zeta(sigma-1)/zeta(sigma).
+Indeed the elementary divisor identity sum_(d|n)phi(d)=n
+gives sum_d phi(d)/d^sigma=zeta(sigma-1)/zeta(sigma).
+In particular F_(k,L)(3)<2*A_(k,L)(1) when A_(k,L)(1)>0
+(using zeta(2)<2 by integral comparison and zeta(3)>1);
+when A_(k,L)(1)=0 both sides are zero. For hypothetical
+rational alpha_k, the finite support on d|Q also gives
+ F_(k,L)(1)<=A_(k,L)(1)*sum_(d|Q)phi(d)/d
+           <=A_(k,L)(1)*tau(Q),
+where tau(Q) counts positive divisors. This sharper bound
+will be combined with a uniform divisor-product estimate.
+
+BX-AR86: GLOBAL AUXILIARY POLE RESIDUE AND POSITIVE TRANSFORM [!!].
+Choose fixed L_k as in AR77, independently of rationality.
+Write a_k=zeta(2k+1)-1, sum a_k=1/4 as in canonical PROOF.md.
+Define
+ F_all(s)=sum_k a_k F_(k,L_k)(s),
+ Acal_all(s)=sum_(h>=1) h^(-s)*sum_k a_k A_(k,L_k)(h).
+For Re(s)>=0 the first series converges uniformly by
+|F_(k,L_k)(s)|<=1 and summability of a_k. Hence it is
+continuous on the closed half-plane and holomorphic on its
+interior. Equivalently, with B_all(d)=sum_k a_k B_(k,L_k)(d),
+ F_all(s)=sum_d B_all(d)*d^(-s) for Re(s)>=0,
+ sum_d B_all(d)=rho,
+where rho is the canonical BKQRH residue, by AR78.
+On the positive real axis this is completely monotone:
+ (-1)^j*F_all^(j)(sigma)
+    =sum_d B_all(d)*(log d)^j*d^(-sigma)>=0.
+For sigma>0 differentiation is justified locally by
+boundedness of (log d)^j*d^(-sigma/2) and the finite
+sum of all B_all masses.
+The original residue is recovered as
+ rho=F_all(0)=lim_(sigma downarrow 0) F_all(sigma).
+For Re(s)>1 the same absolute rearrangement as AR82 gives
+ Acal_all(s)=zeta(s)*F_all(s).
+This extends meromorphically to Re(s)>0, and the
+AUXILIARY pole residue at 1 equals F_all(1). Since the
+B_all coefficients are nonnegative, F_all(1)=0 iff
+all of them are zero iff rho=0. Thus
+ all odd zeta values irrational iff Acal_all holomorphic at 1.
+No zero claim or extension of F_all through s=0 is made.
+The AR83 error survives summation:
+ 0<=F_all(1)-(1/H)*sum_(h<=H)sum_k a_k A_(k,L_k)(h)
+      <=1/(4H).
+This replaces factorial-frequency saturation by a uniform
+frequency-mean approximation to the auxiliary pole residue,
+NOT a uniform prime-limit approximation or an upper
+bound on rho. A nonzero pole residue can be arbitrarily
+small even when rho has a fixed positive rationality
+contribution.
+
+BX-AR87: GENERAL EXACT ZETA ENCLOSURES AND NINE QUOTIENT TESTS [!!].
+The Euler transformation used in AR14/18 works for every
+integer g>1. The eta series eta(g)=(1-2^(1-g))*zeta(g) has
+positive Euler-transform terms
+ 2^(-i-1)*sum_(m=0)^i (-1)^m*binom(i,m)/(m+1)^g.
+The inner difference is
+ 1/(g-1)!*integral_0^infty x^(g-1)*exp(-x)*
+                                     (1-exp(-x))^i dx,
+positive and <=1. Therefore the tail after N terms is
+strictly between 0 and 2^-N. For even N, U=2^20,
+w_m=sum_(j=m+1)^N binom(N,j), set
+ A_g=sum_(m=0)^(N-1) (-1)^m*floor(U*w_m/(m+1)^g).
+The same signed rounding argument as AR18 gives a strict
+zeta enclosure with
+ c=2^(g-1), den=(c-1)*2^(N+20),
+ low=c*(A_g-N/2), up=c*(A_g+N/2+U).
+For N=20000 compute the enclosure simultaneously for
+g=5,7,...,21 using the binomial tail recurrence.
+Choose L_k to clear 2, g, and the Euler--Maclaurin
+coefficients b_i of PROOF.md for i<=k (L_2=120).
+This is sufficient to clear every coefficient of E_k.
+Apply AR23's exact fractional-part Farey bracket to
+L_k*zeta(g); the hypothetical reduced denominator
+of its fractional part is Q_k=b/gcd(b,L_k).
+Nine final determinant, strict enclosure, and mediant
+comparisons passed. Each row certifies Q_k>10^E if
+zeta(g) is rational; the first 20 digits of the integer
+Farey threshold and jump count are supplied:
+ k   g    L_k     E      first 20 digits       jumps
+ 2   5    120    3009    16952575909263195516  5784
+ 3   7     84    3009    22895041147171766935  5932
+ 4   9     72    3009    62663787631722110021  5839
+ 5  11    660    3009    19623739778394762296  5800
+ 6  13    936    3009    27525337268819268175  5929
+ 7  15    420    3008    91785390011799135334  5803
+ 8  17   4080    3008    29897247641839732923  5941
+ 9  19    684    3008    59646825176330349739  5821
+10  21    840    3008    76624945864040262258  5860
+These are unconditional finite denominator exclusions
+under the local hypothetical rationality case, not
+irrationality results for these nine values.
+
+BX-AR88: UNIFORM EXPLICIT TOTIENT AND DIVISOR PRODUCT BOUNDS [!!].
+Since g|L, the canonical weights on the selected primes
+are between 1-g^-5 and 1. Thus the weighted density
+(AR77) satisfies (1-g^-5)/phi(L)<=z_g(L)<=1/phi(L).
+For hypothetical rational alpha_k, AR77 with h=1 gives
+ A_(k,L)(1)<= (1-g^-5)^(-1)*phi(L)/phi(L*Q)
+ = (1-g^-5)^(-1)*Q^(-1)*
+                       product_(ell|Q, ell does not divide L) ell/(ell-1).
+Since L is even, all primes in that product are odd.
+An exact sieve and integer product comparison at all
+17983 odd primes below 200000 gives
+ product_(3<=ell<200000, ell prime) ell/(ell-1)<12,
+with exact floor of the product times 10^6 equal to 10871940.
+For ell>=200000 the AR76 comparison gives
+ ell/(ell-1)<ell^(1/10^6).
+Thus for g>=5,
+ A_(k,L)(1)<12*(3125/3124)*Q^(-1+1/10^6).
+This bound holds for every hypothetical denominator,
+not merely for those enumerated in the tests.
+
+For the divisor function, set
+ K12=product_(ell prime, ell<4096)
+          max_(0<=e<=24) (e+1)^12/ell^e.
+For ell>=4096=2^12, (e+1)^12<=2^(12e)<=ell^e.
+For any prime ell>=2, the ratio of successive values of
+(e+1)^12/ell^e is at most ((e+2)/(e+1))^12/2<1
+for e>=24, as certified by 26^12<2*25^12.
+Hence the finite maxima in K12 suffice for all e>=0.
+The product has 564 factors (including factors 1),
+and exact integer comparison gives K12<10^318.
+Consequently for every Q>=1,
+ tau(Q)<10^27*Q^(1/12).
+Use AR85 to obtain, in every rational case with g>=5,
+ F_(k,L)(1)<12*(3125/3124)*10^27*
+                       Q^(-11/12+1/10^6).
+All products are finite upper bounds for arbitrary Q;
+no asymptotic prime-product estimate is assumed.
+
+BX-AR89: ACTUAL AUXILIARY POLE RESIDUE ENCLOSURES [!!].
+Apply AR87/88 with the displayed fixed L_k. For
+E=3008 or 3009, (10^E)^(1/10^6)<101/100, since
+101^1000>10^4*100^1000 (AR76) and E<4000.
+The two Q powers in AR88 have negative exponent,
+and 12*(3125/3124)*(101/100)<13 by integer comparison.
+Thus in the rational case
+ A_(k,L_k)(1)<13*10^(-E),
+ F_(k,L_k)(1)<13*10^(27-11*E/12).
+In the irrational case both quantities are zero.
+Using 13^12<10^15 and 13^12<10^16 gives the following
+UNCONDITIONAL enclosures for the actual limiting laws:
+ for 2<=k<=6:
+   0<=A_(k,L_k)(1)<13*10^-3009,
+   0<=F_(k,L_k)(1)<10^-2730;
+ for 7<=k<=10:
+   0<=A_(k,L_k)(1)<13*10^-3008,
+   0<=F_(k,L_k)(1)<10^-2729.
+In particular the auxiliary anchored Dirichlet pole
+residue for zeta(5) at L=120 is below 10^-2730.
+This concerns a different progression and observable
+from AR76's A_(100!)(1) bound. All nine cases use
+the same number of Euler-transform terms as AR20.
+
+For the global auxiliary pole residue F_all(1),
+Apery's theorem removes k=1. The other first ten
+indices contribute at most (1/4)*10^-2729.
+For k>10, use F_(k,L_k)(1)<=1 and AR01's tail
+sum_(k>10)a_k<a_10/3. Integral comparison gives
+ a_10<2^-21+(23/20)*3^-21.
+The exact rational check of one third of this bound
+gives <1599/10^10=1.599*10^-7.
+Consequently, for any allowed choices of L_k at k>10,
+ 0<=F_all(1)<1.6*10^-7.
+This is an actual upper bound on the auxiliary pole
+residue. It is NOT a bound on the canonical rho:
+rho=F_all(0), and F_all(1) may be very small even if
+rho is positive. No holomorphicity-at-1 conclusion.
+
+BX-AR90: NONUNIFORM ZERO-BOUNDARY OBSTRUCTION [!].
+Fix any allowed even L, odd g and a hypothetical reduced
+rational alpha=a/b with b=2^(v_2(L)+m), m>=1.
+The prime classes at every weight level have a uniform
+2^m-grid for the shifted phase, since the 2-adic
+progression constraint is unchanged and P_k is a
+bijection on the corresponding subgroup (AR09).
+Equivalently the order distribution directly from AR84
+has masses phi(2^j)/2^m for j=0,...,m.
+Thus
+ F_(k,L)(sigma)=2^-m*[1+(1/2)*sum_(j=1)^m 2^((1-sigma)*j)].
+For every fixed real sigma>0 this tends to zero as
+m->infinity (geometric sum if sigma!=1, linear if sigma=1),
+while F_(k,L)(0)=1 for every m. The convergence at
+sigma=0 is not uniform across hypothetical rational
+denominators. These dyadic rational surrogates can also
+be chosen arbitrarily close to any real target by choosing
+an odd numerator with the stated denominator.
+CORRECTION: neither the uniform frequency-mean error
+of AR83 nor arbitrarily small positive-sigma transform
+bounds yield a uniform rate of recovery of rho at
+sigma=0. Inferring zero from them would assume the
+missing arithmetic obstruction.
+
+BX-AR91: EXACT TEST RESULTS AND DIAGNOSTICS [!].
+First enumerate the unit order distributions and compare
+against AR84's product mixture at exponents s=0,1,2,3,4
+for 105 hypothetical (g,L,b) cases:
+ (g,L)=(3,6),(5,120),(7,84),(9,72),(11,220),(15,420),(21,840)
+ b in (1,16,27,25,81,125,225,343,441,875,1225,1925,3125,3969,9261).
+Test the coefficient bound of AR85 at every supported
+order; for H in (1,2,7,31,100) compare the exact
+frequency mean by density ratios with the floor identity
+AR83 and its error bound. Also compare the Dirichlet
+convolution truncated at h<=24 at s=2.
+An initial script had a signed-gcd error for x=0,b=1;
+it was corrected to use nonnegative gcd before recording
+the passing results. The first 105-case run passed
+525 Euler moment, 527 coefficient-cap, 525 frequency-mean
+and 105 finite convolution comparisons. The modulus 220
+used for g=11 in that run is only an algebraic unit-order
+test modulus, not the chosen coefficient-clearing modulus
+for the actual canonical phase law. Repeated all 15
+g=11 cases at L=660, as required by AR77/87.
+The supplementary 75 Euler moment, 75 coefficient-cap,
+75 frequency-mean and 15 finite convolution comparisons
+all passed. Total including the algebraic-modulus tests:
+600 Euler moment, 602 coefficient-cap, 600 frequency-mean,
+120 convolution comparisons. They are hypothetical
+rational-law arithmetic checks, not direct observations
+of the actual limiting transforms.
+Examples for L=120,g=5:
+ b=343 gives A(1)=1/294, F(1)=4/343, F(3)=139708/40353607;
+ b=875 gives A(1)=48840629/7324218750,
+ F(1)=1269731282/42724609375, F(3)=365878681018/52337646484375.
+The nine actual zeta quotient certificates in AR87 and
+the finite product and final rational comparisons in
+AR88/89 were also executed exactly.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic; no Lean). Reuse factors,
+val, phi, density(g,L), Hg, term, divisors and Lk from
+round 13, and long integer display setting from round 04.
+from fractions import Fraction as F
+from collections import defaultdict,Counter
+from math import gcd,lcm,prod,isqrt
+def order_hist(g,L,b):
+    H=Hg(g,L,b);out=defaultdict(F);Z=density(g,L)
+    for i in range(1,H+1):
+        M=lcm(L,g**i);w=term(g,L,i)/Z
+        if i==H:w/=1-F(1,g**6)
+        C=Counter(b//gcd(b,x-1) for x in range(b)
+                  if gcd(x,b)==1 and (x-1)%gcd(M,b)==0)
+        T=sum(C.values())
+        for d,c in C.items():out[d]+=w*F(c,T)
+    assert sum(out.values())==1
+    return out
+def local(p,e,v,s):
+    if v:
+        d=max(0,e-v)
+        return sum(F(phi(p**j),p**(d+s*j)) for j in range(d+1))
+    return (sum(F(phi(p**j),p**(s*j)) for j in range(e))
+                +F((p-2)*p**(e-1),p**(s*e)))/phi(p**e)
+def mixture(g,L,b,s):
+    H=Hg(g,L,b);Z=density(g,L);out=F(0)
+    for i in range(1,H+1):
+        M=lcm(L,g**i);w=term(g,L,i)/Z
+        if i==H:w/=1-F(1,g**6)
+        out+=w*prod(local(p,e,val(M,p),s) for p,e in factors(b))
+    return out
+nm=nc=na=nf=0
+for g,L in ((3,6),(5,120),(7,84),(9,72),(11,220),
+            (15,420),(21,840),(11,660)):
+    for b in (1,16,27,25,81,125,225,343,441,875,1225,1925,3125,3969,9261):
+        Q=b//gcd(b,L);hist=order_hist(g,L,b);Z=density(g,L)
+        def A(h):return density(g,lcm(L,b//gcd(b,h)))/Z
+        a1=A(1)
+        assert hist[1]==a1
+        for d,w in hist.items():
+            assert Q%d==0 and w<=phi(d)*a1
+            nc+=1
+        fs=[]
+        for s in range(5):
+            f=sum(w/F(d**s) for d,w in hist.items())
+            assert f==mixture(g,L,b,s)
+            fs.append(f);nm+=1
+        assert fs[0]==1 and fs[3]<2*a1
+        for H in (1,2,7,31,100):
+            f=sum(w*F(H//d,H) for d,w in hist.items())
+            assert f==sum(A(h) for h in range(1,H+1))/H
+            assert 0<=fs[1]-f<F(1,H)
+            na+=1
+        assert sum(A(h)/h**2 for h in range(1,25))==sum(
+            w*F(1,(d*m)**2) for d,w in hist.items()
+                             for m in range(1,24//d+1))
+        nf+=1
+assert (nm,nc,na,nf)==(600,602,600,120)
+
+# General actual zeta enclosures and exact Farey brackets:
+N=20000;U=1<<20
+gs=list(range(5,22,2));A=[0]*len(gs)
+w=(1<<N)-1;choose=1
+for m in range(N):
+    for i,g in enumerate(gs):
+        A[i]+=(-1)**m*(U*w//(m+1)**g)
+    choose=choose*(N-m)//(m+1);w-=choose
+assert w==0
+def farey(L,low,up,den):
+    f=L*low//den;l=L*low-f*den;u=L*up-f*den
+    assert 0<l<u<den
+    a,b,c,d=0,1,1,1;steps=0
+    while True:
+        m,n=a+c,b+d
+        if m*den<l*n:
+            t=(l*b-a*den-1)//(c*den-l*d);assert t>=1
+            a,b=a+t*c,b+t*d
+        elif m*den>u*n:
+            t=(c*den-u*d-1)//(u*b-a*den);assert t>=1
+            c,d=c+t*a,d+t*b
+        else:break
+        steps+=1
+    assert b*c-a*d==1 and a*den<l*b and u*d<c*den
+    assert l*(b+d)<=(a+c)*den<=u*(b+d)
+    return b+d,steps
+rows=[(120,3009,16952575909263195516,5784),
+ (84,3009,22895041147171766935,5932),
+ (72,3009,62663787631722110021,5839),
+ (660,3009,19623739778394762296,5800),
+ (936,3009,27525337268819268175,5929),
+ (420,3008,91785390011799135334,5803),
+ (4080,3008,29897247641839732923,5941),
+ (684,3008,59646825176330349739,5821),
+ (840,3008,76624945864040262258,5860)]
+for i,g in enumerate(gs):
+    k=(g-1)//2;c=2**(g-1)
+    den=(c-1)*(1<<(N+20))
+    low=c*(A[i]-N//2);up=c*(A[i]+N//2+U)
+    L=120 if k==2 else Lk(k)
+    L0,E,lead,n=rows[i];assert L==L0
+    q,steps=farey(L,low,up,den)
+    assert q>10**E and len(str(q))==E+1
+    assert int(str(q)[:20])==lead and steps==n
+
+# Explicit finite product bounds:
+T=200000
+prime=bytearray(b'\x01')*T
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(T-1)+1):
+    if prime[p]:prime[p*p::p]=b'\x00'*((T-1-p*p)//p+1)
+ps=[p for p in range(3,T) if prime[p]]
+P=prod(ps);D=prod(p-1 for p in ps)
+assert len(ps)==17983 and P<12*D and 10**6*P//D==10871940
+aa=[];bb=[]
+for p in range(2,4096):
+    if not prime[p]:continue
+    a,b=1,1
+    for e in range(1,25):
+        x,y=(e+1)**12,p**e
+        if x*b>a*y:a,b=x,y
+    aa.append(a);bb.append(b)
+assert len(aa)==564 and prod(aa)<10**318*prod(bb)
+assert 26**12<2*25**12
+assert 10**6<6*199999 and 3**6<200000
+assert 101**1000>10**4*100**1000
+assert 12*3125*101<13*3124*100
+assert 3009*11-12*(27+2730)==15
+assert 3008*11-12*(27+2729)==16
+assert 13**12<10**15 and 13**12<10**16
+assert (F(1,2**21)+F(23,20*3**21))/3<F(1599,10**10)
+print("ROUND14 EXACT ANCHORED DIRICHLET AND QUOTIENT CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR86 gives an auxiliary pole criterion and
+AR89 an actual positive-width upper enclosure for the
+auxiliary pole residue F_all(1), NOT for rho=F_all(0).
+AR90 proves the lack of a uniform recovery rate from
+positive transform arguments over hypothetical denominators.
+No actual canonical residue upper enclosure obtained.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR87 adds nine exact
+finite quotient exclusions; AR82--86 simplify the
+anchored order detector and frequency averaging.
+No argument forces actual auxiliary pole residues to
+be exactly zero or establishes unbounded denominator
+exclusion. The precise next obstruction is an independent
+arithmetic upper bound on possible denominator orders,
+or a uniform-in-budget exact nonvanishing/zero theorem.
+No irrationality or cofinality proof established.
+CX: None introduced. AX: canonical PROOF.md, classical
+simple pole and analytic continuation of Riemann zeta,
+Apery's theorem, AR14/18/23/76/77/78, elementary totient
+and divisor counts, CRT, absolute summation and analytic
+uniform convergence. BX-AR82..91 paper derivations;
+exact arithmetic checks as specified. The g=11 modulus
+and signed-gcd diagnostics are recorded above. No Lean
+verification, canonical residue enclosure or literature
+novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
