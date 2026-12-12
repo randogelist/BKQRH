@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.5
+VERSION: 1.6
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1488,4 +1488,404 @@ selected. No literature novelty verification, Lean verification
 or certification is claimed. AX02-01/02 remain source paper
 dependencies; BX02-01..30 are paper endpoints awaiting Lean
 verification, with separately evaluated finite arithmetic tests.
+Round 06 remaining WX endpoints: 1
+
+ROUND 07 / VERSION 1.6 / NORMALIZED DENOMINATOR AND ACTUAL COLLISION BOUND
+========================================================================
+2026-12-12. Preserve the canonical BKQRH and actual zeta(5) target.
+Provider main still 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active applicable patch notes inspected. No pin change or adoption,
+Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary normalized phases and new bounds do not alter the
+canonical BKQRH definition or its open conjecture status.
+
+BX02-31 / NORMALIZED FULL-DENOMINATOR RECOVERY [!!]
+CORRECTION: The spectral detector of BX02-29 sees only the effective
+denominator b/gcd(b,L_1). The common progression divisor can be
+removed BEFORE passing to the circle, recovering the full denominator.
+As in BX02-26, take j>=2, or represent j=1 by j=2 before forming
+the progression moduli (W_k(2)=0 and all other primes are odd).
+Write g=2k+1, a=3k-1, L_h=lcm(j!,g^h), and define
+    theta(p)=(t_k(p)+E_k(p))/L_1 mod 1.
+Here the numerator is the REAL phase expression; division of
+an already reduced circle residue is not intended.
+Since every positive-weight prime is p=1 mod L_1,
+P_k(p)/L_1 is an integer. The EM correction yields
+theta(p)=alpha*P_k(p)/L_1+O_k(1/(p*L_1)) mod 1.
+For irrational alpha, Rhin's theorem and the level mixture as
+in canonical PROOF.md yield Haar probability as X->infinity.
+For a rational surrogate alpha=A/b in lowest terms, the limiting
+law is the finite weighted residue law of A*P_k(p)/L_1 mod b.
+
+The same CRT argument as BX02-26 applies with R_h=L_h/L_1.
+For each restricted prime ell|j!*g, write p=1+L_h*m;
+the normalized integer P_k(p)/L_1=R_h*m*(1+L_h*m)^a.
+Modulo ell^e the m polynomial is bijective after extracting
+R_h's ell-adic factor, since ell divides L_h and
+m*(1+L_h*m)^a=m+L_h*Q(m). The normalized outputs at level h
+are uniform on the subgroup of multiples of gcd(ell^e,R_h).
+The distribution of m on the required local quotient is uniform
+by the PNT in compatible fixed reduced classes modulo b*L_1
+(and the progression modulus). At unrestricted ell, L_1 is
+invertible, p is uniform on units mod ell^e, and P_k(p)/L_1
+is a unit multiple of the earlier polynomial output.
+At level 1, each restricted local support is the ENTIRE
+local group. Each unrestricted local support contains zero
+(p=1) and a unit (p=2, allowed since ell is odd).
+CRT lets one choose zero in the other components. Thus
+the normalized support contains zero and generates the full
+cyclic group Z/bZ. Every level has positive mass.
+Multiplication by A preserves this property.
+By the equality case of the triangle inequality for Fourier
+averages, with A_m the normalized limiting Fourier coefficients,
+    |A_m|=1 iff A_m=1 iff b|m, m>=1.
+The smallest positive saturated frequency is the full reduced
+denominator b, rather than its effective quotient. In the
+irrational case all these A_m vanish. No actual saturation
+frequency for zeta(5) is established.
+
+BX02-32 / NORMALIZED COLLISION FORMULA AND UNIFORM DECAY [!!]
+Use b=b_R*b_U as in BX02-26 and lambda_h,T_h as there.
+The normalized limiting collision probability is
+    H_k,j(b)=F_U*sum_(h>=1)(T_h^2-T_(h+1)^2)
+                                    *gcd(b_R,R_h)/b_R,
+    F_U=prod_(ell^e||b_U) N_a,ell(e)/phi(ell^e)^2.
+The proof is the same nested subgroup intersection calculation,
+now with normalized subgroups. The finite tail collapse is
+valid at
+    H=max(1,max_(ell|g) ceil((v_ell(L_1)+v_ell(b))/v_ell(g))).
+For h>=H the level modulus has absorbed the needed normalized
+exponents, and u_(h+1)/u_h=g^(-6). Replace the final level
+weight by u_H/(1-g^(-6)) and normalize.
+All these statements concern rational surrogate denominators,
+with Haar giving zero collision in the irrational case.
+
+Uniform bounds for every k,j,b:
+    1/b <= H_k,j(b) <= C_g/sqrt(b),
+    C_g=(g^10-1)/(g^10-g)=1+(g-1)/(g^10-g).
+
+Proof of lower bound: the measure is supported on at most
+b grid points, so Cauchy-Schwarz gives collision >=1/b.
+Equality iff the entire b-grid is uniform. In this normalized
+model this occurs exactly when every prime factor of b
+divides j!*g but does not divide g (also b=1). For then every
+local group is uniform at every level. An unrestricted local
+factor has support of size at most phi(ell^e)<ell^e, so cannot
+be uniform. If ell divides g and b, the level-1 local law is
+uniform, all later nested local laws assign at least uniform
+mass to zero, and sufficiently high levels assign mass 1 to
+zero. Since all levels have positive mass, its marginal is
+nonuniform. These facts prove the equality characterization.
+
+Proof of upper bound, unrestricted primes:
+All unrestricted primes ell are odd. Consecutive a,a+1 include
+an even exponent, so gcd(a,ell-1)+gcd(a+1,ell-1)>=3.
+The exact BX02-21 formula bounds the local collision by
+    [ (e+1)*(ell-1)-2 ] / [ell^(e-1)*(ell-1)^2].
+This is <=ell^(-e/2). To check, multiply by ell^(e/2).
+For ell>=5, the resulting upper expression at e=1 is
+    2*(ell-2)*sqrt(ell)/(ell-1)^2 <=1
+(check ell=5 directly, and ell>=7 via 2*sqrt(ell)<=ell-1).
+When e increases by 1, the ratio of these expressions is
+<=2/sqrt(ell)<1. For ell=3 the expression is
+e*3^(1-e/2)/2, which is <=1 at e=1,2 and decreases for
+e>=2 since the next ratio is (e+1)/(e*sqrt(3))<1.
+Hence F_U<=1/sqrt(b_U).
+
+Proof of upper bound, restricted primes:
+The unnormalized level weights satisfy
+u_(h+r)<=g^(-5*r)*u_h since L_h|L_(h+r) and phi is nondecreasing
+under divisibility. Consequently T_h<=g^(-5*(h-1)).
+For independent draws h,s with minimum M,
+P(M>=r+1)=T_(r+1)^2<=g^(-10*r).
+Also R_h=L_h/L_1 divides g^(h-1). Therefore
+    E[gcd(b_R,R_M)] <= E[g^(M-1)]
+      =1+sum_(r>=1)(g^r-g^(r-1))*P(M>=r+1)
+      <=1+(g-1)/(g^10-g)=C_g.
+The equality for expectation follows by telescoping the
+nonnegative integer-power increments and Tonelli.
+Combine the blocks:
+    H_k,j(b)<= C_g/(b_R*sqrt(b_U)) <= C_g/sqrt(b).
+This is a uniform arithmetic decay theorem for the rational
+obstruction, not a prime-distribution convergence rate.
+
+BX02-33 / DILATION AND ROBUST SATURATION DECODER [!!]
+For positive integer m let H[m] be the collision probability of
+the limiting normalized phase after multiplication by m on the
+circle. For a rational surrogate denominator b, the numerator
+m*A and denominator b reduce to denominator b/gcd(b,m). Thus
+    H[m]=H_k,j(b/gcd(b,m)).
+This also follows by pushing forward the exact finite residue law.
+For an irrational parameter H[m]=0 for every m>=1, since integer
+multiplication preserves Haar probability.
+
+There is a sharp uniform gap:
+    H_k,j(1)=1;  H_k,j(b)<=1/2 for b>=2.
+If b is even, the normalized 2-local subgroup is uniform at
+all levels (g odd, so v_2(R_h)=0). This contributes a constant
+factor 2^(-v_2(b))<=1/2 in the restricted expectation. All
+other factors are <=1. For odd b with b_R>=3 the restricted
+bound C_g/b_R<1/2 follows from C_g<3/2 for g>=3.
+For odd b with b_R=1, some unrestricted prime divides b.
+If ell>=5 use ell^(-e/2)<1/2; if ell=3 and e>=2 use the
+same bound, and if ell=3,e=1 the exact base count gives at
+most 1/2. All other collision factors are <=1.
+The bound is attained for b=2, which is uniform at every level.
+Thus
+    H[m]>3/4 iff b|m in the rational case,
+while it never occurs in the irrational case.
+This replaces an exact equality-to-1 test by a robust gap.
+
+Conditional finite denominator reconstruction:
+If a certified lower bound eta>0 for the ACTUAL normalized
+limiting collision is available, then alpha is rational and
+    b <= (C_g/eta)^2.
+Take integer B>= (C_g/eta)^2, and M=lcm(1,...,B).
+The full denominator divides M. For each prime dividing M,
+strip successive copies of that prime whenever the candidate
+quotient still has H[quotient]>3/4. The resulting integer
+is exactly b, since the predicate is precisely divisibility
+by b and these removals preserve other prime valuations.
+Certified enclosures of the limiting H[m] of width <1/4
+are sufficient to distinguish H[m]<=1/2 from H[m]=1.
+This is a conditional decoder, not a method to produce
+certified limiting enclosures from finite prime samples.
+No positive eta for the actual zeta(5) limit has been found.
+
+BX02-34 / ACTUAL CONTIGUOUS DENOMINATOR EXCLUSION [!!]
+Use the rigorous zeta(5) enclosure from BX02-12 with J=4096.
+With its notation S=2^J, A from the difference table,
+E=(J+2)*S/2, Q=15*S^2, L=16*(A-E), U=16*(A+E),
+the actual alpha lies in [L/Q,U/Q].
+The rational center is M/Q with M=16*A. Its enclosure half
+width is delta/Q with delta=16*E.
+Take B=10^600, an independently chosen finite cutoff.
+The exact integer test 2*B^2*delta<Q passed.
+Legendre's continued-fraction approximation criterion therefore
+implies any reduced fraction inside the enclosure with
+denominator <=B must be a convergent of the rational center.
+Exact Euclidean recurrence generated 1174 convergents
+with denominator <=B. Each was strictly outside the enclosure
+by integer cross multiplication. The last denominator had
+600 decimal digits with leading 20 digits 54167069338670206206;
+the next denominator had 601 digits with leading 20 digits
+15934277810454581887. The complete test excludes every
+positive denominator <=10^600, not only factorial divisors.
+
+CORRECTION: A shorter independent certificate uses the final
+two consecutive convergents instead of invoking Legendre's
+approximation criterion for rational centers.
+Their ordered values r/s < u/v strictly enclose the ENTIRE
+certified zeta interval. Executed cross-multiplication checks:
+    u*s-r*v=1; s<=B; v<=B; s+v>B;
+    r*Q<L*s; U*v<u*Q.
+The last lower denominator s has 600 digits and prefix
+51008639427205406467; upper denominator v has 600 digits
+and prefix 54167069338670206206. Their sum has 601 digits
+and prefix 10517570876587561267.
+For any fraction a/b strictly between r/s and u/v,
+the integers a*s-r*b and u*b-a*v are each >=1.
+Multiply the first by v and the second by s and add:
+    b = v*(a*s-r*b)+s*(u*b-a*v) >= s+v > B.
+This elementary determinant-one argument proves the same
+exclusion without any continued-fraction theorem beyond
+the explicit integer construction of the two endpoints.
+The lower bound is not claimed to be a literature record.
+No assertion of irrationality follows from one finite cutoff.
+
+BX02-35 / ACTUAL UNCONDITIONAL COLLISION UPPER BOUNDS [!!]
+Let C_norm denote the ACTUAL normalized zeta(5) limiting
+collision: first X->infinity at fixed j=5 and fixed n,
+then n->infinity for the normalized phase's kernel moments.
+If alpha is irrational, C_norm=0 by Haar. If rational,
+BX02-34 forces b>B=10^600 and BX02-32 applies.
+The exact comparison C_5=(5^10-1)/(5^10-5)<1.000001 was
+checked by integer cross multiplication. Therefore, without
+assuming either arithmetic case,
+    0 <= C_norm < 1.000001*10^(-300).
+Also the original, uncorrected phase at k=2,j=5 has
+E_2(p) constant mod 1 on p=1 mod 120. It is the normalized
+phase multiplied by L_1=120 and translated by that constant.
+For rational alpha its collision is H_2,5(b/gcd(b,120))
+by BX02-33. The effective denominator exceeds B/120,
+so the original ACTUAL fixed-j collision from BX02-23 obeys
+    0 <= C_original < C_5*sqrt(120)*10^(-300)
+                     < 1.2*10^(-299).
+The latter strict inequality follows from sqrt(120)<11
+and C_5<1.000001. For irrational alpha it too is zero.
+These are unconditional numerical upper bounds on actual
+limiting collision readouts, dependent on the canonical
+paper phase-law theorem and the new exact arithmetic proofs.
+They are NOT bounds on canonical rho, nor on beta_B, nor on
+C_{2,5}^{(3)}-1/3; those quantities have different definitions.
+In particular, a tiny collision upper bound does not imply
+rho<a_2 or irrationality. Repeating finite denominator tests
+at increasing cutoffs does not establish a proof for every
+cutoff without an independent uniform argument.
+
+EXACT COMPUTATIONAL CHECKS AND REPRODUCER
+General normalized rational-model tests: same 1690 (k,j,b)
+grid as BX02-30, all direct normalized phase histograms
+matched the new product formula. All supports generated
+the entire b-grid group (support gcd 1 and zero present).
+All uniform-decay inequalities passed by exact squared
+rational comparison, and 469 cases attained the uniform
+lower bound 1/b, exactly matching its stated characterization.
+For each model, pushforward by m in {1,2,3,5,7,12,60,b,b+1}
+(counted as nine entries, including repeats) was tested
+against the formula for b/gcd(b,m). All 15210 dilation
+comparisons and the >3/4 saturation predicate passed.
+Selected (k,j,b,normalized collision):
+ (2,5,2,1/2)
+ (2,5,3,1/3)
+ (2,5,5,244140629/1220703125)
+ (2,5,7,1/6)
+ (2,5,120,244140629/29296875000)
+ (2,5,240,244140629/58593750000)
+ (2,5,600,11920929150390629/7152557373046875000)
+ (7,2,15,129746337890639/1946195068359375)
+ (7,2,225,1122274146402003268212890639/252511682940423488616943359375).
+These simulations use exact rational surrogate parameters;
+BX02-34/35 concern the actual zeta value separately.
+
+Normalized test reproduction (JavaScript BigInt; uses gcd,
+bgcd, frac, add, mul, div, cmp, fac, powmod from round 06):
+function normalized(k,j,b){
+ const a=3*k-1,g=2*k+1,B=BigInt(b),fg=new Map(fac(g)),
+       fb=new Map(fac(b)),fj=new Map();
+ for(let i=2;i<=Math.max(j,2);i++)
+  for(const [q,e] of fac(i))fj.set(q,(fj.get(q)||0)+e);
+ const sup=new Set([...fj.keys(),...fg.keys()]);
+ let H=1;
+ for(const [q,r] of fg)
+  H=Math.max(H,Math.ceil((Math.max(fj.get(q)||0,r)+(fb.get(q)||0))/r));
+ let lev=[],Z=[0n,1n],L1=0n;
+ for(let h=1;h<=H;h++){
+  let L=1n,ph=1n;
+  for(const q of sup){
+   const e=Math.max(fj.get(q)||0,h*(fg.get(q)||0)),Q=BigInt(q);
+   L*=Q**BigInt(e);ph*=Q**BigInt(e-1)*(Q-1n);
+  }
+  if(h===1)L1=L;
+  let u=frac(1n,BigInt(g)**BigInt(5*(h-1))*ph);
+  if(h===H){let t=BigInt(g)**6n;u=mul(u,frac(t,t-1n))}
+  Z=add(Z,u);lev.push({L,r:L/L1,u});
+ }
+ for(const v of lev)v.u=div(v.u,Z);
+ let R=1n,free=[1n,1n];
+ for(const [q,e] of fb){
+  const Q=BigInt(q);
+  if(sup.has(q))R*=Q**BigInt(e);
+  else{
+   let N=2*q-1-gcd(a,q-1)-gcd(a+1,q-1)
+         +(a%q&&(a+1)%q?(e-1)*(q-1):0);
+   let loc=frac(BigInt(N),Q**BigInt(e-1)*(Q-1n)**2n);
+   if(loc[0]**2n*Q**BigInt(e)>loc[1]**2n)throw Error("local bound");
+   free=mul(free,loc);
+  }
+ }
+ let T=[0n,1n],mix=[0n,1n];
+ for(let i=H-1;i>=0;i--){
+  let S=add(T,lev[i].u),weight=add(mul(S,S),mul([-T[0],T[1]],T));
+  mix=add(mix,mul(weight,frac(bgcd(R,lev[i].r),R)));T=S;
+ }
+ let theory=mul(free,mix),lists=[],W=1n;
+ for(const {L,r,u} of lev){
+  let d=Number(B/bgcd(B,r)),arr=[];
+  for(let m=0;m<d;m++){
+   let p=(1n+L*BigInt(m))%B;
+   if(bgcd(p,B)!==1n)continue;
+   arr.push(Number(r*BigInt(m)*powmod(p,a,B)%B));
+  }
+  let w=div(u,[BigInt(arr.length),1n]);
+  W=W/bgcd(W,w[1])*w[1];lists.push({arr,w});
+ }
+ const hist=new Map();
+ for(const {arr,w} of lists){
+  let weight=W/w[1]*w[0];for(const x of arr)hist.set(x,(hist.get(x)||0n)+weight);
+ }
+ let N=0n,sum=0n,sg=B;
+ for(const [x,w] of hist){N+=w*w;sum+=w;sg=bgcd(sg,BigInt(x))}
+ if(sum!==W||cmp(frac(N,W*W),theory)!==0n||sg!==1n||!hist.has(0))
+  throw Error("direct "+[k,j,b]);
+ let C=frac(BigInt(g)**10n-1n,BigInt(g)**10n-BigInt(g));
+ if(cmp(theory,frac(1n,B))<0n||theory[0]**2n*B*C[1]**2n>
+    theory[1]**2n*C[0]**2n)throw Error("bound");
+ let eq=cmp(theory,frac(1n,B))===0n;
+ if(eq!==[...fb.keys()].every(q=>sup.has(q)&&!fg.has(q)))
+  throw Error("uniform "+[k,j,b]);
+ if(b>=2&&cmp(theory,frac(3n,4n))>=0n)throw Error("gap");
+ return {theory,hist,W,eq,H,L1};
+}
+let cases=0,uniform=0,dilations=0;
+for(const k of [1,2,3,4,7,10,12,17,22]){
+ let g=2*k+1,bs=new Set([1,2,3,4,5,7,8,9,10,11,12,15,16,21,25,27,32,
+  49,60,63,75,81,120,125,225,343,441,625,675,729,900,1225,1575,2025,
+  4096,g,g*g,g*g*2,g*g*3,g*g*7]);
+ for(const j of [1,2,3,5,8])for(const b of bs){
+  let r=normalized(k,j,b);cases++;if(r.eq)uniform++;
+  for(const m of [1,2,3,5,7,12,60,b,b+1]){
+   let hist=new Map();
+   for(const [x,w] of r.hist){let z=x*m%b;hist.set(z,(hist.get(z)||0n)+w)}
+   let N=0n;for(const w of hist.values())N+=w*w;
+   let C=frac(N,r.W*r.W),red=b/gcd(b,m),rr=red===b?r:normalized(k,j,red);
+   if(cmp(C,rr.theory)!==0n||(cmp(C,frac(3n,4n))>0n)!==(m%b===0))
+    throw Error("dilation "+[k,j,b,m]);
+   dilations++;
+  }
+ }
+}
+if(cases!==1690||uniform!==469||dilations!==15210)throw Error("count");
+console.log({cases,uniform,dilations});
+
+Self-contained exact denominator certificate (JavaScript BigInt;
+the same enclosure, convergent comparisons and determinant-one
+checks were executed separately in this round):
+const J=4096,S=1n<<BigInt(J);
+let a=Array.from({length:J},(_,m)=>S/(BigInt(m+1)**5n)),A=0n;
+for(let r=0;r<J;r++){
+ A+=a[0]<<BigInt(J-1-r);
+ for(let m=0;m<J-r-1;m++)a[m]-=a[m+1];
+}
+const E=BigInt(J+2)*S/2n,Q=15n*S*S,L=16n*(A-E),U=16n*(A+E),
+      M=16n*A,delta=16n*E,B=10n**600n;
+if(2n*B*B*delta>=Q)throw Error("Legendre threshold");
+let x=M,y=Q,p0=0n,p1=1n,q0=1n,q1=0n,n=0;
+while(y){
+ let t=x/y,p=t*p1+p0,q=t*q1+q0;
+ if(q>B)break;
+ if(p*Q>=L*q&&p*Q<=U*q)throw Error("rational not excluded");
+ [x,y]=[y,x%y];[p0,p1]=[p1,p];[q0,q1]=[q1,q];n++;
+}
+const t=(B-q0)/q1,p2=p0+t*p1,q2=q0+t*q1;
+let lo=[p1,q1],hi=[p2,q2];
+if(lo[0]*hi[1]>hi[0]*lo[1])[lo,hi]=[hi,lo];
+const det=hi[0]*lo[1]-lo[0]*hi[1],sum=lo[1]+hi[1];
+if(det!==1n||lo[1]>B||hi[1]>B||sum<=B||
+   lo[0]*Q>=L*lo[1]||U*hi[1]>=hi[0]*Q)throw Error("Farey");
+if(n!==1174||t!==0n)throw Error("unexpected recurrence count");
+if((5n**10n-1n)*1000000n>=1000001n*(5n**10n-5n))
+ throw Error("C5 constant");
+console.log("denominators <= 10^600 excluded",n,det.toString());
+console.log("Farey denominators",lo[1].toString(),hi[1].toString());
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; QUANTITATIVE PROGRESS)
+We now have an unconditional upper bound on the actual
+normalized collision <1.000001*10^(-300), and on the
+original fixed-j collision <1.2*10^(-299).
+The remaining endpoint is EXACT zero collision, or an
+independent proof of any of the earlier equivalent zeta(5)
+irrationality criteria. No finite positive error tolerance
+is sufficient without a uniform positive lower rational
+gap, which is ruled out by the rational models. The new
+upper bounds cannot be transferred to the binary canonical
+residue without proving zero. No new WX or CX is introduced.
+The precision, denominator cutoff, normalization, and test
+ranges were investigator-selected. No claim of literature
+novelty, Lean verification or final certification.
+AX02-01/02 remain source paper dependencies; BX02-01..35
+are paper endpoints awaiting Lean verification, with separately
+evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
