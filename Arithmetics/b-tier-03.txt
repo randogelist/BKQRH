@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 2.1
+VERSION: 2.2
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1673,8 +1673,259 @@ assert cnt==2856
 
 Evidence status: exact finite arithmetic tests and new paper identities/estimates only. The new denominator-growth obstruction applies to the explicit Euler approximant sequence, not every possible approximation method. The conditional H2 threshold is derived but its premise remains unproved. No new CX, no changes to canonical BKQRH definition, provider pin, or evidence classification. Neither unknown rationality bit, canonical rho, nor the distinguished zero is determined.
 
-53. ACTIVE WX
+53. BX03-47 — TWO-PARAMETER EULER EXTRAPOLATION AND EXACT REMAINDER
+Fix integer g>=2, let J,m be nonnegative integers, N=J+m>=1, and set c_g=2^(g-1)/(2^(g-1)-1). Use the positive density w_g(x)=(-log x)^(g-1)/(g-1)! on (0,1), whose moments are integral_0^1 x^i*w_g(x) dx=1/(i+1)^g. The eta relation gives zeta(g)=c_g*integral_0^1 w_g(x)/(1+x) dx.
+Define the rational polynomial
+  P_{J,m}(x)=[1-(-1)^m*x^m*(1-x)^J/2^J]/(1+x).
+The numerator vanishes at x=-1; its degree is N, so P has degree N-1. Set
+  E_{J,m}(g)=integral_0^1 P_{J,m}(x)*w_g(x) dx,
+  A_{J,m}(g)=c_g*E_{J,m}(g).
+The notation extends the E_J and A_J of BX03-43: E_{J,0}=E_J, A_{J,0}=A_J. Set E_{0,0}=0 when needed for a compressed index.
+An exact coefficient formula, from multiplication by 1+x, is
+  P_{J,m}(x)=sum_{i=0}^{N-1} c_i*x^i,
+  c_i=(-1)^i*[1-2^(-J)*sum_{h=0}^{i-m} binom(J,h)].
+The inner sum is zero for a negative upper limit, and binom(J,h)=0 for h outside [0,J]. Thus E_{J,m} is the rational sum of c_i/(i+1)^g. Its denominator divides 2^J*lcm(1,...,N)^g.
+The exact signed error is
+  zeta(g)-A_{J,m}(g)
+    =(-1)^m*c_g*2^(-J)*integral_0^1 x^m*(1-x)^J*w_g(x)/(1+x) dx.
+The integral is strictly positive. Hence even m is a strict lower approximation and odd m a strict upper approximation. Its absolute value is bounded by the maximum of x^m*(1-x)^J/2^J times c_g (since integral w_g=1 and 1/(1+x)<=1):
+  |zeta(g)-A_{J,m}| <= c_g*m^m*J^J/(2^J*N^N),
+where 0^0=1. For fixed N and continuous proportion u=m/N, the logarithm of the bound divided by N, ignoring c_g, is u*log(u)+(1-u)*log(1-u)-(1-u)*log(2). Differentiation, or convexity, gives its unique minimum at u=1/3. In particular J=2n,m=n attains the optimal uniform bound within this two-parameter family:
+  |zeta(g)-A_{2n,n}| <= c_g/3^(3n).
+The exponential rate of the actual error is exactly
+  lim_{n->infinity} log|zeta(g)-A_{2n,n}|/(3n)=-log(3).
+Indeed the error integral has kernel [x*(1-x)^2/4]^n, whose maximum is 1/27 at x=1/3. The upper bound follows from this maximum. For every b<1/27 sufficiently close to it, a fixed small interval around 1/3 has kernel base >=b and positive integral of w_g/(1+x). This gives the matching logarithmic lower bound as b increases to 1/27. The claim of optimality is about this maximum-based error bound, not an optimality theorem over general rational approximants.
+
+There is also a finite extrapolation identity
+  E_{J,m}(g)=sum_{h=0}^m (-1)^(m-h)*binom(m,h)*2^h*E_{J+h,0}(g).
+The coefficients sum to (2-1)^m=1, and applying them to the direct Euler remainder replaces [(1-x)/2]^J by [(1-x)/2]^J*((1-x)-1)^m=(-1)^m*x^m*[(1-x)/2]^J. Thus the identity follows from the exact remainder and eta integral. The degree grows with m; for balanced n it is a growing-depth extrapolation rather than a fixed combination.
+Dependencies: positive eta integral from BX03-34, elementary polynomial division and calculus. No new CX. No claim of literature novelty.
+Significance: !! certified exponential error improvement from 2^(-N) to 3^(-N), at degree N-1, and exact rational enclosure construction for every g>=2.
+
+54. BX03-48 — GENERAL PRIME-ADIC COMPRESSION WITH CARRY
+Let p be any odd prime <=N=J+m, choose a>=1 with p^a<=N<p^(a+1), write P=p^a, and decompose
+  J=P*J1+J0, m=P*m1+m0, 0<=J0,m0<P.
+Put r=floor(N/P)<p. In the p-localization define
+  theta=2^(-J0)*sum_{h=0}^{min(J0,P-1-m0)} binom(J0,h) mod p.
+Then:
+  if J0+m0<P (no carry),
+    P^g*E_{J,m}(g) = E_{J1,m1}(g) mod p;
+  if J0+m0>=P (carry),
+    P^g*E_{J,m}(g)
+      =theta*E_{J1,m1}(g)+(1-theta)*E_{J1,m1+1}(g) mod p.
+In the first case theta=1, and the compressed length J1+m1=r is <p. In the second case J1+m1=r-1 and J1+m1+1=r<p, so both compressed fractions are p-integral (including E_{0,0}=0). The no-carry case is stated separately: one must not invoke a nonintegral compressed fraction of length p multiplied by a merely zero-mod-p coefficient.
+
+Proof: scale the exact coefficient sum E by P^g. Only i+1=t*P, 1<=t<=r, have the maximal p-valuation and survive; the others vanish modulo p. For i=t*P-1, the binomial-prefix upper limit i-m equals (t-m1-1)*P+(P-1-m0). Lucas's theorem gives, after summing the lower-digit blocks and normalizing by 2^J,
+  2^(-J)*sum_{h=0}^{i-m} binom(J,h)
+    =2^(-J1)*[sum_{b<=t-m1-2} binom(J1,b)
+                   +theta*binom(J1,t-m1-1)] mod p.
+Here b ranges over nonnegative integers and coefficients outside the binomial range are zero. This uses the base-P block factorization from Lucas and 2^J=2^(J1+J0) mod p, since P=p^a. Also (-1)^i=(-1)^(t-1). Hence the coefficient at t*P-1 equals the indicated mixture of coefficients at t-1 for the compressed (J1,m1) and (J1,m1+1), each extended by zero beyond its polynomial degree. Divide by the remaining unit t^g and sum for t<=r. If there is no carry then the partial lower block is complete, theta=1, proving the first case. Otherwise both polynomials fit in the length r. This proves the second case.
+For Q_{J,m}(g) the reduced denominator of A_{J,m}(g), nonzero compressed right-hand side implies
+  v_p(Q_{J,m})=a*g+v_p(2^(g-1)-1);
+a zero right-hand side implies a strictly smaller exponent. This is an exact criterion for a full nominal prime power, not a formula for the exact size of a cancellation. For m=0 it recovers BX03-43, since J1=floor(J/P)=r and no carry occurs.
+The coefficient law and its compression apply to every nonnegative pair J,m with N>=1 and every g>=2. No rationality assumption on zeta(g) or new CX.
+
+55. BX03-49 — EXTRAPOLATION OBSTRUCTIONS FOR VANISHING LINEAR FORMS
+(A) Fixed rational shift combinations. Let H>=0 be fixed and r_0,...,r_H be fixed rational coefficients with sum r_h=1. Write B_J(g)=sum_{h=0}^H r_h*A_{J+h,0}(g), with reduced denominator Q_J^B. Then
+  lim_{J->infinity} log(odd(Q_J^B))/J=g,
+  lim_{J->infinity} log|zeta(g)-B_J(g)|/J=-log(2).
+Proof of denominator lower bound: for fixed R>=1 consider primes p in (J/(R+1),J]. For large J these are odd with p^2>J+H. Except when p divides an integer in [J+1,J+H], the quotient floor((J+h)/p) is the same r=floor(J/p) in [1,R] for every shift. There are at most H excluded primes in this interval for sufficiently large J, since each integer in the fixed length interval can have at most one prime factor >J/(R+1) (the product of two would exceed J+H). Exclude also the finitely many prime divisors of the denominators of the fixed coefficients and of the nonzero numerators of E_{r,0}(g), 1<=r<=R, and of 2^(g-1)-1. These E_{r,0} are strictly positive. BX03-48 no-carry at m=0 gives p^g*E_{J+h,0}=E_{r,0} mod p on the remaining primes. Summing with the normalized coefficients leaves the same nonzero residue, so p^g divides Q_J^B. The PNT gives liminf log odd(Q_J^B)/J>=g*R/(R+1); let R tend to infinity. The upper bound follows because the denominator divides a fixed integer multiple of (2^(g-1)-1)*2^(J+H)*lcm(1,...,J+H)^g, and psi(J+H)/J->1.
+For the error, let R(z)=sum_{h=0}^H r_h*z^h. R(1)=1, so it is a nonzero polynomial. The exact remainder is
+  c_g*2^(-J)*integral_0^1 (1-x)^J*R((1-x)/2)*w_g(x)/(1+x) dx.
+If ell is the finite order of vanishing of R at z=1/2, R((1-x)/2) has constant nonzero sign and magnitude >=c*x^ell for sufficiently small x>0. Choose fixed delta>0 in this neighborhood. For large J the part of the integral on [1/(4J),1/(2J)] has magnitude >=c'*J^(-ell-1): use (1-x)^J>=1-J*x>=1/2, (-log x)^(g-1)>=1, and 1/(1+x)>=1/2. All contributions within (0,delta] have that sign; those on [delta,1] have absolute total <=C*(1-delta)^J by boundedness of R and integrability of w_g. Thus for large J the integral is nonzero and its magnitude is bounded below by a positive constant times J^(-ell-1), while it is uniformly bounded above. This yields the error rate. Consequently Q_J^B*|zeta(g)-B_J(g)| tends to infinity for every g>=2, since g-log(2)>0. This rules out fixed rational normalized shift extrapolations of the direct Euler sequence as vanishing denominator-cleared linear forms, not arbitrary approximations.
+
+(B) Balanced growing-depth sequence J=2n,m=n. Let Q_n^bal be the reduced denominator of A_{2n,n}(g). For sufficiently large n consider two disjoint prime intervals
+  I1=(3n/2,2n], I2=(3n/4,n].
+All p in these intervals are odd and p^2>3n. In I1 the compressed indices are J1=1,m1=0, with no carry since J0+m0=3n-p<p. In I2 they are J1=2,m1=1, with no carry since J0+m0=3(n-p)<p. Thus p^g*E_{2n,n} reduces to E_{1,0}=1/2 on I1 and to E_{2,1}(g) on I2. The latter is a fixed positive rational: the defining polynomial is [1+x*(1-x)^2/4]/(1+x), positive on (0,1). Its numerator has only finitely many prime factors. Hence for all sufficiently large n every prime in the two intervals contributes at least p^g to the denominator. The PNT gives
+  liminf_{n->infinity} log(odd(Q_n^bal))/(3n)
+     >= g*((2-3/2)+(1-3/4))/3=g/4.
+Combine with the exact error exponent of BX03-47:
+  liminf log(Q_n^bal*|zeta(g)-A_{2n,n}(g)|)/(3n) >= g/4-log(3).
+For g>=5 this is strictly positive: log(3)<5/4 follows, for example, from exp(5/4)>1+5/4+(5/4)^2/2>3. Thus even the balanced accelerated sequence fails to produce vanishing denominator-cleared linear forms for every odd order >=5. No such conclusion for g=3 is inferred from this particular lower bound. The exact lower rate g/4 is a proved lower bound, not claimed to be the sharp denominator growth rate.
+CORRECTION: Improved approximation exponents alone do not suffice. The fixed-shift barrier survives every fixed normalized rational extrapolation, and the balanced growing-depth scheme retains enough prime powers to obstruct the direct irrationality argument at the unknown odd-zeta orders. This does not rule out other polynomial kernels, Padé approximants, linear forms, or arithmetic cancellations across more general constructions.
+Significance: !! rigorously separates finite denominator-exclusion acceleration from a successful vanishing linear-form construction. No new CX.
+
+56. BX03-50 — ACCELERATED SIMULTANEOUS DENOMINATOR AND ANCHOR CERTIFICATES
+Choose n=682 (even), J=1364, m=682, N=2046, polynomial degree 2045. For g in {5,7,9,11,13} compute the exact rational interval
+  I_g=[A_{1364,682}(g), A_{1364,682}(g)+c_g/3^2046].
+The exact remainder implies zeta(g) lies in the interval. Each new interval lies strictly inside the corresponding prior J=2048 direct Euler interval (checked). Use the proved common continued-fraction minimum-denominator algorithm of BX03-14/36. Let Q_g^new be the exact minimum possible reduced denominator of a rational in I_g; the following data specify verified lower bounds (the full integers are reproduced by the code below):
+g | CF steps | digits of Q_g^new | first 7 digits | strict lower bound on hypothetical reduced q
+5 | 972 | 489 | 1710570 | 1710570*10^482
+7 | 936 | 489 | 1169583 | 1169583*10^482
+9 | 973 | 488 | 7597322 | 7597322*10^481
+11 | 933 | 488 | 5497242 | 5497242*10^481
+13 | 944 | 489 | 1008797 | 1008797*10^482
+Each minimum candidate was checked reduced and contained in I_g. Each head-based bound is strictly less than the computed minimum. These are lower bounds under the hypothetical rational case, not an assertion that the candidate equals the actual zeta value.
+The 440! multiplied intervals lie strictly between consecutive integers. The fractional lower floor and upper ceiling, in units of 10^(-9), and first subsequent factorial lattice test are:
+g | floor | ceiling | number of integers in 441!*I_g
+5 | 763394290 | 767270844 | 2
+7 | 418022031 | 421713987 | 1
+9 | 178573438 | 182221960 | 2
+11 | 463103666 | 466741488 | 1
+13 | 832343078 | 835978235 | 1
+Consequently j!*zeta(2k+1) is nonintegral for every 2<=k<=6 and j<=440 (because j! divides 440!). The next individual interval test is inconclusive at 441; no claim of factorial collapse there.
+
+Apply the exact primorial totient estimate of BX03-37 to Q_g^new. Write P_r=product_{i<=r} p_i and R_r=product_{i<=r}p_i/(p_i-1). For g=5,7 the cutoff r=192 with p_r=1163, p_(r+1)=1171 and floor(10^6 R_r)=12629649. For g=9,11,13 the cutoff r=191 with p_r=1153, p_(r+1)=1163 and floor(10^6 R_r)=12618790. In every case P_r<=Q_g^new<=P_r*(p_(r+1)-1)<P_(r+1), by exact integer comparisons. Therefore 1/phi(q)<=R_r/Q_g^new when q>=Q_g^new.
+Use the minimal unweighted anchor moduli L=4,4,8,15,8, respectively, and the exact law V_k(L)=phi(gcd(q,L))/phi(q) in the rational case, zero in the irrational case. The following unconditional strict bounds hold for the actual V_k^*=V_k(L_k^*):
+g | exact rounded upper bound for phi(L)*R_r/Q_g^new | simple strict bound
+5 | 14766596/10^494 | 148*10^(-489)
+7 | 21596832/10^494 | 216*10^(-489)
+9 | 66438092/10^494 | 665*10^(-489)
+11 | 18363813/10^493 | 184*10^(-488)
+13 | 50034970/10^494 | 501*10^(-489)
+The middle column is the exact upward-rounded rational enclosure of the computed upper bound, not the evaluated anchor mass. The simple bounds are strictly larger. All comparisons are exact. These are fixed-modulus auxiliary mass bounds and do not bound canonical rho.
+
+57. BX03-51 — IMPROVED EXPLICIT CONDUCTOR THRESHOLD
+Use the actual weighted logarithmic conductor moment H2 of BX03-45. For a hypothetical rational zeta(5)=a/q, its minimal modulus L=4 and new q bound in BX03-50 give residual D=q/gcd(q,4)>2^1619, verified by integer comparison.
+The exact deficit law of BX03-45 gives a refinement of its previous split at 101. Split instead at prime 1009. For p>=1009 the deficit delta_{p,e,w}<=1/(p-1)<=1/1008, and only primes dividing D contribute; their total logarithm is <=log_2 D. For p<1009 bound log_2 p by ceil(log_2 p) as before. Exact finite rational calculation gives
+  C_1009=sum_{p<1009 prime} ceil(log_2 p)/(p-1)<11.
+Therefore in this rational case
+  h_2=sum_d M_2(d)*log_2 d
+      >=(1007/1008)*log_2 D-C_1009
+      >(1007/1008)*1619-11>1606.
+Using a_2=zeta(5)-1>sum_{m=2}^{16}m^(-5), the exact positive rational inequality
+  1606*sum_{m=2}^{16}m^(-5)>593/10
+gives H2>=a_2*h_2>593/10 in the rational case. Hence
+  H2<=593/10 -> Irrational(zeta(5)).
+This strengthens the earlier sufficient threshold H2<=36 without assuming either bound. The new upper premise is unproved. No implication from small anchor values to this conductor-moment upper bound is asserted.
+Dependencies: BX03-45 exact mean deficit, BX03-50 exact denominator certificate. No CX. The conclusion is still a conditional receiving criterion, not a closed WX.
+
+58. EXACT ARITHMETIC RECEIPT / REPRODUCTION AND AUDIT
+Actual execution used ordinary Python integer and Fraction arithmetic in the assistant computation environment, not Lean, Lake, a kernel audit, native E worker execution, CI, or a repository script run. No explicit hashing or provider pin adoption. Active provider notes NOTE-0051 through NOTE-0053 read prior to this batch.
+- 440 exact polynomial division coefficient checks for 0<=J,m<=20, excluding (0,0).
+- 2,574 prime-adic compression congruences at six g values and 19 (J,m) pairs, including 1,548 carry and 1,026 no-carry cases; 2,467 nonzero nominal denominator exponents and 107 strict cancellation cases. All comparisons passed.
+- 36 independent extrapolation identity comparisons, using finite direct Euler shifts, all passed.
+- Five accelerated intervals, five exact CF denominator minima, exact factorial lattice exclusions and exact primorial bounds. All new intervals were verified strictly inside their earlier 2048-term direct Euler intervals.
+- The previous version 2.1 congruences were independently recalculated in a separate Python run, with exactly 2,556 total, 2,528 nominal and 28 cancellation cases, and all 36 power-of-two denominator checks. These counts match the earlier published receipt. The previous constant C0 was independently verified. The new conductor threshold inequalities were checked by exact rational arithmetic.
+- The first accelerated computation completed the polynomial, compression and shift tests but stopped when formatting a >4300-digit integer due to Python's integer-to-string limit. This was a display limitation, not a failed arithmetic assertion. Re-running with the formatting limit removed completed all five certificates. Only the completed run is used for the numerical table. No numerical approximation is used for a comparison.
+
+Reproducible ordinary Python (the executed algorithm, with compact checks):
+import sys
+sys.set_int_max_str_digits(0)
+from math import gcd,lcm,isqrt,comb,prod,factorial
+from fractions import Fraction as F
+from functools import lru_cache
+@lru_cache(None)
+def LCM(N):
+    return lcm(*range(1,N+1))
+@lru_cache(None)
+def coeff(J,m):
+    N=J+m; H=2**J; pref=0; b=1; out=[]
+    for i in range(N):
+        if i>=m:
+            h=i-m
+            pref+=b
+            b=b*(J-h)//(h+1)
+        out.append((-1 if i%2 else 1)*(H-pref))
+    return tuple(out)
+@lru_cache(None)
+def E(g,J,m):
+    N=J+m
+    if N==0: return F(0)
+    D=LCM(N)**g
+    return F(sum(c*(D//(i+1)**g) for i,c in enumerate(coeff(J,m))),D*2**J)
+def A(g,J,m): return F(2**(g-1),2**(g-1)-1)*E(g,J,m)
+def interval(g,J,m):
+    N=J+m; a=A(g,J,m)
+    err=F(2**(g-1),2**(g-1)-1)*F(m**m*J**J,2**J*N**N)
+    return (a,a+err) if m%2==0 else (a-err,a)
+def vp(n,p):
+    assert n
+    v=0
+    while n%p==0: n//=p; v+=1
+    return v
+def res(x,p):
+    assert x.denominator%p
+    return x.numerator*pow(x.denominator,-1,p)%p
+ps=[p for p in range(2,2050) if all(p%d for d in range(2,isqrt(p)+1))]
+pc=0
+for J in range(21):
+    for m in range(21):
+        N=J+m
+        if not N: continue
+        c=coeff(J,m)
+        for i in range(N+1):
+            v=(c[i] if i<N else 0)+(c[i-1] if i else 0)
+            want=(2**J if i==0 else 0)-((-1)**i*comb(J,i-m) if m<=i<=m+J else 0)
+            assert v==want
+        pc+=1
+assert pc==440
+pairs=[(0,1),(1,0),(2,1),(3,2),(4,7),(9,2),(16,0),(16,8),(20,13),(32,16),(40,25),(64,32),(75,0),(81,27),(100,71),(128,64),(136,68),(256,128),(300,201)]
+checks=carry=noncarry=nominal=cancel=shift=0
+for g in (3,5,7,9,11,13):
+    for J,m in pairs:
+        N=J+m; X=E(g,J,m); Q=A(g,J,m).denominator
+        for p in ps:
+            if p==2: continue
+            if p>N: break
+            a=0; P=1
+            while P*p<=N: a+=1; P*=p
+            j1,j0=divmod(J,P); m1,m0=divmod(m,P)
+            theta=sum(comb(j0,h) for h in range(min(j0,P-1-m0)+1))*pow(pow(2,j0,p),-1,p)%p
+            if j0+m0<P:
+                assert theta==1
+                right=res(E(g,j1,m1),p); noncarry+=1
+            else:
+                right=(theta*res(E(g,j1,m1),p)+(1-theta)*res(E(g,j1,m1+1),p))%p
+                carry+=1
+            assert res(P**g*X,p)==right
+            exp=a*g+vp(2**(g-1)-1,p)
+            if right: assert vp(Q,p)==exp; nominal+=1
+            else: assert vp(Q,p)<exp; cancel+=1
+            checks+=1
+    for J,m in [(1,1),(3,2),(5,5),(16,3),(20,6),(32,8)]:
+        assert E(g,J,m)==sum(((-1)**(m-h)*comb(m,h)*2**h*E(g,J+h,0) for h in range(m+1)),F(0))
+        shift+=1
+assert (checks,carry,noncarry,nominal,cancel,shift)==(2574,1548,1026,2467,107,36)
+def min_den(A,B):
+    lo,hi=A,B;p0,p1,q0,q1=0,1,1,0;steps=0
+    while True:
+        t=-((-lo.numerator)//lo.denominator)
+        if t<=hi:
+            p,q=p1*t+p0,q1*t+q0
+            assert gcd(p,q)==1 and A<=F(p,q)<=B
+            return q,steps
+        k=lo.numerator//lo.denominator
+        assert k==hi.numerator//hi.denominator and lo>k and hi>k
+        p0,p1=p1,k*p1+p0; q0,q1=q1,k*q1+q0
+        lo,hi=1/(hi-k),1/(lo-k);steps+=1
+certs=[(5,4,972,489,1710570,763394290,767270844,2,192,12629649,494,14766596,148,489),
+       (7,4,936,489,1169583,418022031,421713987,1,192,12629649,494,21596832,216,489),
+       (9,8,973,488,7597322,178573438,182221960,2,191,12618790,494,66438092,665,489),
+       (11,15,933,488,5497242,463103666,466741488,1,191,12618790,493,18363813,184,488),
+       (13,8,944,489,1008797,832343078,835978235,1,191,12618790,494,50034970,501,489)]
+for g,L,st,nd,head,fl,fu,ct,r,rf,sc,up,small,ex in certs:
+    lo,hi=interval(g,1364,682)
+    assert hi-lo==F(2**(g-1),(2**(g-1)-1)*3**2046)
+    oldlo,oldhi=interval(g,2048,0)
+    assert oldlo<lo<hi<oldhi
+    Q,steps=min_den(lo,hi)
+    assert steps==st and len(str(Q))==nd
+    assert head*10**(nd-7)<Q<(head+1)*10**(nd-7)
+    a,b=factorial(440)*lo,factorial(440)*hi
+    N=a.numerator//a.denominator
+    assert N==b.numerator//b.denominator
+    assert N+F(fl,10**9)<=a<=b<=N+F(fu,10**9)
+    a,b=factorial(441)*lo,factorial(441)*hi
+    assert b.numerator//b.denominator-(-((-a.numerator)//a.denominator))+1==ct
+    P=prod(ps[:r]); R=prod(F(p,p-1) for p in ps[:r]); p=ps[r]
+    assert P<=Q<=P*(p-1)<P*p
+    assert F(rf,10**6)<=R<F(rf+1,10**6)
+    phi=sum(gcd(L,a)==1 for a in range(1,L+1))
+    ub=phi*R/Q
+    assert up-1<ub*10**sc<=up
+    assert F(up,10**sc)<F(small,10**ex)
+    print(g,Q)
+C1009=sum((F((p-1).bit_length(),p-1) for p in ps if p<1009),F(0))
+assert C1009<11
+assert 4*2**1619<1710570*10**482
+assert F(1007,1008)*1619-11>1606
+assert 1606*sum(F(1,m**5) for m in range(2,17))>F(593,10)
+
+Evidence status: exact finite ordinary arithmetic and paper derivations only. The improved bounds concern the actual auxiliary minimal-modulus masses, not canonical rho. The sufficient H2 threshold is derived but its premise remains unproved. No new CX, Lean work, canonical goal change, or evidence promotion. Neither unknown rationality bit, canonical rho, nor the distinguished zero is determined.
+
+59. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-46 are partial progress. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-51 are partial progress. The two-parameter Euler extrapolation improves the error exponent to log(3), with exact carry/no-carry prime-adic compression and new 488/489-digit denominator bounds. Fixed rational shifts and balanced growing-depth extrapolation still fail as vanishing denominator-cleared linear forms for the relevant odd orders. The improved H2<=593/10 sufficient premise remains unproved. The Euler prime-adic compression law proves a denominator-growth obstruction for direct Euler linear forms. The exact log-conductor deficit gives H2<=36 as a sufficient but unproved zeta(5) certificate, and identifies the finite boundary derivative condition with weighted denominator-log summability. The positive conductor spectrum gives a new auxiliary Dirichlet series C(s) with C(0)=rho and certified one-sided approximations for positive rational s; an independent boundary tail or log-conductor moment bound is missing. The minimal unweighted moduli, five exact denominator/anchor bounds, and decreasing computable fixed-anchor upper envelopes reduce arithmetic cost, but do not supply exact vanishing or a uniform upper bound for the outer supremum. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
