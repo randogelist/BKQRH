@@ -1111,3 +1111,351 @@ and 36 exact finite mixture checks executed. No Lean
 verification, actual residue enclosure or literature novelty
 claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 06 / VERSION 1.5 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Exact finite integer arithmetic only.
+
+BX-AR27: GENERAL PRIME-POWER COLLISION IDENTITY [!!].
+Let A=3k-1, P_k(x)=x^A(x-1). For prime ell not dividing A(A+1),
+and e>=1, count ordered unit pairs mod ell^e with equal P_k.
+Their number is exactly
+ N_{k,ell,e}=ell^(e-1)*[e*(ell-1)+ell-gcd(A,ell-1)-gcd(A+1,ell-1)].
+Proof: write y=t*x with x,t units. Equality is equivalent to
+ (1-t^(A+1))*x=1-t^A mod ell^e.
+For t=1 mod ell^e there are phi(ell^e) choices of x.
+For v_ell(t-1)=h, 1<=h<e, both coefficients have valuation h
+by factoring out t-1; the remaining factors are units since
+ell does not divide A(A+1). There are ell^h unit solutions x
+for each t, and (ell-1)*ell^(e-h-1) such t. Thus each such
+h contributes (ell-1)*ell^(e-1).
+For t not equal to 1 mod ell, a unit solution exists iff
+neither t^A nor t^(A+1) equals 1 mod ell; then it is unique.
+Indeed the two root sets intersect only at 1 because A,A+1
+are consecutive. Cyclicity of the multiplicative group of
+the prime field gives ell-gcd(A,ell-1)-gcd(A+1,ell-1)
+admissible residue classes for t, each with ell^(e-1) lifts.
+Summing gives the asserted count. No unproved hypothesis.
+For k=2, all ell>=7 qualify; the normalized collision mass is
+ H(ell,e)=[e*(ell-1)+ell-gcd(5,ell-1)-gcd(6,ell-1)]/
+           [(ell-1)^2*ell^(e-1)].
+It is independent of the numerator a of any reduced rational
+phase alpha=a/b, since multiplication by a unit is bijective.
+
+BX-AR28: EXACT LOCAL FIBERS FOR ZETA5 [!!].
+For ell>=7 put q=ell^e, P(x)=x^5(x-1), and c=5/6 mod q
+(inversion in Z/qZ). On units P'(x)=x^4(6x-5) has a unique
+critical residue class c mod ell. Let n_v count regular
+unit roots x mod ell, x!=c mod ell, of P(x)=v mod ell.
+For every y mod q the full number of unit preimages of y is
+ n_(y mod ell) + #{z mod q: ell|z,
+                P(c)+3*c^4*z^2=y mod q}.
+Proof: every regular root lifts uniquely to each target y
+with that residue, by one-step linear lifting. On the critical
+class expand P(c+z)=P(c)+z^2*U(z) in Z/qZ; the linear
+coefficient is zero and U(0)=3*c^4 is a unit. For ell|z,
+U(z)/U(0)=1 mod ell has a unique square root s(z)=1 mod ell,
+by successive lifting (2*s(z) a unit).
+The map z -> z*s(z) is a bijection of ell*(Z/qZ):
+if v_ell(z-z')=h<e then s(z)-s(z') is divisible by ell^h,
+since the difference of their squares is and the sum is a
+unit. The difference z*s(z)-z'*s(z') therefore has valuation
+exactly h, because its second term z'*(s(z)-s(z')) is divisible
+by ell^(h+1). Injectivity on a finite set gives bijectivity.
+This proves the exact quadratic chart and hence the fiber law.
+The case e=1 is included (critical class consists of one point).
+35 finite local fiber and collision checks passed. In addition
+108 general collision checks of AR27 passed for k=1,2,3,4,5,7.
+
+BX-AR29: FULL RATIONAL PHASE LAW BY CRT [!!].
+Take alpha=a/b reduced, L=j!, j>=5, without any restriction
+on b. Factor b=B*R, where B contains precisely the prime powers
+of b supported on primes dividing L, and gcd(R,L)=1.
+Set S=B/gcd(B,L), Q=S*R=b/gcd(b,L), r=v_5(L),
+d=max(0,v_5(b)-r). Let tau=tau_r and t=5^-6 as in AR24.
+Let nu_R be the law of (a*B^(-1)*P(x) mod R)/R when x is
+uniform over units mod R; nu_1 is the point mass at zero.
+Here B^(-1) is the inverse modulo R for R>1.
+The actual fixed-progression limiting phase law in the
+hypothetical rational case is a translate of
+ mu = [sum_(i>=0) lambda_i G_(S/5^min(i,d))] * nu_R,
+where * denotes circle convolution, G_m is uniform on the
+m-grid, lambda_0=1-tau, lambda_i=tau*(1-t)*t^(i-1) for i>=1.
+Indeed at level h of the canonical weight expansion, primes
+are uniform over the allowed unit classes mod b compatible
+with p=1 mod lcm(L,5^h), by fixed-modulus PNT.
+CRT makes the B and R residue components independent.
+On B, the polynomial bijections of AR09 give a uniform grid
+of order S/5^min(max(h-r,0),d). On R the unit law is unchanged
+at every h. The phase a*P(p)/b decomposes modulo 1 into
+a*R^(-1)*P(p)/B and a*B^(-1)*P(p)/R, using CRT inverses.
+E(p)=E(1) mod 1 throughout, and the vanishing tail error does
+not change the limiting law. Normalize the levels exactly
+as in AR24. This proves the claimed convolution.
+The R component further factors by CRT into independent
+unit phase laws at ell^e||R, with unit multipliers determined
+by the inverses of the other prime-power factors. AR28
+specifies each local mass by finite integer root counts.
+Thus the full law and every pair moment are explicitly
+computable from a hypothetical reduced a/b. This does not
+compute or identify the actual rationality status of alpha.
+
+BX-AR30: NUMERATOR-INDEPENDENT COLLISION SPECTRUM [!!].
+Write D_j=lim_(n->infinity) C_{2,j}(n). This is an auxiliary
+limit in n of the already-defined INNER X limits at fixed j.
+By dominated convergence K_n(x-y) tends to the indicator of
+x=y on the circle; hence D_j is the probability of equality
+of two independent phase draws. If alpha irrational, D_j=0
+since the law is Haar (equivalently C_{2,j}(n)=1/n).
+If alpha rational, using AR29 and the coprime orders S,R,
+the smooth and rough components must collide separately:
+ D_j = [J(r,d)/S] * product_(ell^e||R) H(ell,e),
+ J(r,d)=1+4*tau_r^2*sum_(i=0)^(d-1) 5^(-11i).
+The empty sum is 0 and the empty product is 1.
+For the smooth part, conditional on two independent levels I,J,
+the difference grid has order S/5^min(I,J,d). Its collision
+probability is 5^min(I,J,d)/S. Tail summation using
+P(I>=h)=tau*t^(h-1) gives the correction J(r,d) above.
+The rough part factors over prime powers by CRT and AR27.
+In particular D_j does not depend on the reduced numerator a.
+The rational law is on a translated Q-grid, so D_j>=1/Q
+by Cauchy--Schwarz. Also 1<=J(r,d)<1+10^-6, from tau<1/15000
+and a geometric series. For ell>=7,
+ H(ell,e)<= (e+1)/[(ell-1)*ell^(e-1)] <= ell^(-e/2).
+For the second inequality the base e=1 follows from
+(ell-1)^2>=4*ell. The ratio for the displayed majorant
+from e to e+1 is (e+2)/[(e+1)*ell]<=3/(2*ell)<=ell^(-1/2).
+Consequently 1/Q<=D_j<1.000001/sqrt(Q) in the rational case.
+If Q>=2, the residual n-tail has the elementary bound
+ 0<=C_{2,j}(n)-D_j <= (1-D_j)*(1-2/Q)^(n-1), n>=2.
+Indeed distinct grid points have distance at least 1/Q.
+For Q=1 the residual is identically zero. This n-tail bound
+is not a uniform-in-Q convergence estimate.
+
+BX-AR31: LOCAL PRIMITIVE FOURIER SUMS [!!].
+For ell>=7 and m>=2, unit A0 mod ell^m, the exact identity is
+ |sum_(x unit mod ell^m) exp(2*pi*i*A0*P(x)/ell^m)|=ell^(m/2).
+Split x into lifts of residues mod ell^(m-1). The sum over
+the final base-ell digit vanishes unless P'(x)=0 mod ell,
+so only the critical class contributes. AR28's quadratic
+chart writes this sum as a unit phase times
+ ell*sum_(u mod ell^(m-2)) exp(2*pi*i*A0*U(0)*u^2/ell^(m-2)).
+The modulus of the quadratic Gauss sum is ell^((m-2)/2):
+square its modulus and use the invertible change (u,v) to
+(u-v,u+v), then additive character orthogonality. For m=2
+the modulus-one sum is 1. Thus the exact identity follows.
+If the frequency has valuation v<e, the normalized unit sum
+at ell^e reduces to the one at conductor ell^m, m=e-v.
+For m=1 we invoke the established classical finite-field
+Weil polynomial additive-character bound (AX, not CX):
+for a nontrivial additive character and polynomial of degree D
+with ell not dividing D, the complete sum over F_ell has
+modulus at most (D-1)*sqrt(ell). Here D=6, ell>100 and the
+leading coefficient is nonzero. Removing x=0 adds at most 1.
+For ell>100 the normalized bound in the m=1 case satisfies
+ (5*sqrt(ell)+1)/(ell-1) <= ell^(-1/8).
+Indeed 5*sqrt(ell)+1<=5.1*sqrt(ell), ell-1>=.99*ell
+and .99*100^(3/8)>5.1 (equivalently 99^4*1000>510^4).
+For m>=2 the exact normalized bound is
+ ell^(-m/2)/(1-1/ell)<=ell^(-m/8) as well.
+Hence for every frequency h, at a prime power ell^e||R
+with ell>100 the squared normalized local Fourier magnitude
+is at most (gcd(h,ell^e)/ell^e)^(1/4), also when ell^e|h.
+This includes arbitrary numerator and CRT unit factors.
+The Weil estimate is a standard established theorem used as
+an external AX input; no classical RH or BKQRH is assumed.
+No external literature/novelty search was possible here.
+
+BX-AR32: ACTUAL THIRD-MOMENT AND COLLISION ENCLOSURES [!!].
+For j>=100 all prime factors of R exceed 100. In the rational
+case, the Fourier magnitude of the smooth law in AR29 equals
+1 when S|h; equals 0 if a missing prime power is not a
+power of 5; otherwise equals tau*t^(m-1), where
+m=v_5(S)-min(v_5(S),v_5(h))>=1 is the 5-adic deficit.
+The last expression is <=5^(-m/8), since tau<1/15000 and
+t=5^-6. Thus its squared magnitude is bounded by
+(gcd(h,S)/S)^(1/4) in every case. By CRT factorization,
+convolution, AR31, and the coprimality of S,R:
+ |muhat(h)|^2 <= (gcd(h,Q)/Q)^(1/4) <= (h/Q)^(1/4)
+for h>=1. Substitute into AR06:
+ 0<C_{2,j}(3)-1/3
+   <= (4/pi^2)*zeta(7/4)*Q^(-1/4) < 2*Q^(-1/4).
+The strict lower bound is AR07 in the rational case.
+For the last upper bound use pi>3 and the integral
+comparison zeta(7/4)<1+4/3.
+Now use the ACTUAL alpha=zeta(5), without assuming its
+rationality, at j=100. If rational, AR23's exact Farey
+certificate proves Q_100>10^2931. Thus the preceding
+inequality is <10^-732 (since 2<10^(3/4)).
+If irrational, C_{2,100}(3)=1/3. Therefore unconditionally
+  1/3 <= C_{2,100}(3) < 1/3+10^-732.
+Similarly AR30 and Q_100>10^2931 in the rational case give
+  0<=D_100<10^-1465
+in both cases. These are bounds on the actual inner-limit
+quantities, not merely on simulated parameters. They do
+not determine equality and give no certified bound on
+the actual BKQRH residue rho: a fixed progression may
+have an extremely small positive moment excess in the
+rational case, yet its outer factorial limit will lock.
+Neither bound gives an effective convergence rate for
+the finite prime-pair sums.
+
+BX-AR33: EXACT ARITHMETIC CHECKS [!].
+35 local fiber-law and collision tests (ell in
+7,11,13,17,19,23,31,41,61,101, 1<=e<=5, ell^e<=180000).
+108 tests of AR27 for k in 1,2,3,4,5,7 and ell in
+5,7,11,13,17,19,31 with ell not dividing 3k*(3k-1),
+1<=e<=3. 17 full CRT and weighted collision checks:
+(j,b)=(5,7),(5,49),(5,77),(5,112),(5,175),(5,875),
+(5,1225),(5,2800),(5,385),(5,343),(5,231),(5,3150),
+(5,120),(5,25),(5,1),(6,1925),(10,17875).
+For each level compare direct enumeration over allowed
+units mod b with the product distribution and combine
+the canonical collapsed weights exactly. All passed.
+Examples at j=5:
+ b=7   -> D=1/6
+ b=49  -> D=1/21
+ b=77  -> D=7/300
+ b=112 -> D=1/12
+ b=175 -> D=244140629/7324218750
+ b=875 -> D=11920929150390629/1788139343261718750
+These are hypothetical rational phase law tests, not
+measurements of the actual D_5.
+13 exact cyclotomic checks of AR31 for ell in
+7,11,13,17,31,101,103, 2<=e<=4, ell^e<=20000:
+form the critical-class phase histogram and its difference
+autocorrelation A_v. Subtract ell^e at v=0. Verify the
+remaining coefficients are constant on each residue
+class mod ell^(e-1). This proves divisibility by
+Phi_(ell^e)(X)=sum_(t=0)^(ell-1) X^(t*ell^(e-1)),
+and hence squared primitive magnitude ell^e.
+All 13 passed. No floating point tests used.
+
+REPRODUCTION (Python 3 standard library; equivalent to
+the executed exact checks; reuse factors from round 03):
+from math import gcd, factorial
+from collections import Counter
+from fractions import Fraction as F
+def P(x,q,k=2):
+    return pow(x,3*k-1,q)*(x-1)%q
+def units(q):
+    return (x for x in range(q) if gcd(x,q)==1)
+def formula(k,p,e):
+    return p**(e-1)*(e*(p-1)+p-gcd(3*k-1,p-1)-gcd(3*k,p-1))
+n=0
+for p in (7,11,13,17,19,23,31,41,61,101):
+    for e in range(1,6):
+        q=p**e
+        if q>180000: continue
+        c=5*pow(6,-1,q)%q
+        counts=Counter(P(x,q) for x in units(q))
+        reg=Counter(P(x,p) for x in units(p) if x!=c%p)
+        crit=Counter((P(c,q)+3*pow(c,4,q)*z*z)%q
+                     for z in range(0,q,p))
+        assert all(counts[y]==reg[y%p]+crit[y] for y in range(q))
+        C=sum(v*v for v in counts.values())
+        assert C==formula(2,p,e)
+        assert C*C*q<=(q-q//p)**4
+        n+=1
+assert n==35
+n=0
+for k in (1,2,3,4,5,7):
+    for p in (5,7,11,13,17,19,31):
+        if 3*k*(3*k-1)%p==0: continue
+        for e in range(1,4):
+            q=p**e
+            counts=Counter(P(x,q,k) for x in units(q))
+            assert sum(v*v for v in counts.values())==formula(k,p,e)
+            n+=1
+assert n==108
+def val(n,p):
+    e=0
+    while n%p==0:
+        n//=p
+        e+=1
+    return e
+def rough_collision(R):
+    H=F(1)
+    for p in factors(R):
+        e=val(R,p)
+        H*=F(formula(2,p,e),((p-1)*p**(e-1))**2)
+    return H
+cases=[(5,b) for b in (7,49,77,112,175,875,1225,2800,385,
+                        343,231,3150,120,25,1)]+[(6,1925),(10,17875)]
+for j,b in cases:
+    L=factorial(j)
+    B=1
+    for p in factors(b):
+        if L%p==0: B*=p**val(b,p)
+    R=b//B
+    g=gcd(B,L)
+    S,Q=B//g,b//g
+    r,d=val(L,5),max(0,val(b,5)-val(L,5))
+    a=1 if b==1 else 2
+    while gcd(a,b)!=1: a+=1
+    tau=F(781,3906*5**(5*r)-3125)
+    t=F(1,5**6)
+    probs=[F(1)] if d==0 else ([1-tau]+
+          [tau*(1-t)*t**(i-1) for i in range(1,d)]+[tau*t**(d-1)])
+    rough=Counter({0:1}) if R==1 else Counter(
+          a*pow(B,-1,R)*P(x,R)%R for x in units(R))
+    law=[F(0)]*Q
+    for i,prob in enumerate(probs):
+        gi,Si=g*5**i,S//5**i
+        direct=Counter(a*(P(x,b)//g)%Q for x in units(b)
+                       if (x-1)%gi==0)
+        product=Counter()
+        for u in range(Si):
+            for v,w in rough.items(): product[(Q//Si*u+S*v)%Q]+=w
+        assert direct==product
+        total=Si*sum(rough.values())
+        for y,w in direct.items(): law[y]+=prob*F(w,total)
+    assert sum(law)==1
+    J=1+4*tau**2*sum(F(1,5**(11*i)) for i in range(d))
+    D=sum(x*x for x in law)
+    assert D==J/S*rough_collision(R) and D>=F(1,Q)
+    print(j,b,D)
+n=0
+for p in (7,11,13,17,31,101,103):
+    for e in range(2,5):
+        q=p**e
+        if q>20000: continue
+        counts=Counter(P(x,q) for x in units(q) if (6*x-5)%p==0)
+        C=Counter()
+        for x,v in counts.items():
+            for y,w in counts.items(): C[(x-y)%q]+=v*w
+        C[0]-=q
+        step=q//p
+        assert all(C[r+i*step]==C[r] for r in range(step)
+                   for i in range(1,p))
+        n+=1
+assert n==13 and 99**4*1000>510**4
+print("ROUND06 EXACT ARITHMETIC CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. AR32 provides a genuinely unconditional inner
+moment enclosure but its width is positive, not zero,
+and no bound on the actual rho follows.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR27--32 remove the smooth
+denominator restriction and sharpen analysis of arbitrary
+rational cases; they do not prove cofinality or irrationality.
+The next structural target is to convert a bound on the
+actual fixed-progression excess to an exact zero, or to
+produce a uniform arithmetic obstruction for all denominators.
+No such implication is currently established.
+CX: None introduced. AX: canonical phase-law calculation,
+CRT, prime-field cyclicity, elementary lifting and quadratic
+Gauss sums, established Weil finite-field additive bound.
+AR32 also uses the exact finite AR23 quotient certificate.
+BX-AR27..33 paper-derived; 35+108+17+13 finite tests executed.
+No Lean verification, actual residue enclosure, or literature
+novelty claimed. Only this dossier updated.
+Remaining WX endpoints: 2
