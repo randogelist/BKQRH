@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 3.2
+VERSION: 3.3
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -8195,5 +8195,596 @@ and synthetic test ranges were investigator-selected.
 No independent literature novelty verification, Lean
 verification or final certification is claimed.
 BX02-01..122 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
+Round 23 remaining WX endpoints: 1
+
+ROUND 24 / VERSION 3.3 / EXACT SYMBOLIC COMPLEXITY AND GRADED ORBIT GROWTH
+========================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or infrastructure
+pilot. Exact finite integer arithmetic only. Continue the auxiliary
+structural branch of rounds 22--23; the unconditional WX02-01
+remains active. Conditional results use CX-STR-01 (BKQRH), only
+through the individual irrationality of the relevant odd-zeta value.
+No additional conjectural input. The constructions and the arithmetic
+test grids were investigator-selected. No claim of originality in
+the general literature on toral dynamics or symbolic codings.
+
+BX02-123 / EXACT FINE-QUANTIZATION WORD COUNT [!!]
+Retain the single-order limiting phase process of BX02-117:
+    D=3*k, alpha=zeta(2*k+1), c=D!*alpha,
+    X_h(x)=sum_(r=0)^(D-1) binom(h,r)*x_r
+             +binom(h,D)*c mod 1,
+    x uniform on T^D.
+For the conditional actual phase process alpha is irrational
+under CX-STR-01, so c is irrational. The following purely
+dynamical statement holds for any irrational c, any positive
+integer D, and any integer q>=2^D.
+Partition the circle into the q equal half-open intervals
+I_j=[j/q,(j+1)/q) modulo 1. Let W_(D,q)(n) be the number of
+length-n words of positive Haar probability, observing h=0,...,n-1.
+This also gives the limiting support of the corresponding prime
+word frequencies, since every coding boundary has Haar measure
+zero and the finite-dimensional weak limit was proved earlier.
+It does not assert that every finite prime word comes from this
+support, since vanishing approximation errors can create rare
+extra words.
+
+CORRECTION: Replace the coarse polynomial upper bound of
+BX02-121 by the following exact formula for fine quantization:
+    W_(D,q)(n)=q^n, for n<=D,
+    W_(D,q)(n)=q^D * sum_(0<=h_1<...<h_D<n)
+                   prod_(i<j)(h_j-h_i) / prod_(r=0)^(D-1) r!,
+                 for n>=D.
+At n=D the two expressions agree. The first is the exact
+finite-order independence already proved in BX02-117.
+Here is a full derivation of the second.
+
+Step 1: the periodic hyperplane arrangement. The boundary at
+time h is the union of equations
+    b_h dot x + binom(h,D)*c = j/q mod 1, j=0,...,q-1,
+where b_h=(binom(h,0),...,binom(h,D-1)).
+For any D distinct times h_1<...<h_D, the determinant of their
+evaluation matrix B is
+    det(B)=prod_(i<j)(h_j-h_i)/prod_(r=0)^(D-1) r! >0.
+Indeed the binomial polynomials have respective degrees r
+and leading coefficients 1/r!, so the column transformation
+from the monomial Vandermonde matrix is triangular. This is
+a positive integer since B has integer entries.
+Every subset of at most D distinct rows is independent.
+For D prescribed boundary levels the resulting torus map
+x -> B*x has exactly det(B) preimages, by integer Smith
+normal form (equivalently the index of B*Z^D in Z^D).
+Thus the D chosen times contribute q^D*det(B) intersection
+points on the torus.
+
+No D+1 distinct times have simultaneously active boundaries.
+For any D+1 times there is a nonzero integer vector v with
+sum v_i*binom(h_i,r)=0 for r<D and
+sum v_i*binom(h_i,D)!=0. For example clear denominators in
+the Lagrange coefficients, as in BX02-117. The latter sum
+is a nonzero integer by the invertible degree-D evaluation
+matrix. Were the D+1 phases on quantization boundaries,
+their integer character sum would be rational modulo 1,
+but the displayed model gives a nonzero integer multiple
+of the irrational c modulo 1. Contradiction.
+Within a single time distinct boundary levels are disjoint.
+Hence all vertices are simple intersections of exactly D
+independent hyperplanes, and none are counted twice by
+different sets of D times. The total vertex count is
+    V=q^D*sum_(h_1<...<h_D) det(B).
+
+Step 2: vertex--chamber bijection. The first D times induce
+the integral unimodular coordinate change from x to the
+consecutive phases (X_0,...,X_(D-1)); the top term c vanishes
+at these times. In these coordinates the first D families
+of lifted boundaries in R^D include the axis grids j/q for
+every integer j. Therefore every chamber of the full
+periodic affine hyperplane arrangement in R^D is a bounded
+open convex polytope, with closure contained in an initial
+coordinate box of side 1/q. Its torus projection is injective
+on the interior. There are finitely many chamber orbits
+under Z^D translations, and these are the complement
+components on the torus.
+Choose a real linear functional whose value on every
+possible edge direction of this arrangement is nonzero.
+There are finitely many such directions, since they are
+determined by the finitely many possible row sets; a choice
+outside the finite union of their annihilator hyperplanes
+exists. Its minimum on the closure of any chamber is a
+unique vertex. At a simple vertex the D active independent
+hyperplanes give 2^D adjacent chambers and D independent
+edge directions with independent sign choices. Exactly one
+adjacent chamber has all edge directions increasing under
+the functional, so exactly one has the vertex as its
+minimum. This local condition implies the global minimum
+on that convex chamber. Translation by an integer vector
+preserves the minimizer relation. Hence the correspondence
+is a bijection of torus chamber orbits and torus vertices.
+There are exactly V chambers.
+
+Step 3: one word equals one chamber. A word with positive
+probability occurs away from boundaries, since the finite
+boundary union is Haar-null. In the initial D consecutive
+phase coordinates choose representatives in the initial
+word's open coordinate box. If two interior points give
+the same entire length-n word, let z_h,z'_h be their real
+phase representatives in the same open bin for every h.
+Then e_h=z'_h-z_h has |e_h|<1/q. The exact limiting
+recurrence Delta^D X_h=c mod 1 shows that Delta^D e_h
+is an integer whenever all its indices are in the word.
+But
+    |Delta^D e_h| < 2^D/q <= 1.
+Thus Delta^D e_h=0 over the reals. The finite sequence e_h
+is the restriction of the real polynomial of degree <D
+determined by its first D values, by the usual Newton
+recurrence. On the straight line segment between the two
+initial representative vectors, the lifted difference at
+every h is therefore the corresponding interpolation of e_h.
+More explicitly, linearity of the degree-<D solution with
+respect to its initial D values gives representatives
+z_h+t*e_h for 0<=t<=1, modulo 1, on that segment. They stay
+in the same open bin by convexity. Consequently the interior
+word set in the initial box is convex and connected, and
+cannot occupy two different chambers. Every chamber gives
+a word and every positive-probability word contains a
+chamber. Therefore W=V, proving the exact formula.
+
+The fineness hypothesis q>=2^D is essential to this proof
+of a global word--chamber bijection. Do not claim the same
+determinant formula at arbitrary coarse resolution or for
+rational c with degenerate boundary intersections.
+
+BX02-124 / EXACT SYMBOLIC GROWTH EXPONENT AND FIRST RECURRENCE LOSS
+For fixed D and q>=2^D, put sigma_D=D*(D-1)/2.
+The determinant formula in BX02-123 is a Riemann sum:
+    W_(D,q)(n) ~ q^D*C_D*n^(D+sigma_D),
+    C_D=(1/prod_(r=0)^(D-1) r!)
+        *integral_(0<u_1<...<u_D<1)
+                     prod_(i<j)(u_j-u_i) du_1...du_D.
+The integrand is continuous on the closed simplex, bounded,
+nonnegative, and strictly positive on its nonempty interior.
+The ordered grid sum, divided by n^D, converges to the
+integral by ordinary Riemann integration; the hyperplane
+boundary has zero volume. Thus C_D>0 and
+    lim_n log(W_(D,q)(n))/log(n)=D*(D+1)/2.
+Under BKQRH and D=3*k this is the exact exponent
+3*k*(3*k+1)/2 for the auxiliary phase coding.
+For D=3 one may evaluate the determinant sum directly:
+    sum_(0<=a<b<c<n) (b-a)*(c-a)*(c-b)/2
+      =sum_(s=2)^(n-1) (n-s)*s^2*(s^2-1)/12
+      =n^2*(n^2-1)*(n^2-4)/360.
+The first equality groups by s=c-a and sums
+sum_(u=1)^(s-1) u*(s-u)=s*(s^2-1)/6; the second follows
+by expanding the finite sum of powers, or by comparing
+second differences and the initial values at n=1,2.
+Hence W_(3,q)(n)=q^3*n^2*(n^2-1)*(n^2-4)/360 for n>=3.
+For the actual order zeta(3), irrationality is already
+unconditional by Apery's theorem; this single-order
+formula needs no BKQRH for k=1.
+
+There is an exact first-recurrence-block formula at EVERY
+resolution q>=2, still for irrational c:
+    W_(D,q)(D+1)=q^D*min(q,2^D).
+Indeed, condition on any of the q^D initial length-D words.
+The initial consecutive phases are independent uniform
+circles. The conditional representatives are independent
+uniform intervals of length 1/q. By the recurrence, X_D is
+c plus an integer linear combination of these initial
+representatives, with absolute coefficients binom(D,r)
+for r=0,...,D-1. All coefficients are nonzero and the
+sum of their absolute values is 2^D-1. The open image
+of the initial representative box under this linear form
+is an interval of length (2^D-1)/q. Every open subinterval
+of that image has positive conditional probability by
+continuity and existence of an interior preimage. After
+projection to the circle, when q<=2^D-1 this interval
+covers the circle up to at most one point, so all q next
+labels occur. When q>=2^D, its length is an integer
+multiple (2^D-1) of the bin width; its endpoints are
+irrational translates of rational grid points and hence
+are not on bin boundaries. It intersects exactly 2^D
+distinct circle bins, with positive probability. The
+conclusion is the same for every initial word.
+For q>=2^D the determinant formula independently gives
+the same count, because omitting the r-th time from
+{0,...,D} gives absolute determinant binom(D,r), and
+their sum is 2^D (Vandermonde formula).
+In particular, for q>2^D the fraction of all possible
+length-(D+1) words that are supported equals 2^D/q.
+For zeta(5), D=6, q=128, this fraction is 1/2.
+Admissible words = 64*128^6 = 281474976710656;
+all words = 128^7 = 562949953421312.
+This is a distributional consequence of the exact limiting
+recurrence, not a prime gap or finite sample statement.
+
+BX02-125 / EXACT GRADED POLYNOMIAL ORBIT-METRIC GROWTH [!!]
+Use the finite torus cover and residue-preserving skew shift
+of BX02-118--120. Let the adapted basis pivots be k_i, i=1,...,R,
+and D_i=3*k_i. On the product covering torus
+    Y=prod_i T^(D_i)
+the linear update U has each block U_i=I+N_i, with N_i
+having ones immediately below the diagonal and nilpotent
+of order D_i. The affine translation does not affect
+differences of two orbit points. Work at a fixed positive
+integer time step M (for the original single-phase coset,
+M is the period clearing the rational correction).
+Let d_n be the orbit metric max_(0<=m<n) d(S^(M*m)x,S^(M*m)y)
+for a fixed flat sup-norm quotient metric. Denote the
+covering number by N(n,eps) using balls of radius eps.
+For sufficiently small fixed eps>0,
+    N(n,eps) is bounded above and below by positive
+    constant multiples of n^s,
+    s=sum_i D_i*(D_i-1)/2.
+Equivalently lim_n log N(n,eps)/log n=s.
+The following proof works both on Y and its finite quotient
+and establishes the exact exponent, not merely an upper bound.
+
+First consider a single block of size D on the covering
+torus. Its linear evolution of the initial real difference
+delta=(delta_1,...,delta_D) is
+    (U^h delta)_j=sum_(l=0)^(j-1) binom(h,l)*delta_(j-l).
+For a difference in the radius-eps orbit ball choose the
+unique small real representative delta(m) at each time
+m=0,...,n-1. For eps sufficiently small, the equality
+delta(m+1)=U^M delta(m) holds in the reals, not only modulo
+the integer lattice: their difference is an integer vector
+of sup norm <=(1+||U^M||_infty)*eps<1.
+Thus delta(m)=U^(M*m)delta(0), with all representatives
+in the sup box of radius eps.
+The orbit ball contains the anisotropic real box
+    |delta_j| <= eps/[D*(M*n)^(D-j)], j=1,...,D.
+Indeed for h=M*m<=M*n, binom(h,l)<=(M*n)^l; summing at
+most D terms bounds every coordinate by eps, since
+D-(j-l)>=l. Its volume is
+    (2*eps/D)^D*(M*n)^(-sigma_D),
+where sigma_D=D*(D-1)/2.
+For an upper bound on the ball volume, take D spaced
+observation times m_i=i*a, i=0,...,D-1,
+a=floor((n-1)/(D-1)), for D>=2 and n>=2D.
+The top coordinate (U^(M*m_i)delta)_D is bounded by eps.
+The matrix taking the real initial vector to these D
+observations has absolute determinant (M*a)^sigma_D:
+it is the binomial evaluation determinant of BX02-123,
+up to reversing columns; on equally spaced nodes the
+Vandermonde divided by factorial product gives that power.
+Consequently the real volume is at most
+    (2*eps)^D/(M*a)^sigma_D.
+For D=1 the ball volume is constant and sigma_D=0.
+As a is comparable to n for fixed D, the two estimates
+give volume comparable to eps^D*n^(-sigma_D), with fixed
+M,D constants. Combining all blocks with the product sup
+metric gives volume comparable to n^(-s) for fixed eps.
+
+For completeness the finite quotient does not change this
+exponent. Write C for the full-column-rank integer matrix
+of BX02-118, L=sum_i D_i, and
+    Lambda=C^(-1)(Z^N) in R^L.
+This is a full lattice containing Z^L with finite index
+in the sense Lambda/Z^L is the finite covering kernel.
+The quotient H is identified with R^L/Lambda by C.
+The intertwining C*U=V*C and integer unimodularity of V
+imply U*Lambda=Lambda. Use the flat quotient metric from
+the same real coordinate sup norm. Let delta_L>0 be the
+shortest nonzero vector norm of Lambda. Choose eps such that
+2*eps<delta_L and (1+||U^M||_infty)*eps<delta_L.
+The unique small real representatives of orbit differences
+then satisfy the exact same lifted linear recurrence:
+their potential difference in Lambda must be zero by
+the norm inequality. The same product box inclusion
+and spaced observation upper-volume estimates hold in
+R^L. Normalize Lebesgue volume by the fixed covolume of
+Lambda to obtain Haar probability on the quotient.
+Affine translations on the original coset again cancel
+in differences, so the volume result holds there.
+The flat quotient metric is compatible with the original
+embedded torus topology. The conclusion also holds for
+another fixed compatible metric at sufficiently small
+fixed radii by uniform equivalence of metrics on compact
+spaces. No uniformity in K, M or eps tending to zero is
+asserted. The pair-difference system has the same orbit
+metric estimates with the linear part (though its
+ergodic properties differ, as previously noted).
+
+Finally all orbit balls of a fixed radius have equal Haar
+volume by translation-invariance of the difference metric.
+A covering by such balls needs at least the reciprocal of
+their volume. A maximal eps-separated set for d_n covers
+the space by eps balls, while its open eps/2 balls are
+disjoint; hence its cardinality is at most the reciprocal
+of the eps/2 ball volume. These standard elementary bounds
+give N(n,eps) comparable to n^s and the exact exponent.
+
+The tail rank r_ell(K) counts the pivots k_i>=ell.
+Therefore the invariant has the exact graded expression
+    s_K=sum_i binom(3*k_i,2)
+       =sum_(ell=1)^K (9*ell-6)*r_ell(K),
+by grouping the summands j-1, j=1,...,3*k_i, into triples.
+This classification holds without determining the actual
+rational ranks. Under CX-STR-01 the largest index K is
+irrational and hence is a pivot, so
+    (3*K)*(3*K-1)/2 <= s_K <= (3/2)*K^2*(K+1).
+The upper bound is the sum of binom(3*k,2) over every
+possible pivot and is attained iff all K indices are pivots,
+equivalently full Q-linear independence with 1.
+Writing R=R_K for the actual rational rank, the remaining
+R-1 pivots are distinct positive indices, so the sharper
+bound under BKQRH is
+    s_K >= binom(3*K,2) + (3/2)*(R-1)^2*R.
+The latter follows by putting those remaining pivots at
+1,...,R-1, the minimum possible positions, and summing.
+The existing unbounded-rank literature input AX-STR-02
+therefore gives an unbounded excess over the largest-block
+baseline under BKQRH. It is not a determination of R_K.
+Together with BX02-113 and 120 the three exact invariants
+of the full tower are
+    state dimension =3*sum_ell r_ell(K),
+    pure-point rank =r_1(K) for single-phase dynamics,
+    polynomial orbit complexity =sum_ell(9*ell-6)*r_ell(K).
+The metric exponent is distinct from the single-order
+word-count exponent D*(D+1)/2 of BX02-124.
+
+BX02-126 / FINER BLOCK-ENTROPY BOUNDS AT FINE RESOLUTION
+For the single-order process, D=3*k, q>=2^D, let H_n be
+Shannon entropy of the length-n word, with natural logs.
+For n<=D it equals n*log q by independence.
+For n>=2D, any positive-probability word set in the
+initial D consecutive phase representatives is convex
+and its lifts are uniquely consistent by BX02-123,
+Step 3. Fix a point of its interior. All other points
+have real differences e_h to that point determined by
+the first D differences, and |e_h|<1/q.
+Use the D spaced nodes h_i=i*a where
+a=floor((n-1)/(D-1)) for D>=2. For each such observed
+coordinate the real representative stays in the same
+length-1/q bin. The absolute determinant of the
+linear map from the initial D consecutive representatives
+to these D real observations is a^sigma_D: the initial
+consecutive evaluation matrix is unimodular, and the
+spaced determinant was computed in BX02-125.
+Thus the volume, and hence probability, of each word is
+at most q^(-D)*a^(-sigma_D). For D=1 use a^0=1.
+This bound uses the real no-wrap argument; it would not
+follow from just the independence of a spaced D-tuple.
+As a consequence,
+    H_n >= -log(max_word probability)
+          >= D*log q + sigma_D*log a.
+The elementary entropy bound H_n<=log W_(D,q)(n)
+and BX02-124 give, for fixed D,q,
+    sigma_D <= liminf_n H_n/log n
+             <= limsup_n H_n/log n
+             <= sigma_D+D.
+No equality of Shannon entropy exponent with either
+endpoint is asserted. This is an improvement over
+the previous zero-rate statement: the entropy is
+logarithmic in block length, between explicit positive
+coefficients for D>=2, even though H_n/n tends to zero.
+All statements about the actual k>=2 phase process
+remain conditional on the corresponding irrationality.
+
+BX02-127 / EXACT ARITHMETIC TESTS AND REPRODUCERS
+Test A independently enumerated all vertices of the finite
+periodic arrangements in nine configurations, with model
+c=1/1009, D=1,2,3 and resolutions satisfying q>=2^D.
+For each D-tuple of distinct times compute its integer
+binomial matrix and adjugate. Enumerate the finite kernel
+cosets of the integer torus map, then the preimages of
+all q^D boundary labels. Verify the determinant formula,
+adjugate identity, exactly det(B) kernel elements, and
+absence of any extra active boundary. Select the unique
+chamber minimizing a generic linear functional at each
+vertex, and independently construct an exact rational
+interior witness by a sufficiently small displacement
+in that chamber. Compute its entire word and verify
+it differs from all other enumerated words. The chosen
+rational c has no degeneracy in these tested configurations,
+as checked vertex by vertex. It is a synthetic finite
+test, not a replacement for the irrationality argument
+in BX02-123 or an empirical computation of actual zeta phases.
+Results (D,n,q,determinant sum,vertices,distinct words):
+    1  6  2     6      12      12
+    2  4  4    10     160     160
+    2  7  5    56    1400    1400
+    2  9  4   120    1920    1920
+    3  3  8     1     512     512
+    3  4  9     8    5832    5832
+    3  5  8    35   17920   17920
+    3  5  9    35   25515   25515
+    3  6  8   112   57344   57344
+Totals: 114 determinant and 114 kernel-coset checks;
+110615 distinct vertices and equally many exact interior
+word witnesses. Every count and witness comparison passed.
+The tests for D=1,2 are auxiliary dynamical models; the
+actual harmonic degree is always D=3*k.
+
+Reproducer A (JavaScript BigInt; executed exact arithmetic):
+function choose(n,k){
+ let a=[];
+ function f(i,s){
+  if(s.length===k){a.push(s.slice());return}
+  for(let j=i;j<=n-k+s.length;j++){s.push(j);f(j+1,s);s.pop()}
+ }
+ f(0,[]);return a;
+}
+function binom(n,k){
+ if(k>n)return 0n;let a=1n;
+ for(let i=1;i<=k;i++)a=a*BigInt(n-i+1)/BigInt(i);
+ return a;
+}
+function det(A){
+ if(!A.length)return 1n;if(A.length===1)return A[0][0];
+ return A[0].reduce((s,x,j)=>s+(j%2?-1n:1n)*x*
+  det(A.slice(1).map(r=>r.filter((_,k)=>k!==j))),0n);
+}
+function adj(A){
+ let D=A.length;
+ return Array.from({length:D},(_,i)=>Array.from({length:D},(_,j)=>
+  ((i+j)%2?-1n:1n)*det(A.filter((_,k)=>k!==j)
+   .map(r=>r.filter((_,k)=>k!==i)))));
+}
+function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0n)}
+function mul(A,x){return A.map(r=>dot(r,x))}
+function mod(x,d){return (x%d+d)%d}
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function* tuples(d,D){
+ let a=Array(D).fill(0n);
+ for(;;){
+  yield a.slice();let i=D-1;
+  while(i>=0&&++a[i]===d){a[i]=0n;i--}if(i<0)return;
+ }
+}
+const p=1009n;
+let results=[],verticesAll=0,witnessesAll=0,detChecks=0,cosetChecks=0;
+for(const [D,n,q] of [[1,6,2],[2,4,4],[2,7,5],[2,9,4],[3,3,8],
+ [3,4,9],[3,5,8],[3,5,9],[3,6,8]]){
+ const Q=BigInt(q),B=Array.from({length:n},(_,h)=>
+  Array.from({length:D},(_,j)=>binom(h,j))),
+ c=Array.from({length:n},(_,h)=>binom(h,D)),
+ w=Array.from({length:D},(_,j)=>100n**BigInt(j)),
+ verts=new Set(),words=new Set();
+ let sum=0n,vc=0,uniqueWords=0;
+ for(const hs of choose(n,D)){
+  let M=hs.map(h=>B[h]),d=det(M),A=adj(M);
+  let num=1n,den=1n;
+  for(let i=0;i<D;i++){
+   for(let j=i+1;j<D;j++)num*=BigInt(hs[j]-hs[i]);
+   for(let j=1;j<=i;j++)den*=BigInt(j);
+  }
+  if(d<=0n||d*den!==num||M.some((row,i)=>
+   Array.from({length:D},(_,j)=>dot(row,A.map(r=>r[j])))
+     .some((z,j)=>z!==(i===j?d:0n))))throw Error("det");
+  detChecks++;sum+=d;
+  let ker=new Map();
+  for(let t of tuples(d,D)){
+   let key=mul(A,t).map(z=>mod(z,d).toString()).join(",");
+   if(!ker.has(key))ker.set(key,t);
+  }
+  if(BigInt(ker.size)!==d)throw Error("kernel size");cosetChecks++;
+  let sg=Array.from({length:D},(_,j)=>{
+   let z=dot(w,A.map(row=>row[j]));
+   if(z===0n)throw Error("generic w");return z>0n?1n:-1n;
+  });
+  let v=mul(A,sg),dv=B.map(row=>dot(row,v)),
+   V=dv.reduce((m,x)=>{x=x<0n?-x:x;return x>m?x:m},0n);
+  let E=2n*Q*(V+1n);
+  const D0=d*Q*p;
+  for(let j of tuples(Q,D))for(let t of ker.values()){
+   let rhs=j.map((z,i)=>p*z-Q*c[hs[i]]+Q*p*t[i]),
+    x=mul(A,rhs).map(z=>mod(z,D0));
+   let g=x.reduce((s,z)=>gcd(s,z),D0);
+   let key=x.map(z=>z/g).join(",")+"/"+(D0/g);
+   if(verts.has(key))throw Error("duplicate vertex");verts.add(key);vc++;
+   let word=[];
+   for(let h=0;h<n;h++){
+    let a=mod(dot(B[h],x)+c[h]*(D0/p),D0),f=Q*a,jj=hs.indexOf(h);
+    let at=f%D0===0n;if(at!==(jj>=0))throw Error("extra boundary");
+    let z=f/D0;if(at&&sg[jj]===-1n)z=mod(z-1n,Q);
+    word.push(z.toString());
+    let f2=Q*mod(E*(dot(B[h],x)+c[h]*(D0/p))+dv[h],D0*E);
+    if(f2%(D0*E)===0n||f2/(D0*E)!==z)throw Error("sample witness");
+   }
+   let wordkey=word.join(",");
+   if(words.has(wordkey))throw Error("repeated word");
+   words.add(wordkey);uniqueWords++;witnessesAll++;
+  }
+ }
+ if(BigInt(verts.size)!==Q**BigInt(D)*sum||verts.size!==words.size)
+  throw Error("count");
+ results.push({D,n,q,detSum:sum.toString(),vertices:vc,distinctWords:uniqueWords});
+ verticesAll+=vc;
+}
+if(verticesAll!==110615||witnessesAll!==110615||
+   detChecks!==114||cosetChecks!==114)throw Error("counts");
+console.log({results,verticesAll,witnessesAll,detChecks,cosetChecks});
+
+Test B (separate executed arithmetic batch):
+    30 first-recurrence determinant-sum identities (D=1,...,30);
+    62 cubic closed-count identities (n=3,...,64);
+    8190 graded exponent comparisons over all subsets of
+        possible pivot indices for K=1,...,12;
+    4800 exact anisotropic-box coordinate inequalities;
+    92 exact spaced-evaluation determinant identities.
+All passed. These verify the exact arithmetic factors and
+finite bounds in the paper proofs; no asymptotic numerical
+fitting or actual zeta-rank determination is used.
+
+Reproducer B (JavaScript BigInt; executed):
+function fact(n){let a=1n;for(let i=2;i<=n;i++)a*=BigInt(i);return a}
+function binom(n,k){
+ if(k>n)return 0n;let a=1n;
+ for(let i=1;i<=k;i++)a=a*BigInt(n-i+1)/BigInt(i);
+ return a;
+}
+function vd(hs){
+ let a=1n,b=1n;
+ for(let i=0;i<hs.length;i++){
+  b*=fact(i);for(let j=i+1;j<hs.length;j++)a*=BigInt(hs[j]-hs[i]);
+ }
+ if(a%b)throw Error("integrality");return a/b;
+}
+let immediate=0,cubic=0,grade=0,boxes=0,evalChecks=0;
+for(let D=1;D<=30;D++){
+ let s=0n;for(let r=0;r<=D;r++){
+  let h=Array.from({length:D+1},(_,i)=>i).filter(i=>i!==r),v=vd(h);
+  if(v!==binom(D,r))throw Error("cofactor");s+=v;
+ }
+ if(s!==2n**BigInt(D))throw Error("first recurrence");immediate++;
+}
+for(let n=3;n<=64;n++){
+ let s=0n,N=BigInt(n);
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)
+  s+=BigInt((j-i)*(k-i)*(k-j))/2n;
+ if(360n*s!==N*N*(N*N-1n)*(N*N-4n))throw Error("cubic");cubic++;
+}
+for(let K=1;K<=12;K++)for(let mask=0;mask<(1<<K);mask++){
+ let a=0,b=0;
+ for(let k=1;k<=K;k++)if(mask&(1<<(k-1)))a+=(3*k)*(3*k-1)/2;
+ for(let l=1;l<=K;l++){
+  let r=0;for(let k=l;k<=K;k++)if(mask&(1<<(k-1)))r++;
+  b+=(9*l-6)*r;
+ }
+ if(a!==b)throw Error("graded slow exponent");grade++;
+}
+for(let D=1;D<=24;D++)for(let n of [24,48,128,256]){
+ const N=BigInt(n),den=BigInt(D)*N**BigInt(D-1);
+ for(let j=1;j<=D;j++)for(let m of [0,1,Math.floor(n/2),n-1]){
+  let num=0n;
+  for(let l=0;l<j;l++)num+=binom(m,l)*N**BigInt(j-l-1);
+  if(num>den)throw Error("box");boxes++;
+ }
+ if(D>=2){
+  let s=Math.floor((n-1)/(D-1));if(s<1)throw Error("step");
+  let h=Array.from({length:D},(_,i)=>i*s);
+  if(vd(h)!==BigInt(s)**BigInt(D*(D-1)/2))
+   throw Error("spaced evaluation determinant");
+  evalChecks++;
+ }
+}
+if(immediate!==30||cubic!==62||grade!==8190||
+ boxes!==4800||evalChecks!==92)throw Error("counts");
+console.log({immediate,cubic,grade,boxes,evalChecks});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; EXACT COMPLEXITY BRANCH)
+The fine-quantized single-order limiting phase law now has an
+exact determinant word-count formula and exact polynomial
+symbolic exponent. The first recurrence block has an exact
+support loss at sufficiently fine quantization. The graded
+tower has an exact orbit-metric complexity exponent determined
+by the same tail-rank profile as its state dimension. The
+single-phase and pair-difference systems remain distinguished.
+These structural results use CX-STR-01 only where the actual
+individual irrationality is required; the graded orbit-metric
+classification itself does not need BKQRH. No actual unknown
+rational rank or unconditional zeta(5) irrationality is
+determined by these identities. The arithmetic tests are finite
+model checks, not prime statistical simulations. No additional
+CX or WX is admitted for the original target. Canonical BKQRH
+and all recorded denominator bounds remain unchanged.
+The quantization and metric choices and model test ranges were
+investigator-selected. No external novelty verification, Lean
+verification or final certification is claimed.
+BX02-01..127 are paper endpoints awaiting Lean verification,
 with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
