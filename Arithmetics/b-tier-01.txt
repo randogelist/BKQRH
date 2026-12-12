@@ -2157,3 +2157,366 @@ BX-AR40..46 paper derivations; 115 direct response tests,
 verification, actual residue enclosure or literature novelty
 claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 09 / VERSION 1.8 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Ordinary exact integer arithmetic only.
+
+DEFINITIONS
+For the canonical phases t_k(p) and weights W_k(p) of README.md,
+let F_{k,L,X}(n) be the finite normalized weighted ordered-pair
+average of K_n(t_k(p)-t_k(q)) over primes p,q<=X, both congruent
+to 1 mod L, whenever total weight Z_{k,L}(X)>0. Here n>=1 is an
+integer, K_1=1, and K_n=(1-2||x||)^(n-1) for n>=2.
+Write C_{k,L}(n)=lim_{X->infinity}F_{k,L,X}(n).
+For k=2, L divisible by 120, abbreviate F_{L,X}, C_L and
+D(L)=lim_{n->infinity}C_L(n), as in round 08.
+At fixed L the canonical phase-law proof applies with the same
+weights (PROOF.md). The following auxiliary simultaneous limits
+do NOT change the defining order of limits of BKQRH.
+
+BX-AR47: EXACT HARMONIC PHASE INJECTIVITY [!!].
+For every integer k>=1, the map p -> t_k(p) mod 1 is injective
+on the entire set of primes. This is unconditional.
+Proof: let p>q be primes, p>=5. If q>p/2 take r=q;
+otherwise Bertrand's postulate applied at (p-1)/2 provides a
+prime r satisfying (p-1)/2<r<p-1. Since r is an integer,
+r>p/2 and r>=q in the second case. In the first case r<p-1
+also, since p-1 is even and greater than 2.
+In either case r is prime and p/2<r<p-1, r>=q.
+Writing g=2k+1, the sum H_k(p)=sum_{m=1}^{p-1}m^(-g) has
+exactly one term with negative r-adic valuation: m=r,
+whose valuation is -g. Every other term is r-integral.
+Thus v_r(H_k(p))=-g. The multiplier p^(3k-1)(p-1) is an
+r-adic unit (p-1 is between r and 2r and not equal to r).
+Consequently v_r(t_k(p))=-g, while all denominators in
+H_k(q) are coprime to r, giving v_r(t_k(q))>=0.
+The difference has negative valuation and is not an integer.
+For the remaining pair p=3,q=2, t_k(2)=2^(3k-1) is integral
+and v_2(t_k(3))=1-g=-2k<0. This completes the proof.
+This uses Bertrand's postulate and elementary valuations;
+it does not use any irrationality hypothesis or equidistribution.
+The statement concerns exact finite harmonic phases, not the
+limiting polynomial-phase law.
+
+BX-AR48: EXACT FINITE COLLISION COLLAPSE / LIMIT ORDER [!!].
+For every fixed finite cutoff with Z>0, AR47 and the kernel limit
+give
+  lim_{n->infinity} F_{k,L,X}(n)
+      = sum_{p<=X, p=1 mod L} W_k(p)^2 / Z_{k,L}(X)^2
+      <= 1/Z_{k,L}(X),
+since 0<=W_k(p)<=1. At fixed k,L, Z tends to infinity:
+the progression 1 mod lcm(L,2k+1) contains infinitely many
+primes by Dirichlet's theorem (or fixed-modulus PNT), and on
+it W_k(p)>=1-(2k+1)^(-5)>0.
+Therefore the REVERSED iterated limit is identically zero:
+  lim_{X->infinity} lim_{n->infinity} F_{k,L,X}(n)=0.
+For k=2 and 120|L, the canonical phase-law theorem and
+AR30/40 instead imply
+  lim_{n->infinity} lim_{X->infinity} F_{L,X}(n)=D(L),
+  D(L)=0 iff zeta(5) irrational.
+If rational, D(L)>0 because the limiting law is finite atomic.
+Thus commutation of these two limits is exactly equivalent
+to irrationality in the zeta(5) specialization.
+CORRECTION: an exact finite collision-count argument yielding
+only diagonal pairs cannot imply D(L)=0. The calculation
+returns zero in the reversed order regardless of the actual
+rationality status. One must control the order or growth
+of n relative to X.
+
+A quantitative finite arithmetic version: let
+ A_X=lcm(1,...,floor(X)), g=2k+1, B_X=A_X^g.
+All finite phases have denominators dividing B_X. By AR47,
+every distinct pair has circle distance >=1/B_X. Hence
+  F_{k,L,X}(n) <= 1/Z_{k,L}(X)+(1-2/B_X)^(n-1), n>=2
+when B_X>=2. For example n=B_X^2 makes the second summand
+tend to zero as X grows. This gives an explicit fast-growth
+diagonal collapse, but still does not determine D(L).
+
+BX-AR49: UNIFORM-IN-KERNEL CONVERGENCE EQUIVALENCE [!!].
+Fix k=2, 120|L. The pointwise convergence
+ F_{L,X}(n) -> C_L(n) at every fixed n
+is known from the canonical phase-law calculation.
+Both sides are nonnegative and nonincreasing in n.
+Then exactly
+  zeta(5) irrational
+  iff lim_{X->infinity} sup_{n>=1}|F_{L,X}(n)-C_L(n)|=0.
+Proof of sufficiency: at each X take n->infinity in the
+absolute difference. AR48 gives
+  sup_n |F_{L,X}(n)-C_L(n)| >= |diagonal_X-D(L)|.
+As X->infinity, diagonal_X->0. Uniform convergence therefore
+implies D(L)=0, which implies irrationality.
+For necessity, if irrational then C_L(n)=1/n. Given epsilon>0,
+choose integer m with C_L(m)<epsilon/2. For large X, convergence
+at this m gives F_{L,X}(m)<epsilon; monotonicity in n bounds both
+nonnegative sequences by epsilon for every n>=m. On the finite
+set 1<=n<m, pointwise convergence implies uniform convergence.
+This proves the equivalence.
+The argument supplies no effective convergence modulus in X.
+It explains why proving uniform convergence across kernel orders
+would be a genuine new irrationality result rather than an
+automatic consequence of fixed-order equidistribution.
+
+BX-AR50: STRICT INVERSE-SPACING LAW FOR THE REAL CORRECTION [!!].
+Use the exact AR12 formula, valid for every integer p>=2:
+  t_2(p)=alpha*P(p)-E(p)+delta_p,
+  alpha=zeta(5), P(p)=p^5(p-1),
+  E(p)=(p^2+p)/4-1/12,
+  5/(12p)<delta_p<5/(12p)+7/(24p^2)<1/p.
+The formula and inequalities follow from the alternating
+Euler--Maclaurin tail with the next term bound (AR03/12).
+For any integers q>p>=2,
+  (1/8)*(1/p-1/q) < delta_p-delta_q < 1/p-1/q.
+Proof: let d=1/p-1/q=(q-p)/(pq)>0.
+The lower bound is > (5/12)*d-7/(24q^2)
+>= (5/12-7/24)*d = d/8, using q-p>=1 and q>p.
+For the upper bound use 1/p^2=d*q/[p(q-p)]
+=d*(1/p+1/(q-p))<=3d/2, so the difference is
+< (5/12+7/16)*d =41d/48<d.
+In particular delta_p is strictly decreasing to zero and
+is asymptotic to 5/(12p). These are actual real correction
+bounds, independent of hypothetical rationality.
+If alpha=a/b reduced, L divisible by 120 and p,q are
+selected primes in the same polynomial phase class modulo 1,
+then for p<q the true circle distance equals delta_p-delta_q
+because this lies in (0,1/p-1/q)<1/2.
+This describes how an atomic limiting law can arise from
+pairwise distinct finite phases.
+
+BX-AR51: FINITE RATIONAL-CASE CLUSTER LOWER BOUND [!].
+Suppose hypothetically alpha=a/b reduced, L divisible by 120,
+and Q=b/gcd(b,L). For a real cutoff Y>=3 with Y<=X let
+ B(Y,X)=sum_{Y<=p<=X, p=1 mod L} W_2(p)/Z_{2,L}(X)
+be the normalized mass of the selected primes in that interval.
+As in AR08/29, their polynomial phases alpha P(p)-E(p)
+lie in a translate of the Q-grid. There are at most Q classes.
+For two primes in the same class and in this interval, the
+true distance is <1/Y by AR50 (zero for a diagonal pair).
+Let w_c be the normalized mass of each class restricted to
+the interval. Cauchy--Schwarz gives sum_c w_c^2>=B(Y,X)^2/Q.
+Discarding all other nonnegative summands yields the finite,
+pointwise inequality
+  F_{L,X}(n) >= B(Y,X)^2*(1-2/Y)^(n-1)/Q, n>=1.
+Equivalently any certified positive upper bound U for the
+actual finite pair average forces
+  Q >= B(Y,X)^2*(1-2/Y)^(n-1)/U
+in a hypothetical rational representation. This is a finite
+certificate mechanism with no equidistribution error term.
+It still provides only a finite quotient lower bound.
+No argument here establishes an unbounded sequence of
+these exclusions.
+
+BX-AR52: CRITICAL-SCALE COLLISION PROFILE [!!].
+Fix k=2 and 120|L. For real X->infinity let n(X) be any
+integer-valued function with n(X)->infinity, and suppose
+n(X)/X->lambda in [0,infinity] (extended reals).
+Define the universal scale profile
+  T(lambda)=integral_0^1 integral_0^1
+       exp[-(5/6)*lambda*|1/u-1/v|] du dv,
+with T(0)=1 and T(infinity)=0 (endpoints of integration are
+null sets).
+Then the exact simultaneous-limit identity is
+  lim_{X->infinity} F_{L,X}(n(X)) = D(L)*T(lambda).
+The right side uses the actual fixed-modulus collision value.
+No new CX and no assertion that D(L)=0 is made.
+
+Proof, irrational case: for every fixed m>=1, eventually
+n(X)>=m, hence 0<=F_{L,X}(n(X))<=F_{L,X}(m).
+The canonical phase-law theorem yields limsup <=1/m.
+Let m->infinity; the simultaneous limit is zero, as required.
+
+Proof, hypothetical rational case and finite lambda:
+Let gamma(p)=alpha P(p)-E(p) mod 1. This is a finite-valued
+phase class (Q-grid), and its weighted prime distribution
+converges to the same limiting masses pi_c as the original
+phase law, since delta_p->0. More explicitly the polynomial
+classes are periodic modulo a fixed common modulus; use
+the fixed-modulus PNT and the absolutely summable 5-adic
+weight expansion as in PROOF.md/AR29. At fixed L,
+ Z_{2,L}(X) ~ z_L*pi(X) with z_L>0. For every fixed 0<u<=1,
+the weighted mass of class c among primes <=uX divided by
+Z_{2,L}(X) tends to u*pi_c: first take its class proportion
+at uX, then use Z(uX)/Z(X)->u from the PNT.
+Therefore the joint law of (gamma(p),p/X) converges weakly
+to the product of the class law pi and uniform [0,1] law.
+For two independent weighted prime draws the joint product
+converges as well. This only uses fixed-modulus PNT; the
+rational denominator is fixed in this proof.
+
+Restrict to p,q>=epsilon*X for fixed 0<epsilon<1.
+For unequal classes, the polynomial distance is bounded
+below by 1/Q if Q>=2; the corrections are uniformly
+O(1/(epsilon X)), so the kernel tends uniformly to zero
+as n(X)->infinity. If Q=1 there are no unequal classes.
+For equal classes, AR50 gives uniformly on this region
+  delta_p-delta_q =
+       (5/(12X))*(1/(p/X)-1/(q/X)) + O(1/(epsilon^2 X^2)).
+For large X the circle distance is the absolute difference.
+Taylor's estimate log(1-2t)=-2t+O(t^2) at t=O(1/X)
+and n(X)/X->lambda show that K_{n(X)} converges uniformly
+on the equal-class bulk to
+ exp[-(5/6)*lambda*|1/(p/X)-1/(q/X)|].
+This includes lambda=0, with limit one, and works on the
+diagonal as well. Passing to the product weak limit on
+the bulk (boundary mass zero) gives
+ sum_c pi_c^2 times the displayed integral over
+[epsilon,1]^2. The omitted pair mass has limsup <=2epsilon
+since Z(epsilon X)/Z(X)->epsilon. Let epsilon->0, use
+bounded convergence and D(L)=sum_c pi_c^2. The claimed
+identity follows for finite lambda.
+
+For lambda=infinity, take any real a>0. Eventually
+n(X)>=ceil(aX), so monotonicity bounds the limsup by
+D(L)*T(a) by the finite-scale result. Since 1/u=1/v only
+on the null diagonal, dominated convergence gives T(a)->0
+as a->infinity. Nonnegativity proves the zero limit.
+This avoids any unsupported uniformity in n/X or in b.
+
+CORRECTION / SINGLE-CUTOFF WINDOW:
+For n(X)->infinity with n(X)=o(X), the simultaneous limit
+retains EXACTLY D(L); for n(X)/X->infinity it always collapses
+to zero, even if alpha is rational. Thus a sublinear kernel
+scale, e.g. max(2,floor(sqrt(X))), is a correct replacement
+for the nested collision limits at this fixed L:
+  zeta(5) irrational iff
+  lim_{X->infinity} F_{L,X}(max(2,floor(sqrt(X))))=0.
+At a positive finite linear scale the same zero criterion
+holds because T(lambda)>0. This is a one-cutoff equivalence,
+not a new proof of its vanishing. No effective convergence
+rate or actual residue bound is inferred.
+
+BX-AR53: UNIVERSAL TRANSITION ASYMPTOTIC [!].
+For independent uniform U,V in (0,1), let A=1/U, B=1/V;
+A,B have density 1/a^2 for a>=1. The nonnegative variable
+Z=|A-B| has density, for t>=0,
+ f(t)=2*integral_1^infinity da/[a^2*(a+t)^2].
+This follows by integrating the joint density over the
+two orderings of A,B. The density is continuous at zero
+by dominated convergence; f(0)=2/3 and 0<f(t)<=2/3.
+Writing s=5*lambda/6, the profile is
+ T(lambda)=integral_0^infinity exp(-s*t)*f(t) dt.
+Thus T is strictly decreasing, continuous on [0,infinity),
+T(0)=1, and positive at every finite lambda. For lambda>0,
+ T(lambda)<=min(1,4/(5lambda)).
+By the substitution v=s*t and dominated convergence,
+ s*T(lambda)->f(0)=2/3 as lambda->infinity. Consequently
+  lim_{lambda->infinity} lambda*T(lambda)=4/5.
+This identifies the universal linear-scale crossover
+coefficient for zeta(5)'s harmonic phase correction.
+The limit in lambda is taken AFTER the simultaneous X
+limit of AR52; no rate in X is asserted.
+
+BX-AR54: EXACT HARMONIC PHASE AND SPACING TESTS [!].
+Use all 168 primes <=997 and odd-zeta indices k=1,...,6.
+Check the existence of AR47's elementary witness r for all
+14028 unordered prime pairs (the pair 2,3 checked separately).
+Then form L0=lcm(1,...,999). For each k compute
+  H_n=sum_{m=1}^n (L0/m)^(2k+1)
+as an integer running sum, and represent every phase modulo 1
+by the residue
+  p^(3k-1)*(p-1)*H_(p-1) mod L0^(2k+1).
+All 168 residues were distinct at each of the six indices.
+This is 1008 exact phase evaluations, certifying 84168
+unordered pair exclusions across the six indices.
+For k=2 use the AR18 fixed-point Euler enclosure with
+N=512 terms, B=N+20, U=2^20. For each of the 168 primes
+enclose the actual delta_p=t_2(p)+E(p)-P(p)*alpha by exact
+rational integer endpoints and check both strict bounds
+in AR50. All 168 passed. Subtract the endpoint intervals
+for each p<q and check the strict inverse-spacing bounds
+in AR50; all 14028 passed. These checks use actual finite
+harmonic phases and a rigorous enclosure of alpha, not
+hypothetical rational surrogates. No test of the actual
+X->infinity limit is claimed.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to executed exact arithmetic this round; no Lean):
+from math import gcd,lcm,isqrt
+N0=1000
+ps=[p for p in range(2,N0+1)
+    if all(p%d for d in range(2,isqrt(p)+1))]
+assert len(ps)==168 and ps[-1]==997
+p_set=set(ps)
+pairs=0
+for i,p in enumerate(ps):
+    for q in ps[:i]:
+        if p==3:
+            assert q==2
+        else:
+            r=q if 2*q>p else ps[i-1]
+            assert r>=q and 2*r>p and r<p-1
+            assert p%r and (p-1)%r
+        pairs+=1
+assert pairs==14028
+L0=lcm(*range(1,N0))
+for k in range(1,7):
+    g=2*k+1;D=L0**g;H=0;seen=set()
+    for m in range(1,N0):
+        H+=(L0//m)**g
+        p=m+1
+        if p in p_set:
+            x=(p**(3*k-1)*(p-1)*H)%D
+            assert x not in seen
+            seen.add(x)
+    assert len(seen)==168
+assert 6*pairs==84168
+N=512;B=N+20;U=1<<20
+w=(1<<N)-1;binom=1;A=0
+for m in range(N):
+    term=U*w//(m+1)**5
+    A+=term if m%2==0 else -term
+    binom=binom*(N-m)//(m+1)
+    w-=binom
+assert w==0
+den=15*(1<<B);low=16*(A-N//2);up=16*(A+N//2+U)
+D=L0**5;H=0;base=12*D*den;rows=[]
+for m in range(1,N0):
+    H+=(L0//m)**5
+    p=m+1
+    if p not in p_set:continue
+    P=p**5*(p-1)
+    T=12*P*H*den+(3*p*p+3*p-1)*D*den
+    l=T-12*P*up*D;u=T-12*P*low*D
+    assert 12*p*l>5*base
+    assert 24*p*p*u<(10*p+7)*base
+    rows.append((p,l,u))
+assert len(rows)==168
+n=0
+for i,(p,l,u) in enumerate(rows):
+    for q,lq,uq in rows[i+1:]:
+        assert 8*p*q*(l-uq)>(q-p)*base
+        assert p*q*(u-lq)<(q-p)*base
+        n+=1
+assert n==14028
+print("ROUND09 EXACT HARMONIC PHASE AND SPACING CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify the actual rho<1/32, or
+Re s_B<3/5. No actual residue enclosure obtained. AR52
+identifies the correct collision scaling window but does
+not evaluate its limit. Reversed-limit diagonal collapse
+is not evidence for the desired actual residue bound.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. AR49 and AR52 identify
+exact convergence formulations; AR51 gives a finite lower
+bound on hypothetical denominator quotients. The arithmetic
+injectivity and spacing results do not prove the actual
+sublinear-scale pair averages tend to zero. A uniform
+upper bound tending to zero in the valid scale window,
+or another independent arithmetic obstruction, remains
+necessary. No irrationality proof or cofinality proof.
+CX: None introduced. AX: Bertrand's postulate, elementary
+prime valuations, inherited fixed-modulus PNT/phase law,
+AR03/12/18 tail enclosure, elementary weak convergence,
+monotone/dominated convergence and integral bounds.
+BX-AR47..54 paper derivations; actual finite arithmetic
+checks executed as specified. No Lean verification, actual
+residue enclosure or literature novelty claimed. Only this
+dossier updated.
+Remaining WX endpoints: 2
