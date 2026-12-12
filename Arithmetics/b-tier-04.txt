@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.7 | 2026-12-12 | branch main
+Version 1.8 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -1749,4 +1749,378 @@ exact vanishing mechanism is still needed. Future finite
 precision may sharpen an enclosure but cannot be assumed
 to exclude denominators unboundedly. No new CX, Lean
 verification, or literature novelty assessment.
+
+ROUND 09 — 2026-12-12
+Meso unchanged. Exact prime-field collision law, numerator-averaged
+energy, composite-denominator sharpness, and unconditional bounds
+for zeta(7), zeta(9), zeta(11).
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No consumer pin adoption,
+new CX, Lean, or CI execution. Reuse AX-04.04 (classical Weil
+estimate) and the project PNT in fixed progressions.
+All extra cases and precision choices are finite test designs,
+not changes of the project goal.
+
+BX-04.32 — BKQRH_PRIME_FIELD_COLLISION_IDENTITY (!!)
+For d=3k and any prime ell, put P(x)=x^(d-1)*(x-1).
+The number N_(k,ell) of ordered pairs of nonzero residues
+x,y in F_ell with P(x)=P(y) is EXACTLY
+ N_(k,ell)=2*ell-1-gcd(d,ell-1)-gcd(d-1,ell-1).          (R09.1)
+Proof: write x=t*y with y,t nonzero and divide the equality by
+y^(d-1), obtaining y*(t^d-1)=t^(d-1)-1.
+For t=1 all ell-1 choices of y solve it. For t!=1 a unique
+nonzero y solves it iff neither t^d nor t^(d-1) equals 1.
+The excluded root sets have sizes gcd(d,ell-1)-1 and
+gcd(d-1,ell-1)-1 and are disjoint, since consecutive integers
+are coprime. Counting the remaining t proves R09.1.
+In particular P restricted to units is injective into F_ell
+iff ell-1 divides d or d-1: the count equals ell-1 iff
+gcd(d,ell-1)+gcd(d-1,ell-1)=ell. Write these two gcds as a,b.
+Their product divides ell-1, and a+b<=ab+1<=ell, with
+equality iff one is 1 and the other is ell-1.
+This includes ell=2. In the injective cases P takes ell-1
+distinct values, so for a primitive character the sum
+over units has modulus 1 (the full field sum is zero
+and precisely one value is omitted).
+
+Averaging over the nonzero additive-character numerators u:
+ (1/(ell-1))*sum_{u=1}^{ell-1}|S_(k,ell)(u)/(ell-1)|^2
+ = [ell*N_(k,ell)-(ell-1)^2]/(ell-1)^3.                  (R09.2)
+This follows by expanding the absolute square and using
+orthogonality summed over ALL u, then subtracting the
+u=0 contribution (ell-1)^2.
+Unlike the pointwise Weil estimate, this is an exact rational
+identity depending only on two elementary gcds.
+
+BX-04.33 — BKQRH_EXACT_NUMERATOR_AVERAGE_EULER_LAW (!!)
+Fix k,j in the scope of BX-04.29 (or k=2,j=5), set M=j!,
+and take a positive integer q coprime to M. For every reduced
+A/q, the rational phase law is the uniform pushforward of
+the units x mod q by A*P_k(x)/q, up to the common phase shift.
+Indeed CRT and PNT in fixed progressions make the canonical
+weight restrictions (supported at primes dividing M)
+independent of the x mod q distribution; normalization cancels
+the weights. This law is the fixed-j limit, not a prime sample.
+Define
+ meanDelta(q)=(1/phi(q))*sum_{A mod q, gcd(A,q)=1}
+                                      Delta_(k,j)(A/q).
+For q=1 use the single unit class of the trivial ring and
+the point-mass law, so meanDelta(1)=2/3.
+Then for q>=1
+ meanDelta(q)=(2/3)*prod_{ell^a||q} Ebar_(ell,a),          (R09.3)
+where Ebar_(ell,0)=1 and
+ Ebar_(ell,a)=(1-ell^(-2))*bbar_(ell,a)
+                         +ell^(-2)*Ebar_(ell,a-1),
+ bbar_(ell,1)=[ell*N_(k,ell)-(ell-1)^2]/(ell-1)^3,
+ bbar_(ell,a)=(1-1/ell)^(-2)*ell^(-a), a>=2.
+Proof: apply CRT to each Fourier mean at fixed h. Under a
+uniform numerator A in the unit group mod q, the primitive
+local character numerators at the conductor q/gcd(q,h) are
+independently uniform in their respective unit groups
+(reduction of units mod a prime power has equal fiber sizes).
+Therefore averaging the squared Fourier mean factors exactly.
+For local conductor exponent one use R09.2; for higher
+exponents use R08.1 (all primes outside M are good primes
+in the stated scope). Interchange the nonnegative h^(-2)
+series with the finite numerator average. The independent
+geometric valuation calculation from BX-04.25 gives R09.3.
+This is equality for the NUMERATOR AVERAGE, not an assertion
+that each individual numerator has the averaged energy.
+
+Let s=gcd(d,ell-1)+gcd(d-1,ell-1). The first Euler factor
+simplifies exactly to
+ Ebar_(ell,1)=[ell^2+ell*(3-s)-(s+2)]/
+                           [ell*(ell-1)^2].
+Since ell is odd and one of d,d-1 even, s>=3, giving
+ ell*Ebar_(ell,1)<=(1-1/ell)^(-2).
+For a>=2, the recursion for T_a=ell^a*Ebar_(ell,a) is
+ T_a=(1+1/ell)/(1-1/ell)+ell^(-1)*T_(a-1).
+Its positive fixed point is L_ell=(1+1/ell)/(1-1/ell)^2.
+Thus all T_a<=L_ell, which gives the exact-order averaged bound
+ meanDelta(q)<=(2/(3*q))*prod_{ell|q}L_ell
+             <=(2/(3*q))*(q/phi(q))^3.                    (R09.4)
+The last step uses 1+1/ell<=1/(1-1/ell).
+A Markov consequence: for each T>0, the proportion of reduced
+numerators with Delta_(k,j)(A/q)>T times the R09.4 upper bound
+is at most 1/T. This is a finite deterministic count, not
+a probability model for the numerator of an actual zeta value.
+Neither the averaged bound nor this count improves the
+unconditional pointwise envelope for an unknown numerator.
+
+BX-04.34 — EXACT_COLLISION_AND_AVERAGE_TEST (!)
+Executed unit residue histograms for k=1,...,8 and each prime
+3<=ell<=199: 360/360 collision and injectivity comparisons
+agreed with R09.1 and its injectivity criterion (20 injective
+cases in this range).
+Additionally tested 16 complete rational numerator averages
+by direct integer cyclic difference histograms and exact kernel
+evaluation for every reduced numerator. These agree with R09.3:
+ k    q     meanDelta(q)
+ 2    7     2/63
+ 2    11    34/825
+ 2    13    1/26
+ 2    17    71/1632
+ 2    49    58/3087
+ 2    343   50/16807
+ 2    77    34/17325
+ 2    539   986/848925
+ 3    11    58/825
+ 3    121   718/99825
+ 3    143   29/7150
+ 4    13    1/117
+ 4    169   92/19773
+ 5    17    71/1632
+ 5    289   1295/471648
+ 5    323   5609/2511648
+All finite histograms and modular operations used integers
+exactly representable in JavaScript Number (these moduli are
+at most 539); the rational sums/comparisons used BigInt.
+These are free-parameter tests, not assignments of rationality
+to any zeta value.
+
+Reproduction (Python 3 integer equivalent):
+from fractions import Fraction as F
+from math import gcd,isqrt,prod
+def prime(n):
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+def factors(n):
+    out=[]
+    p=2
+    while p*p<=n:
+        a=0
+        while n%p==0:
+            n//=p
+            a+=1
+        if a: out.append((p,a))
+        p+=1
+    if n>1: out.append((n,1))
+    return out
+def coll(k,p):
+    return 2*p-1-gcd(3*k,p-1)-gcd(3*k-1,p-1)
+def Ebar(k,p,a):
+    e=F(1)
+    for t in range(1,a+1):
+        b=(F(p*coll(k,p)-(p-1)**2,(p-1)**3) if t==1
+           else F(p*p,(p-1)**2*p**t))
+        e=(1-F(1,p*p))*b+e/(p*p)
+    return e
+checks=perms=0
+for k in range(1,9):
+    for p in range(3,200):
+        if not prime(p): continue
+        H=[0]*p
+        for x in range(1,p):
+            H[pow(x,3*k-1,p)*(x-1)%p]+=1
+        n=sum(h*h for h in H)
+        assert n==coll(k,p)
+        injective=n==p-1
+        assert injective==(
+            3*k%(p-1)==0 or (3*k-1)%(p-1)==0)
+        checks+=1
+        perms+=int(injective)
+assert (checks,perms)==(360,20)
+cases=[(2,7),(2,11),(2,13),(2,17),(2,49),(2,343),(2,77),
+       (2,539),(3,11),(3,121),(3,143),(4,13),(4,169),
+       (5,17),(5,289),(5,323)]
+for k,q in cases:
+    units=[a for a in range(q) if gcd(a,q)==1]
+    H=[0]*q
+    for x in units:
+        H[pow(x,3*k-1,q)*(x-1)%q]+=1
+    nz=[(t,n) for t,n in enumerate(H) if n]
+    A=[0]*q
+    for t,n in nz:
+        for v,m in nz:
+            A[(t-v)%q]+=n*m
+    total=0
+    for u in units:
+        for t,n in enumerate(A):
+            s=u*t%q
+            total+=n*(q-2*min(s,q-s))**2
+    actual=F(total,q*q*len(units)**3)-F(1,3)
+    predicted=F(2,3)*prod(Ebar(k,p,a) for p,a in factors(q))
+    assert actual==predicted
+    print(k,q,actual)
+
+BX-04.35 — BKQRH_NO_UNIFORM_INVERSE_DENOMINATOR_BOUND (!!)
+R08.4 showed that an exponent above 1 is impossible.
+In fact exponent 1 with a fixed constant is also impossible
+over the full free rational family.
+Fix k,j as in BX-04.33. Let Q_Y be the product of ell^3
+over all primes ell with j<ell<=Y. In the Fourier energy
+for any A coprime to Q_Y, retain only the h with
+v_ell(h)<=1 for every ell|Q_Y. On these frequencies
+every local conductor exponent is >=2, and its squared
+factor is given EXACTLY by R08.1. The geometric valuation
+expectation yields the lower bound
+ Q_Y*Delta_(k,j)(A/Q_Y)
+ >=(2/3)*prod_{j<ell<=Y,ell prime}
+                      (1+1/ell)^2/(1-1/ell).             (R09.5)
+This product diverges: each factor is at least
+(1-1/ell)^(-1), and the Euler product for the harmonic series
+diverges after omission of finitely many primes.
+Consequently sup_{gcd(A,B)=1} B*Delta_(k,j)(A/B)=infinity.
+There is no uniform O(1/B) envelope even for fixed k,j.
+
+More precisely, retaining the omitted conductor-1 and trivial
+terms via the upper bounds of BX-04.29 gives an upper bound
+for Q_Y*Delta equal to (2/3) times the product of
+ L3_ell + C'/ell^2 + 1/ell^3,
+ where L3_ell=(1+1/ell)^2/(1-1/ell) and C'=(3k+1)^2
+ (or C'=30 at k=2,j=5).
+Indeed the normalized local a=3 contribution with valuation
+i=2 is at most ell^3*(1-ell^(-2))*ell^(-4)*C'/ell,
+and the i>=3 contribution is ell^(-3).
+Since L3_ell>=1, the ratio of this upper product to the lower
+product is bounded independently of Y by
+ exp(sum_{ell>j}(C'/ell^2+1/ell^3))<infinity.
+Thus R09.5 gives the correct order up to fixed constants,
+uniform over ALL reduced numerators for these denominators.
+Since L3_ell=(1-ell^(-2))^2*(1-1/ell)^(-3), the classical
+Mertens prime-product theorem implies
+ Q_Y*Delta_(k,j)(A/Q_Y) asymp_(k,j) (log Y)^3.
+By the existing PNT, log Q_Y=3*sum_{j<ell<=Y}log ell asymp Y,
+so the same order is (log log Q_Y)^3.
+Mertens' theorem is a standard established additional
+dependency for the log-log refinement only; the failure of
+O(1/B) already follows from the elementary divergent Euler
+product. No conjectural input is used.
+
+BX-04.36 — BKQRH_MULTI_ODD_ORDER_ACTUAL_LIMIT_ENCLOSURES (!!)
+Generalize the positive Euler-Farey enclosure of BX-04.21:
+for integer g>=3,
+ d_(g,n)=sum_{m=0}^n(-1)^m*binom(n,m)/(m+1)^g
+        = integral_0^1(1-x)^n*(-log x)^(g-1)dx/(g-1)!,
+ 0<=d_(g,n)<=1,
+ zeta(g)=f/(f-1)*sum_{n>=0}d_(g,n)/2^(n+1),
+ f=2^(g-1).
+The same geometric expansion and interchange as BX-04.21
+prove these identities. For T=2^N,
+ C_m=sum_{l=m+1}^N binom(N,l),
+ S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g),
+we have
+ f*S_g/[(f-1)*T] <= zeta(g)
+              <= f*(S_g+N+1)/[(f-1)*T].
+Use N=4096 for g=7,9,11. Executed exact integer accelerated
+Farey bracketing gave the following denominator certificates,
+each strictly bracketing zeta(g)-1 between determinant-one
+fractions. For every reduced A/B with zeta(g)=A/B:
+ g    steps   digits of lower bound B>=b+d
+ 7    1174    615
+ 9    1212    615
+ 11   1196    615
+All three imply B>10^614. Leading digits of b+d:
+ 7:  6047264974850238409601362069644414012104012921877702839
+ 9:  5734881928217064145726097472111717874779760591338743976
+ 11: 8109475929388797964382858514065470922063213011900508489
+No conclusion about the actual existence of B is drawn.
+
+Use fixed j=3k for k=3,4,5, with g=2k+1.
+These j satisfy the denominator condition on E_k of
+PROOF.md: its coefficients are built from b_0=1/(2k),
+b_1=1/2, b_2=g/12, b_4=-g*(g+1)*(g+2)/720 (when
+included), and zero remaining odd-index coefficients.
+The denominators for k=3 divide 12, for k=4 divide 8,
+and for k=5 divide 60; all divide the corresponding j!.
+This also includes the composite base g=9.
+Use R08.2 with C_k=(3k+1)^2+1 and R=floor(10^614/j!).
+For each k let Q_m be the product of the first m primes
+strictly above j. As in BX-04.31 choose m0 with
+Q_m0<=R<Q_(m0+1), with the next prime p>C_k.
+Then the actual rational energy would be bounded by
+ max(2*C_k^m0/(3*R),2*C_k^(m0+1)/(3*Q_(m0+1))).
+Exact integer comparison gives:
+ k   g    j    C_k    m0   next p    exponent e
+ 3   7    9    101    227  1459      153
+ 4   9    12   170    225  1453      102
+ 5   11   15   257    223  1451      62
+For every row both upper terms are strictly below 10^(-e).
+As the irrational case gives zero energy, the unconditional
+actual fixed-progression infinite-prime bounds are
+ 0 <= C_(3,9)(3)-1/3  <10^(-153),
+ 0 <= C_(4,12)(3)-1/3 <10^(-102),
+ 0 <= C_(5,15)(3)-1/3 <10^(-62).                          (R09.6)
+These complement the existing zeta(5) bound <10^(-610)
+from R08.5. Each bound refers to the actual infinite limit
+at the designated fixed j. There is no estimate on the
+outer j limit, no uniformity across odd orders, and no
+irrationality claim. The conservative constants and common
+4096-term precision were chosen for the present test.
+
+Reproduction (Python 3 equivalent to executed exact BigInt
+arithmetic; no floating-point evaluation):
+from math import isqrt,factorial
+def prime(n):
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+N=4096
+T=2**N
+for k,g,j,C,step0,m0,p0,e,leading in [
+(3,7,9,101,1174,227,1459,153,
+ "6047264974850238409601362069644414012104012921877702839"),
+(4,9,12,170,1212,225,1453,102,
+ "5734881928217064145726097472111717874779760591338743976"),
+(5,11,15,257,1196,223,1451,62,
+ "8109475929388797964382858514065470922063213011900508489")]:
+    tail=T-1
+    c0=1
+    S=0
+    for m in range(N):
+        S+=((-1)**m*tail)//(m+1)**g
+        c0=c0*(N-m)//(m+1)
+        tail-=c0
+    assert tail==0
+    f=2**(g-1)
+    D=(f-1)*T
+    L=f*S-D
+    U=f*(S+N+1)-D
+    assert 0<L<=U<D
+    a,b,c,d=0,1,1,1
+    for steps in range(1,100001):
+        x,y=a+c,b+d
+        if x*D<L*y:
+            h=(L*b-D*a-1)//(D*c-L*d)
+            assert h>=1
+            a,b=a+h*c,b+h*d
+        elif x*D>U*y:
+            h=(D*c-U*d-1)//(U*b-D*a)
+            assert h>=1
+            c,d=c+h*a,d+h*b
+        else:
+            break
+    else:
+        raise ArithmeticError("no bracket")
+    assert steps==step0
+    assert b*c-a*d==1 and a*D<L*b and U*d<c*D
+    assert b+d>10**614 and len(str(b+d))==615
+    assert str(b+d).startswith(leading)
+    R=10**614//factorial(j)
+    Q,m,p=1,0,j+1
+    while True:
+        if prime(p):
+            if Q*p>R: break
+            Q*=p
+            m+=1
+        p+=1
+    assert (m,p)==(m0,p0) and p>C
+    assert Q<=R<Q*p
+    assert 2*C**m*10**e<3*R
+    assert 2*C**(m+1)*10**e<3*Q*p
+
+CORRECTION: Near-inverse decay does not upgrade to a uniform
+O(1/B) bound. Prime-cube products supply a rigorous obstruction.
+Averaging over numerators has an exact, considerably more
+structured Euler law, but cannot replace the pointwise estimate
+for an actual unknown zeta numerator. The general fixed-level
+envelope does apply to other odd orders, including composite
+weight bases, as verified in R09.6.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active first unresolved zeta(5) bit is unchanged; the
+three further orders are auxiliary tests of the all-order
+structure, not new active WX targets. The new exact identities
+and unconditional positive-width bounds cannot imply zero
+energy, and the averaged formula supplies no information
+about a particular hypothetical numerator. A new pointwise
+arithmetic exclusion or exact vanishing mechanism is needed.
+No new CX, Lean verification, or literature novelty assessment.
 Remaining WX endpoints: 1
