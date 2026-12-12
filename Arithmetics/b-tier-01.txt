@@ -859,3 +859,255 @@ and Farey determinant argument. BX-AR16..21 derived on paper;
 AR19/20/21 finite exact integer checks executed. No Lean verification
 or literature novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 05 / VERSION 1.4 / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization zeta(5).
+Prior rounds retained verbatim; active WX count at end of this round.
+Provider main observed again at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission, Lean execution, or
+evidence promotion. Exact finite integer arithmetic only.
+
+BX-AR22: DENOMINATOR QUOTIENT SPECTRUM [!!].
+Suppose hypothetically alpha=zeta(5)=a/b, gcd(a,b)=1, b>0.
+For any integer L>=1 the reduced denominator of L*alpha and
+its fractional part is Q_L=b/gcd(b,L). Indeed gcd(La,b)=gcd(L,b).
+For every positive integer m,
+ Q_L|m iff b|L*m.
+Thus a certified Farey exclusion of all reduced denominators
+<=H for {L*alpha} proves Q_L>H, equivalently b does not divide
+L*m for any 1<=m<=H. This strengthens the scalar test AR17
+(which only excludes Q_L=1). If L|M, then Q_M|Q_L, by the
+prime valuations v_ell(Q_L)=max(v_ell(b)-v_ell(L),0).
+No denominator assumption on the actual alpha is introduced.
+All claims of exclusion are implications under hypothetical rationality.
+
+BX-AR23: EIGHT EXACT QUOTIENT TESTS AT FIXED PRECISION [!!].
+Reuse AR18/19's N=20000 fixed-point Euler enclosure, with strict
+low/den<alpha<up/den. For each integer L below put
+ f=floor(L*low/den), l=L*low-f*den, u=L*up-f*den.
+All eight exact checks 0<l<u<den passed.
+Apply the Stern--Brocot interval search AR20 starting at
+0/1 and 1/1 to the interval (l/den,u/den).
+The resulting adjacent a'/b', c'/d' strictly enclose the
+interval, have b'c'-a'd'=1, and their mediant belongs to
+the closed interval [l/den,u/den]. These conditions were
+checked exactly for all rows, implying Q_L>=b'+d'.
+The exponents e in this table satisfy b'+d'>10^e.
+First 20 decimal digits of b'+d' and jump counts included
+for reproduction. Fractional part bounds are outward
+rounded in units 10^(-6).
+L                      digits(L)  frac lo hi     e      prefix(20)              jumps
+100!                   158        297234 297235  2931   65695131170906081079    5596
+1000!                  2568       689178 689179  1727   16244513820195300611    3341
+2000!                  5736       807177 807178  142    23705264704212304712    280
+lcm(1,...,5000)         2171       578626 578627  1924   67787970061585553320    3733
+lcm(1,...,10000)        4349       314958 314959  836    10566892004435985525    1597
+2^10000                3011       645407 645408  1505   21370997960889425016    2915
+5^5000                 3495       313322 313323  1263   14245022742481408919    2543
+10^5000                5001       148295 148296  510    62069827421975261556    1017
+In particular b/gcd(b,2000!)>10^142, and b/gcd(b,D)>10^836
+for D=lcm(1,...,10000). Each excludes the entire finite
+family of divisors of L*m with m<=the corresponding power of 10,
+not merely divisors of L. The lcm moduli are an economical
+alternative to factorials (AR17). This round did not increase
+the precision of the enclosure or the global AR20 bound.
+These tests quantify distinct modular restrictions on the
+hypothetical denominator. They cannot exclude every b.
+
+BX-AR24: EXACT WEIGHTED NESTED 5-POWER GRID LAW [!!].
+Extend AR09, which assumed the 5-part of a hypothetical rational
+denominator b already divided L. In this endpoint assume
+alpha=a/b reduced, L=j!, j>=5, rad(b)|L, but allow arbitrary v_5(b).
+Use r=v_5(L)>=1, d=max(0,v_5(b)-r), Q=b/gcd(b,L).
+For i>=0 let Q_i=Q/5^min(i,d).
+Let G_m denote Haar probability on the m equally spaced
+points of the circle. The limiting phase law mu of canonical
+t_2(p) at this fixed L is exactly a translate of
+  sum_{i>=0} lambda_i G_{Q_i},
+where the weights are specified below.
+PROOF: use the positive weight expansion in PROOF.md:
+ W=1-5^(-5*v_5(p-1))
+  =sum_{h>=1} (1-5^-5)*5^(-5(h-1))*1_{5^h|p-1}.
+For each level h the primes lie in the class 1 mod
+L_h=lcm(L,5^h). For each admissible residue class x mod b,
+CRT gives a reduced class mod lcm(L_h,b), of identical prime
+density by the fixed-modulus PNT; the law on those x is uniform.
+Because rad(b)|L_h, AR09's prime-power factorization argument
+(P'(1)=1 and P(x)-P(y)=(x-y)*R(x,y), R=1 mod ell)
+proves that P(x) mod b is uniform on the multiples of
+gcd(b,L_h). Multiplication by a permutes these values.
+The polynomial E(p) is constant mod 1 because 4|L_h, and the
+Euler--Maclaurin phase error tends to zero; hence the law at
+each h is a translate of G_{b/gcd(b,L_h)} with a common shift.
+The geometrically bounded weight expansion justifies the
+limit of its normalized sum (canonical PROOF.md).
+All h<=r give the same grid G_Q and phi(L_h)=phi(L).
+For h=r+i, i>=1, phi(L_h)=5^i*phi(L) and the grid is G_{Q_i}.
+After removing the common density factor 1/phi(L), the
+unnormalized masses are
+ w_0=1-5^(-5r),
+ w_i=(1-5^-5)*5^(-5(r+i-1)-i), i>=1.
+The tail sum is (781/3906)*5^(-5r), by geometric summation.
+Normalize by Z=w_0+sum_{i>=1}w_i. Set
+  tau_r=781/(3906*5^(5r)-3125), t=5^-6.
+Then lambda_0=1-tau_r and lambda_i=tau_r*(1-t)*t^(i-1)
+for i>=1. In particular P(I>=i)=tau_r*t^(i-1) for i>=1
+if I is the grid level with probabilities lambda.
+All h beyond r+d yield the same smallest grid; for d>=1
+the finite collapsed weights on i=0,...,d are
+  1-tau_r, tau_r*(1-t)*t^(i-1) (1<=i<d),
+  tau_r*t^(d-1) (i=d).
+If d=0 the collapsed law is simply G_Q. This derivation
+uses the actual BKQRH weight, not a surrogate uniform
+weight across the entire progression.
+No claim that zeta(5) actually has such a rational denominator.
+
+BX-AR25: CLOSED THIRD-MOMENT WEIGHT CORRECTION [!!].
+Under the assumptions of AR24 let
+  G(r,d)=1+24*tau_r^2*sum_{i=0}^{d-1}5^(-10i)
+        =1+24*tau_r^2*(1-5^(-10d))/(1-5^-10).
+Then the exact canonical inner moments are
+  C_{2,j}(3)=1/3+2*G(r,d)/(3*Q^2),
+  C_{2,j}(2)=1/2                       if Q even,
+             1/2+G(r,d)/(2*Q^2)       if Q odd.
+PROOF: take independent I,J with weights lambda. Conditional
+on I,J the difference of independent uniform grid points has
+uniform law on G_lcm(Q_I,Q_J)=G_{Q_min(I,J)}. This follows
+by averaging over the two finite subgroups: the larger
+subgroup contains the smaller and is translation invariant.
+The common shift cancels. AR09 gives the kernel moments for
+that grid. The parity of every Q_i is the parity of Q.
+The average factor multiplying the Q^(-2) term is
+ E[25^min(I,J,d)]
+ =1+sum_{h=1}^d (25^h-25^(h-1))*P(I>=h,J>=h)
+ =1+24*tau_r^2*sum_{h=1}^d 5^(-10(h-1)).
+This proves both identities. For all r>=1, d>=0,
+  1<=G(r,d)<1+10^-6.
+Indeed tau_r<=tau_1=781/12203125<1/15000,
+so G-1<24/(15000^2*(1-5^-10))<10^-6 (also when d=0).
+Therefore the additional 5-adic bias changes the rational
+grid excess by less than one part per million uniformly in d.
+The even-grid exact blindness of n=2 persists despite
+the full canonical weighting. AR09 is the special case d=0.
+For L=100!, the conditional assumption rad(b)|L includes all
+100-smooth b regardless of their prime-power exponents.
+AR23 gives Q>10^2931. Hence if alpha rational with such b,
+  0<C_{2,100}(3)-1/3<10^-5862.
+If alpha irrational, C_{2,100}(3)=1/3 (AR07).
+The inequality for rational alpha is conditional on rad(b)|L;
+it is NOT an unconditional upper bound on the actual C,
+and cannot certify irrationality. It exhibits an intrinsic
+precision problem even with the canonical weights retained.
+
+BX-AR26: EXACT NESTED-GRID TESTS [!].
+For r=1,2,3, d=0,1,2,3, Q0=1,2,3 and Q=Q0*5^d,
+enumerate the collapsed finite mixture on Q grid points.
+Represent the probabilities exactly by integers on a common
+denominator and compute the two ordered-pair kernel sums.
+All 36 tests matched AR25 exactly, including the bias bound.
+Example r=1,d=2,Q0=2 (Q=50):
+ C_2=1/2,
+ C_3=994205474931640633/2980232238769531250,
+ G=2384186025390649/2384185791015625.
+These are hypothetical rational grid tests, not measurements
+of zeta(5)'s actual limiting moments.
+
+REPRODUCTION OF ROUND 05 (Python 3 standard library only;
+equivalent to exact integer checks executed. First execute
+the AR18 enclosure construction from round 04 to obtain
+low,up,den, and the long-integer display compatibility setting):
+from math import gcd,lcm,factorial
+from fractions import Fraction as F
+def quotient(L):
+    f=L*low//den
+    l,u=L*low-f*den,L*up-f*den
+    assert 0<l<u<den
+    a,b,c,d=0,1,1,1
+    steps=0
+    while True:
+        m,n=a+c,b+d
+        if m*den<l*n:
+            t=(l*b-a*den-1)//(c*den-l*d)
+            assert t>=1
+            a,b=a+t*c,b+t*d
+        elif m*den>u*n:
+            t=(c*den-u*d-1)//(u*b-a*den)
+            assert t>=1
+            c,d=c+t*a,d+t*b
+        else:
+            break
+        steps+=1
+    assert b*c-a*d==1
+    assert a*den<l*b and u*d<c*den
+    assert l*(b+d)<=(a+c)*den<=u*(b+d)
+    return b+d,steps
+for L,e in [(factorial(100),2931),(factorial(1000),1727),
+            (factorial(2000),142),(lcm(*range(1,5001)),1924),
+            (lcm(*range(1,10001)),836),(2**10000,1505),
+            (5**5000,1263),(10**5000,510)]:
+    q,s=quotient(L)
+    assert q>10**e
+    print(len(str(L)),e,str(q)[:20],s)
+count=0
+for r in [1,2,3]:
+    tau=F(781,3906*5**(5*r)-3125)
+    t=F(1,5**6)
+    for d in range(4):
+        for Q0 in [1,2,3]:
+            Q=Q0*5**d
+            probs=[F(1)] if d==0 else (
+                [1-tau]+[tau*(1-t)*t**(i-1)
+                         for i in range(1,d)]+[tau*t**(d-1)])
+            common=lcm(*(x.denominator for x in probs))
+            weights=[0]*Q
+            for i,prob in enumerate(probs):
+                step=5**i
+                mass=prob.numerator*(common//prob.denominator)*step
+                for j in range(0,Q,step):
+                    weights[j]+=mass
+            total=common*Q
+            assert sum(weights)==total
+            s2=s3=0
+            for a in range(Q):
+                for b in range(Q):
+                    dist=min(abs(a-b),Q-abs(a-b))
+                    z=Q-2*dist
+                    w=weights[a]*weights[b]
+                    s2+=w*z
+                    s3+=w*z*z
+            m2=F(s2,total**2*Q)
+            m3=F(s3,total**2*Q**2)
+            G=1+24*tau**2*sum(F(1,5**(10*i)) for i in range(d))
+            assert 1<=G<1+F(1,10**6)
+            assert m2==(F(1,2) if Q%2==0 else F(1,2)+G/(2*Q**2))
+            assert m3==F(1,3)+2*G/(3*Q**2)
+            count+=1
+assert count==36
+print("ROUND05 EXACT QUOTIENT AND NESTED GRID CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently certify actual rho<1/32, or
+Re s_B<3/5. Not obtained in this round. AR25 computes
+a conditional moment in a rational smooth-denominator
+case, not the actual residue.
+WX-AR02: prove cofinal scalar/factorial hits or unbounded
+reduced denominator exclusion. Eight quotient bounds
+are finite; no uniform argument for arbitrary precision
+or all b is established. The exact weighted moment law
+can sharpen conditional estimates but does not force its
+positive rational excess to vanish. Next direction:
+derive the phase law for prime factors of b not dividing L,
+or find an independent arithmetic obstruction to the
+nonzero quotient / weighted Fourier energy.
+CX: None introduced. Hypothetical rationality is a local
+case assumption only. AX: AR18/20 exact enclosure and Farey
+lemma, AR06/09 kernel moments and local bijections, canonical
+fixed-modulus PNT and geometric weight expansion.
+BX-AR22..26 paper derivations; eight quotient computations
+and 36 exact finite mixture checks executed. No Lean
+verification, actual residue enclosure or literature novelty
+claimed. Only this dossier updated.
+Remaining WX endpoints: 2
