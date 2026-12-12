@@ -1,0 +1,266 @@
+RAMANUJAN_ALL_ODD_LEAN_ENDPOINT_INDEX
+=====================================
+VERSION: 1.0
+DATE: 2026-12-12
+BRANCH: main
+MODE: B-Tier
+TARGETS:
+  RAM_BKQR IFF AllOddIrrational
+  BKQRH IFF RHZeta AND AllOddIrrational
+
+SOURCE SNAPSHOTS
+BKQRH main observed: 28354da41c7f43d0176ffef0f850d003319db168
+attack-on-stokes main observed: a31470da28c753f48e55d50ce2bd328ddfafb881
+workflow provider observed: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+
+EVIDENCE BOUNDARY
+This file indexes the exact Lean declarations needed for the literal
+odd-zeta connection. Existing parent declarations have a native E work pass
+inside +BKQRH_OZI.RHRamanujan.main:leanArts. The new declarations indexed
+below are paper-closed BX endpoints but have not yet received their own
+native work check. No local Lean/Lake/kernel execution, final certification,
+database admission, or binary publication is claimed.
+
+NAMING SEPARATION
+AllOddIrrational is the literal arithmetic proposition
+  forall k : Nat, 1 <= k ->
+    Irrational (riemannZeta ((2*k+1 : Nat) : C)).re.
+
+OZI is the existing Fourier/prime-product zero-limit proposition. These are
+not definitionally equal. The current source gives OZI -> AllOddIrrational,
+and the parent CanonicalBKQRData gives OZI IFF rho=0.
+
+MINIMAL FORMAL ROUTE
+The forward implication rho=0 -> AllOddIrrational is already derivable from
+existing source. Therefore the only genuinely new paper theorem input needed
+for the reverse direction is
+  AllOddIrrational -> rho=0.
+A minimal extension structure carries exactly this one field. No
+PrimePolynomialWeyl input is needed in this route.
+
+TEN LEAN ENDPOINTS
+==================
+
+LE-01 EXISTING LITERAL ODD-ZETA ENDPOINT [AX]
+----------------------------------------------
+Declaration:
+  BKQ.AllOddIrrational : Prop
+Exact source:
+  BKQRH_ODD_ZETA_IRRATIONALITY/Spine/Core.lean
+Exact type:
+  forall k : Nat, 1 <= k ->
+    Irrational (riemannZeta ((2*k+1 : Nat) : C)).re
+Role: terminal literal odd-zeta proposition.
+Status: existing source declaration.
+
+LE-02 EXISTING OZI-TO-LITERAL TRANSPORT [AX]
+---------------------------------------------
+Declaration:
+  BKQ.all_odd_of_ozi : OZI -> AllOddIrrational
+Exact source:
+  BKQRH_ODD_ZETA_IRRATIONALITY/Spine/OZIImplication.lean
+Role: proves the direction rho=0 -> OZI -> AllOddIrrational once the
+canonical residue field is used.
+Status: existing theorem; no PrimePolynomialWeyl argument.
+
+LE-03 EXISTING CANONICAL RESIDUE INTERFACE [AX]
+------------------------------------------------
+Declaration:
+  BKQ.RHRamanujan.CanonicalBKQRData
+Required existing fields:
+  rho : Real
+  rho_nonneg : 0 <= rho
+  rho_lt_one_sixteenth : rho < 1/16
+  ozi_iff_rho_zero : OZI IFF rho=0
+  bkqrh_iff_rh_and_ozi : CX_BKQRH IFF RHZeta AND OZI
+Exact source:
+  BKQRH_OZI/RHRamanujan/Spine/Definitions.lean
+Role: parent conditional theorem interface.
+Status: existing and in the passed parent target.
+
+LE-04 EXISTING RAMANUJAN/RESIDUE ENDPOINT [BX; WORK PASS]
+---------------------------------------------------------
+Declaration:
+  BKQ.RHRamanujan.ramanujan_iff_rho_zero
+Signature:
+  (D : CanonicalBKQRData) ->
+    RAM_BKQR D IFF D.rho=0
+Exact source:
+  BKQRH_OZI/RHRamanujan/Spine/Satake.lean
+Role: algebraic half of the new literal theorem.
+Status: native E work pass in the parent target.
+
+LE-05 NEW FORWARD LITERAL RESIDUE ENDPOINT [BX]
+------------------------------------------------
+Planned declaration:
+  BKQ.RHRamanujan.rho_zero_implies_all_odd
+Signature:
+  (D : CanonicalBKQRData) ->
+    D.rho=0 -> AllOddIrrational
+Proof spine:
+  D.rho=0
+    -> OZI                         by D.ozi_iff_rho_zero.mpr
+    -> AllOddIrrational            by BKQ.all_odd_of_ozi
+Dependencies: LE-02, LE-03.
+Status: paper-closed; direct Lean composition.
+
+LE-06 NEW FORWARD BKQRH ENDPOINT [BX]
+--------------------------------------
+Planned declaration:
+  BKQ.RHRamanujan.bkqrh_implies_all_odd
+Signature:
+  (D : CanonicalBKQRData) ->
+    CX_BKQRH -> AllOddIrrational
+Proof spine:
+  CX_BKQRH
+    -> RHZeta AND RAM_BKQR D       by passed parent capstone
+    -> RAM_BKQR D
+    -> D.rho=0                     by LE-04
+    -> AllOddIrrational            by LE-05
+Dependencies: passed parent capstone, LE-04, LE-05.
+Status: paper-closed; does not need the new reverse-provider field.
+
+LE-07 NEW MINIMAL LITERAL PROVIDER STRUCTURE [BX]
+--------------------------------------------------
+Planned declaration:
+  structure BKQ.RHRamanujan.CanonicalBKQROddData
+    extends CanonicalBKQRData where
+      allOdd_to_rho_zero :
+        AllOddIrrational -> toCanonicalBKQRData.rho=0
+Role: carries the sole missing direct arithmetic direction. It does not
+introduce a new conjecture; it exposes the paper-closed positive exceptional
+residue theorem as an explicit formal input.
+Dependencies: LE-01, LE-03.
+Status: BX interface awaiting Lean verification.
+
+LE-08 NEW RESIDUE/LITERAL EQUIVALENCE [BX]
+-------------------------------------------
+Planned declaration:
+  BKQ.RHRamanujan.rho_zero_iff_all_odd
+Signature:
+  (D : CanonicalBKQROddData) ->
+    D.toCanonicalBKQRData.rho=0 IFF AllOddIrrational
+Proof spine:
+  forward: LE-05 applied to D.toCanonicalBKQRData;
+  reverse: D.allOdd_to_rho_zero.
+Dependencies: LE-05, LE-07.
+Status: paper-closed.
+
+LE-09 NEW RAMANUJAN/LITERAL EQUIVALENCE [BX]
+---------------------------------------------
+Planned declaration:
+  BKQ.RHRamanujan.ramanujan_iff_all_odd
+Signature:
+  (D : CanonicalBKQROddData) ->
+    RAM_BKQR D.toCanonicalBKQRData IFF AllOddIrrational
+Proof spine:
+  RAM_BKQR
+    IFF rho=0                     by LE-04
+    IFF AllOddIrrational          by LE-08.
+Dependencies: LE-04, LE-08.
+Status: paper-closed.
+
+LE-10 NEW GOLD LITERAL CAPSTONES [BX]
+--------------------------------------
+Planned declarations:
+  BKQ.RHRamanujan.BKQRH_IFF_RH_AND_ALL_ODD_IRRATIONAL
+  BKQ.RHRamanujan.RH_AND_ALL_ODD_IRRATIONAL_IFF_BKQRH
+Signatures:
+  (D : CanonicalBKQROddData) ->
+    CX_BKQRH IFF RHZeta AND AllOddIrrational
+
+  (D : CanonicalBKQROddData) ->
+    (RHZeta AND AllOddIrrational) IFF CX_BKQRH
+Proof spine:
+  CX_BKQRH
+    IFF RHZeta AND RAM_BKQR       by passed parent capstone
+    IFF RHZeta AND AllOdd         by LE-09.
+The symmetric orientation is the first theorem's symmetry.
+Dependencies: LE-09 and the passed parent capstone.
+Status: paper-closed.
+Signal: !! substantial structural identification; significance is not proof.
+
+PROPOSED MODULE TOPOLOGY
+========================
+
+BKQRH_OZI/BKQRH_OZI/RHRamanujan/OddZeta/
+  main.lean
+  Spine/
+    Definitions.lean
+    Residue.lean
+    Capstone.lean
+
+Definitions.lean
+  imports:
+    BKQRH_OZI.RHRamanujan.Spine.Definitions
+    BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Core
+  defines:
+    CanonicalBKQROddData                                      [LE-07]
+
+Residue.lean
+  imports:
+    BKQRH_OZI.RHRamanujan.Spine.Satake
+    BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication
+    BKQRH_OZI.RHRamanujan.OddZeta.Spine.Definitions
+  proves:
+    rho_zero_implies_all_odd                                  [LE-05]
+    rho_zero_iff_all_odd                                      [LE-08]
+    ramanujan_iff_all_odd                                     [LE-09]
+
+Capstone.lean
+  imports:
+    BKQRH_OZI.RHRamanujan.Spine.Capstone
+    BKQRH_OZI.RHRamanujan.OddZeta.Spine.Residue
+  proves:
+    bkqrh_implies_all_odd                                     [LE-06]
+    BKQRH_IFF_RH_AND_ALL_ODD_IRRATIONAL                       [LE-10]
+    RH_AND_ALL_ODD_IRRATIONAL_IFF_BKQRH                       [LE-10]
+
+main.lean
+  imports Capstone.lean;
+  exposes the three public declarations;
+  runs #print axioms on the two equivalence capstones.
+
+PROPOSED NATIVE TARGET
+  Package: BKQRH_OZI
+  Module target:
+    +BKQRH_OZI.RHRamanujan.OddZeta.main:leanArts
+  Preferred worker continuity:
+    leaner-e-03
+
+DEPENDENCY GRAPH
+================
+
+LE-01 ---------------------------> LE-07
+LE-02 + LE-03 -------------------> LE-05
+passed parent + LE-04 + LE-05 ---> LE-06
+LE-05 + LE-07 -------------------> LE-08
+LE-04 + LE-08 -------------------> LE-09
+passed parent + LE-09 -----------> LE-10
+
+EXISTING VS NEW
+===============
+Existing/reused: LE-01, LE-02, LE-03, LE-04, passed parent capstone.
+New Lean declarations: LE-05, LE-06, LE-07, LE-08, LE-09, LE-10.
+Single genuinely new provider fact: LE-07.allOdd_to_rho_zero.
+All other new declarations are formal compositions.
+
+OPTIONAL STRONGER NATIVE UPGRADE
+================================
+The minimal target above remains conditional on the explicit paper theorem
+field allOdd_to_rho_zero, matching the scope of CanonicalBKQRData. A stronger
+future realization may define the actual exceptional residue as a tsum,
+prove summability and positivity, identify it with the canonical rho, and
+derive allOdd_to_rho_zero internally. That upgrade is not required for this
+A-tier capstone and is not counted as an active WX here.
+
+STATUS REGISTER
+===============
+AX/existing: LE-01, LE-02, LE-03.
+BX/work-pass reused: LE-04 and the parent capstone.
+BX/new awaiting Lean: LE-05 through LE-10.
+CX: none introduced.
+WX: none.
+
+Remaining WX endpoints: 0
+A-Tierability ready
