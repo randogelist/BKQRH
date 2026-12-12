@@ -6568,3 +6568,532 @@ BX-CERT conditional supplement entries remain separate).
 No Lean verification, actual residue enclosure or literature
 novelty claimed. Only this dossier updated.
 Remaining WX endpoints: 2
+
+
+=====================================================================
+ROUND 18 / VERSION 1.17 / BKQRH_URH_JUNCTION / 2026-12-12
+=====================================================================
+Target unchanged: BKQRH arithmetic discovery, first specialization
+zeta(5). This round investigates the user-requested junction with
+the selected Universal RH family, starting with its Dirichlet sector.
+The junction is an auxiliary research direction, not a change to
+the canonical BKQRH conjecture or the two active unconditional WX
+endpoints. Prior work retained verbatim.
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active notes read. No pin change, CI submission or Lean execution.
+URH scope: selectedUniversal in The_end_of_rh/UniversalRH/
+AxiomaticContext.lean of attack-on-stokes at historical source
+commit 5c374f0cac8a62ddf8e0c0c2b3d916f217d6af7b, with
+literal Dirichlet and Dedekind tags and the represented families.
+The covered-family construction does not transport RH from an
+earlier family to the enlarged one. See also
+attack-on-zeta-odd/GGDMRH/GGDMRH_URH_JUNCTION_B-TIER.txt
+and langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+at that same source commit. The discussion of URH is restricted
+to this selected-family meaning, not an unspecified all-functions RH.
+
+DEFINITIONS
+Use the original k=2, g=5 canonical weight
+ W(p)=1-5^(-5*v_5(p-1)).
+For any positive multiple L of 120, put r=v_5(L)>=1,
+ M_j=L*5^j for j>=0, W_r=1-5^(-5*r).
+From AR74, define the canonical density
+ z(L)=[1-(3125/3906)*5^(-5*r)]/phi(L).
+Use prime sums with logarithmic test weight:
+ Z_L(X)=sum_{p<=X, p=1 mod L} W(p)*log p,
+ theta_L(X)=sum_{p<=X, p=1 mod L} log p.
+Write E_L(X)=Z_L(X)-z(L)*X and
+ e_L(X)=theta_L(X)-X/phi(L).
+These are auxiliary normalizers, not changes to the original
+BKQRH pair averages. The weighted phase laws in PROOF.md
+use the original W and counting normalization. The logarithmic
+test in this round is specified explicitly.
+All logarithms of positive reals use natural log.
+
+BX-AR112: EXACT INVERSION OF CANONICAL 5-POWER WEIGHTS [!!].
+For the fixed tower M_j define rational coefficients
+ c_0=1/W_r,
+ c_j=1/W_(r+j)-1/W_(r+j-1) for j>=1.
+For every prime p=1 mod L, let v=v_5(p-1)>=r.
+Then p=1 mod M_j iff j<=v-r. By telescoping,
+ W(p)*sum_{j=0}^{v-r} c_j=1.
+Consequently, for any finite test function f on primes,
+ sum_{p<=X,p=1 mod L} f(p)
+  =sum_{j>=0} c_j sum_{p<=X,p=1 mod M_j} W(p)*f(p).
+Only finitely many inner sums are nonempty at fixed X.
+The coefficients satisfy |c_j|<2*5^(-5j) for every j>=0:
+for j=0 use r>=1; for j>=1 the exact difference in
+reciprocals has magnitude
+ [5^(-5*(r+j-1))-5^(-5*(r+j))]/
+ [W_(r+j)*W_(r+j-1)]
+ <=5^(-5*j)/(1-5^-5)^2 <2*5^(-5j).
+All c_j with j>=1 are negative.
+
+The corresponding density identity is
+  1/phi(L)=sum_{j>=0} c_j*z(M_j).
+For a finite truncation at H>=0 one has exactly
+  sum_{j=0}^H c_j*z(M_j)
+   = [1-5^(-H-1)]/phi(L) + z(M_(H+1))/W_(r+H).
+To prove it, telescope the effective multiplier for each
+selected prime: it equals 1 when v<=r+H, and equals
+W(p)/W_(r+H) when v>=r+H+1. The first set has unweighted
+limiting relative prime density
+1/phi(L)-1/phi(M_(H+1))=[1-5^(-H-1)]/phi(L);
+the second contributes its canonical weighted density
+divided by W_(r+H). The limits also hold for log-weighted
+sums divided by X, by partial summation from fixed-modulus
+PNT and AR74. The last term tends to zero as H grows;
+the density identity follows by absolutely convergent
+summation (also phi(M_j)=5^j*phi(L)).
+Subtract the main terms from the exact inversion to get
+  e_L(X)=sum_{j>=0} c_j*E_(M_j)(X).
+For each fixed X this series converges absolutely: only
+finitely many Z_(M_j)(X) are nonzero and the density
+series converges. This inversion eliminates any need to
+approximate W by 1 or to discard small valuation levels.
+It is an exact arithmetic relation, not a GRH estimate.
+
+BX-AR113: TWISTED BKQRH GROUP-ALGEBRA DETERMINANT [!!].
+For any integer L>=2 write G_L=(Z/LZ)^* and let R_a
+be the permutation matrix of multiplication by a on G_L
+(i.e. R_a e_x=e_(ax)). Let canonical b(n)=sum_k a_k*c_k(n),
+using the original a_k=zeta(2k+1)-1 and pair coefficients
+c_k(n) of README.md/PROOF.md (not the tower coefficients
+c_j in AR112, which are used only with tower subscripts).
+Define the matrix Dirichlet series, initially Re(s)>2,
+  Bmat_L(s)=sum_{n>=1,gcd(n,L)=1} b(n)*n^(1-s)*R_n.
+The canonical coefficient theorem gives
+ b(n)=(1/4-rho)/n+rho.
+By finite character orthogonality the matrices are
+simultaneously diagonalized by the vectors
+v_chi=sum_(a in G_L) conj(chi(a))*e_a. Their eigenvalues are
+  B_chi(s)=(1/4-rho)*L(s,chi)+rho*L(s-1,chi)
+for every character modulo L, including imprimitive ones.
+This supplies meromorphic continuation of the matrix
+and an exact common-rho deformation of the entire
+Dirichlet character sector.
+
+Assume CX-BKQRH only for the following reduction.
+By canonical PROOF.md, rho=0 and ordinary RH holds.
+Hence the normalized determinant is
+ Dmat_L(s):=det(4*Bmat_L(s))=product_(chi mod L) L(s,chi).
+At Re(s)>1 the normalized matrix is the group-ring
+Euler product prod_(p not dividing L)(I-p^(-s)*R_p)^(-1).
+This follows from unique prime factorization and absolute
+norm convergence of the Dirichlet/Euler expansions.
+For a unit a mod L of order d_a, the permutation R_a
+has exactly phi(L)/d_a disjoint cycles of length d_a:
+each orbit has length d_a by cancellation of the unit.
+Thus
+ det(I-z*R_a)=(1-z^(d_a))^(phi(L)/d_a).
+Consequently under CX-BKQRH the determinant has the
+character-free prime-order Euler product
+ Dmat_L(s)=prod_(p not dividing L)
+              (1-p^(-d_p*s))^(-phi(L)/d_p),
+ d_p=ord_(G_L)(p).
+This is also the Euler product of the cyclotomic Dedekind
+zeta function with all factors at primes dividing L
+omitted; that identification uses the classical cyclotomic
+splitting theorem, and is not needed for the following proof.
+The omission contributes no zero or pole in the open
+critical strip. Alternatively the identity with the
+product of imprimitive Dirichlet L-functions follows
+directly from the finite matrix diagonalization above.
+The trivial character eigenvalue alone is controlled by
+ordinary RH under BKQRH. No alignment of the other
+eigenvalues is inferred from that fact or from the
+shared residue rho=0.
+
+BX-AR114: NONCANCELLING PRIME-CLASS MELLIN POLE [!!].
+This pole detection is unconditional and does not
+require CX-BKQRH. Define, for Re(s)>1,
+ P_L(s)=sum_(p=1 mod L) log(p)*p^(-s),
+ H_L(s)=sum_(p not dividing L) sum_(m>=2, p^m=1 mod L)
+                                   log(p)*p^(-m*s).
+Then by Dirichlet character orthogonality and the
+absolutely convergent Euler logarithmic derivative,
+  P_L(s)+H_L(s)
+    =-(1/phi(L))*sum_(chi mod L) L'(s,chi)/L(s,chi).
+Here H_L is holomorphic on Re(s)>1/2 by absolute
+locally uniform convergence. For example for Re(s)>=
+1/2+delta the sum over m>=2 is bounded by a fixed
+multiple of sum_p log(p)*p^(-1-2delta).
+Under BKQRH the right side is precisely
+ -(1/phi(L))*Dmat_L'(s)/Dmat_L(s) by AR113.
+The higher prime powers are explicitly separated; no
+unsupported Euler product for the rho-deformed mixture
+at general rho is used.
+
+For Re(s)>1, the centered prime-counting Mellin transform is
+ M_L(s)=integral_1^infinity e_L(X)*X^(-s-1)dX
+       =P_L(s)/s-1/[phi(L)*(s-1)].
+This follows by integration of each prime step function;
+theta_L has growth at most O(X log X), and absolute
+convergence in this half-plane follows. Use the preceding
+identity to continue M_L meromorphically to Re(s)>1/2
+(the main pole at s=1 is removable by the residue of
+the principal character logarithmic derivative).
+Let zeta0 be any zero of a primitive Dirichlet L-function
+of conductor f dividing L, with 1/2<Re(zeta0)<1.
+Its induced character modulo L has the same zero:
+the missing Euler factors at primes dividing L have
+no zeros in Re(s)>0. At an interior strip point the
+Dirichlet L-functions have no poles, so all terms of
+the negative log derivative sum with a pole there
+have negative integer residues. Write m_L(zeta0)
+for the sum of their positive zero multiplicities.
+Then
+ Res_(s=zeta0) [s*M_L(s)] = -m_L(zeta0)/phi(L) < 0,
+ Res_(s=zeta0) M_L(s) = -m_L(zeta0)/(phi(L)*zeta0).
+In particular no cancellation can remove this pole.
+The choice of residue class 1 is essential: its
+character coefficient is always 1, whereas general
+classes have complex coefficients that could cancel.
+Hence a single prime-class normalizer for each modulus
+can detect every Dirichlet zero of conductor dividing
+that modulus. This is a genuine collective pole
+detector, not an assumption of separate control of
+each individual character.
+
+BX-AR115: SCALAR WEIGHTED ENERGY EQUIVALENCE TO DIRICHLET GRH [!!].
+For real sigma define the nonnegative extended integral
+ ||f||_sigma^2=integral_2^infinity |f(X)|^2*X^(-2*sigma-1)dX.
+Define the single scalar canonical normalizer energy
+  Energy(sigma)=sum_(q>=1) 2^(-q)
+        *sum_(j>=0) 5^(-5*j) * ||E_(120*q*5^j)||_sigma^2.
+The sums and integrals use nonnegative terms; infinity
+is permitted. No conjectural input is used to define it.
+The exact theorem is
+ DirichletGRH iff Energy(sigma)<infinity for every sigma>1/2.
+
+FORWARD: Assume the classical Dirichlet GRH in this direction
+only (the statement is a biconditional, not an added CX in
+the attempted BKQRH implication). Use the standard uniform
+Dirichlet-GRH prime number theorem estimate
+ theta(X;M,1)=X/phi(M)+O(sqrt(X)*log^2(2*M*X))
+for X>=2, M>=2, with an absolute constant. This is the
+usual explicit-formula bound for character Mangoldt sums,
+averaged by orthogonality; removal of prime powers adds
+O(sqrt(X)*log^2(2X)), covered by this estimate. For moduli
+larger than X the estimate is also valid, with the trivial
+empty/short progression bound if needed. No unconditional
+uniform square-root estimate is being claimed.
+The positive weight expansion in PROOF.md gives, exactly,
+ Z_L(X)=sum_(i>=1) (1-5^-5)*5^(-5*(i-1))*
+                            theta_(lcm(L,5^i))(X).
+The same sum of 1/phi(lcm(L,5^i)) gives z(L).
+Thus under GRH
+ E_L(X)=O(sqrt(X)*log^2(2*L*X)),
+uniformly for L divisible by 120: use
+log(2*lcm(L,5^i)*X)<=log(2*L*X)+i*log(5)
+and the convergent geometric sum of the squared logs.
+Squaring this bound and integrating gives, for fixed sigma>1/2,
+ ||E_L||_sigma^2 <= C_sigma*(1+log L)^4:
+indeed integral_2^infinity X^(-2*sigma)*log^4(2*L*X)dX
+is bounded in this way by splitting the logarithm and
+using the finite log moments of X^(-2*sigma).
+At L=120*q*5^j the growth is polynomial in log q+j.
+Both exponential summation weights in Energy make that
+sum finite. This proves the forward direction.
+
+REVERSE: Suppose the specified energy is finite for some
+fixed sigma>1/2. For every q>=1 put L=120*q and use the
+tower of AR112. The coefficient estimate gives
+ sum_{j>=0} c_j^2*5^(5*j)
+   <=4*sum_{j>=0}5^(-5*j)<5.
+Pointwise Cauchy--Schwarz for every finite partial sum,
+then integration and Fatou's lemma using the pointwise
+limit in AR112, yields
+ ||e_L||_sigma^2
+   <=5*sum_{j>=0}5^(-5*j)*||E_(L*5^j)||_sigma^2
+   <=5*2^q*Energy(sigma).
+Thus the Mellin integral M_L(s) of AR114 is holomorphic
+for Re(s)>sigma. For the part X>=2 this follows from
+Cauchy--Schwarz with the additional integrable factor
+X^(-2*(Re(s)-sigma)-1), locally uniformly in that open
+half-plane. The part 1<=X<=2 is entire. The identity
+at Re(s)>1 and uniqueness of meromorphic continuation
+identify this integral with the formula in AR114.
+No zero of a primitive Dirichlet L-function of conductor
+dividing L can occur in Re(s)>sigma within the open
+critical strip, because AR114 would give a genuine pole.
+
+BOUNDARY STRENGTHENING: if such a zero zeta0 has
+Re(zeta0)=sigma>1/2, the same finite norm implies along
+s=zeta0+t, t>0, that
+ |M_L(zeta0+t)|<=O(1)+||e_L||_sigma*(2t)^(-1/2),
+by Cauchy--Schwarz on X>=2. But the nonzero simple pole
+of AR114 implies |M_L(zeta0+t)| grows like
+m_L(zeta0)/(phi(L)*|zeta0|*t). These are incompatible as
+t decreases to zero. Hence for any primitive zero in
+the strip with real part beta>1/2,
+ Energy(sigma)=infinity for every 1/2<sigma<=beta.
+To apply the detector to that zero choose q equal to its
+conductor (L=120*q); no search for a suitable complex
+character coefficient is required.
+
+If Energy(sigma) is finite for every sigma>1/2, the
+above rules out all primitive Dirichlet zeros to the
+right of the critical line. The primitive functional
+equations and conjugation rule out those to the left
+(all members of the family are included). This proves
+Dirichlet GRH. A countable sequence sigma=1/2+1/m,
+m>=1, suffices by monotonicity of the integral weights
+for X>=2. No analytic continuation or estimates for
+the actual energy follow from BKQRH alone in this proof.
+
+BX-AR116: EXACT ABELIAN BKQRH-URH JUNCTION NORMAL FORM [!!].
+Retain the canonical rho and the energy above. The theorem
+with no added conjecture is
+ (BKQRH AND DirichletGRH)
+   iff (rho=0 AND for all sigma>1/2, Energy(sigma)<infinity).
+Indeed the right side gives all odd-zeta irrationality
+from rho=0 and Dirichlet GRH from AR115. The latter
+includes ordinary RH (primitive conductor one).
+The canonical equivalence in PROOF.md then gives BKQRH.
+The reverse implication follows immediately from those
+same paper results.
+Equivalently, relative to CX-BKQRH, the complete missing
+Dirichlet-sector statement is the one scalar finiteness
+condition on the canonical weighted normalizers.
+The determinant identity AR113 and the no-cancellation
+Mellin residue AR114 show the exact mechanism by which
+a hypothetical violation of universal zero alignment in
+this sector would appear as divergence of this energy.
+Using the classical abelian factorization of Dedekind
+zeta, the same Dirichlet-sector conclusion implies
+Dedekind RH for every finite abelian extension of Q;
+conversely the cyclotomic fields cover all primitive
+Dirichlet characters. This is the abelian part of the
+selected universal family. Nonabelian/other represented
+Hecke, motivic or automorphic tags are not covered by
+this argument. Full URH would require additional
+zero transport to those tags.
+The open forward frontier is
+  BKQRH => [for all sigma>1/2, Energy(sigma)<infinity].
+This is a precisely stated missing estimate, not a
+deduction from the preceding equivalence or an admitted
+conjectural input. In particular it would be circular to
+use the GRH estimate in the forward half of AR115 to
+prove the missing frontier without first establishing it
+independently. No proof of the reverse implication
+URH=>BKQRH is supplied either.
+
+BX-AR117: NORMALIZED PHASE LAW DOES NOT CONTROL MASS RATE [!!].
+The canonical BKQRH phase law and its fixed-order
+coefficients concern normalized probabilities; the
+Dirichlet energy concerns an unnormalized prime mass.
+The following precise stability counterexample in an
+auxiliary class of reweighted measures isolates this
+distinction. It is not a counterexample to the canonical
+BKQRH conjecture or a logical independence theorem.
+Fix any real 0<eta<1/2 and consider the perturbed weights
+ Wminus(p)=W(p)*(1-p^(-eta)).
+Both original and perturbed weights are nonnegative and
+<=1. At every fixed progression and odd-zeta index
+(with the corresponding original W_k in place of W),
+their normalized phase laws have identical weak limits:
+the relative change of total weight is o(1), since for
+p beyond any large fixed threshold p^(-eta) is arbitrarily
+small, and the original normalization tends to infinity.
+For any bounded test the corresponding normalized
+expectations differ by o(1) (subtract the unnormalized
+numerators and bound the normalization change by the
+same relative mass difference). The pair and higher
+fixed-order limits agree as well by product convergence.
+In particular modifying all W_k in this way preserves
+the limiting c_k(n) and the function B defined from them.
+It also preserves the main weighted prime density z(L)
+for each fixed L.
+On the other hand at any such L the difference of the
+original and reweighted log-normalizers is
+ S_eta(X)=sum_{p<=X,p=1 mod L} W(p)*p^(-eta)*log p.
+Since Z_L(X)~z(L)*X by AR74 and partial summation,
+ S_eta(X)=X^(-eta)*Z_L(X)
+            +eta*integral_1^X Z_L(t)*t^(-eta-1)dt
+         ~ z(L)/(1-eta)*X^(1-eta).
+The error terms in the asymptotic follow by bounding the
+relative error in Z_L(t)/(z(L)t) above a fixed threshold,
+then letting that threshold grow. Thus the original and
+modified centered normalizers differ by a term of order
+X^(1-eta). They cannot both have finite ||.||_sigma norm
+for any 1/2<sigma<=1-eta, because the squared norm of
+their difference diverges and the difference of two
+finite-norm functions would have finite norm.
+For example eta=1/4 and sigma=2/3 give this obstruction
+at L=120 alone. Yet the entire normalized limiting
+phase architecture is identical for the two choices.
+CORRECTION: normalized phase laws, even if known to be
+exactly Haar at every fixed modulus, do not automatically
+yield square-root estimates for the normalization.
+The proof of BKQRH=>DirichletGRH must use additional
+structure of the actual canonical weights and actual
+primes, beyond only their normalized limiting laws.
+We do not replace the canonical weights by Wminus in
+any endpoint. This stability example does not rule out
+the desired implication for the canonical arithmetic.
+
+BX-AR118: EXACT FINITE WEIGHT-INVERSION AND DETERMINANT TESTS [!].
+All tests below are ordinary exact integer or rational
+arithmetic. They do not evaluate the infinite energy
+or establish any prime-distribution rate.
+For q in (1,2,3,4,5,7,9,11,13,25,49,125,343,625) take
+L=120*q, r=v_5(L). For H=0,...,12 compare the exact
+finite density inversion in AR112; all 182 passed.
+Check the bound on each rational tower coefficient
+in each partial sum: 1274 comparisons passed.
+For t=0,...,20 at each L,H compare
+ W_(r+t)*sum_{j=0}^{min(t,H)} c_j
+with the exact piecewise factor (1 if t<=H, otherwise
+W_(r+t)/W_(r+H)); all 3822 passed.
+Sieve primes through X=10^6. At each of the 14 moduli
+and X in (10^4,10^5,10^6), check the exact finite
+inversion for each test function f(p) in
+(1,p,p^2,p mod 19 minus 9). All 168 comparisons passed.
+The use of these integer tests verifies the arithmetic
+multipliers for every such f and does not approximate
+logarithms. The inversion for log p follows from the
+pointwise coefficient identity, not from numerical tests.
+For example at X=10^6 the selected prime counts for
+L=120,600,840,3000,15000,75000 are respectively
+2426,481,395,99,18,5, and their highest relative 5-adic
+tower indices H are respectively 4,3,4,2,1,0.
+
+For L in (3,4,5,7,8,9,10,12,15,16,20,21,24,25,30,35)
+enumerate every unit a. Compute its multiplicative order
+and the cycles of R_a; 128 cycle comparisons passed.
+Use exact Bareiss integer determinants to compare
+ det(t*I-R_a)=(t^(ord a)-1)^(phi(L)/ord a)
+for t=2,3; all 256 comparisons passed.
+For m=1,...,12 compare trace(R_a^m) with phi(L)
+when ord(a)|m, zero otherwise; all 1536 passed.
+These finite tests verify the structural local
+determinant identity. They are not tests of Dirichlet
+L-function zero positions or numerical analytic continuation.
+
+REPRODUCTION (Python 3 standard library only; equivalent
+to exact arithmetic executed this round; no Lean).
+from fractions import Fraction as F
+from math import gcd,isqrt
+def phi(n):
+    v=n;p=2
+    while p*p<=n:
+        if n%p==0:
+            v=v//p*(p-1)
+            while n%p==0:n//=p
+        p+=1
+    if n>1:v=v//n*(n-1)
+    return v
+def v5(n):
+    r=0
+    while n%5==0:n//=5;r+=1
+    return r
+def W(r):return 1-F(1,5**(5*r))
+def coeff(r,j):
+    return 1/W(r) if j==0 else 1/W(r+j)-1/W(r+j-1)
+def z(L):
+    return (1-F(3125,3906*5**(5*v5(L))))/phi(L)
+Q=(1,2,3,4,5,7,9,11,13,25,49,125,343,625)
+N=10**6
+prime=bytearray(b'\x01')*(N+1)
+prime[:2]=b'\x00\x00'
+for p in range(2,isqrt(N)+1):
+    if prime[p]:prime[p*p::p]=b'\x00'*((N-p*p)//p+1)
+nc=nd=np=ni=0
+for q in Q:
+    L=120*q;r=v5(L)
+    for H in range(13):
+        cs=[coeff(r,j) for j in range(H+1)]
+        for j,c in enumerate(cs):
+            assert abs(c)<F(2,5**(5*j));nc+=1
+        D=sum(c*z(L*5**j) for j,c in enumerate(cs))
+        assert D==F(5**(H+1)-1,phi(L)*5**(H+1))+z(L*5**(H+1))/W(r+H)
+        assert D>F(1,phi(L));nd+=1
+        for t in range(21):
+            assert W(r+t)*sum(cs[:min(t,H)+1])==(
+                         1 if t<=H else W(r+t)/W(r+H))
+            np+=1
+    for X in (10**4,10**5,10**6):
+        ps=[p for p in range(L+1,X+1,L) if prime[p]]
+        H=max([0]+[v5(p-1)-r for p in ps])
+        for f in (lambda p:1,lambda p:p,lambda p:p*p,lambda p:p%19-9):
+            assert sum(f(p) for p in ps)==sum(
+               coeff(r,j)*sum(W(v5(p-1))*f(p) for p in ps
+                               if v5(p-1)>=r+j)
+               for j in range(H+1))
+            ni+=1
+assert (nc,nd,np,ni)==(1274,182,3822,168)
+def det(A):
+    A=[row[:] for row in A];n=len(A);prev=sign=1
+    for k in range(n-1):
+        if A[k][k]==0:
+            j=next((j for j in range(k+1,n) if A[j][k]),None)
+            if j is None:return 0
+            A[k],A[j]=A[j],A[k];sign=-sign
+        pivot=A[k][k]
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                v=A[i][j]*pivot-A[i][k]*A[k][j]
+                assert v%prev==0
+                A[i][j]=v//prev
+            A[i][k]=0
+        prev=pivot
+    return sign*A[-1][-1]
+ncycle=ndet=ntrace=0
+for L in (3,4,5,7,8,9,10,12,15,16,20,21,24,25,30,35):
+    U=[a for a in range(1,L) if gcd(a,L)==1];n=len(U)
+    for a in U:
+        d=1;b=a%L
+        while b!=1:b=b*a%L;d+=1
+        assert n%d==0
+        seen=set();cycles=0
+        for x in U:
+            if x in seen:continue
+            y=x;k=0
+            while True:
+                seen.add(y);y=a*y%L;k+=1
+                if y==x:break
+            assert k==d;cycles+=1
+        assert cycles==n//d;ncycle+=1
+        for t in (2,3):
+            A=[[t*int(i==j)-int(x==a*y%L)
+                for j,y in enumerate(U)] for i,x in enumerate(U)]
+            assert det(A)==(t**d-1)**(n//d);ndet+=1
+        for m in range(1,13):
+            assert sum(pow(a,m,L)*x%L==x for x in U)==(n if m%d==0 else 0)
+            ntrace+=1
+assert (ncycle,ndet,ntrace)==(128,256,1536)
+print("ROUND18 EXACT WEIGHT INVERSION AND DETERMINANT CHECKS PASS")
+
+ACTIVE WX (unchanged):
+WX-AR01: independently establish the actual canonical residue
+threshold or an equivalent zeta(5) criterion without BKQRH.
+WX-AR02: independently establish cofinal/unbounded arithmetic
+denominator exclusion without BKQRH.
+Both remain open. No actual rho upper bound or unconditional
+irrationality proof obtained this round.
+Auxiliary junction gap (not adopted as a new active WX target):
+derive Energy(sigma)<infinity for every sigma>1/2 from BKQRH
+without assuming GRH. AR112--116 prove its exact connection to
+the Dirichlet/abelian sector. AR117 explains why normalized
+phase information by itself does not supply the needed rate.
+Full selected URH and the reverse direction remain open.
+CX: BKQRH only for the explicitly conditional determinant
+specialization and proposed junction. Dirichlet GRH is used
+only as the hypothesis of the forward direction of its stated
+biconditional, not as an input to any BKQRH=>GRH proof.
+AX: canonical PROOF.md, AR74/77, fixed-modulus PNT, finite
+character orthogonality, elementary permutation determinant,
+classical Dirichlet Euler products/logarithmic derivatives,
+functional equations and induced-character factorization,
+standard Dirichlet-GRH explicit-formula PNT estimate (conditional
+theorem with scope stated in AR115), elementary cyclotomic/
+abelian factorization, Cauchy--Schwarz, Fatou, Mellin convergence
+and partial summation. No new literature search or novelty
+verification (web search unavailable). BX-AR112..117 [!!]
+and AR118 [!] paper derivations / exact finite checks.
+Cumulative arithmetic endpoints:118 (92 rated !!,26 rated !;
+no !!! or !!!! promoted). The five prior conditional certificate
+entries remain separate. No Lean verification, evidence promotion
+or new goal claimed. Only this dossier updated.
+Remaining WX endpoints: 2
