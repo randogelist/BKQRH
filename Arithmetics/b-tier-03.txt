@@ -1,6 +1,6 @@
 BKQRH / ARITHMETICS / B-TIER-03
 ================================
-VERSION: 1.7
+VERSION: 1.8
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -872,8 +872,197 @@ The Counter in this equivalent reproduction is for ordinary multiplicity countin
 
 Evidence status: paper derivations and exact finite integer checks. No new CX. No changes to the canonical goal, provider pin, or evidence classification. Provider patch notes NOTE-0051 through NOTE-0053 read prior to this batch. The focus is actual finite harmonic arithmetic and the order-of-limits obstruction rather than further increasing the 2048-term denominator certificate.
 
-34. ACTIVE WX
+34. BX03-31 — NONZERO FIRST HARMONIC PHASE DISPLACEMENT
+Use beta_{k,h} for the Euler--Maclaurin coefficients called b_h in PROOF.md, to distinguish them from the rationality bits b_k of this dossier. Thus g=2k+1, beta_{k,0}=1/(2k), beta_{k,1}=1/2, beta_{k,2r}=B_{2r}(g)_{2r-1}/(2r)!, and beta_{k,h}=0 for odd h>=3. Define
+  gamma_k=beta_{k,k}-beta_{k,k+1}.
+For every fixed k,
+  t_k(p)=zeta(g)*P_k(p)-E_k(p)+gamma_k/p+O_k(p^(-2)).
+Proof: for H even and H>=k+2, Euler--Maclaurin summation of the positive tail S_g(p)=sum_{m>=p}m^(-g) gives
+  S_g(p)=sum_{h=0}^H beta_{k,h}*p^(-2k-h)+R_H(p),
+  |R_H(p)|<=|beta_{k,H}|*p^(-2k-H).
+The remainder inequality follows from the uniform bound |B_H({x})|<=|B_H| for the periodic even Bernoulli polynomial (from its absolutely convergent Fourier series), and integration of |(d/dx)^H x^(-g)| on [p,infinity). Multiply by P_k(p)=p^(3k-1)*(p-1). The terms of nonnegative degree give exactly E_k(p) from PROOF.md. The coefficient of p^(-1) in P_k(p)*S_g(p) is beta_{k,k+1}-beta_{k,k}. Since t_k(p)=zeta(g)*P_k(p)-P_k(p)*S_g(p), the claimed gamma follows. The remaining terms have absolute value <=C_k/p^2, where one may take
+  H=2*ceil((k+2)/2),
+  C_k=|beta_{k,k+1}|+sum_{h=k+2}^H|beta_{k,h}|+|beta_{k,H}|.
+For k=1, gamma_1=1/2-1/4=1/4. For even k>=2, beta_{k,k} is nonzero and beta_{k,k+1}=0; for odd k>=3 the first coefficient is zero and beta_{k,k+1} is nonzero. Nonvanishing of the even Bernoulli numbers follows, for example, from their zeta(2r) Fourier evaluation. Thus gamma_k!=0 for every k.
+Exact values:
+k | g | gamma_k | C_k
+1 | 3 | 1/4 | 5/12
+2 | 5 | 5/12 | 7/12
+3 | 7 | 7/10 | 131/30
+4 | 9 | -11/8 | 143/14
+5 | 11 | -143/12 | 10439/60
+6 | 13 | 221/9 | 4199/10
+
+For k=2, retaining the term through beta_{2,6}=1/2 gives a sharper enclosure. The expansion of S_5(p) through beta_{2,4}=-7/24 has remainder R with 0<=R<=p^(-10), because the next term is +(1/2)*p^(-10) and the EM remainder after that term has modulus <= (1/2)*p^(-10). If
+  delta(p)=t_2(p)-zeta(5)*P_2(p)+E_2(p),
+  B(p)=5/(12p)+7/(24p^2)-7/(24p^3),
+then
+  B(p)-(p-1)/p^5 <= delta(p) <= B(p).
+In particular 5/(12p)<=delta(p)<=5/(12p)+7/(24p^2) for p>=5.
+This is a deterministic statement about the original finite harmonic phases, not a phase expansion assuming rational zeta. No new CX.
+
+35. BX03-32 — EXACT JOINT PRIME-CUTOFF / MOMENT-ORDER TRANSITION
+Fix k,j>=1, set c=c_{k,j}=lim_{n->infinity} C_{k,j}(n) as in BX03-13/29, and use the canonical finite pair moments F_{k,j,X}(n) from README.md. For any positive integer-valued n_X with n_X->infinity and n_X/X->lambda in [0,infinity),
+  lim_{X->infinity} F_{k,j,X}(n_X)
+     = c * J(2*|gamma_k|*lambda),
+  J(a)=integral_{[0,1]^2} exp(-a*|1/u-1/v|) du dv, a>=0.
+The integrand at u=0 or v=0 may be defined arbitrarily since these are null sets. J(0)=1. Moreover if n_X/X->infinity, the limit of F_{k,j,X}(n_X) is zero.
+
+Proof, irrational case: for each fixed N, F(n_X)<=F(N) eventually, so limsup<=C_{k,j}(N)=1/N by PROOF.md. Let N->infinity. This handles all growth regimes and agrees with c=0.
+
+Proof, hypothetical rational case alpha=zeta(g): let D be a common denominator of alpha*P_k-E_k. Partition the selected primes by the finitely many values of the polynomial phase theta_p=alpha*P_k(p)-E_k(p) modulo 1, each determined by p mod D. The normalized weighted empirical distribution of (theta_p,p/X) converges to mu_{k,j} times uniform Lebesgue measure on [0,1]. Indeed for any subinterval [a,b] of [0,1] and any class mod D, expand W_k into the uniformly summable divisibility levels from PROOF.md. For each fixed level the progression constraints are finitely many residue classes of fixed modulus; PNT in these classes gives the scaled interval density b-a times the full-cutoff density. This also holds for a=0, using the full-cutoff PNT. The geometric weight tail divided by pi(X) is bounded uniformly, and Z_{k,j}(X)/pi(X) has strictly positive limit, so the normalized limits pass through the sum. The limiting class probabilities are those of mu_{k,j}, because the difference between the native and polynomial phases tends to zero as p->infinity. Finite classes times interval tests identify the joint weak law, and the two independent draws converge to its product.
+
+For 0<epsilon<1 first restrict p,q to [epsilon*X,X], with the original normalization. Discarded pairs have limiting mass <=2*epsilon by the marginal law just proved. For different polynomial phase classes, the native phase distances are uniformly bounded below by a positive constant for large X, since the finite set of distinct classes has positive minimum separation and the errors are O_k(1/(epsilon*X)). Their contribution tends to zero as n_X->infinity. For equal classes, BX03-31 gives uniformly on this truncated set
+  X*||t_k(p)-t_k(q)|| =
+    |gamma_k|*|1/(p/X)-1/(q/X)|+O_{k,epsilon}(1/X).
+Indeed the signed difference of the small remainders is eventually of modulus <1/2, so folding is just absolute value. For bounded n_X/X, the log expansion log(1-2d)=-2d+O(d^2) at d=O_{k,epsilon}(1/X) implies uniform convergence of the pair kernel to exp(-2*|gamma_k|*lambda*|1/u-1/v|) on each same-class truncated set. Passing to the product joint law and then epsilon->0 gives J times the sum of squared limiting phase masses, exactly c. This works also at lambda=0 provided n_X->infinity.
+For n_X/X->infinity compare by monotonicity with the moments of order ceil(M*X) for each fixed M>0. The just-proved limit gives limsup<=c*J(2*|gamma_k|*M); dominated convergence and gamma_k!=0 give J(a)->0 as a->infinity, since the diagonal u=v has Lebesgue measure zero. Let M->infinity.
+
+Thus the three distinct regimes are
+  n_X->infinity, n_X=o(X): limit c;
+  n_X/X->lambda in (0,infinity): limit c*J(2*|gamma_k|*lambda);
+  n_X/X->infinity: limit 0.
+The limit in the first regime need not be zero even though all finite native phases are distinct. This is a more precise version of BX03-29. It holds for every fixed k,j, not a joint uniform statement in these parameters. No quantitative rate in X is asserted. The dependence on c is not removed by computing J.
+
+Optional exact common-profile diagonal: take n_{k,X}=max(1,floor(X/(2*|gamma_k|))). Then c_{k,j}=lim_X F_{k,j,X}(n_{k,X})/J(1), with J(1)>0. This avoids an additional iterated n limit, not the limiting X problem.
+
+36. BX03-33 — CRITICAL-WINDOW ARITHMETIC COUNT AND PROFILE
+For each r>0 define the finite normalized weighted count
+  H_{k,j,X}(r) = Z^(-2) sum_{p,q in P_j(X)} W_k(p) W_k(q)
+                     * 1_{||t_k(p)-t_k(q)|| <= r/X}.
+All these quantities are rational when X and r are positive rational numbers and Z>0. At each fixed k,j,
+  lim_{X->infinity} H_{k,j,X}(r)=c_{k,j}*G(r/|gamma_k|),
+  G(z)=1-2*(z-log(1+z))/z^2, z>0.
+Proof in the rational case: use the same joint law and truncated domain as BX03-32. Distinct polynomial classes cannot satisfy a shrinking-window inequality for sufficiently large X. For equal classes, X times the native distance tends uniformly on the truncated domain to |gamma_k|*|1/u-1/v|. Its boundary at r>0 has Lebesgue measure zero, since for each fixed u>0 there are at most two values of v solving the boundary equation. Therefore indicator convergence is justified by sandwiching between continuous cutoffs (or the portmanteau theorem and uniform error). Remove truncation with the same bound 2*epsilon. If U,V are independent uniform [0,1], their reciprocals have density x^(-2) on [1,infinity). For z>0,
+  Pr(|1/U-1/V|>z)=2*integral_1^infinity dx/[x^2*(x+z)]
+                 =2*(z-log(1+z))/z^2.
+The integral evaluation follows from partial fractions. Thus the same-class probability is G(z).
+In the irrational case the limiting pair difference law is uniform on the circle. For every fixed epsilon>0 the shrinking-window count is bounded eventually by the finite count at the fixed circle radius epsilon, whose limiting mass is 2*epsilon for 0<epsilon<1/2 because the boundary has Haar measure zero. Hence the shrinking-window limit is zero, again the formula with c=0.
+In particular, at the exact rational window r=|gamma_k|,
+  lim_X H_{k,j,X}(|gamma_k|)=(2*log(2)-1)*c_{k,j},
+and 2*log(2)-1>0 (integrate 1/x>1/2 on a subset of [1,2], or use the positive event defining G(1)).
+Therefore odd-zeta irrationality at order g is equivalent, at any fixed j, to asymptotically zero weighted native pair counts at this ONE explicit shrinking-window radius. The canonical residue has the exact representation
+  rho = (2*log(2)-1)^(-1) * lim_{j->infinity}
+         sum_{k>=1} a_k * lim_{X->infinity} H_{k,j,X}(|gamma_k|).
+Indeed the inner limit equals the constant times c_{k,j}, c_{k,j}->b_k by PROOF.md, and dominated convergence over the positive summable a_k gives rho. No exchange of the X limit with k or j is required here.
+
+The corresponding anchored window is even simpler. For k=2,j>=5 define
+  L_{j,X}(r)=Z^(-1) sum_{p in P_j(X)} W_2(p)
+             * 1_{||t_2(p)+5/12|| <= r/X}.
+In the rational case only the class at -5/12 can contribute asymptotically. On p>=epsilon*X, BX03-31 gives X times this distance uniformly as |gamma_2|/(p/X)+O_{epsilon}(1/X). The joint law of class and p/X is the one above, and the boundary of the limiting inequality has Lebesgue measure zero, also when r=|gamma_2|. In the irrational case the same fixed-window comparison bounds the count by an arbitrarily small Haar mass. Consequently
+  lim_X L_{j,X}(r)=A_j*max(0,1-|gamma_2|/r).
+In particular
+  lim_X L_{j,X}(5/6)=A_j/2.
+This equality extends to the unweighted adjusted-progression anchor V_{k,j} of BX03-26 by replacing -5/12 with -E_k(1), W with 1 on L_{k,j}, and r with 2*|gamma_k|; the same proof applies with the unweighted fixed-progression PNT. It gives the monotone reconstruction rho of BX03-26 entirely in terms of limits of finite rational window counts.
+
+CORRECTION: Computing high-order moments or huge Hankel matrices is not needed to define these collision and anchor tests. A single explicitly shrinking window detects the same limiting masses. However, the finite window counts do not furnish a certified convergence rate in X. This is an exact arithmetic-limit reformulation of the open irrationality problem, not an exact-zero certificate.
+Significance: !! the native phase expansion isolates the universal collision scale 1/X and gives an explicit closed limiting count profile for every odd-zeta order. The amplitude is the actual unknown residue, not a newly computed constant. No CX.
+
+37. BX03-34 — EXACT HARMONIC DISPLACEMENT AND WINDOW ARITHMETIC TESTS
+The following checks were executed using exact BigInt integer/rational arithmetic. No floating-point decisions, Python execution, Lean, native workers, CI, repository-script execution, or explicit hashing were used. The supplied Python below is an equivalent reproduction, not an assertion that it was executed in this batch.
+
+Test A: For g=3,5,7,9,11,13, independently build the Euler enclosure
+  D=lcm(1,...,J)^g, J=256,
+  A=(2^(g-1)/(2^(g-1)-1))*sum_{t=0}^{J-1} H_t/2^(t+1),
+  B=A+(2^(g-1)/(2^(g-1)-1))*2^(-J),
+  H_t=sum_{m=0}^t (-1)^m*binom(t,m)/(m+1)^g.
+The proof of BX03-06 generalizes by the integral x^m*(-log x)^(g-1)/(g-1)! and the eta relation, giving 0<H_t<=1 and A<=zeta(g)<=B. Each leading finite difference in the computation was checked positive and <=D. For the 94 primes p in [5,503], use the exact native harmonic sum and rational E_k(p). Bound delta(p)=t_k(p)-alpha*P_k(p)+E_k(p) from below by t_k(p)-B*P_k(p)+E_k(p) and above by t_k(p)-A*P_k(p)+E_k(p). Compare both endpoints to gamma_k/p +/- C_k/p^2 of BX03-31. All 564 exact enclosure comparisons (94 for each k=1,...,6) passed. The sharper k=2 two-sided bounds of BX03-31 also passed for all 94 primes. In these k=2 tests, the scaled second correction p^2*(delta(p)-5/(12p)) was enclosed, across the full tested range, within [218862/10^6,291085/10^6]. No assertion is made that the extrema over ALL primes equal these tested endpoints.
+
+Equivalent reproducible ordinary Python:
+from fractions import Fraction as F
+from math import lcm, factorial, isqrt, prod
+def euler(g,J):
+    D=lcm(*range(1,J+1))**g
+    v=[D//i**g for i in range(1,J+1)]
+    num=0
+    for t in range(J):
+        assert 0<v[0]<=D
+        num+=v[0]<<(J-1-t)
+        v=[x-y for x,y in zip(v,v[1:])]
+    b=2**(g-1)
+    A=F(b*num,(b-1)*D*2**J)
+    return A,A+F(b,(b-1)*2**J)
+bern={2:F(1,6),4:F(-1,30),6:F(1,42),8:F(-1,30)}
+def beta(k,h):
+    if h==0: return F(1,2*k)
+    if h==1: return F(1,2)
+    if h%2: return F(0)
+    return bern[h]*F(prod(range(2*k+1,2*k+h)),factorial(h))
+ps=[p for p in range(2,504) if all(p%d for d in range(2,isqrt(p)+1))]
+checks=sharp=0
+for k in range(1,7):
+    g=2*k+1; A,B=euler(g,256)
+    H=2*((k+3)//2)
+    gam=beta(k,k)-beta(k,k+1)
+    C=abs(beta(k,k+1))+sum(abs(beta(k,h)) for h in range(k+2,H+1))+abs(beta(k,H))
+    Q=lcm(*range(1,504))**g
+    S=0; i=0
+    for m in range(1,503):
+        S+=Q//m**g
+        if m+1!=ps[i]: continue
+        p=ps[i]; i+=1
+        if p<5: continue
+        P=p**(3*k-1)*(p-1)
+        E=beta(k,k)+(p-1)*sum(beta(k,h)*p**(k-1-h) for h in range(k))
+        lo=F(P*S,Q)+E-P*B
+        hi=F(P*S,Q)+E-P*A
+        assert gam/p-C/p**2<=lo<=hi<=gam/p+C/p**2
+        checks+=1
+        if k==2:
+            mid=F(5,12*p)+F(7,24*p*p)-F(7,24*p**3)
+            assert mid-F(p-1,p**5)<=lo<=hi<=mid
+            assert F(5,12*p)<=lo<=hi<=F(5,12*p)+F(7,24*p*p)
+            assert F(218862,10**6)<=p*p*(lo-F(5,12*p))
+            assert p*p*(hi-F(5,12*p))<=F(291085,10**6)
+            sharp+=1
+assert (checks,sharp)==(564,94)
+
+Test B: Native exact window counts for k=2, X in {503,1009,2003}, j in {1,5}. Use common denominator Q=lcm(1,...,2003)^5 and the modular running sum of Q/m^5 to represent each native phase by an integer numerator mod Q. Keep only the selected primes with positive weight. Convert weights to integers using common scale 5^(5*max_p v_5(p-1)); this does not change normalized counts. Compute H(5/12) by the exact inequality 12*X*min(|n_p-n_q|,Q-|n_p-n_q|)<=5*Q, and L(5/6) by the exact inequality X*min((12*n_p+5*Q) mod 12Q,12Q-((12*n_p+5*Q) mod 12Q))<=10*Q. Compare the direct ordered pair sum against the diagonal sum plus twice the corresponding sorted unordered qualifying-pair sum. All six exact comparisons passed.
+X | j | M positive-weight primes | unordered off-diagonal qualifying pairs | H(5/12) | anchor hits in L(5/6) | L(5/6)
+503 | 1 | 22 | 0 | 123431040901103/2715482858457353 | 1 | 9765625/214856251
+503 | 5 | 1 | 0 | 1 | 0 | 0
+1009 | 1 | 40 | 1 | 4005859482434377/152604982509853129 | 0 | 0
+1009 | 5 | 2 | 0 | 19537501/39075001 | 0 | 0
+2003 | 1 | 73 | 2 | 7344330029309377/508284337627153129 | 0 | 0
+2003 | 5 | 5 | 0 | 24423439/122117192 | 0 | 0
+The j=1 anchor count is simply a finite shifted-window count; the anchor-law application to A_j of BX03-23 is restricted to j>=5. These small-cutoff data are not an asymptotic test at the scale of the previous tiny residue bounds. In particular zero off-diagonal or anchor hits at a finite cutoff do NOT imply zero limiting collision or anchor mass. At j=5 the number of positive-weight primes is especially small.
+
+Equivalent reproducible Python:
+from math import gcd,lcm,isqrt,factorial
+from fractions import Fraction as F
+Xmax=2003
+ps=[p for p in range(2,Xmax+1) if all(p%d for d in range(2,isqrt(p)+1))]
+Q=lcm(*range(1,Xmax+1))**5
+S=0; i=0; rows=[]
+for m in range(1,Xmax):
+    S=(S+Q//m**5)%Q
+    if m+1!=ps[i]: continue
+    p=ps[i]; i+=1
+    v=0; z=p-1
+    while z%5==0: z//=5; v+=1
+    if v: rows.append((p,p**5*(p-1)*S%Q,v))
+for X in (503,1009,2003):
+    for j in (1,5):
+        sel=[(p,n,v) for p,n,v in rows if p<=X and (p-1)%factorial(j)==0]
+        V=max(v for p,n,v in sel)
+        rw=[(n,5**(5*V)-5**(5*(V-v))) for p,n,v in sel]
+        Z=sum(w for n,w in rw)
+        def hit(n,m):
+            d=abs(n-m); return 12*X*min(d,Q-d)<=5*Q
+        N=sum(w*z for n,w in rw for m,z in rw if hit(n,m))
+        ss=sorted(rw)
+        N2=sum(w*w for n,w in ss)+2*sum(w*z for i,(n,w) in enumerate(ss) for m,z in ss[i+1:] if hit(n,m))
+        assert N==N2
+        def anchor(n):
+            a=(12*n+5*Q)%(12*Q)
+            return X*min(a,12*Q-a)<=10*Q
+        A=sum(w for n,w in rw if anchor(n))
+        print(X,j,len(rw),F(N,Z*Z),F(A,Z))
+
+Evidence status: paper derivations and exact finite integer checks only. The profile proof uses the inherited fixed-progression PNT, Rhin/Weyl dichotomy, Euler--Maclaurin and elementary weak convergence, no new CX. No changes to the canonical goal, provider pin, or evidence classification. Provider patch notes NOTE-0051 through NOTE-0053 read prior to this batch. The focus is explicit critical-scale arithmetic rather than increasing the 2048-term denominator certificate. The limit amplitudes c_{k,j}, A_j, and canonical rho remain unevaluated exactly.
+
+38. ACTIVE WX
 WX03-01: Independently obtain a certified enclosure of the actual rho or actual s_B tight enough to decide the zeta(5) threshold, without assuming its rationality/irrationality.
 WX03-02: Develop an effective enclosure mechanism for the actual residue/zero that permits general finite-prefix recovery from the original prime-pair definition, with rigorously controlled limiting errors (or another independently justified route). This would subsume WX03-01, but is the stronger uniform endpoint.
-No new CX is used. Neither WX is closed. BX03-05 through BX03-30 are partial progress. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
+No new CX is used. Neither WX is closed. BX03-05 through BX03-34 are partial progress. The explicit 1/X critical-scale moment and window profiles give a single rational count limit for each collision or anchor mass, but do not evaluate the amplitudes or supply a certified convergence rate. The native finite-phase and pair-distance uniqueness laws identify maximal finite Hankel rank, while the exact uniform-convergence defect isolates the analytic obstruction to passing finite separation to the limit. The monotone anchor law removes the previous nonmonotonicity obstruction for an auxiliary single-phase detector, and yields a monotone representation of rho, but supplies no uniform convergence rate or exact zero certificate. The actual fixed-level residue is now bounded unconditionally and a huge finite Hankel range is proved positive; the dyadic model demonstrates the remaining exact-zero/outer-limit obstruction. The exact local/global collision law is an arithmetic description in terms of a hypothetical denominator, and the monotonicity counterexample blocks a general monotone-limit shortcut. The fixed-level Hankel and collision residue criteria are additional equivalent targets, not independent evaluations of the actual limits. The fixed-level G_j=0 route is an alternate exact target for WX03-02; it does not close either endpoint.
 Remaining WX endpoints: 2
