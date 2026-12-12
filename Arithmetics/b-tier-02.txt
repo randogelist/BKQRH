@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 1.4
+VERSION: 1.5
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -1161,4 +1161,331 @@ Novelty relative to literature was not verified. No Lean verification
 or proof certification. AX02-01/02 remain source paper dependencies,
 BX02-01..25 are paper endpoints awaiting Lean verification, and
 the specified modular tests are separate finite arithmetic evidence.
+Round 05 remaining WX endpoints: 1
+
+ROUND 06 / VERSION 1.5 / COMPOSITE-BASE COLLISION COUPLING
+=========================================================
+2026-12-12. Preserve the canonical BKQRH and actual zeta(5) target.
+Provider main still 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+active applicable patch notes inspected. No pin change or adoption,
+Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Generalize the rational obstruction model of BX02-24 to all
+k, including composite bases g=2k+1. The extra corrected phase
+is an auxiliary readout, not a change to the canonical definition.
+
+BX02-26 / GENERAL WEIGHTED COLLISION FACTORIZATION [!!]
+Fix k>=1, a=3k-1, g=2k+1, P_k(x)=x^a*(x-1), j>=2.
+For j=1 replace j by 2: all positive-weight primes are odd,
+since W_k(2)=0. Thus the positive-weight support is unchanged.
+By the canonical PROOF.md, there is a rational polynomial E_k
+such that t_k(p)=alpha*P_k(p)-E_k(p)+O_k(1/p), alpha=zeta(g).
+Define the auxiliary corrected phase t_k(p)+E_k(p) mod 1.
+For hypothetical alpha=A/b in lowest terms, replace the phase
+by A*P_k(p)/b+delta_p, where delta_p->0. For irrational alpha
+the same canonical prime-phase equidistribution argument gives
+Haar measure for the corrected phase. For rational alpha it
+gives the limiting discrete law described below.
+If the coefficient denominators of E_k divide j!, its value
+modulo 1 is constant on p=1 mod j!. Thus corrected and original
+limiting collision probabilities coincide in that case (including
+k=2,j=5, by the explicit E_2). Without this absorption condition
+the formulas in this round are for the corrected phase only.
+
+Let L_h=lcm(j!,g^h), h>=1. The normalized level probabilities
+are
+    lambda_h = u_h / sum_(r>=1) u_r,
+    u_h = g^(-5*(h-1))/phi(L_h).
+Indeed the canonical weight is the sum of geometric coefficients
+(1-g^(-5))*g^(-5*(h-1)) times 1_{g^h|p-1}. The fixed-progression
+PNT supplies the factors 1/phi(L_h), and the common factor cancels.
+The uniform geometric tail estimate in canonical PROOF.md
+justifies the infinite mixture. Each level gives uniform prime
+residues modulo b among the compatible reduced classes modulo
+lcm(b,L_h); project them onto b. All such compatible classes
+have one lift modulo lcm(b,L_h) by the generalized CRT.
+
+Write b=b_R*b_U, with b_R containing the full prime powers
+ell^e||b for ell|j!*g, and b_U containing the others.
+In particular 2 divides j!, so every unrestricted prime is odd.
+For each restricted ell, t=v_ell(L_h)>=1. If e<=t the output
+P_k(p) is identically zero mod ell^e. Otherwise p=1+ell^t*m,
+and P_k(p)=ell^t*m*(1+ell^t*m)^a. The map
+m -> m*(1+ell^t*m)^a = m+ell^t*R(m) is bijective modulo
+ell^(e-t) by the unit difference factor argument of BX02-18.
+Thus the restricted output is uniform on the subgroup of
+multiples of ell^min(e,t). CRT gives its joint subgroup
+of size b_R/gcd(b_R,L_h). These subgroups are nested as h
+increases. The unrestricted prime inputs are independent
+uniform units at every level, with the same output law at
+all levels. Their collision product is
+    F_U=prod_(ell^e||b_U) N_a,ell(e)/phi(ell^e)^2,
+using BX02-21. The CRT and the level mixture preserve
+independence between the unrestricted block and the restricted
+block (the former law does not depend on h).
+For independent level draws h,s, the chance of equality of
+two independent uniforms on nested restricted subgroups is
+the reciprocal of the larger size, i.e.
+    gcd(b_R,L_min(h,s))/b_R.
+Multiplication by A, a unit modulo b, and translation preserve
+equality of phases. Hence the exact corrected-phase collision
+probability is
+    H_k,j(b)=F_U * sum_(h,s>=1) lambda_h*lambda_s
+                     *gcd(b_R,L_min(h,s))/b_R.
+Equivalently, if T_h=sum_(r>=h) lambda_r,
+    H_k,j(b)=F_U * sum_(h>=1) (T_h^2-T_(h+1)^2)
+                                      *gcd(b_R,L_h)/b_R.
+This is a finite rational computation by BX02-27.
+No conjecture is used. It describes hypothetical rational
+denominators; no actual unknown zeta rationality is asserted.
+
+BX02-27 / EXACT FINITE GEOMETRIC COLLAPSE
+For each ell|g put r_ell=v_ell(g), t_ell=v_ell(j!),
+e_ell=v_ell(b), allowing zero for absent prime factors.
+Choose the integer
+    H=max(1, max_(ell|g) ceil(t_ell/r_ell),
+             max_(ell|g) ceil(e_ell/r_ell)).
+For h>=H, L_(h+1)=g*L_h and its prime support is unchanged.
+Thus phi(L_(h+1))/phi(L_h)=g and u_(h+1)/u_h=g^(-6).
+Also the local laws modulo b stabilize at h=H: the primes
+dividing g are absorbed and all other local restrictions
+are unchanged. Collapse the unnormalized weights by taking
+u_h for h<H and u_H/(1-g^(-6)) at H, then normalize their
+sum. The finite distribution of the collapsed minimum has
+probabilities T_h^2-T_(h+1)^2 with T_(H+1)=0. The formula
+of BX02-26 therefore uses at most H rational summands,
+with no truncation error and no enumeration modulo b needed.
+The case g=5,k=2,j=5 specializes exactly to BX02-24.
+
+BX02-28 / COMPOSITE-BASE POSITIVE COLLISION COUPLING [!!]
+For ell^e||b_R define the positive nondecreasing function
+    f_ell(h)=ell^(min(e,v_ell(L_h))-e).
+For M=min(h,s) under independent draws from lambda, the
+restricted collision is E[prod_ell f_ell(M)].
+Its product of marginal collision probabilities is
+prod_ell E[f_ell(M)].
+For nondecreasing real functions f,g of the same scalar M,
+    Cov(f(M),g(M)) =
+      (1/2)*E[(f(M)-f(M'))*(g(M)-g(M'))] >=0,
+where M' is independent with the same law. Since all f_ell
+are positive, products are nondecreasing. Induction gives
+    E[prod f_ell(M)] >= prod E[f_ell(M)].
+Moreover equality holds exactly when at most one factor
+is nonconstant on the support of M. If two factors vary,
+both have a strict increase between h=1 and some sufficiently
+large h; both levels have positive probability, so their
+covariance is strictly positive. Group those two first, then
+apply association to the remaining positive factors; the
+strict inequality survives.
+The varying factors are precisely the ell|g with
+e_ell>max(v_ell(j!),v_ell(g)) (among ell|b_R).
+Thus distinct varying prime factors of a composite g create
+strict coupling, and treating the restricted collision law
+as an independent Euler product is generally incorrect.
+
+Example g=15, k=7, j=2, b=225=15^2, corrected phase.
+L_h=2*15^h; lambda_h=(1-t)*t^(h-1), t=15^(-6).
+Let u=t^2=15^(-12). The minimum M is 1 with probability
+1-u and >=2 with probability u. At M=1 the two local
+factors are 1/3 and 1/5; at M>=2 both are 1.
+Consequently
+    H_7,2(225)=1/15+(14/15)*u
+               =129746337890639/1946195068359375,
+    H_ind=(1/3+(2/3)*u)*(1/5+(4/5)*u),
+    H_7,2(225)-H_ind=(8/15)*u*(1-u)>0.
+This is an exact rational surrogate for the corrected
+phase at order 15, not a claim about actual zeta(15)
+rationality or the uncorrected j=2 statistic.
+
+BX02-29 / EXACT SPECTRAL DENOMINATOR RECOVERY [!!]
+With the corrected-phase limiting measure mu at a rational
+parameter alpha=A/b, let
+    d=b/gcd(b,L_1),  A_m=int e^(2*pi*i*m*x) dmu(x).
+Then for any positive integer m,
+    |A_m|=1 iff A_m=1 iff d divides m.
+Proof: in the rational case, the support consists of
+multiples of gcd(b,L_1) mod b after multiplication by the
+unit A. Every level has positive probability; level 1 alone
+has the full product of its local output supports. It
+contains 0 (choose p=1 in every coordinate).
+At a restricted prime ell, the level-1 output support is
+the entire subgroup of multiples of ell^min(e,v_ell(L_1)),
+as proved in BX02-26. At an unrestricted ell (necessarily
+odd), taking p=2 modulo ell^e gives P_k(2)=2^a, a unit,
+so the local support generates the full cyclic group.
+Choosing zero outputs in the other coordinates by CRT
+shows that the subgroup generated by the full support is
+exactly the subgroup of multiples of gcd(b,L_1).
+The unit A does not alter this subgroup. The equality case
+of the triangle inequality for a probability average of
+unit complex numbers says |A_m|=1 precisely if every
+support character value is identical. Since zero belongs
+to the support, the common value must be 1. This is
+equivalent to the character being trivial on the generated
+subgroup, i.e. d|m. Thus the smallest positive frequency
+of saturation is exactly d. The corrected irrational phase
+law is Haar, so A_m=0 for all m>=1. In particular
+    alpha irrational iff no positive frequency saturates.
+For an uncorrected phase with absorbed E_k denominators,
+translation may change A_m=1 to a unit phase but does not
+change |A_m| or the saturation criterion.
+The readout recovers the effective denominator d, not all
+of b: factors already absorbed by L_1 cannot be recovered
+from the period alone. No finite absence of saturation
+over finitely many frequencies proves irrationality.
+
+BX02-30 / EXACT GENERAL RATIONAL-MODEL TESTS
+The finite formula of BX02-27 was compared against direct
+CRT enumeration of the weighted phase histogram. For each
+k,j,b in the reproducible test grid, all compatible input
+residues at each collapsed level were enumerated; exact
+weights were scaled to a common denominator. The sum of
+squared histogram weights divided by the square of the
+total weight was compared with the formula in BX02-26.
+Also verified the equality/strict-coupling criterion and
+the support gcd of BX02-29 for each case.
+  1690 distinct (k,j,b) tests, all passed.
+  760 tests with a composite g having at least two distinct
+      prime factors.
+  88 tests with at least two varying local factors; all had
+     strict positive coupling, all others had equality.
+Selected exact rational-model outputs (k,j,b,H,d,collision):
+  (7,2,225,2,15,129746337890639/1946195068359375)
+  (10,2,441,2,21,7355827511386661/154472377739119461)
+  (17,2,1225,2,35,3379220508056640659/118272717781982421875)
+  (22,2,2025,2,45,68952523554931640669/3102863559971923828125)
+  (2,5,3000,3,25,11920929150390629/298023223876953125)
+  (4,2,81,2,9,282429536489/2541865828329).
+The k=2 result reproduces the earlier exact weighted formula.
+These are simulated rational parameters with exact rational
+arithmetic, not newly computed actual zeta phase limits.
+
+REPRODUCER (JavaScript BigInt; evaluated in this round):
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function bgcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
+function blcm(a,b){return a/bgcd(a,b)*b}
+function frac(n,d=1n){let c=bgcd(n,d);return [n/c,d/c]}
+function add([a,b],[c,d]){return frac(a*d+b*c,b*d)}
+function mul([a,b],[c,d]){return frac(a*c,b*d)}
+function div([a,b],[c,d]){return frac(a*d,b*c)}
+function cmp([a,b],[c,d]){return a*d-c*b}
+function fac(n){
+ let out=[];for(let q=2;q*q<=n;q++){if(n%q)continue;
+ let e=0;while(n%q===0){n/=q;e++}out.push([q,e])}
+ if(n>1)out.push([n,1]);return out;
+}
+function v(n,q){let e=0;while(n%q===0){n/=q;e++}return e}
+function fact(j){let n=1;for(let i=2;i<=j;i++)n*=i;return n}
+function powmod(a,n,b){
+ let r=1n%b;while(n){if(n%2)r=r*a%b;a=a*a%b;n=Math.floor(n/2)}
+ return r;
+}
+function setup(k,j,b){
+ const g=2*k+1,F=fact(Math.max(2,j)),a=3*k-1;
+ const fg=fac(g),fb=fac(b),fixed=new Map(fac(F));
+ let H=1;
+ for(const [q,r] of fg)H=Math.max(H,Math.ceil(v(F,q)/r),Math.ceil(v(b,q)/r));
+ const fs=new Map(fg),sup=new Set([...fixed.keys(),...fs.keys()]);
+ let levels=[],Z=[0n,1n];
+ for(let h=1;h<=H;h++){
+  let L=1n,ph=1n;
+  for(const q of sup){
+   let e=Math.max(fixed.get(q)||0,h*(fs.get(q)||0));
+   const B=BigInt(q);L*=B**BigInt(e);ph*=B**BigInt(e-1)*(B-1n);
+  }
+  let w=frac(1n,BigInt(g)**BigInt(5*(h-1))*ph);
+  if(h===H){let G=BigInt(g)**6n;w=mul(w,[G,G-1n])}
+  Z=add(Z,w);levels.push({h,L,w});
+ }
+ for(const x of levels)x.w=div(x.w,Z);
+ return {a,g,H,fb,sup,levels};
+}
+function solve(k,j,b){
+ const {a,g,H,fb,sup,levels}=setup(k,j,b),B=BigInt(b);
+ const restricted=fb.filter(([q])=>sup.has(q));
+ const free=fb.filter(([q])=>!sup.has(q));
+ let freeFactor=[1n,1n];
+ for(const [q,e] of free){
+  let N1=2*q-1-gcd(a,q-1)-gcd(a+1,q-1);
+  let chi=a%q!==0&&(a+1)%q!==0;
+  freeFactor=mul(freeFactor,frac(BigInt(N1+(chi?(e-1)*(q-1):0)),
+     BigInt(q)**BigInt(e-1)*BigInt(q-1)**2n));
+ }
+ let R=restricted.reduce((x,[q,e])=>x*BigInt(q)**BigInt(e),1n);
+ let tails=Array(H+1);tails[H]=[0n,1n];
+ for(let i=H-1;i>=0;i--)tails[i]=add(levels[i].w,tails[i+1]);
+ let mix=[0n,1n],marg=[1n,1n],weights=[];
+ for(let i=0;i<H;i++){
+  const t=mul(tails[i],tails[i]),u=mul(tails[i+1],tails[i+1]);
+  const w=add(t,[-u[0],u[1]]);
+  weights.push(w);mix=add(mix,mul(w,frac(bgcd(R,levels[i].L),R)));
+ }
+ for(const [q,e] of restricted){
+  const Q=BigInt(q)**BigInt(e);let m=[0n,1n];
+  for(let i=0;i<H;i++)m=add(m,mul(weights[i],frac(bgcd(Q,levels[i].L),Q)));
+  marg=mul(marg,m);
+ }
+ let active=restricted.filter(([q,e])=>
+  BigInt(q)**BigInt(e)>bgcd(BigInt(q)**BigInt(e),levels[0].L)&&g%q===0).length;
+ if((cmp(mix,marg)>0n)!==(active>=2)||cmp(mix,marg)<0n)
+  throw Error("association "+[k,j,b]);
+ const theor=mul(freeFactor,mix);
+ let lists=[],W=1n;
+ for(const lev of levels){
+  const d=Number(B/bgcd(B,lev.L));let arr=[];
+  for(let m=0;m<d;m++){
+   const p=(1n+lev.L*BigInt(m))%B;
+   if(bgcd(p,B)!==1n)continue;
+   arr.push(Number(powmod(p,a,B)*(p-1n+B)%B));
+  }
+  let w=div(lev.w,[BigInt(arr.length),1n]);W=blcm(W,w[1]);lists.push({arr,w});
+ }
+ const hist=new Map();
+ for(const {arr,w} of lists){
+  let weight=W/w[1]*w[0];for(const x of arr)hist.set(x,(hist.get(x)||0n)+weight);
+ }
+ let N=0n,sum=0n,sg=B;
+ for(const [x,w] of hist){N+=w*w;sum+=w;sg=bgcd(sg,BigInt(x))}
+ if(sum!==W||cmp(frac(N,W*W),theor)!==0n||
+    sg!==bgcd(B,levels[0].L)||!hist.has(0))throw Error("direct "+[k,j,b]);
+ return {theor,marg:mul(freeFactor,marg),active,H,period:(B/sg).toString()};
+}
+let counts={total:0,strict:0,composite:0};
+for(const k of [1,2,3,4,7,10,12,17,22]){
+ let g=2*k+1,bs=new Set([1,2,3,4,5,7,8,9,10,11,12,15,16,21,25,27,32,
+  49,60,63,75,81,120,125,225,343,441,625,675,729,900,1225,1575,2025,
+  4096,g,g*g,g*g*2,g*g*3,g*g*7]);
+ for(const j of [1,2,3,5,8])for(const b of bs){
+  let x=solve(k,j,b);counts.total++;
+  if(x.active>=2)counts.strict++;if(fac(g).length>1)counts.composite++;
+ }
+}
+if(counts.total!==1690||counts.strict!==88||counts.composite!==760)
+ throw Error("count");
+console.log(counts);
+for(const [k,j,b] of [[7,2,225],[10,2,441],[17,2,1225],
+ [22,2,2025],[2,5,3000],[4,2,81]]){
+ let x=solve(k,j,b);console.log(k,j,b,x.H,x.period,x.theor.map(String));
+}
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; SPECTRAL ROUTE)
+The general rational collision obstruction has an explicit
+finite formula, including genuine coupling for composite bases.
+The effective denominator is exactly recoverable from the
+first saturated frequency, if a saturated frequency exists.
+No upper bound on the actual reduced denominator, if rational,
+has been obtained. No actual limiting Fourier value has been
+certified to vanish. Rational surrogate models with unbounded
+effective denominators still approach the irrational detector.
+The open task remains an independent proof for actual zeta(5)
+of zero collision (or the equivalent residue, quadratic-energy
+or cofinal-certificate endpoint). No new WX or CX is introduced.
+General-order tests are auxiliary arithmetic developments
+within the same dossier; they do not change its local target.
+The order, modulus and denominator test ranges were independently
+selected. No literature novelty verification, Lean verification
+or certification is claimed. AX02-01/02 remain source paper
+dependencies; BX02-01..30 are paper endpoints awaiting Lean
+verification, with separately evaluated finite arithmetic tests.
 Remaining WX endpoints: 1
