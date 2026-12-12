@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.19 | 2026-12-12 | branch main
+Version 1.20 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -6642,5 +6642,430 @@ establish unbounded rational denominator exclusion,
 rational-linear independence, or vanishing of the scalar
 BKQRH plateau. A new pointwise arithmetic mechanism
 remains necessary. No new CX assumptions, Lean verification
+or literature novelty claim.
+
+ROUND 21 — 2026-12-12
+Meso unchanged. Polynomial (not only linear) relation exclusion,
+a corrected harmonic monomial lift, and the exact successive-minima
+criterion for the rank of the integer relation lattice.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests in this round were actually executed in the
+assistant workspace using standalone Python integers and Fractions.
+The initial streaming container invocation was unavailable; the
+calculations were performed in completed synchronous invocations.
+No result is attributed to the failed invocation. The lattice
+generator and independent Bareiss verifier of BX-04.94 were reused.
+No increased Euler precision beyond N=2048, no hashes, no remote
+compiler work. The chosen degrees and coefficient boxes are
+auxiliary research within the existing goal, not new active WX.
+No literature novelty verification.
+
+BX-04.96 — BKQRH_POLYNOMIAL_HEIGHT_SEPARATION (!!)
+For a positive real vector alpha=(alpha_1,...,alpha_d) let
+ B_D=(alpha^v : v in N^d, 1<=|v|<=D).
+It has n=binom(D+d,d)-1 coordinates, counting the monomials
+even if two actual values happen to coincide. Use a fixed
+ordering by (total degree, lexicographic exponent vector).
+Every polynomial of total degree <=D is
+ F(X)=c_0+sum_(1<=|v|<=D)c_v X^v.
+The lattice criterion R20.1 applies to B_D. In fact only
+ |Q*B_D[i]-z_i|<1 is needed, not the one-sided rounding
+used in the original statement: its proof bounds the
+absolute sum of the rounding errors by n*H.
+From positive rational enclosures L_i<=alpha_i<=U_i
+we obtain the rigorous monomial enclosures
+ prod_i L_i^v_i <= alpha^v <= prod_i U_i^v_i.
+Choose the integer z_v nearest the midpoint of the
+Q-scaled enclosure (ties rounded upward), and verify
+ z_v-1<Q*prod L_i^v_i<=Q*prod U_i^v_i<z_v+1.
+No rounding assumption is made without this exact check.
+
+With the verified lattice basis and Gram-minor bound
+of BX-04.91, at coefficient height H and error E, this gives
+ |F(alpha)|>E/Q                                         (R21.1)
+for every nonconstant integer polynomial of total degree
+<=D and max_(v!=0)|c_v|<=H, with at least one nonzero
+nonconstant coefficient. The integer constant c_0 may be
+arbitrary. The constant nonzero polynomials are of course
+nonzero independently. Thus this excludes all nonzero
+integer polynomial relations in the indicated degree and
+height range. More generally a nonconstant integer
+polynomial F with nonconstant height h satisfies
+ |F(alpha)-A/B|>E/(B*Q) whenever B*h<=H, B>=1, A integer,
+by applying the same certificate to B*F-A. Rational
+coefficients can be handled after clearing denominators.
+This is a finite algebraic-relation exclusion theorem,
+not a transcendence or algebraic independence proof.
+
+BX-04.97 — BKQRH_ACTUAL_POLYNOMIAL_EXCLUSION_CERTIFICATES (!!)
+Use the ACTUAL zeta values at the same N=2048 Euler
+enclosure precision as ROUNDS 19--20. Compute exact
+Fraction monomial intervals and their nearest-midpoint
+integer approximants by BX-04.96. In each row below
+the lattice rank is n+1 and H=E=10^e, Q=10^q.
+All exact independent basis and Gram comparisons passed:
+ orders          degree D  n   q    e     separation E/Q
+ 5                  2      2  600  199       10^(-401)
+ 5                  4      4  600  119       10^(-481)
+ 5,7                2      5  600   99       10^(-501)
+ 5,7                3      9  600   58       10^(-542)
+ 5,7,9              2      9  600   58       10^(-542)
+ 5,7,9,11           2     14  360   22       10^(-338).
+For each row every nonzero polynomial with integer
+coefficients and nonconstant height <=10^e, of total
+degree <=D in the indicated values, is nonzero.
+For nonconstant polynomials its absolute value exceeds
+the displayed separation, irrespective of its integer
+constant coefficient. In particular:
+ If zeta(5) is algebraic of degree <=2, its primitive
+ minimal integer polynomial must have nonconstant
+ coefficient height >10^199.
+ If zeta(5) is algebraic of degree <=4, that height
+ must exceed 10^119.
+The corresponding statement for general minimal polynomial
+height follows since it includes the nonconstant height.
+These are unconditional finite exclusions of algebraic
+candidates, not exclusions of algebraicity itself.
+For degree one the earlier dedicated scalar denominator
+certificates are stronger. The present extension to
+degree >=2 concerns a different family of relations.
+
+All six basis determinants have absolute value exactly Q.
+For the six main rows there were 43 monomial enclosure
+checks, 49 row congruence checks and 49 independent
+strict Gram-minor checks. The integer floors of the
+minimum Gram--Schmidt norm were as follows (decimal
+digit count and leading up to 16 digits):
+ orders,degree       digits   leading
+ 5,2                 200      8850576011025488
+ 5,4                 120      6855074452813040
+ (5,7),2             100      7289519721010258
+ (5,7),3              60      7150654820774979
+ (5,7,9),2            60      8409731984766781
+ (5,7,9,11),2         24      7382921294086145.
+Three smaller-scale exploratory certificates also passed:
+ (5,7), degree 3, Q=10^240, H=E=10^22;
+ (5,7,9), degree 2, Q=10^240, H=E=10^22;
+ (5,7,9,11), degree 2, Q=10^120, H=E=10^6.
+The stronger main certificates supersede them as height
+exclusions; the smaller scales are not treated as proof
+of a cofinal asymptotic. The six main verified bases
+used exactly the following reduction counts (steps,
+swaps, nonzero size reductions):
+ (1189,925,1065), (3660,2326,3023), (5339,3215,4209),
+ (13746,7541,10259), (13609,7468,10318),
+ (16157,8505,13334).
+
+Reproduction: use dot, gs, reduce_exact and det from
+BX-04.94 without changing their rational implementation.
+The monomial interval and independent verifier loop
+below reproduces the six executed main certificates;
+only integer/Fraction arithmetic is required.
+from fractions import Fraction as F
+from math import isqrt,prod,factorial
+from itertools import product
+def zeta_bounds(g,N=2048):
+    T=2**N
+    tail=T-1;c=1;S=0
+    for m in range(N):
+        S+=((-1)**m*tail)//(m+1)**g
+        c=c*(N-m)//(m+1)
+        tail-=c
+    assert tail==0
+    f=2**(g-1)
+    return F(f*S,(f-1)*T),F(f*(S+N+1),(f-1)*T)
+bounds={g:zeta_bounds(g) for g in (5,7,9,11)}
+cases=[
+ ((5,),2,600,199,200,"8850576011025488",(1189,925,1065)),
+ ((5,),4,600,119,120,"6855074452813040",(3660,2326,3023)),
+ ((5,7),2,600,99,100,"7289519721010258",(5339,3215,4209)),
+ ((5,7),3,600,58,60,"7150654820774979",(13746,7541,10259)),
+ ((5,7,9),2,600,58,60,"8409731984766781",(13609,7468,10318)),
+ ((5,7,9,11),2,360,22,24,"7382921294086145",(16157,8505,13334))]
+monchecks=rowchecks=gramchecks=0
+for orders,D,qexp,e,digits,leading,want in cases:
+    Q=10**qexp
+    mons=sorted((v for v in product(range(D+1),repeat=len(orders))
+                 if 0<sum(v)<=D),key=lambda v:(sum(v),v))
+    z=[]
+    for v in mons:
+        L=prod(bounds[g][0]**a for g,a in zip(orders,v))
+        U=prod(bounds[g][1]**a for g,a in zip(orders,v))
+        assert 0<L<=U
+        a=((Q*(L+U)+1)/2).__floor__()
+        assert a-1<Q*L<=Q*U<a+1
+        z.append(a)
+        monchecks+=1
+    n=len(z)
+    B=[[int(i==j) for j in range(n)]+[z[i]]
+       for i in range(n)]+[[0]*n+[Q]]
+    R,stats=reduce_exact(B)
+    assert stats==want and abs(det(R))==Q
+    for v in R:
+        assert (v[-1]-dot(v[:-1],z))%Q==0
+        rowchecks+=1
+    H=E=10**e
+    C=n*H**2+(n*H+E)**2
+    G=[[dot(v,w) for w in R] for v in R]
+    old=1;norms=[]
+    for i in range(1,n+2):
+        new=det([r[:i] for r in G[:i]])
+        assert new>C*old
+        norms.append(F(new,old))
+        old=new
+        gramchecks+=1
+    assert old==Q**2 and norms==gs(R)[1]
+    mn=min(norms)
+    low=isqrt(mn.numerator//mn.denominator)
+    assert len(str(low))==digits and str(low).startswith(leading)
+    assert n*(10*H)**2+(n*10*H+10*E)**2>=mn
+assert (monchecks,rowchecks,gramchecks)==(43,49,49)
+
+BX-04.98 — BKQRH_CORRECTED_HARMONIC_MONOMIAL_PROJECTION (!!)
+Retain the auxiliary synchronized model of BX-04.85,
+with K a finite set of distinct positive indices and
+L=3*max(K), P(x)=x^(L-1)*(x-1). The ordinary truncated
+harmonic sums do NOT approximate products of zeta values
+with a sufficiently small remainder after multiplication
+by P. Correct them before taking products. In the notation
+of R19.1 put H_k=L-2k and define the rational numbers
+ V_k(p)=sum_(m<p)m^(-2k-1)
+             +sum_(h=0)^H_k b_(k,h)*p^(-2k-h).
+The Euler--Maclaurin tail estimate already established
+in BX-04.85 gives
+ V_k(p)=alpha_k+O_K(p^(-L-1)).
+For each fixed nonzero exponent vector v with |v|<=D,
+define the new auxiliary rational phase
+ U_v(p)=P(p)*prod_(k in K)V_k(p)^v_k.
+The factors V_k(p) are bounded for large p, so telescoping
+the product of powers yields
+ U_v(p)=P(p)*alpha^v+O_(K,D)(1/p).
+Thus the rational phase errors vanish at fixed j.
+There is no polynomial correction phase here, since the
+Euler--Maclaurin correction is included in V_k itself.
+This is an auxiliary lift, not a redefinition of t_k
+or of any canonical BKQRH coefficient.
+
+Take even M=j! large enough that every weight base
+2k+1 divides M, and use the same positive product weight
+and prime progression p==1 mod M. Repeat the proof of
+BX-04.86 with B_D replacing the original zeta vector:
+a Fourier frequency a on the monomial coordinates has
+scalar coefficient a.dot(B_D). If irrational, Rhin's
+polynomial equidistribution gives zero weighted mean;
+if rational, the progression gcd of P differences is M,
+so the squared Fourier mean equals one iff
+M*a.dot(B_D) is integral. Fourier uniqueness and convolution
+therefore give the exact projection
+ Lambda_(D,M)=Haar(closure(Z*M*B_D) in T^n),
+ Lambda_(D,M)_hat(a)=1_{M*a.dot(B_D) in Z}.               (R21.2)
+The proof also gives total variation convergence as in
+BX-04.87 by factoring the rational relation lattice and
+the invariant Haar coordinates. All corrections use the
+same pre-existing analytic inputs, with no CX.
+
+The lattice certificates in BX-04.97 apply to the
+nonconstant polynomial M*sum_v a_v X^v. Thus if
+0<||a||_infinity<=floor(H/j!), its projected coefficient
+is exactly zero, by R21.1--.2. For the six main certificates,
+at j=16 the largest whole decimal-power boxes and the
+last factorial level with a nonempty nonzero box are:
+ orders,degree       exponent b: |a_v|<=10^b     last j
+ 5,2                         185                 120
+ 5,4                         105                  80
+ (5,7),2                      85                  69
+ (5,7),3                      44                  46
+ (5,7,9),2                    44                  46
+ (5,7,9,11),2                  8                  22.
+The exact comparisons for the five distinct e values
+were executed; they are factorial(16)*10^b<=10^e
+<factorial(16)*10^(b+1) and factorial(last j)<=10^e
+<factorial(last j+1). In particular all these levels are
+compatible with the chosen positive weights.
+This finite spectral certificate concerns polynomial
+monomial relations, not merely the linear forms of
+ROUND 20. It is not complete Haar spectrum.
+
+BX-04.99 — BKQRH_SUCCESSIVE_MINIMA_EXACT_RELATION_RANK (!!)
+Let beta be any fixed real vector of length n (in particular
+the monomial vector B_D). At every positive integer scale Q
+choose integer approximants z(Q) satisfying
+ |Q*beta_i-z_i(Q)|<1.
+Write L_Q for the integer lattice of BX-04.91 and let
+ lambda_l(Q), l=1,...,n+1, be its Euclidean successive
+minima: the least radius of a closed ball centered at zero
+containing l linearly independent lattice vectors.
+Define R={a in Z^n : a.dot(beta) in Z}, r=rank_Z R.
+Then the EXACT asymptotic dichotomy is
+ sup_Q lambda_l(Q)<infinity  for 1<=l<=r;
+ lambda_l(Q)->infinity      for r<l<=n+1.              (R21.3)
+For the first part take r independent relation vectors a.
+The associated lattice vectors are
+ (a,a.dot(z(Q)-Q*beta)),
+since b=a.dot(beta) is an integer. Their Euclidean norms
+are uniformly bounded by sqrt(||a||_2^2+||a||_1^2).
+They remain linearly independent by projection onto
+their first n coordinates. This proves boundedness.
+
+For the other direction fix ANY radius C>0. A lattice
+vector of norm <=C has integer first coordinates
+|a_i|<=C and last coordinate bounded by C. It implies
+ |a.dot(beta)-b|<=(C+n*C)/Q.
+For Q>=1 the possible integer b are also in a finite
+bounded set (depending only on C and beta). Among the
+finitely many pairs (a,b) not satisfying an exact relation,
+the absolute nonzero errors have a positive minimum if
+the set is nonempty. For sufficiently large Q none can
+satisfy this last inequality. Thus every vector of norm
+<=C then has a in R and b=a.dot(beta). Such vectors lie
+in the real graph of the linear functional
+a -> a.dot(z(Q)-Q*beta) on span_R(R), which has dimension r.
+There cannot be r+1 independent ones. Since C was arbitrary,
+lambda_(r+1)(Q)->infinity, and all later minima do too.
+The proof permits all rounding choices satisfying the
+uniform error condition. No monotone growth or particular
+power-law rate is asserted.
+
+The relation rank is
+ r=n+1-dim_Q span_Q(1,beta_1,...,beta_n).
+Indeed clearing denominators identifies the rank of R
+with the dimension of the kernel of the Q-linear map
+from Q^n to R/Q; integrality instead of rationality
+changes only a finite-index sublattice of the finitely
+generated rational-relation lattice.
+
+For a fixed monomial degree D there are no nonzero
+rational-coefficient polynomial relations of degree <=D
+iff lambda_1(Q)->infinity. This is equivalent to divergence
+of the verified minimum Gram--Schmidt lower bounds along
+an unbounded sequence of exact LLL bases: for a
+size-reduced delta=3/4 LLL basis,
+ ||r_i^*||^2 >= (1/2)||r_(i-1)^*||^2,
+and ||r_1^*||=||r_1||>=lambda_1(Q). Hence the minimum
+Gram norm is at least 2^(-n/2)*lambda_1(Q), and is also
+at most lambda_1(Q) by BX-04.91. Consequently if there
+is no relation, these lower bounds diverge; if a relation
+exists they remain bounded. The convergence criterion is
+an equivalence, not a proof of actual divergence for zeta.
+For D=1 and a single value it reduces exactly to the
+individual irrationality criterion. For all degrees of
+a single value it is equivalent to transcendence.
+For every D of a finite tuple it is equivalent to
+algebraic independence. No conjectural input is used.
+
+Control tests, actually executed using exact arithmetic:
+for each of the following known algebraic models, and
+Q=10^12,10^24,10^48, reduce the corresponding lattice
+using reduce_exact. Check determinant and row congruences.
+The first r rows were exact relations (checked directly
+in the indicated algebraic field) with squared norms <10000;
+all remaining Gram norms had floor >100. Results:
+ model             r    floors of min Gram norm in tail
+ (3/2),degree4     4    Q/16 at all three scales
+ sqrt(2),degree4   3    547375;611523414963;
+                        513402345610149414613309
+ sqrt(2),sqrt(3),degree2 2  823;852396;838962032901.
+For the rational model all powers are rational; for sqrt2
+the monomials are sqrt2,2,2sqrt2,4. For the two-radical
+model the ordered monomials are sqrt3,sqrt2,3,sqrt6,2,
+and 1,sqrt2,sqrt3,sqrt6 are rationally independent by
+the elementary sign automorphisms of Q(sqrt2,sqrt3).
+These are sanity checks on the relation-rank criterion,
+not evidence of irrationality or transcendence of zeta.
+
+Reproduction (reuse reduce_exact, gs, det, dot):
+from fractions import Fraction as F
+from math import isqrt
+for model,r,n in [(0,4,4),(1,3,4),(2,2,5)]:
+    for p in (12,24,48):
+        Q=10**p
+        if model==0:
+            vals=[F(3,2)**i for i in range(1,5)]
+            z=[(Q*v).__floor__() for v in vals]
+            def rel(a,b): return dot(a,vals)==b
+        elif model==1:
+            z=[isqrt(2*Q**2),2*Q,isqrt(8*Q**2),4*Q]
+            def rel(a,b):
+                return a[0]+2*a[2]==0 and 2*a[1]+4*a[3]==b
+        else:
+            z=[isqrt(3*Q**2),isqrt(2*Q**2),3*Q,isqrt(6*Q**2),2*Q]
+            def rel(a,b):
+                return a[0]==a[1]==a[3]==0 and 3*a[2]+2*a[4]==b
+        B=[[int(i==j) for j in range(n)]+[z[i]]
+           for i in range(n)]+[[0]*n+[Q]]
+        R,_=reduce_exact(B)
+        assert abs(det(R))==Q
+        assert all((dot(v[:-1],z)-v[-1])%Q==0 for v in R)
+        for v in R[:r]:
+            assert rel(v[:-1],(dot(v[:-1],z)-v[-1])//Q)
+        assert max(dot(v,v) for v in R[:r])<10000
+        tail=min(gs(R)[1][r:])
+        assert isqrt(tail.numerator//tail.denominator)>100
+
+BX-04.100 — BKQRH_MONOMIAL_DIMENSION_TRANSCENDENCE_DEGREE (!!)
+This is the algebraic growth interpretation of the
+auxiliary projected tori. For a finite real tuple alpha
+write s_D=dim_Q span_Q{alpha^v:0<=|v|<=D}-1.
+By applying BX-04.87 to B_D and R21.2, s_D is exactly
+the connected torus dimension of the monomial projection,
+independent of the allowed fixed progression level.
+Let t=trdeg_Q Q(alpha). Then
+ lim_(D->infinity) log(s_D+1)/log D=t.                 (R21.4)
+Elementary proof: choose a maximal algebraically independent
+subset x_1,...,x_t of the coordinates alpha (possibly empty).
+The remaining coordinates are algebraic over Q(x_1,...,x_t),
+so F=Q(alpha) is a finite extension of that rational function
+field, say of degree e. The independent monomials in x of
+total degree <=D already give
+ s_D+1>=binom(D+t,t).
+For the upper bound choose a field basis of F over Q(x)
+containing 1. Multiplication by each alpha_i is represented
+by a fixed e-by-e matrix over Q(x). Choose a common nonzero
+polynomial denominator Delta(x) for their entries and an
+integer L>=1 bounding the degrees of Delta and of all
+numerators. Any product of <=D of these matrices has
+entries with common denominator Delta^D and numerators
+of degree at most L*D, by padding with factors Delta
+and multiplying polynomial matrices. Starting from the
+basis coordinate vector of 1, all monomials of degree
+<=D therefore belong to the Q-span of the at most
+ e*binom(L*D+t,t)
+elements consisting of basis elements times x^v/Delta^D,
+|v|<=L*D. This proves the matching O(D^t) bound.
+For t=0 the same argument gives a bounded dimension;
+for t>0 the upper and lower powers give R21.4.
+In particular s_D=binom(D+d,d)-1 for every D iff the
+original d coordinates are algebraically independent.
+The connected dimension at D=1 recovers the rational
+span dimension of BX-04.87. The full sequence of
+monomial dimensions measures transcendence degree.
+This is a structural reformulation of standard algebra,
+not an assertion of a positive transcendence degree
+for any actual finite odd-zeta tuple. In particular
+Ball--Rivoal rational-linear rank growth is NOT sufficient
+to assert transcendence of any one such value.
+
+CORRECTION: To detect polynomial relations using finite
+harmonic phases one must correct the harmonic tails
+before multiplying the factors; simply taking products
+of the previously truncated phase approximations does
+not preserve the needed O(1/p) error. Also the correct
+cofinality obstruction is exact: the bounded successive
+minima count the integer relation rank. Finite verified
+polynomial separation at six parameter choices does
+not prove that even the first minimum diverges.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The polynomial lift
+and transcendence-degree interpretation are auxiliary.
+The finite polynomial exclusions, although much broader
+in degree and height than previous linear tests, do not
+prove irrationality or transcendence of any new value.
+A cofinal lower bound for the individual degree-one
+shortest-vector invariant, an independent exact zero
+mechanism, or another genuine irrationality argument
+is still needed. No new CX assumptions, Lean verification
 or literature novelty claim.
 Remaining WX endpoints: 1
