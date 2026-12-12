@@ -1,6 +1,6 @@
 BKQRH ARITHMETICS / B-TIER 02
 =============================
-VERSION: 2.7
+VERSION: 2.8
 DATE: 2026-12-12
 BRANCH: main
 MODE: B-Tier
@@ -6107,4 +6107,413 @@ The universal denominator exclusion for other orders remains
 No claim of literature novelty, Lean verification or final
 certification. BX02-01..95 are paper endpoints awaiting Lean
 verification, with separately evaluated exact finite arithmetic tests.
+Round 18 remaining WX endpoints: 1
+
+ROUND 19 / VERSION 2.8 / EXACT CONDUCTOR DETECTOR AND FILTER INVERSION
+=====================================================================
+2026-12-12. Preserve canonical BKQRH and actual zeta(5) target.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d;
+applicable active patch notes reviewed. No provider pin change or
+adoption, Lean execution, CI submission, polling or new CX assumption.
+Exact integer comparisons below evaluated in the conversation's
+arithmetic tool, not on a Lean worker. No infrastructure pilot.
+Auxiliary conductor and filter readouts do not redefine canonical BKQRH.
+Audit of round-18 inequalities used here: the elementary zeta(2)
+upper bound 5969/3600<5/3, the certified T2/a_2<3/10, the Jordan
+identity and the previously checked kernel bounds suffice. No
+strengthening of the finite denominator exclusion is assumed.
+
+BX02-96 / EXACT DIRICHLET-CONVOLUTION INVERSE OF THE SCALE FILTER [!!]
+Use the conductor coefficients A_d>=0, sum_d A_d=rho,
+F(m)=sum_(d|m) A_d, H(z)=sum_m F(m)*z^m from BX02-70/80.
+Define the holomorphic auxiliary conductor power series
+    Pseries(z)=sum_(d>=1) A_d*z^d, |z|<1.
+The analytic extension of the real scale difference of BX02-85
+is
+    Gamma(z)=2*[H(z)-3*H(z^2)+2*H(z^4)]
+            =sum_d A_d*g(z^d),
+    g(x)=2*x*(1-x)/[(1+x)*(1+x^2)].
+For |z|<1 both expressions agree by absolutely convergent
+Lambert expansions. There is no singularity of the displayed
+rational kernel in the open unit disk.
+
+Set G_j=[z^j]Gamma(z)/2. Direct coefficient extraction gives
+    G_j=F(j)-3*1_(2|j)*F(j/2)+2*1_(4|j)*F(j/4)
+       =sum_(d|j) A_d*h(j/d),
+where
+    h(n)=1-3*1_(2|n)+2*1_(4|n)
+        = 1 for n odd, -2 for n=2 mod 4, 0 for 4|n.
+No F at noninteger arguments is used; the corresponding
+terms are omitted. The kernel h is multiplicative. At odd
+prime powers its values are 1, and its 2-adic power series
+is 1-2*t. Its Dirichlet-convolution inverse is
+    c(n)=2^v2(n)*mu(n/2^v2(n)).
+Proof: for odd n this is the ordinary Mobius inverse of
+the constant arithmetic function 1. At n=2^a, a>=1,
+the convolution is 2^a-2*2^(a-1)=0. At n=1 it is 1.
+Multiplicativity then proves h*c=delta_1 for all n.
+Consequently
+    A_d=sum_(n|d) c(n)*G_(d/n).
+This is a finite exact arithmetic inversion, not an
+asymptotic inference.
+
+The corresponding analytic identity is
+    Pseries(z)=(1/2)*sum_(n>=1) c(n)*Gamma(z^n), |z|<1.
+Indeed |c(n)|<=n. On a closed disk |z|<=r<1 the series
+for Gamma(z^n)/2 obtained from the kernel h has modulus
+bounded by 2*rho*r^n/(1-r). Hence the inverse sum
+converges normally and its Taylor coefficients can be
+regrouped absolutely by exponent; h*c=delta_1 leaves
+exactly Pseries. Alternatively the identity follows by
+inverting the two dyadic differences of H and applying
+ordinary Lambert Mobius inversion.
+For real 0<r<1, g(x)<=2*x gives a simpler truncation bound:
+    |Pseries(r)-(1/2)*sum_(n<=N)c(n)*Gamma(r^n)|
+      <=rho*sum_(n>N) n*r^n
+      =rho*r^(N+1)*[(N+1)-N*r]/(1-r)^2.
+This bound is independent of every unknown denominator.
+It estimates the inverse series truncation, not the
+original weighted prime-pair convergence error.
+
+Precision stability of the finite coefficient inverse:
+write d=2^a*u with u odd. Then
+    sum_(n|d)|c(n)|=(2^(a+1)-1)*2^omega(u)<=2*d,
+where omega(u) counts distinct primes; 2^omega(u)<=u
+by counting squarefree divisors. Thus if every G_j
+used in the inversion has error <=eta,
+    |Ahat_d-A_d|<=2*d*eta.
+For example eta<=a_2/(160*d) suffices for the robust
+zeta(5) coefficient detector of BX02-97. These are
+bounds on certified Taylor-coefficient errors of the
+actual analytic function, not estimates of those
+unknown coefficients obtained by finite prime samples.
+
+BX02-97 / EXACT SINGLE-CONDUCTOR DENOMINATOR GAP [!!]
+CORRECTION: The dilation detector of BX02-68 recognizes
+multiples of the reduced denominator; a single conductor
+coefficient recognizes the denominator itself.
+Put a_2=zeta(5)-1, T2=sum_(k>=3)a_k.
+Use BX02-91: T2<3*a_2/10 and J2(b)/b^2>3/5 for all b>=1.
+The exact actual coefficient from BX02-63/70 is
+    A_d=sum_(k in I, d|b_k) a_k*J2(d)/b_k^2.
+Apery's theorem excludes k=1.
+If zeta(5) is rational with denominator b, the coefficient
+at d=b obeys A_b>=a_2*J2(b)/b^2>3*a_2/5.
+For d!=b its contribution is zero or at most a_2/4:
+when d|b and d!=b, d<=b/2 and J2(d)<=d^2.
+Every contribution from indices k>=3 together is
+<=T2<3*a_2/10. Therefore all nonmatching d satisfy
+    A_d<11*a_2/20.
+If zeta(5) is irrational, every d has A_d<=T2 and
+thus satisfies the same upper bound. This proves
+    A_d>23*a_2/40
+      iff zeta(5) is rational AND d is its exact
+          reduced positive denominator.
+The negative region lies below 11*a_2/20=22*a_2/40
+and the positive region above 3*a_2/5=24*a_2/40.
+Certified absolute error <=a_2/80 preserves the
+classification. At most one coefficient passes this
+threshold, not merely a finite number of dyadic scales.
+No actual positive coefficient is presently certified.
+
+For a general index k>=1, use the tail conductor family
+    A_(k,d)=sum_(i>=k, i in I, d|b_i) a_i*J2(d)/b_i^2.
+By BX02-01 the higher-index tail is <a_k/3, so at
+nonmatching d the coefficient is <(1/4+1/3)*a_k
+=7*a_k/12, while at its rational denominator it is
+>3*a_k/5. Hence the general separated identity is
+    A_(k,d)>71*a_k/120
+      iff k is rational-status AND d=b_k.
+Errors <=a_k/240 preserve both cases when the
+weight a_k is exact. This tail family can be
+formed by subtracting earlier contributions if
+their exact statuses and denominators are known;
+no method for deciding all those statuses is
+asserted. The stronger zeta(5) constants rely
+on its sharper tail estimate and Apery's theorem.
+
+BX02-98 / MONOTONE CUMULATIVE CONDUCTOR DENOMINATOR DETECTOR [!!]
+Set P(N)=sum_(1<=d<=N) A_d for integers N>=0,
+with P(0)=0. This is a nondecreasing bounded sequence
+with limit rho. By positivity and the Jordan divisor
+sum, each rational index of denominator b contributes
+the full a_k to P(N) as soon as N>=b.
+If zeta(5) is rational and b_2<=N, then P(N)>=a_2.
+If it is irrational, P(N)<=T2<3*a_2/10.
+If it is rational but b_2>N, its cumulative contribution
+is at most
+    a_2/b_2^2 * sum_(d|b_2,d<b_2) J2(d)
+      =a_2*(1-J2(b_2)/b_2^2)<2*a_2/5.
+The contribution from all higher indices is <3*a_2/10.
+Thus in every negative case P(N)<7*a_2/10.
+This gives the exact monotone threshold
+    P(N)>4*a_2/5 iff zeta(5) is rational AND b_2<=N.
+Certified absolute error <=a_2/20 preserves the
+classification. If rational, b_2 is the smallest
+positive integer at which this threshold passes.
+If a certified positive cutoff N0 is given, finite
+binary search using the threshold determines b_2
+with O(log N0) coefficient-prefix queries.
+A certified upper bound on the denominator is required
+for such a terminating search; no uniform bound
+of that kind has been obtained.
+
+The zeta(5)-specific exclusion of BX02-90 gives
+    P(N)<7*a_2/10 for all 0<=N<=10^4900.
+There is an additional quantitative early-prefix bound:
+    P(10^4899)<2*a_2/5.
+Indeed, in the rational case b_2>10^4900. For each
+d|b_2 with d<=10^4899 put t=b_2/d. Then t>10 and
+J2(d)/b_2^2<=1/t^2. The total leading-index contribution
+is bounded above by a_2*sum_(t>=11)1/t^2<a_2/10,
+by integral comparison, while the higher indices
+contribute <3*a_2/10. The irrational case also obeys
+the stated bound. This controls actual conductor
+prefixes, not the total canonical hard residue.
+
+The general tail version of this monotone detector is
+    P_k(N)=sum_(d<=N) A_(k,d),
+    P_k(N)>5*a_k/6 iff k in I AND b_k<=N.
+The positive case is >=a_k; the negative case is
+< (2/5+1/3)*a_k=11*a_k/15 <5*a_k/6.
+The threshold can therefore be tested with
+absolute error <=a_k/20 when a_k is exact.
+
+BX02-99 / DIRECT UPPER CERTIFICATES FOR CONDUCTOR AND SCALE READOUTS
+The finite denominator candidate-exclusion procedure of
+BX02-76/81 applies to the actual functions A_d and P(N)
+uniformly in the integer parameter, and to Gamma(r_n)
+uniformly in the dyadic scale n. This observation does not
+assume two-sided computability of H or any prime-limit rate.
+For a rational denominator b, the respective nonnegative
+per-unit-weight functions are
+    f_d(b)=1_(d|b)*J2(d)/b^2,
+    f_N(b)=b^(-2)*sum_(d<=N,d|b) J2(d),
+    f_r(b)=b^(-2)*sum_(d|b) J2(d)*g(r^d).
+Each is uniformly computable at positive integer b for
+fixed d,N or computable real 0<r<1; the last assertion
+uses only a finite divisor sum and rational evaluation
+with certified approximations to r. They are bounded
+above by 1, and each has a computable bound tending
+to zero with b:
+    f_d(b)<=d^2/b^2,
+    f_N(b)<= [sum_(j<=N) j^2]/b^2,
+    f_r(b)<= [2*R*(1+R)/(1-R)^3]/b^2
+for any certified rational R with r<R<1.
+For the last inequality use J2(d)<=d^2 and g(x)<=2*x.
+For algebraic r_n such an R is obtained by exact bisection,
+including for arbitrarily large finite n. The constant
+may grow rapidly with n and no efficiency is claimed.
+
+Here is a common proof of upper semicomputability. For a
+nonnegative per-denominator function f with f(b)<=1
+and f(b)<=C/b^2 for known positive computable rational C,
+take stage T with k<=T and candidate denominators b<=T.
+For each k retain precisely those b for which the current
+certified enclosure of zeta(2k+1) contains at least one
+reduced fraction of that denominator (finite rational
+enumeration suffices). Take an upper bound on the row's
+true contribution by the maximum of the retained candidate
+f upper estimates, capped by 1, together with the placeholder
+min(1,C/(T+1)^2) for untested b, multiplied by an upper
+enclosure for a_k capped by 4^(-k). Add the explicit order
+tail 1/(3*4^T). The f enclosures can be computed to accuracy
+2^(-T). Taking the running minimum of these rational
+upper estimates makes them nonincreasing without
+altering their validity. Every false bounded denominator
+is eventually eliminated; a true denominator always
+survives. For each fixed k the row thus converges to
+its true value, including zero in the irrational case.
+The summable dominating weights 4^(-k) and vanishing
+order tail prove convergence of the upper estimates
+to the actual readout.
+No equality-to-rational test is used. There is no
+effective general convergence modulus or lower
+approximation. In particular any strict negative
+threshold instance of BX02-91,97,98 has a finite
+negative certificate by this procedure. This cannot
+certify a positive witness or terminate an unbounded
+search for a denominator in the irrational case.
+
+BX02-100 / EXACT CONVOLUTION AND SEPARATION TESTS
+The following synthetic tests were executed with integers
+and exact rationals. The models are not actual zeta values.
+The first test checks h*c=delta_1 and the inverse error
+gain for every n<=8192. The largest observed absolute
+gain sum_(d|n)|c(d)| was 16383 at this cutoff, consistent
+with the bound <=2*n. 
+For aggregate tests use eight synthetic geometric weights
+w_i=1/(32*5^i), i=0,...,7, so their higher-order tail is
+< w_i/4. Zero denominator markers mean no contribution.
+Use 40 deterministic models with denominator candidates
+up to 160, including repeated, overlapping and empty
+configurations. Construct exact Jordan conductor masses
+in every tail and signed filter Taylor coefficients.
+Compare inversion to the known conductor masses; check
+single-coefficient and prefix thresholds, also under
+prescribed additive perturbations.
+Executed counts:
+  8192 arithmetic kernel inverse checks;
+  8192 inverse error-gain checks;
+  6400 signed coefficient inversion checks;
+  6400 single-conductor threshold checks (37 positive);
+  6440 cumulative prefix threshold checks (4240 positive);
+  25680 perturbed leading-weight threshold checks;
+  51200 general-order coefficient threshold checks;
+  102400 perturbed general-order coefficient checks.
+All passed. The general-order tests use weights with
+stronger tail separation than the necessary a_k/3; the
+full general-order theorem follows from the proof,
+not the finite models alone.
+A separate analytic inverse test used eight positive
+finite conductor measures, r=1/2,1/3,2/3 and truncation
+N=4,8,16: 72 exact rational comparisons with the
+stated inverse-series tail bound, all with nonzero
+truncation error, all passed.
+
+Reproducer A (JavaScript BigInt; executed exact coefficient tests):
+function gcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
+function divs(n){let out=[];for(let d=1;d*d<=n;d++)if(n%d===0){
+ out.push(d);if(d*d!==n)out.push(n/d)}return out}
+function fac(n){let out=[];for(let p=2;p*p<=n;p++)if(n%p===0){
+ let e=0;while(n%p===0){n/=p;e++}out.push([p,e])}
+ if(n>1)out.push([n,1]);return out}
+function J2(n){let z=BigInt(n)**2n;for(let[p]of fac(n))
+ z=z/BigInt(p*p)*BigInt(p*p-1);return z}
+function mob(n){let a=fac(n);return a.some(([,e])=>e>1)?0:a.length%2?-1:1}
+function h(n){return n%2?1:n%4?-2:0}
+function c(n){let v=1;while(n%2===0){v*=2;n/=2}return v*mob(n)}
+let inv=0,noise=0,maxAmp=0;
+for(let n=1;n<=8192;n++){
+ if(divs(n).reduce((a,d)=>a+h(d)*c(n/d),0)!==(n===1?1:0))
+  throw Error("kernel inverse");
+ inv++;
+ let v=divs(n).reduce((a,d)=>a+Math.abs(c(d)),0);
+ if(v>2*n)throw Error("noise gain");
+ if(v>maxAmp)maxAmp=v;noise++;
+}
+const K=8,D=160;
+let pool=[0,2,3,4,5,6,7,8,9,10,12,15,16,18,24,30,36,48,
+ 60,72,84,90,120,125,144,150,160];
+let state=314159;
+function rng(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state}
+let models=0,coeff=0,threshold=0,prefix=0,perturb=0,
+ positive=0,positivePrefix=0,general=0,generalPerturb=0;
+for(let trial=0;trial<40;trial++){
+ let den=Array.from({length:K},(_,i)=>trial===0?0:trial===1?60:
+  trial===2?[12,18,24,36,72,120,0,8][i]:pool[rng()%pool.length]);
+ let L=1n;
+ for(let b of den)if(b){let B=BigInt(b)**2n;L=L/gcd(L,B)*B}
+ // w_i=1/(32*5^i); common denominator 32*5^(K-1)*L.
+ let W=Array.from({length:K},(_,i)=>5n**BigInt(K-1-i)*L);
+ let tails=Array.from({length:K},()=>Array(D+1).fill(0n));
+ for(let k=K-1;k>=0;k--){
+  for(let d=1;d<=D;d++)tails[k][d]=k+1<K?tails[k+1][d]:0n;
+  let b=den[k];if(b)for(let d of divs(b))
+   tails[k][d]+=W[k]/BigInt(b)**2n*J2(d);
+ }
+ let A=tails[0],Z=Array(D+1).fill(0n);
+ for(let n=1;n<=D;n++)for(let d of divs(n))
+  Z[n]+=BigInt(h(n/d))*A[d];
+ for(let n=1;n<=D;n++){
+  let r=0n;for(let d of divs(n))r+=BigInt(c(d))*Z[n/d];
+  if(r!==A[n])throw Error("coefficient inverse");coeff++;
+  let exp=den[0]===n;
+  if((40n*A[n]>23n*W[0])!==exp)throw Error("unique peak");
+  if(exp?5n*A[n]<=3n*W[0]:20n*A[n]>=11n*W[0])throw Error("gap");
+  if(exp)positive++;
+  for(let s of [-1n,1n]){
+   if((40n*(80n*A[n]+s*W[0])>23n*80n*W[0])!==exp)
+    throw Error("noise");perturb++;
+  }
+  threshold++;
+  for(let k=0;k<K;k++){
+   let exp=den[k]===n,x=tails[k][n];
+   if((120n*x>71n*W[k])!==exp)throw Error("general");
+   for(let s of [-1n,1n]){
+    if((120n*(240n*x+s*W[k])>71n*240n*W[k])!==exp)
+     throw Error("general noise");generalPerturb++;
+   }
+   general++;
+  }
+ }
+ let P=0n;
+ for(let n=0;n<=D;n++){
+  P+=A[n];let exp=den[0]>0&&den[0]<=n;
+  if((5n*P>4n*W[0])!==exp)throw Error("prefix");
+  if(exp?P<W[0]:10n*P>=7n*W[0])throw Error("prefix gap");
+  for(let s of [-1n,1n]){
+   if((5n*(20n*P+s*W[0])>4n*20n*W[0])!==exp)
+    throw Error("prefix noise");perturb++;
+  }
+  if(exp)positivePrefix++;prefix++;
+ }
+ models++;
+}
+if(inv!==8192||noise!==8192||maxAmp!==16383||models!==40||
+ coeff!==6400||threshold!==6400||prefix!==6440||perturb!==25680||
+ positive!==37||positivePrefix!==4240||general!==51200||
+ generalPerturb!==102400)throw Error("count");
+console.log({inv,noise,maxAmp,models,coeff,threshold,prefix,perturb,
+ positive,positivePrefix,general,generalPerturb});
+
+Reproducer B (exact analytic tail checks; reuse gcd and c from A):
+function Q(n,d=1n){if(d<=0n)throw Error("den");let g=gcd(n,d);return[n/g,d/g]}
+function add([a,b],[c,d]){return Q(a*d+b*c,b*d)}
+function sub(a,[c,d]){return add(a,[-c,d])}
+function mul([a,b],[c,d]){return Q(a*c,b*d)}
+function cmp([a,b],[c,d]){return a*d-c*b}
+function abs([a,b]){return[a<0n?-a:a,b]}
+function pow([a,b],n){return [a**BigInt(n),b**BigInt(n)]}
+const zero=Q(0n);
+let tail=0,nonzero=0;
+for(let trial=0;trial<8;trial++){
+ let A=new Map();
+ for(let d=1;d<=12;d++)
+  if((trial*3+d)%5===0||(trial+2*d)%7===0)
+   A.set(d,Q(BigInt(1+(trial+d)%4),1000n*BigInt(d)));
+ let rho=[...A.values()].reduce(add,zero);
+ function G(r){
+  let x=zero;
+  for(let[d,w]of A){let [a,b]=pow(r,d);
+   x=add(x,mul(w,Q(2n*a*b*(b-a),(b+a)*(b*b+a*a))))}
+  return x;
+ }
+ for(let r of [Q(1n,2n),Q(1n,3n),Q(2n,3n)]){
+  let P=zero;for(let[d,w]of A){let[a,b]=pow(r,d);P=add(P,mul(w,Q(a,b)))}
+  let T=zero;
+  for(let n=1;n<=16;n++){
+   if(c(n)!==0)T=add(T,mul(Q(BigInt(c(n)),2n),G(pow(r,n))));
+   if(![4,8,16].includes(n))continue;
+   let [a,b]=r,[p,q]=pow(r,n+1);
+   let bound=mul(rho,mul(Q(p,q),Q((BigInt(n+1)*b-BigInt(n)*a)*b,(b-a)**2n)));
+   let e=abs(sub(T,P));if(cmp(e,bound)>0n)throw Error("tail");
+   if(e[0])nonzero++;tail++;
+  }
+ }
+}
+if(tail!==72||nonzero!==72)throw Error("count");
+console.log({tail,nonzero});
+
+WX02-01 / ACTUAL ZETA5 THRESHOLD (UNCHANGED; EXACT CONDUCTOR ROUTE)
+The analytic bounded filter now has an explicit signed
+divisor-convolution inverse, recovering each positive
+conductor coefficient from finite Taylor-coefficient data.
+The leading unknown zeta(5) status has an exact single-
+coefficient threshold identifying only its denominator
+and a monotone cumulative threshold locating it by
+first crossing. Both are precision-stable. Their actual
+negative cases admit one-sided computable certificates.
+No independent lower enclosures for actual positive
+coefficients, unbounded denominator exclusion, or finite
+upper bound on possible positive conductor location has
+been obtained. The actual zeta(5)-specific lower
+denominator cutoff remains 10^4900; the universal
+cutoff for other odd orders remains 10^900.
+Canonical BKQRH remains unchanged. No new WX or CX.
+All synthetic model choices and test ranges were
+investigator-selected. No external novelty verification,
+Lean verification or final certification is claimed.
+BX02-01..100 are paper endpoints awaiting Lean verification,
+with separately evaluated exact finite arithmetic tests.
 Remaining WX endpoints: 1
