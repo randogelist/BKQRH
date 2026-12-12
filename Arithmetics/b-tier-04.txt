@@ -1,5 +1,5 @@
 BKQRH ARITHMETICS — B-TIER 04
-Version 1.17 | 2026-12-12 | branch main
+Version 1.18 | 2026-12-12 | branch main
 Meso: exact residue coding and finite separated rationality-prefix certificates.
 Macro: arithmetic investigation of BKQRH; conjecture remains open.
 Scope: independent dossier; do not modify BKQRH_B-TIER.txt or other dossiers.
@@ -5765,4 +5765,475 @@ does not reach the first-bit exclusion threshold. No new
 CX assumptions, Lean verification or literature novelty
 claim. The additional established theorem AX-04.05 is
 explicit and not silently assumed.
+
+ROUND 19 — 2026-12-12
+Meso unchanged. Construct a complementary synchronized harmonic
+phase model which detects rational linear relations, rather than
+the separate irrationality bits of the degree-separated model.
+Derive its exact projection group and test actual mixed linear
+forms in five odd zeta values. These auxiliary identities do not
+replace the canonical BKQRH definition or change WX-04.01.
+Provider PATCH-NOTES.json reread at observed main
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider pin adoption.
+No new CX, Lean, Lake, CI or worker operation.
+All numerical tests in this round were actually executed using
+Python integers and Fraction arithmetic in the assistant workspace;
+no floating-point zeta evaluation, hashing or remote compiler work.
+The common multiplier, coefficient box and test precision are
+explicit auxiliary research choices. No literature novelty claim.
+
+AX-04.06 — BALL_RIVOAL_UNBOUNDED_RATIONAL_RANK
+Use the established Ball--Rivoal theorem (K. Ball and T. Rivoal,
+"Irrationalite d'une infinite de valeurs de la fonction zeta aux
+entiers impairs", Inventiones Mathematicae 146 (2001), 193--207)
+only in the following weaker consequence:
+ dim_Q span_Q(1,zeta(3),zeta(5),...,zeta(2n+1)) -> infinity
+ as n->infinity.
+This is the rational-linear-dimension theorem, stronger than the
+bare assertion that infinitely many odd zeta values are irrational.
+It is an established unconditional literature input, not a CX,
+invoked from mathematical knowledge. The original paper and
+bibliographic record were not independently retrieved in this
+turn; live literature verification is unavailable. No Lean
+implementation is claimed. This input is needed only for the
+unbounded dimension consequence in BX-04.87, not the other
+derivations or arithmetic tests in this round.
+
+BX-04.85 — BKQRH_SYNCHRONIZED_HARMONIC_POLYNOMIAL_REDUCTION (!!)
+Let K be a nonempty finite set of distinct positive indices,
+d=|K|, and Kmax=max(K). Use P_Kmax(x)=x^(3*Kmax-1)*(x-1)
+as a COMMON polynomial multiplier. Define the auxiliary phases
+ u_k(p)=p^(3*(Kmax-k))*t_k(p)
+       =P_Kmax(p)*sum_{m=1}^{p-1}1/m^(2k+1), k in K.
+This is an exact algebraic rescaling of the original finite
+harmonic phases. Do NOT infer an O(1/p) remainder by multiplying
+the original short Euler--Maclaurin expansion of PROOF.md;
+that would enlarge the error. Expand the harmonic tail farther.
+
+For each k put g=2k+1, H=3*Kmax-2k (so H>=k). The usual
+Euler--Maclaurin summation, carried through the first even
+index beyond H with its integral remainder, gives
+ sum_{m=p}^infinity m^(-g)
+  =sum_{h=0}^H b_(k,h)*p^(-2k-h)+O_k,Kmax(p^(-2k-H-1)),
+ b_(k,0)=1/(2k), b_(k,1)=1/2,
+ b_(k,2r)=B_(2r)*(g)_(2r-1)/(2r)!,
+ b_(k,h)=0 for odd h>=3.
+Here (g)_n is the rising factorial. Multiplication by the
+common P_Kmax gives, exactly up to the decaying remainder,
+ u_k(p)=alpha_k*P_Kmax(p)-E_(k,Kmax)(p)+O_k,Kmax(1/p),
+ alpha_k=zeta(2k+1),
+ E_(k,Kmax)(x)=(x-1)*sum_{h=0}^{H-1}b_(k,h)*x^(H-1-h)
+                 +b_(k,H).                            (R19.1)
+The omitted product from the h=H term is O(1/p); the
+Euler--Maclaurin remainder has that same order because
+3*Kmax-2k-H-1=-1.
+All E polynomials have rational coefficients.
+
+Choose any sufficiently large FIXED factorial progression
+M=j!, j>=2, divisible by every g and by all denominators
+of all E_(k,Kmax) coefficients. Thus E_(k,Kmax)(p) equals
+E_(k,Kmax)(1) modulo 1 on p==1 mod M. As in BX-04.63 use
+the joint weight product_{k in K} W_k(p), strictly positive
+and uniformly bounded below on this progression. This is
+an auxiliary synchronized model, NOT the degree-separated
+joint model of ROUND 15 and not a change to the scalar
+BKQRH phases. Its polynomial free-parameter version permits
+arbitrary real alpha_k in place of the zeta values in R19.1.
+For the actual harmonic phases the O(1/p) errors disappear
+in the fixed-progression weak limit.
+
+For K={1,2,3,4,5}, corresponding to orders 3,5,7,9,11,
+Kmax=5. Exact Fraction calculations of the E polynomials
+gave their coefficient-denominator least common multiples:
+ k        H        coefficient denominator LCM   E(1)
+ 1        13       420                           0
+ 2        11       24                            0
+ 3        9        60                            0
+ 4        7        56                            0
+ 5        5        60                            0
+The common LCM is 840; every j>=16 meets the required
+denominator and weight conditions. This is a direct exact
+check with no zeta digits.
+
+BX-04.86 — BKQRH_SYNCHRONIZED_EXACT_FOURIER_PROJECTION (!!)
+Write alpha=(alpha_k) and let mu be the normalized limiting
+synchronized phase law on T^d. For h in Z^d put
+ beta_h=sum_k h_k*alpha_k.
+Every character mean exists: if beta_h irrational, the
+polynomial beta_h*P_Kmax has irrational leading coefficient,
+and the Rhin equidistribution input from PROOF.md, with
+the product weight expanded into its summably many fixed
+progressions as in BX-04.63, gives zero. If beta_h rational,
+its phase modulo 1 is periodic on a fixed integer modulus
+and the fixed-progression PNT and summable weight expansion
+give the limit. The bounded joint product weight has a
+positive normalized limit. Compactness of probability
+measures on the torus, uniqueness by Fourier characters,
+and the vanishing errors in R19.1 give existence of mu
+for the actual harmonic model as well.
+
+Suppose beta_h=A/B in lowest terms, B>=1. Every admissible
+prime satisfies P_Kmax(p)==0 mod M; the set of limiting
+phase residues is obtained from the reduced prime classes
+mod lcm(M,B), each of which has positive normalized mass.
+The gcd of all differences P_Kmax(p)-P_Kmax(q) for
+primes p,q==1 mod M is EXACTLY M, even after deleting
+finitely many primes, by BX-04.07. Recall that identity
+uses Dirichlet prime progressions and the factorization
+P_Kmax(x)=x^(3*Kmax-1)*(x-1) with even M.
+Consequently the rational character is constant on the
+support iff B|M. Equality in the triangle inequality for
+the finite positive phase law gives
+ |muhat(h)|=1 iff M*beta_h is an integer.
+This equivalence also holds in the irrational case:
+then muhat(h)=0 and M*beta_h cannot be integral.
+For the synchronized difference law nu=mu*mu_reflected,
+ nuhat(h)=|muhat(h)|^2 in [0,1].
+Thus the m-fold convolution projection has the EXACT spectrum
+ lim_{m->infinity} (nu^(*m))hat(h)
+      =1_{ M*h.dot(alpha) in Z }.                       (R19.2)
+
+Let G_M be the closure in T^d of the integer multiples
+of the vector M*alpha mod Z^d. Its Haar probability measure
+has precisely the Fourier coefficients in R19.2: a character
+is trivial on G_M iff it takes the value one at its generator.
+Compactness and uniqueness of Fourier coefficients imply
+ nu^(*m) converges weakly to Haar(G_M).                  (R19.3)
+This is a synchronized projection. If the underlying values
+have rational linear relations, those relations are retained
+in R19.2, unlike the degree-separated model R15.1.
+
+In the all-rational case alpha_k=A_k/B_k, reduced, put
+r_k=B_k/gcd(B_k,M). The order of M*alpha in T^d is
+exactly R=lcm_k r_k; hence G_M is a CYCLIC grid of R
+points and the projected zero mass is 1/R. The earlier
+degree-separated group instead has order prod r_k/I_K,
+and can be noncyclic. These are complementary invariants,
+not two evaluations of the same joint model.
+
+BX-04.87 — BKQRH_RATIONAL_SPAN_DIMENSION_AND_COMPONENTS (!!)
+Define the saturated integer relation lattice
+ L={h in Z^d: h.dot(alpha) in Q}.
+Let s=dim_Q span_Q(1,alpha_k:k in K)-1.
+The rational linear map Q^d -> R/Q given by h -> h.dot(alpha)
+has image dimension s and kernel dimension d-s. Its kernel
+has a rational basis; clearing denominators proves
+ rank_Z L=d-s. L is saturated: if n*h in L for a nonzero
+integer n then h in L. By integer Smith normal form a
+basis of L extends to a basis of Z^d.
+Choose such a basis h_1,...,h_(d-s) of L and define
+ D=lcm_{i} denom(h_i.dot(alpha)), with D=1 for empty L.
+This integer is independent of the basis: it is the
+order of the image of L under h -> h.dot(alpha) mod Z.
+The image is a finite cyclic subgroup of Q/Z, generated
+by the finitely many rational basis values.
+
+The annihilator lattice of G_M is
+ L_M={h in L: M*h.dot(alpha) in Z}.
+The image of h -> M*h.dot(alpha) mod Z on L is cyclic
+of order n_M=D/gcd(D,M), since multiplication by M
+on a cyclic group of order D has that image size.
+Hence [L:L_M]=n_M. Extend a basis of L to an integer
+basis of Z^d as above; its unimodular coordinate change
+identifies the annihilator of L with T^s. In the first
+d-s coordinates the generator M*alpha is the rational
+vector of the basis values times M, generating a finite
+cyclic group of order n_M. On the other s coordinates
+the closure contains the full torus T^s: its annihilator
+has no nonzero frequency outside L, by R19.2.
+Equivalently apply Smith normal form to the finite-index
+sublattice L_M of the saturated lattice L. This proves
+ G_M is isomorphic as a compact group to
+          T^s x Z/n_M Z.                               (R19.4)
+In particular it has n_M connected components, each an
+s-dimensional torus. This also covers s=0 or s=d.
+
+For completeness the convergence in R19.3 is actually
+in total variation. In the unimodular coordinates just
+described, every h outside L has muhat(h)=0, so by
+Fourier uniqueness mu is invariant under translation
+in the last s coordinates, and factors as Haar(T^s)
+times its finite rational-coordinate law. The latter is
+supported on a translate of the cyclic group generated
+by M*(h_i.dot(alpha))_i: each P_Kmax(p) is a multiple
+of M and the polynomial correction is fixed modulo 1.
+For the difference law that translation disappears.
+Its finite convolution powers converge to uniform on
+the cyclic group by R19.2 and finite Fourier inversion;
+the unchanged Haar factor tensors that convergence.
+No denominator-uniform rate is claimed for this model.
+
+The synchronized dimension s is independent of j once
+the correction and weight conditions hold. As j grows
+through factorial levels, n_(j!)=D/gcd(D,j!) eventually
+equals 1. The degree-separated dimension from R18.1 is
+the number i of individually irrational values. Always
+s<=i; equality iff the irrational values are linearly
+independent over Q modulo Q. Indeed rational values
+contribute zero to R/Q. Thus the difference i-s detects
+rational-linear dependence not seen by the earlier
+individually irrationality-sensitive phase geometry.
+For example, the synthetic pair alpha=(xi,2*xi+1/7)
+with xi irrational and 7|M has synchronized group
+{(x,2*x):x in T}, of dimension one; the degree-separated
+model at two different orders is full two-dimensional
+Haar. This example asserts no relation among actual zetas.
+
+For K={1,...,n} with actual alpha and sufficiently large
+common j=j(n), AX-04.06 gives the unconditional consequence
+ dim G_(j(n)!) -> infinity as n->infinity.               (R19.5)
+This is a geometric reformulation of the established
+rational-linear-rank theorem, not a proof of it.
+Apéry's theorem already gives s>=1 whenever K contains 1;
+Zudilin gives s>=1 for the four unknown orders 5,7,9,11.
+Neither establishes maximal rank or the zeta(5) bit.
+
+BX-04.88 — BKQRH_EXACT_MIXED_FORM_DENOMINATOR_CERTIFICATE (!!)
+For the ACTUAL five values zeta(3), zeta(5), zeta(7),
+zeta(9), zeta(11), test the finite symmetric integer box
+ h in {-2,-1,0,1,2}^5 without the zero vector.
+Use the positive Euler--Farey transform of BX-04.36,
+now with the common precision N=2048 (no new precision
+for the already tested larger scalar orders).
+Put T=2^N and
+ D0=T*lcm_{g in {3,5,7,9,11}}(2^(g-1)-1).
+For each g put f_g=2^(g-1) and
+ S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g),
+ C_m=sum_{l=m+1}^N binom(N,l).
+The rigorous bounds from BX-04.36 give the integer-scaled
+interval [L_g/D0,U_g/D0], where
+ L_g=f_g*S_g*(D0/[(f_g-1)*T]),
+ U_g=f_g*(S_g+N+1)*(D0/[(f_g-1)*T]).
+For every h obtain an enclosure for beta_h by adding
+the endpoints with sign-aware directed selection.
+
+Retain one vector from each sign pair (first nonzero
+coefficient positive). There are (5^5-1)/2=1562.
+For each such vector, the resulting interval has a
+single integer part. Subtract it and apply accelerated
+Stern--Brocot bracketing as in BX-04.21 and .36.
+All 1562 exact determinant-one and strict containment
+certificates passed. In total the bracketing loop took
+928880 iterations (including each final check), with
+maximum 652 for any one form.
+The lower bound on a hypothetical reduced denominator
+is b+d from its two Farey neighbors. The distribution
+of decimal digit counts of these lower bounds is:
+ digits    number of sign representatives
+ 305       1
+ 306       202
+ 307       1342
+ 308       17.
+The minimum lower bound has 305 decimal digits, starting
+ 844100000324154055008183838433851073694642288069655759238230
+and occurs at h=(1,0,-2,-2,0), i.e. zeta(3)-2*zeta(7)-2*zeta(9).
+Consequently the following single exact uniform statement
+holds for all 3124 nonzero vectors (by sign symmetry):
+ beta_h in Q => reduced denominator B_h>8*10^304.       (R19.6)
+In particular no such nonzero mixed form equals an
+integer, zero, or any rational of smaller denominator.
+This is a finite height rational-relation EXCLUSION,
+not a proof of linear independence over Q, which would
+require all integer coefficient vectors and rational
+constant terms, not just this finite box.
+Unlike the preceding individual denominator certificates,
+these include genuine mixed linear forms with signed
+coefficients and arbitrary rational constant terms below
+the stated denominator threshold.
+
+Reproduction (executed Python 3 integer equivalent; the
+exact minimum comparison follows from its recorded decimal
+digit count and leading digits):
+from math import lcm
+from itertools import product
+N=2048
+T=2**N
+orders=(3,5,7,9,11)
+D0=T*lcm(*(2**(g-1)-1 for g in orders))
+bounds=[]
+for g in orders:
+    tail=T-1
+    c=1
+    S=0
+    for m in range(N):
+        S+=((-1)**m*tail)//(m+1)**g
+        c=c*(N-m)//(m+1)
+        tail-=c
+    assert tail==0
+    f=2**(g-1)
+    scale=D0//((f-1)*T)
+    bounds.append((scale*f*S,scale*f*(S+N+1)))
+minimum=None
+minh=None
+max_steps=total_steps=count=0
+hist={}
+for h in product(range(-2,3),repeat=len(orders)):
+    if next((a for a in h if a),0)<=0: continue
+    L=sum(x*(a if x>=0 else b) for x,(a,b) in zip(h,bounds))
+    U=sum(x*(b if x>=0 else a) for x,(a,b) in zip(h,bounds))
+    n=L//D0
+    L-=n*D0
+    U-=n*D0
+    assert 0<L<=U<D0
+    a,b,c,d=0,1,1,1
+    steps=0
+    while True:
+        steps+=1
+        x,y=a+c,b+d
+        if x*D0<L*y:
+            k=(L*b-D0*a-1)//(D0*c-L*d)
+            assert k>=1
+            a,b=a+k*c,b+k*d
+        elif x*D0>U*y:
+            k=(D0*c-U*d-1)//(U*b-D0*a)
+            assert k>=1
+            c,d=c+k*a,d+k*b
+        else: break
+    assert b*c-a*d==1 and a*D0<L*b and U*d<c*D0
+    B=b+d
+    if minimum is None or B<minimum:
+        minimum=B
+        minh=h
+    digits=len(str(B))
+    hist[digits]=hist.get(digits,0)+1
+    max_steps=max(max_steps,steps)
+    total_steps+=steps
+    count+=1
+assert (count,max_steps,total_steps)==(1562,652,928880)
+assert hist=={305:1,306:202,307:1342,308:17}
+assert minh==(1,0,-2,-2,0)
+assert len(str(minimum))==305
+assert str(minimum).startswith(
+ "844100000324154055008183838433851073694642288069655759238230")
+assert minimum>8*10**304
+
+BX-04.89 — BKQRH_MIXED_SPECTRAL_FACTORIAL_EXCLUSION (!!)
+Use the ACTUAL synchronized five-order phase model of
+BX-04.85 with K={1,2,3,4,5} and any fixed j satisfying
+16<=j<=169. All these j are allowed by the explicit
+Euler--Maclaurin correction denominator check.
+The exact integer comparisons
+ 169!<8*10^304<170!
+were verified (169! has 305 decimal digits starting
+42690680090047052749, while 170! has 307 digits).
+For every nonzero h in the tested box, if beta_h is
+irrational then M*beta_h cannot be integral. If rational,
+R19.6 gives B_h>8*10^304>=M, so B_h cannot divide M.
+By R19.2 the convolution projection therefore has the
+EXACT Fourier exclusion
+ Haar(G_(j!))hat(h)=0 for every
+ h in {-2,-1,0,1,2}^5 minus {0}, 16<=j<=169.            (R19.7)
+Thus all 3124 mixed characters vanish in the synchronized
+projection, simultaneously at all 154 indicated fixed
+factorial levels. The equality is an exact consequence
+of the finite denominator certificates, not a finite
+prime-sample estimate.
+It is different from the much larger box in R17.8:
+the new synchronized model tests rational linear
+relations between the underlying zetas, whereas the
+degree-separated projection treats the irrational
+coordinates as independent by their polynomial degrees.
+A proper subgroup with sufficiently large relation
+coefficients, or a very fine rational component group,
+can also satisfy R19.7. Neither maximal rational-linear
+rank nor any additional individual irrationality is
+proved by this finite spectral certificate.
+
+BX-04.90 — EXACT_SYNCHRONIZED_ARITHMETIC_TEST (!)
+The Euler--Maclaurin coefficient denominator calculation
+in BX-04.85 used exact Fractions. Separately executed
+eight finite all-rational synchronized models using
+admissible t mod R=lcm(r_k) and the scalar common
+multiplier f(t)=t*(1+M*t)^(3*Kmax-1).
+For each model verified gcd(R,{f(t):t admissible})=1,
+and that the vectors (c_i*s mod r_i)_i for s mod R
+have cardinality exactly R (each c_i is a unit).
+Checked the equivalence between annihilating ALL the
+admissible phase vectors and
+ sum_i h_i*c_i*(R/r_i)==0 mod R
+for every h_i in {-3,...,3}. All 3920 exact character
+comparisons passed. Selected direct counts:
+ residual moduli   distinct scalar support values   cyclic order
+ (121,33)          198                             363
+ (32,81,125)       324000                          324000
+ (17,17)           9                               17
+ (17,19)           108                             323
+ (34,38,5)         1080                            3230
+ (27,45,75)        675                             675
+ (1,1,1)           1                               1
+ (7,9,11,13)       9009                            9009
+These are synthetic rational-model tests of the common
+multiplier projection, not assignments of rationality
+to actual odd zeta values. The actual mixed denominator
+checks are separately recorded in BX-04.88.
+
+Reproduction (executed Python 3 integer/Fraction arithmetic):
+from fractions import Fraction as F
+from math import factorial,prod,lcm,gcd
+from itertools import product
+Bern={2:F(1,6),4:F(-1,30),6:F(1,42),8:F(-1,30),
+      10:F(5,66),12:F(-691,2730)}
+allD=1
+for k in range(1,6):
+    g=2*k+1
+    H=15-2*k
+    b=[F(1,2*k),F(1,2)]+[
+        Bern[h]*prod(range(g,g+h-1))/factorial(h)
+        if h%2==0 else F(0) for h in range(2,H+1)]
+    E=[F(0)]*(H+1)
+    for h in range(H):
+        E[H-h]+=b[h]
+        E[H-1-h]-=b[h]
+    E[0]+=b[H]
+    D=lcm(*(x.denominator for x in E))
+    assert D==[420,24,60,56,60][k-1]
+    assert sum(E)==0 and factorial(16)%D==0
+    allD=lcm(allD,D)
+assert allD==840
+assert factorial(169)<8*10**304<factorial(170)
+cases=[
+(3,10,(121,33),(7,5)),
+(5,16,(32,81,125),(3,5,7)),
+(5,16,(17,17),(5,7)),
+(5,16,(17,19),(5,7)),
+(5,16,(34,38,5),(5,7,3)),
+(5,16,(27,45,75),(2,7,4)),
+(5,16,(1,1,1),(0,0,0)),
+(5,16,(7,9,11,13),(2,4,3,5))]
+checks=0
+for k,j,rs,cs in cases:
+    M=factorial(j)
+    R=lcm(*rs)
+    assert all(gcd(r,c)==1 for r,c in zip(rs,cs))
+    vals={t*pow(1+M*t,3*k-1,R)%R for t in range(R)
+          if gcd(1+M*t,R)==1}
+    assert gcd(R,*vals)==1
+    vecs={tuple(c*s%r for c,r in zip(cs,rs)) for s in range(R)}
+    assert len(vecs)==R
+    for h in product(range(-3,4),repeat=len(rs)):
+        a=sum(hh*c*(R//r) for hh,c,r in zip(h,cs,rs))%R
+        assert all(a*s%R==0 for s in vals)==(a==0)
+        checks+=1
+assert checks==3920
+
+CORRECTION: The degree-separated joint phase model does not
+encode rational-linear relations between distinct irrational
+zeta values. Synchronizing the polynomial multiplier does,
+but requires a longer Euler--Maclaurin expansion to preserve
+the vanishing remainder. The synchronized projection is
+exactly the cyclic-closure group R19.3--.4, not the
+degree-separated product or correlation lattice of ROUND 15.
+The finite mixed-form exclusions strengthen the arithmetic
+information without providing unbounded relation exclusion.
+
+WX-04.01 remains ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+The active zeta(5) bit is unchanged. The synchronized model
+has a new exact relation lattice and finite spectral
+quadrature, while the unbounded rank consequence uses
+the established Ball--Rivoal theorem explicitly. Neither
+finite height exclusions nor a growing joint rank prove
+that a particular odd zeta value is irrational. A new
+pointwise vanishing or unbounded individual denominator
+obstruction remains necessary. No new CX assumptions,
+Lean verification or literature novelty assessment.
 Remaining WX endpoints: 1
