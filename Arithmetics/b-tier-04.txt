@@ -9998,107 +9998,131 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 23 — 2026-12-13
+ROUND 24 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: CYCLIC KERNEL / CHRISTOFFEL-DARBOUX / FINITE GRAM
+MODE: JACOBI / ARITHMETIC UNITARY ORBIT
 
-CORRECTION TO BX-04.187:
-The orthonormal polynomials P_n are normalized in L2(mu_1), where
-mu_1([0,1])=2 log 2. Thus P_0=(2 log 2)^(-1/2), and the correct
-orthonormal basis of H_S is
-  e_n=P_n(S)gamma_1,
-without an additional factor (2 log 2)^(-1/2).
-Consequently e_0=gamma_1/sqrt(2 log 2). BX-04.179 and BX-04.189
-already use this normalization. The Jacobi matrix is unchanged.
+CORRECTION — DO NOT MODEL PRIME PHASES AS PERTURBATIONS OF J
+The prime Mellin phase feature is already a vector in the common
+multiplicity-one representation. Its phase dependence is generated
+by a unitary group in the same MASA. The correct exact connection is
+functional calculus and unitary-orbit sampling, not an asserted
+Jacobi matrix perturbation.
 
-BX-04.192 — DEVILS_CHRISTOFFEL_DARBOUX_COMMON_KERNEL (!!)
-For dmu_1(x)=4x/(1+x^2)dx on [0,1], let P_n be its orthonormal
-polynomials and define
-  K_N(x,y)=sum_(n=0)^N P_n(x)P_n(y).
-This is the reproducing kernel for polynomials of degree at most N
-in L2(mu_1). It satisfies the Christoffel-Darboux identity
-  K_N(x,y)
-   =a_(N+1) *
-     [P_(N+1)(x)P_N(y)-P_N(x)P_(N+1)(y)]/(x-y)
-for x!=y, where a_(N+1)>0 is the off-diagonal Jacobi recurrence
-coefficient under the convention in BX-04.187. On the diagonal,
-  K_N(x,x)=sum_(n=0)^N P_n(x)^2>0.
-The orthogonal projection onto span{e_0,...,e_N} is
-  P_N^H f
-    =gamma_1(x) sum_(n=0)^N
-       <f,e_n> P_n(x).
-Thus K_N is the common finite-coordinate reconstruction kernel
-for every DEVILS state family. This connects the common carrier
-to Christoffel functions, finite Hankel determinants and polynomial
-approximation without changing the underlying Hilbert space.
+BX-04.195 — DEVILS_PRIME_PHASE_AS_JACOBI_FUNCTIONAL_CALCULUS (!!)
+Let S=M_x on H_S and P=1_(0,1/2)(S). On P H_S define
+  X_P = (1/4)(-log(1-2S))^2.
+It is positive and injective almost everywhere on P H_S.
+For real lambda define the unitary
+  U(lambda)=X_P^(i lambda)=exp(i lambda log X_P)
+on P H_S, extended by identity on (I-P)H_S.
+For fixed k define the normalized base vector
+  h_k=P(-log(1-2S))^k/sqrt(I_k),
+  I_k=Gamma(2k+1)eta(2k+1).
+Then ||h_k||=1 and the prime feature is exactly
+  g_(k,p)=U(lambda_(k,p))h_k,
+  lambda_(k,p)=2*pi*zeta(2k+1)Q_k(p).
+Thus the full prime feature family of fixed odd order is a sampled
+unitary orbit of one vector, with arithmetic sampling times lambda_(k,p).
+Because S is represented by the Jacobi matrix J in the cyclic basis,
+  U(lambda)=f_lambda(J),
+where
+  f_lambda(x)=1 for x>=1/2,
+  f_lambda(x)=
+    exp(i lambda log( (1/4)(-log(1-2x))^2 )) for 0<x<1/2.
+This is a Borel functional-calculus identity. U(lambda) belongs
+to W*(J), is unitary, and U(lambda)U(mu)=U(lambda+mu).
+No bounded-operator norm continuity at lambda=0 is claimed; the group
+is strongly continuous by dominated convergence.
 
-BX-04.193 — DEVILS_FINITE_STATE_GRAM_AND_DETERMINANT_LIMIT (!!)
-For any finite labelled family v_1,...,v_m in H_S, define
-  c_n(i)=<v_i,e_n>,
-  G_m(i,j)=<v_j,v_i>=sum_(n>=0)c_n(j)conj(c_n(i)).
-The finite-coordinate Gram is
-  G_m^(N)(i,j)=sum_(n=0)^N c_n(j)conj(c_n(i)).
-Then G_m^(N) is positive semidefinite and
-  G_m^(N)->G_m entrywise as N->infinity.
-For fixed m, determinant is continuous in the matrix entries, so
-  det G_m^(N)->det G_m.
-If v_1,...,v_m are linearly independent, det G_m>0, hence
-  det G_m^(N)>0 for all sufficiently large N.
-If they are dependent, det G_m=0 and det G_m^(N) tends to zero.
-This gives an exact eventual finite-determinant certificate for
-each fixed independent family, but no effective cutoff or
-denominator/height bound without quantitative coefficient-tail
-estimates. It links the Apéry/KINGS finite-rank and Gram-determinant
-readouts to the common cyclic basis.
+BX-04.196 — DEVILS_GP_CHARACTERISTIC_GRAM_AS_UNITARY_ORBIT (!!)
+For fixed k define the spectral probability measure of log X_P
+in h_k:
+  dsigma_k(t) is the pushforward of
+    y^(2k)dy/[I_k(e^y+1)]
+  under t=log(y^2/4).
+Then
+  <g_(k,p),g_(k,q)>
+    =<U(lambda_p-lambda_q)h_k,h_k>
+    =int_R exp(i(lambda_p-lambda_q)t) d sigma_k(t)
+    =Phi_k(lambda_p-lambda_q),
+with the conjugation orientation adjusted to the chosen
+inner-product convention. Hence the GP Mellin Gram is precisely
+the positive-definite characteristic kernel of the unitary orbit.
+The prime labels enter only through the arithmetic time differences.
+For cross-order k,l, the base vectors differ, but the same ambient
+unitary group U(lambda)=X_P^(i lambda) acts on their common prime
+reducing subspace; the cross-order Gram is a matrix coefficient
+between h_k and h_l.
+This gives a single dynamical realization of all prime Mellin features.
 
-BX-04.194 — DEVILS_JACOBI_RESOLVENT_CONTINUED_FRACTION_FACE (!)
-The scalar cyclic resolvent
-  m(z)=< (I+zS)^(-1)e_0,e_0>
-is the Stieltjes transform of the normalized measure mu_1/(2 log 2).
-Its Jacobi representation is the convergent limit of finite
-continued-fraction approximants determined by the recurrence
-coefficients (a_n,b_n). Equivalently, its Taylor coefficients are
-the normalized moments m_n/(2 log 2).
-The associated finite Jacobi truncations provide rational
-approximants. The moment-series error for |z|<1 is bounded by
-  |z|^(N+1)/(1-|z|).
-This is the canonical scalar spectral readout of the DEVILS MASA.
-The continued-fraction convergents are finite-dimensional spectral
-approximants; no rate beyond the stated moment-series estimate is
-claimed for arbitrary off-diagonal state kernels.
+BX-04.197 — DEVILS_JACOBI_RESOLVENT_PHASE_MIXED_KERNEL (!!)
+Since X_P=f(S) on P H_S and S is represented by J, the mixed
+operator
+  (I+zS)^(-1) U(lambda)
+is exactly the Borel functional calculus of J with symbol
+  (1+zx)^(-1) f_lambda(x).
+For h_k,h_l in P H_S define
+  K_(k,l)(z,lambda)
+   =< (I+zS)^(-1) U(lambda)h_l,h_k>.
+This is analytic in z off (-infinity,-1] and continuous in lambda;
+for |z|<1 it has the absolutely convergent expansion
+  K_(k,l)(z,lambda)
+   =sum_(n>=0)(-z)^n
+      <S^n U(lambda)h_l,h_k>.
+For k=l and lambda=lambda_p-lambda_q it recovers the GP
+characteristic Gram at z=0. Its z-derivatives recover mixed
+Jacobi moments while its lambda-Fourier transform recovers the
+unitary-orbit spectral measure. This is the joint arithmetic/spectral
+receiver, with no operator perturbation required.
 
-NEW CROSS-BRANCH INTERCONNECTION
-1. The weekly Christoffel determinant-root identity (Week 12) now
-   has a direct home in the common cyclic polynomial system.
-2. Apéry-anchored rank and KINGS support-rank can be compared with
-   finite state-Gram determinants through BX-04.193.
-3. KQ/GP/HVR moment reconstruction is represented by the Jacobi
-   matrix and its continued-fraction resolvent.
-4. Prime and SOLOBOLO finite Gram blocks can be approximated in one
-   common polynomial coordinate system.
-These are representation links. Equality with the historical
-Christoffel determinant, Apéry rank or FDSP2 receiver requires the
-corresponding native feature maps and normalizations.
+BX-04.198 — DEVILS_STATE_CHANGE_RANK_ONE_RESOLVENT_IDENTITY (!)
+For a fixed bounded self-adjoint S and vectors u,v, changing the
+state does not perturb S. If a separate rank-one operator perturbation
+is introduced,
+  S_tau=S+tau |u><u|,
+then whenever the resolvents exist the exact Krein/Woodbury identity is
+  (S_tau-wI)^(-1)
+   =R(w)
+    - tau R(w)|u><u|R(w)/
+       (1+tau<u,R(w)u>),
+  R(w)=(S-wI)^(-1).
+This supplies a legitimate optional bridge for controlled changes
+of the spectral generator. It is not the native prime phase evolution;
+that evolution is the unitary orbit in BX-04.195. The distinction
+between state change and operator perturbation is retained.
+
+NEW CROSS-INFERENCE
+The prime phase family is a single one-parameter unitary orbit in
+the common Jacobi MASA. Therefore:
+  * GP Mellin kernels are positive-definite group-character kernels;
+  * KINGS polynomial values Q_k(p) are sampling times;
+  * FDSP2 adjacent-degree identities give exact relations between
+    sampling times;
+  * OZI/UPSF receivers measure correlations along the orbit;
+  * the Jacobi resolvent supplies an additional spectral coordinate.
+The unresolved arithmetic task is to transfer the raw FDSP2/OZI
+receiver into this unitary-orbit coefficient system with exact
+normalization and progression projections.
 
 OPEN BOUNDARIES
-1. Quantitative tail estimates for c_n(k,p) and d_n(r) are missing.
-2. The exact raw FDSP2/OZI to Mellin-feature map remains open.
-3. The common prime carrier is not identified with OZI_UPSF's frozen
-   master analysis operator.
-4. The arithmetic reduced Wronskian is not identified with the
+1. Exact source-space identification with OZI_UPSF remains open.
+2. Uniform cross-order unitary-orbit estimates are not established.
+3. No algebraic independence conclusion follows from positive
+   definiteness of the characteristic kernel.
+4. The arithmetic reduced Wronskian remains distinct from the
    spectral Wronskian.
-5. The GGH noncommutative response representation still needs an
-   explicit intertwiner.
+5. The GGH noncommutative response model remains without an explicit
+   intertwiner to the prime MASA representation.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
 
-ROUND 23 STATUS
-New BX: BX-04.192 through BX-04.194.
-Correction to BX-04.187 normalization recorded.
+ROUND 24 STATUS
+New BX: BX-04.195 through BX-04.198.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 194 BX, WX count 3.
+Cumulative register: 198 BX, WX count 3.
 Remaining WX endpoints: 3
