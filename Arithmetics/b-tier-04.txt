@@ -10374,3 +10374,106 @@ The value and existence of a nonzero limiting root frequency are
 outside this representation result. No new CX, Lean or CI action,
 formal certification, or claim of literature novelty.
 Remaining WX endpoints: 3
+
+ROUND 44 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+TOPIC: GENERALIZED_GP root order and positivity
+Dependency: BX-04.275 and BX-04.277–278. The register keeps the
+direction V_(s,r) from r to s and the frequency d_s-d_r.
+No new CX. No unweighted density limit is assumed to exist.
+
+BX-04.279 — DEVILS_SIMULTANEOUS_ORIENTATION_OF_CONVERGENT_FREQUENCIES (!)
+For each root r put
+  d_r(m)=m H_mu_r(0,m)/log_2 m,    m=2,3,...
+  h_r=limsup_m d_r(m)=limsup_m N_r(m)/log_2 m in [0,1].
+The equality and bound follow from BX-04.278. Order the roots
+lexicographically by (h_r,r), breaking ties by numerical prime value.
+This is one total order, definable already in ZF. For EVERY pair
+for which the ordinary signed limit exists,
+  omega_(s,r)=lim_m(d_s(m)-d_r(m))=h_s-h_r.
+Indeed d_s(m)=d_r(m)+omega_(s,r)+o(1), so taking limsups proves
+the identity even if the two individual limits fail to exist.
+Every such transfer oriented from a lower to a higher root in this
+order has nonnegative frequency. It has strictly positive frequency
+exactly when the two scores differ. A tie-break changes no score.
+For pairs lacking this limit, the difference of limsups is only
+an auxiliary number. It does not supply the missing limit.
+In particular, distinct upper densities give a nonzero frequency
+only with convergence of the signed difference.
+
+If the stronger goal is liminf_m(d_s(m)-d_r(m))>=0 for every
+forward pair, define r <=_* s by this inequality. This is a preorder
+by addition and superadditivity of liminf. A compatible total order
+exists exactly when every pair is comparable, equivalently no pair
+satisfies liminf(d_s-d_r)<0<limsup(d_s-d_r). Necessity is direct.
+For sufficiency, quotient by mutual comparison, order the classes
+by <=_* and break ties numerically. This differs from demanding
+pointwise order at every cutoff. No well-order theorem is needed.
+
+BX-04.280 — DEVILS_EXACT_GP_ROOT_ORDER_REVERSAL_5_11 (!!)
+At fixed m one can sort by (d_r(m),r), but a single ordering cannot
+make all forward frequencies nonnegative at every cutoff. Write
+  S_r(m)=(log_2 m)d_r(m)=sum_(q in fibre r) m/(m+q).
+For a tail beginning at Q, the bound q_(n+1)>2q_n gives a strict
+upper bound 2m/Q. The primes 5 and 11 are roots since their orders
+of 2 are 4 and 10, whereas every output has odd prime order.
+Their chains begin
+  5 -> 31 -> F(31),      11 -> 23 -> 47.
+Indeed 2^5-1=31, 2^11-1=23*89, 2^23-1=47*178481.
+The last factor 47 is minimal by the order bound. F(31)>=187
+since its only candidates below 187 are 63 and 125, both composite.
+
+At m=2 the following rational bounds give S_5>S_11:
+  S_5(2)  >= 2/7 + 2/33 > 34/100,
+  S_11(2) <  2/13 + 2/25 + 4/47 < 32/100.
+At m=32 the reverse inequality holds:
+  S_11(32) >= 32/43 + 32/55 + 32/79 > 173/100,
+  S_5(32)  <  32/37 + 32/63 + 64/187 < 172/100.
+Division by log_2 m preserves each comparison. The raw counts also
+reverse: (N_5(5),N_11(5))=(1,0) and (N_5(23),N_11(23))=(1,2).
+These finite reversals decide neither eventual order nor the sign
+or existence of the limiting difference.
+
+Even at a fixed m the ascending order need not be a well-order.
+Here 0<d_r(m)<2m/(r log_2 m) and roots are unbounded. For example
+each prime 3 or 5 mod 8 is a root since 2 is a nonsquare there and
+any output has odd order. If P is the product of a finite list of
+odd roots, 4P-1 is 3 mod 8, hence has a prime factor 3 or 5 mod 8
+(products of residues 1 and 7 stay in that subgroup). This prime
+does not divide P and supplies a new root.
+Thus there is no least score at fixed m. Choice cannot turn this
+particular ascending order into an increasing enumeration by N.
+
+BX-04.281 — DEVILS_ORIENTED_TRANSFER_AND_POSITIVE_COMMUTATOR_FORM (!)
+For a bounded real score b_r (either h_r or the fixed-scale d_r(m))
+let D=diag(b_r) on ell^2(roots). Use the Hilbert-Schmidt space of
+root matrices and its orthonormal units E_(s,r). The full transfers
+V_(s,r) have the same multiplication and adjoint laws by BX-04.277,
+but an infinite-depth transfer need not itself be Hilbert-Schmidt.
+The bounded self-adjoint operator L=[D, . ] on root matrices satisfies
+  L E_(s,r)=(b_s-b_r) E_(s,r).
+Its restriction to the closed span of the forward units is positive
+semidefinite when ordered by (b_r,r), by the diagonal formula.
+This span is generally not closed under adjoints. On the full space
+both signs occur whenever two scores differ, since E_(s,r)*=E_(r,s).
+Thus L is positive on the full space iff all scores coincide.
+The infinitesimal generator of conjugation by exp(i t D) is iL,
+which is skew-adjoint. Positivity here concerns L on the oriented
+space, not iL. An order-independent positive full-space observable is
+  <L^2 C,C>_HS = ||[D,C]||_HS^2
+               = sum_(s,r) |b_s-b_r|^2 |C_(s,r)|^2.
+This loses direction. A permutation of the root basis merely
+unitarily conjugates the original operators and preserves Gram
+positivity, spectra and any zero frequency.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 44 STATUS
+New paper entries BX-04.279 through BX-04.281. A single order
+orients every existing signed limit. The universal finite-cutoff
+ordering is refuted. Strict asymptotic separation remains outside
+this result. No Lean execution, CI submission or evidence promotion.
+Remaining WX endpoints: 3
