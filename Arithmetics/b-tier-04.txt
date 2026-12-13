@@ -9998,103 +9998,135 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 28 — 2026-12-13
+ROUND 29 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: GP-ENDPOINT SPECTRAL FILTER / LOCALIZATION COST / INFINITE PACKETS
+MODE: SUMMABLE-PACKET TRUNCATION-LOCALIZATION
 
-BX-04.205 — DEVILS_GP_ENDPOINT_SPECTRAL_LOCALIZATION (!!)
-On the prime reducing subspace P H_S, put
-  T=log X_P, X_P=Y^2/4, Y=-log(1-2S),
-  h_k=Y^k/sqrt(I_k), I_k=Gamma(2k+1)eta(2k+1).
-Then ||h_k||=1. Let E_T be the spectral projection of T and
-  I_eps=[1-eps,1+eps],
-  m_k(eps)=||E_T(I_eps)h_k||^2,
-  xi_(k,eps)=E_T(I_eps)h_k/sqrt(m_k(eps)).
-For eps>0, m_k(eps)>0. This is a canonical filtered state obtained
-from the GP prime base vector, not an independently chosen vector.
-It satisfies ||xi||=1 and
-  ||(T-I)xi||<=eps.
-For U(lambda)=exp(i lambda T),
-  |<U(lambda)xi,xi>-exp(i lambda)|<=|lambda|eps.
-This is the spectral-projection form of BX-04.200/201.
+CORRECTION:
+The finite weighted second-frequency moment in BX-04.207 is
+sufficient but not necessary for infinite weighted phase-Gram
+approximation. A two-scale argument (finite head localization plus
+summable tail control) works for every countable frequency family
+with finite total weight, even when the global weighted second
+moment diverges.
 
-BX-04.206 — DEVILS_LOCALIZATION_SUCCESS_PROBABILITY (!!)
-The spectral density of T=log X_P in h_k is
-  rho_k(t)=y(t)^(2k+1)/
-       [2 I_k(exp(y(t))+1)],
-  y(t)=2 exp(t/2).
-It is continuous and strictly positive near t=1. Therefore
-  m_k(eps)=int_(1-eps)^(1+eps)rho_k(t)dt
-           =2 rho_k(1)eps+O(eps^3),
-where
-  rho_k(1)=(2 sqrt(e))^(2k+1)/
-       [2 I_k(exp(2 sqrt(e))+1)].
-The projection E_T(I_eps) is a contraction whose success probability
-on the initial state h_k is exactly m_k(eps). To achieve phase error
-at most delta for |lambda|<=Lambda, choose eps<=delta/Lambda.
-Then the success probability is asymptotically
-  m_k(eps) ~ 2rho_k(1)delta/Lambda.
-Thus precision and postselection cost obey an inverse-frequency
-tradeoff. The normalized state has amplification factor
-m_k(eps)^(-1/2); this diverges as eps->0. No bounded operator
-implements exact point evaluation on the original L2 space.
-
-BX-04.207 — DEVILS_INFINITE_WEIGHTED_PHASE_PACKET_BOUND (!!)
-Let (lambda_i) be a finite or countable real frequency family and
-w_i>=0 with sum_i w_i=1 and finite second moment
-  M_2=sum_i w_i lambda_i^2<infinity.
-For the same localized state xi_(k,eps), define weighted Gram
-matrices/operators
-  G_eps(i,j)=sqrt(w_iw_j)
-       <U(lambda_i)xi,U(lambda_j)xi>,
-  G_raw(i,j)=sqrt(w_iw_j)exp(i(lambda_i-lambda_j)).
-Then
-  |G_eps(i,j)-G_raw(i,j)|
-       <=eps |lambda_i-lambda_j|.
-The difference is Hilbert-Schmidt and
+BX-04.208 — DEVILS_SUMMABLE_WEIGHTED_PHASE_GRAM_LIMIT (!!)
+Let I be countable, w_i>=0, W=sum_i w_i<infinity, and lambda_i
+be arbitrary real frequencies, with no global moment assumption.
+Let T be self-adjoint, and let xi_eps be unit vectors satisfying
+  ||(T-I)xi_eps||<=eps.
+Put U(lambda)=exp(i lambda T), and define feature operators
+  V_eps e_i=sqrt(w_i)U(lambda_i)xi_eps,
+  V_raw e_i=sqrt(w_i)exp(i lambda_i)xi_eps
+from ell2(I) to H. Both are Hilbert-Schmidt, with
+  ||V_eps||_HS=||V_raw||_HS=sqrt(W).
+Their Gram operators are
+  G_eps=V_eps^*V_eps,
+  G_raw=V_raw^*V_raw.
+For any finite F subset I, let
+  W_F=sum_(i in F)w_i,
+  M2_F=sum_(i in F)w_i lambda_i^2,
+  tau_F=W-W_F.
+Let V_eps,F and V_raw,F be the head operators, extended by zero
+on F^c. On F,
+  ||(U(lambda_i)-exp(i lambda_i)I)xi_eps||
+      <=eps |lambda_i|,
+so
+  ||V_eps,F-V_raw,F||_HS<=eps sqrt(M2_F).
+Using
+  ||A^*A-B^*B||<= (||A||+||B||)||A-B||,
+we obtain
+  ||G_eps,F-G_raw,F||_op
+      <=2 sqrt(W_F) eps sqrt(M2_F).
+The tail comparison gives
+  ||G_eps-G_eps,F||_op
+      <=2 sqrt(W) sqrt(tau_F),
+and the same bound for the raw Gram. Therefore
   ||G_eps-G_raw||_op
-   <=||G_eps-G_raw||_HS
-   <=2eps sqrt(M_2).
-Proof:
-  sum_ij w_iw_j |lambda_i-lambda_j|^2
-   =2(M_2-M_1^2)<=2M_2,
-so the sharper bound sqrt(2)eps sqrt(M_2) is valid; the
-recorded 2eps sqrt(M_2) is a simpler valid bound.
-The result extends from finite packets to countable packets by
-Hilbert-Schmidt convergence. Hence the finite-packet bridge extends
-to an infinite weighted receiver whenever the weighted frequency
-second moment is finite. For unbounded FDSP2 frequencies, this is a
-real summability requirement, not automatic.
+    <=2 sqrt(W_F) eps sqrt(M2_F)
+       +4 sqrt(W) sqrt(tau_F).
+Choose an increasing finite exhaustion F_N with tau_F_N->0.
+For each N choose eps_N>0 so that
+  2 sqrt(W_F_N) eps_N sqrt(M2_F_N)->0
+(with arbitrary eps_N if M2_F_N=0). Then
+  ||G_eps_N-G_raw||_op->0.
+Thus every summable weighted frequency packet admits a common
+localized-state approximation to its raw phase Gram, even if
+sum_i w_i lambda_i^2=infinity. The proof uses Hilbert-Schmidt
+tail control and finite-head localization. It does not give a
+uniform rate unless the tail and finite-head frequency growth are
+quantified.
+
+BX-04.209 — DEVILS_EXPLICIT_ERROR_BUDGET_AND_SCHEDULE (!)
+For target operator-norm error delta>0, choose a finite head F with
+  4 sqrt(W) sqrt(tau_F)<=delta/2.
+If M2_F>0, choose
+  eps<=delta/[4 sqrt(W_F M2_F)].
+Then
+  ||G_eps-G_raw||_op<=delta.
+The GP endpoint spectral filter has success probability
+  m_k(eps)=2rho_k(1)eps+O(eps^3).
+Therefore the required accuracy is achieved with an explicit
+two-resource budget:
+  tail mass tau_F controls packet truncation;
+  localization width eps controls finite-head phase error;
+  filter success probability controls state-preparation cost.
+This schedule is valid for arbitrary summable weights. Its
+computational efficiency depends on the actual tail decay and
+the finite-head frequency second moment.
+
+BX-04.210 — DEVILS_OZI_RECEIVER_ABSTRACT_SUMMABLE_TRANSFER (!)
+Suppose the frozen OZI_UPSF receiver has a countable labelled
+coordinate family with nonnegative summable weights w_i and
+arithmetic frequencies lambda_i, and its target second-order
+Gram is exactly the raw phase Gram G_raw (or a specified bounded
+compression of it). Then BX-04.208 supplies finite-head localized
+Mellin Gram operators converging in operator norm to that target.
+If the OZI receiver includes additional progression projections,
+matrix weights or a nontrivial analysis operator, these must be
+included in the feature map before applying the theorem.
+The source audit must verify:
+  (i) exact coordinate labels and frequency normalization;
+  (ii) total weight W<infinity or a trace-class frame bound;
+  (iii) equality of the raw target Gram with the OZI block;
+  (iv) compatibility of the projection/compression.
+No claim is made here that the frozen OZI_UPSF master is already
+identified with this abstract phase Gram. This is the precise
+conditional transfer statement and source-adapter checklist.
 
 NEW STRUCTURAL CONSEQUENCE
-The raw FDSP2/OZI phase receiver can be approximated using spectral
-filters applied to the original GP prime base vector. For an infinite
-packet, the exact condition is a finite weighted second frequency
-moment. The approximation error is O(eps sqrt(M_2)), while the
-filter success probability is O(eps). This makes the accuracy-cost
-tradeoff explicit and connects GP state preparation, OZI weighted
-Gram receivers and FDSP2 frequency growth.
+The DEVILS phase receiver no longer needs a global weighted
+second-frequency moment. Summability of the packet weights suffices
+for operator-norm convergence by finite-head localization and
+tail truncation. This removes a potentially severe obstruction for
+rapidly growing FDSP2/KINGS frequencies. The remaining difficulty
+is source identification and quantitative efficiency, not existence
+of an abstract approximation scheme.
 
 OPEN BOUNDARIES
-1. Establish the weighted second-frequency-moment condition for the
-   actual frozen OZI_UPSF packet weights, or derive an alternative
-   tail truncation plus localization scheme.
-2. Identify the resulting weighted Mellin Gram with the frozen
-   OZI_UPSF master analysis operator, including its progression
-   projections and normalization.
-3. Identify the arithmetic reduced Wronskian with the common
-   spectral Wronskian or a controlled positive Gram minor.
-4. Construct the GGH noncommutative response intertwiner.
+1. Read the frozen OZI_UPSF source coordinates and verify that its
+   second-order block is the raw weighted phase Gram/compression
+   required by BX-04.210.
+2. Prove total weight/trace-class control for the actual source
+   coordinates, if not already part of its isometry theorem.
+3. Derive useful quantitative tail rates for the actual weights.
+4. Preserve the NEG integer multiplier g_k versus the uncompressed
+   FDSP2/KINGS phase normalization.
+5. Arithmetic/spectral Wronskian identification and GGH
+   noncommutative intertwiner remain open.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-The four items above are sub-obligations of WX-04.03; no new WX added.
+The OZI source-adapter checklist is a sub-obligation of WX-04.03.
+No new WX added.
 
-ROUND 28 STATUS
-New BX: BX-04.205 through BX-04.207.
+ROUND 29 STATUS
+New BX: BX-04.208 through BX-04.210.
+Correction: BX-04.207 is sufficient but not necessary; BX-04.208
+is the stronger summable-weight theorem.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 207 BX, WX count 3.
+Cumulative register: 210 BX, WX count 3.
 Remaining WX endpoints: 3
