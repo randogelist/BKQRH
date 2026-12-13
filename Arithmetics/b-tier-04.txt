@@ -9998,121 +9998,131 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 37 — 2026-12-13
+ROUND 38 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: CRITICAL MELLIN TAIL / FOUR-CORNER GRAM TRANSFER
+MODE: FOUR-CORNER INNOVATION / RIESZ READOUT INTEGRATION
 
-BX-04.245 — DEVILS_5_OVER_4_TAIL_TO_LOCAL_MELLIN_BOUND (!!)
-Let nu_j^0 be finite complex measures on [0,1], with cumulative
-  V_j(t)=nu_j^0([0,t]).
-Assume for every eta in (0,1/4) there is C_eta independent of j
-such that
-  |V_j(t)|<=C_eta t^(5/4-eta), 0<t<=1.
-For alpha=(s-3)/2 and Re(s)>1/2, Stieltjes integration by parts
-gives
-  F_j^0(s)=int_(0,1]t^alpha dnu_j^0(t)
-   =V_j(1)-alpha int_0^1 t^(alpha-1)V_j(t)dt,
-provided the endpoint convention includes any atom at 1 in V_j(1).
-The lower boundary term vanishes because
-  Re(alpha)+5/4-eta=(Re(s)-1/2)/2-eta>0
-when eta<(Re(s)-1/2)/2.
-Consequently
-  |F_j^0(s)|
-   <=C_eta[1+|alpha|/
-        (Re(alpha)+5/4-eta)]
-uniformly in j on compact subsets of Re(s)>1/2, after choosing
-eta below the compact's half-plane margin. Hence
-  sup_j integral_K |F_j^0(s)|^2 dA(s)<infinity
-for every compact K subset Re(s)>1/2.
-This is the exact analytic implication from a uniform centered
-5/4 cumulative tail to the critical local-L2 receiver. It is
-consistent with the existing BX-05 criterion in the Strong KGRH
-dossier; it does not prove the uniform cumulative-tail hypothesis.
+BX-04.249 — DEVILS_SELECTED_CHANNEL_SCHUR_INNOVATION (!!)
+Let H be a Hilbert space, X:C^m->H and y_1,...,y_r in H.
+Write A=X^*X, C=X^*Y, B=Y^*Y for the finite family map
+Y:C^r->H. The four-corner Gram is
+  G=[[A,C],[C^*,B]]=[X Y]^*[X Y]>=0.
+Let A^dagger be the Moore-Penrose inverse on the finite-dimensional
+support. Then Ran(C) is contained in Ran(A), and the orthogonal
+projection onto Ran(X) is P_X=X A^dagger X^*. The residual/innovation
+Gram is exactly
+  S_Y=B-C^*A^dagger C
+    =Y^*(I-P_X)Y >=0.
+For a selected unit direction e in C^r,
+  e^*Be
+   =||P_XYe||^2+|| (I-P_X)Ye||^2,
+  e^*S_Ye=||(I-P_X)Ye||^2.
+Thus the selected channel decomposes into its part explained by
+the existing OZI graded channels and its orthogonal innovation.
+The identity is exact and is the finite-dimensional Schur-complement
+form of the four-corner Gram. Positivity gives S_Y>=0 but supplies
+no upper bound tending to zero. A critical receiver defect-zero
+claim is exactly the additional assertion e^*S_Ye->0 for the
+selected Gauss direction, with the appropriate source normalizations.
+This identifies the mathematical meaning of the source dossier's
+four-corner defect without inventing its unrecovered frozen blocks.
 
-BX-04.246 — DEVILS_MATRIX_MEASURE_BOUNDARY_GAP (!!)
-For the AHVR matrix measure M_q^Lambda, positivity gives
-  |g^*M(E)e_0|
-    <=(g^*M(E)g)^(1/2)(e_0^*M(E)e_0)^(1/2),
-and the total variation bound
-  ||nu_(q,a,L)^Lambda||_TV<=C_Lambda
-uniformly in q,a. This yields only
-  |V_(q,a,L)(t)|<=C_Lambda,
-not the required decay O(t^(5/4-eta)) as t->0.
-The atom structure t=n^-2 gives
-  V(t)=sum_(n>=t^(-1/2),(n,q)=1)
-       Lambda(n)f(n)n^-3
-       - (r/2)t
-with the correct tail orientation after fixing the cumulative
-convention. Absolute values alone give a bound of order
-  sum_(n>=t^(-1/2))log(n)n^-3=O(t log(1/t)),
-which is weaker than t^(5/4-eta) for small t. Oscillatory
-cancellation in the Gauss polynomial phase is essential.
-Therefore matrix positivity and finite total variation cannot
-close the critical 5/4 tail. The selected Gauss-directional
-cancellation remains the substantive estimate.
+BX-04.250 — DEVILS_FOUR_CORNER_ISOMETRY_COMPATIBILITY_CRITERION (!!)
+Suppose a source four-corner Gram G_X is formed from graded vectors
+and a target four-corner Gram G_Y from their proposed images.
+Equality G_X=G_Y on every finite packet is necessary and sufficient
+for the linear map sending each source vector to its target vector
+to extend to an isometry between the closures of their spans.
+Necessity follows by preservation of all pairwise inner products.
+For sufficiency, equality of Gram matrices makes the map
+well-defined on finite linear combinations (zero-norm relations
+are preserved) and norm-preserving; it extends by completion.
+If the source/target are graded by projections P_j, the isometry
+intertwines grading iff the corresponding cross-grade Gram blocks
+are preserved and the projection actions agree on the algebraic
+generators. This is the exact finite-packet criterion needed to
+instantiate the conditional four-corner master transport theorem.
+The native OZI source four-corner blocks are not reconstructed in
+this round; the criterion is a reusable abstract endpoint.
 
-BX-04.247 — DEVILS_FOUR_CORNER_GRAM_CONDITIONAL_TRANSPORT (!!)
-Let H_src be a Hilbert source space carrying the frozen graded
-OZI channels and let H_tar be the DEVILS critical Mellin feature
-space. Suppose a source map J on the selected Gauss/trivial
-subspace satisfies the exact four-corner Gram identities:
-  <Jx_i,Jx_j>_(H_tar)=<x_i,x_j>_(H_src)
-for all vectors in a dense algebraic core of the selected channel.
-Then J extends uniquely to an isometry on the closure of that
-source subspace. For any bounded readout A_tar on H_tar, the
-transported source readout is J^*A_tar J, and its norm is at most
-||A_tar||. If the frozen OZI second-order receiver is represented
-by A_tar=R_tar^*R_tar and J intertwines the grading projections,
-then
-  ||R_tar Jx||^2=<x,J^*R_tar^*R_tar Jx>
-is exactly the source four-corner Gram energy.
-This is the precise conditional content needed from the
-BX-OS18-AE/AF/AG four-corner transport theorem. The hypothesis
-is a packet-specific source embedding with exact cross-channel
-Gram preservation; the abstract extension theorem does not
-construct that embedding or prove its uniformity along conductors.
+BX-04.251 — DEVILS_RIESZ_SINGLE_CHANNEL_ZERO_MEASURE_ADAPTER (!!)
+The UNIVERSAL_SINGLE_CHANNEL_RIESZ_SPECTRAL_RESOLVENT source in
+attack-on-stokes/langlands-assembly gives an independent analytic
+readout of completed-function zeros. For a retained datum lambda,
+its fixed arithmetic channel has an exact Mellin multiplier
+  H_c(z)=(2^(c+z)-1)/(c+z), c=1/4,
+  K_3(s)=6/[s(s+1)(s+2)(s+3)],
+with H_c nonzero on Re z>=0. The integer arithmetic transform
+satisfies
+  L_lambda(z)=H_c(z)K_3(1/2+z)
+       D_lambda(1/2+z)+G_lambda(z),
+where G_lambda is holomorphic on the source's stated domain
+Re z>Delta_lambda-1. Hence its right-half-plane poles encode
+zero displacement, and its holomorphy abscissa equals the
+spectral defect Delta_lambda under that source's retained
+analytic realization. Under RH, its Abel residues recover
+critical-line zero multiplicities and its scaled boundary
+densities converge vaguely to a positive atomic zero measure.
+This is a distinct single-channel Riesz representation, not
+automatically the same as the KINGS Gauss/trivial matrix measure
+or the OZI second-order receiver. Its value for DEVILS is to add
+a fixed-kernel zero-readout interface with explicit nonvanishing
+multiplier and a polynomial conditioning bound.
 
-BX-04.248 — DEVILS_CRITICAL_RECEIVER_MINIMAL_OBLIGATION (!!)
-The critical receiver can be reduced to the following single
-source-faithful statement for the selected sequence (q_j,a_j):
-  sup_j sup_(s in K)
-    | int t^((s-3)/2)dnu_j^0(t) | < infinity
-for every compact K subset Re(s)>1/2,
-or the corresponding local-area L2 bound if that is the native
-endpoint. It suffices to establish either:
-  (A) uniform centered cumulative tail
-      |nu_j^0([0,t])|<=C_eta t^(5/4-eta);
-  (B) a direct packet-specific OZI second-order receiver estimate
-      after a proven source embedding J_j.
-The existing finite Fourier/Gauss transform, matrix-measure
-positivity, prime-power holomorphic correction, pole subtraction
-and finite four-corner Gram do not by themselves imply (A) or (B).
-This is the single arithmetic/analytic bottleneck; no further
-abstract operator-algebra enlargement is needed to state it.
+BX-04.252 — DEVILS_RIESZ_KGRH_CROSSWALK_FIREWALL (!!)
+The Riesz single-channel transform and the KINGS/AHVR centered
+fractional Mellin transform are both arithmetic Dirichlet readouts,
+but their kernels differ:
+  Riesz: finite cubic cutoff response, fixed ratio-2 channel,
+         Omega(v), H_c(z)K_3(1/2+z);
+  KINGS/AHVR: matrix-measure atoms n^-2, Mellin power
+         t^((s-3)/2), principal coefficient r/(s-1).
+They can be compared through their common logarithmic-derivative
+and zero-divisor data only after matching the underlying completed
+function, Euler factors, archimedean corrections and normalization.
+The Riesz source gives a route from a single arithmetic series to
+zero-location data without reconstructing the OZI four-corner
+operator. Conversely, it does not prove the selected Gauss-direction
+5/4 tail or the KINGS critical local-L2 estimate. Keep the two
+readout interfaces distinct in DEVILS.
 
 NEW CROSS-INFERENCE
-The critical bridge has now been reduced to a sharp separation:
-  algebraic layer: exact finite Gauss transform and four-corner
-                   Gram transport, conditionally isometric;
-  measure layer: exact centered Mellin transform and prime-power
-                 correction;
-  analytic layer: uniform 5/4 cumulative cancellation.
-The first two layers are source-registered. The third is the
-remaining nontrivial estimate. Positivity supplies bounded total
-variation but not the needed small-t cancellation.
+The four-corner construction now has a precise innovation
+interpretation:
+  total selected energy
+    = OZI-explained projection energy
+      + orthogonal critical innovation.
+The exact Gram/isometry criterion says what must be preserved
+to transport this decomposition. The zero-innovation limit is
+not implied by positivity; it is the missing estimate.
+In parallel, the Riesz single-channel construction supplies an
+independent zero-spectrum readout. DEVILS therefore has two
+complementary analytic paths:
+  (A) matrix-measure/KINGS/OZI critical cross-channel;
+  (B) single-channel Riesz pole and residue readout.
+They may be cross-checked through a shared completed-function
+zero divisor, but neither substitutes for the other's open estimate.
+
+OPEN BOUNDARIES
+1. Recover the native OZI four-corner blocks and selected Gauss
+   vector normalization; estimate its Schur innovation.
+2. Prove the selected 5/4 cumulative cancellation or direct
+   critical local-L2 receiver bound.
+3. Identify the KINGS matrix-measure readout with the OZI frozen
+   second-order receiver.
+4. Match the Riesz single-channel and KINGS/AHVR completions
+   with all Euler/archimedean corrections.
+5. GGH noncommutative response intertwiner remains open.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-The selected Gauss critical 5/4 estimate remains a sub-obligation
-of WX-04.03; it is not counted as a new independent WX in the
-BKQRH Arithmetics register.
 
-ROUND 37 STATUS
-New BX: BX-04.245 through BX-04.248.
+ROUND 38 STATUS
+New BX: BX-04.249 through BX-04.252.
 No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. External source dossiers read-only; only BKQRH B-Tier
-register updated.
-Cumulative register: 248 BX, WX count 3.
+promotion. External source repositories read-only; only BKQRH
+B-Tier register updated.
+Cumulative register: 252 BX, WX count 3.
 Remaining WX endpoints: 3
