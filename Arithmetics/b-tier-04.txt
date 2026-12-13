@@ -9998,167 +9998,159 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 17 — 2026-12-13
+ROUND 18 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: CROSS-CARRIER GRAM AMALGAMATION
-Scope: derive exact feature-space bridges using existing ODD_ZETA GP
-Mellin frame, GAB common GP/SOLOBOLO carrier, KINGS spectral duality,
-and the existing MasterPackage GP/HVR/BKQR/Herglotz chain.
-No source repository other than this BKQRH B-Tier register is modified.
+MODE: COMMON GP–SOLOBOLO–PRIME CARRIER
+Purpose: construct an explicit measure-space embedding of the entire
+odd-zeta GP Mellin prime-frame family into the existing universal
+SOLOBOLO Hilbert space. This is a new exact bridge, not merely an
+abstract separable-Hilbert-space isomorphism.
 
-BX-04.163 — DEVILS_GP_MELLIN_PRIME_FEATURE_MAP (!!)
-For k>=1 define
-  dnu(x)=dx/[sqrt(x)(exp(2sqrt(x))+1)], x>0,
-  M(z)=int_0^infty x^z dnu(x)
-      =2^(-2z) Gamma(2z+1) eta(2z+1),
-  m_k=M(k)>0, dmu_k=x^k dnu/m_k.
-Then mu_k is a probability measure. Its logarithmic characteristic
-function is
-  Phi_k(tau)=int x^(i tau)dmu_k(x)=M(k+i tau)/M(k).
-For Q_k(p)=p^(3k-1)(p-1), z_k=zeta(2k+1), define
-  v_(k,p)(x)=x^(2 pi i z_k Q_k(p)).
-Then
-  <v_(k,p),v_(k,q)>_(L2(mu_k))
-     =Phi_k(2 pi z_k(Q_k(p)-Q_k(q))).
-This is an exact feature map from prime labels to the GP Mellin
-Hilbert space. It is the Mellin-smoothed phase Gram, not the raw
-rank-one phase Gram e(z_k(Q_k(p)-Q_k(q))). Evaluation at x=e
-recovers the raw phase pointwise, but point evaluation is not
-asserted to be a bounded functional on L2(mu_k).
-Source: ODD_ZETA_SERIOUS_CANDIDATE/B-Tier.txt, Sections 3–5.
-Its frame estimate and GKMTC receiver are recorded separately below.
+BX-04.167 — DEVILS_FERMI_MELLIN_BASE_MEASURE (!!)
+Start from the GP Mellin measure
+  dnu(x)=dx/[sqrt(x)(exp(2sqrt(x))+1)], x>0.
+Put y=2 sqrt(x). Then
+  dnu = dy/(exp(y)+1),
+  x^k dnu = 2^(-2k) y^(2k) dy/(exp(y)+1).
+Define the finite base measure
+  dnu_F(y)=dy/(exp(y)+1), y>0,
+and
+  I_k=int_0^infinity y^(2k)dnu_F(y)
+     =Gamma(2k+1) eta(2k+1).
+Then M(k)=2^(-2k)I_k and the normalized GP measure mu_k
+is the pushforward of y^(2k)dnu_F/I_k under x=y^2/4.
+This gives one common base measure for every odd-zeta order k,
+rather than a separate unrelated probability space for each k.
 
-BX-04.164 — DEVILS_GP_PRIME_FRAME_POLAR_ISOMETRY (!!)
-Use the ODD_ZETA_SERIOUS_CANDIDATE frame estimate: there is an explicit
-R_k<1 such that for every finitely supported c on primes,
-  (1-R_k)||c||_2^2
-   <= ||sum_p c_p v_(k,p)||_(L2(mu_k))^2
-   <= (1+R_k)||c||_2^2.
-Define V_k on c_00(P) by V_k c=sum_p c_p v_(k,p).
-The upper bound extends V_k boundedly to ell^2(P); the lower bound
-gives
-  (1-R_k)I <= S_k:=V_k^*V_k <= (1+R_k)I.
-Thus S_k is positive boundedly invertible. Its polar normalization
-  J_k=V_k S_k^(-1/2)
-satisfies exactly
-  J_k^*J_k=I.
-Hence J_k is an isometric embedding of the prime coefficient Hilbert
-space into L2(mu_k), with closed range. This is a derived consequence
-of the source frame inequality and functional calculus for positive
-invertible operators. It does not identify J_k with OZI_UPSF's frozen
-master isometry; that requires a concrete source-space intertwiner.
+BX-04.168 — DEVILS_ALL_ODD_ORDERS_COMMON_PRIME_FEATURES (!!)
+Let
+  lambda_(k,p)=2*pi*zeta(2k+1)*Q_k(p),
+  Q_k(p)=p^(3k-1)(p-1).
+In the single Hilbert space H_F=L2((0,infinity),dnu_F), define
+  f_(k,p)(y)
+    = y^k/I_k^(1/2) * (y^2/4)^(i lambda_(k,p)).
+Then ||f_(k,p)||=1 and for all k,l>=1 and primes p,q,
+  <f_(k,p),f_(l,q)>
+   = 2^(-2i(delta))
+      Gamma(k+l+1+2i delta)
+      eta(k+l+1+2i delta)
+      / sqrt(I_k I_l),
+  delta=lambda_(k,p)-lambda_(l,q),
+with the inner product linear in its first argument. For k=l this
+reduces exactly to the GP Mellin characteristic Gram
+  Phi_k(2*pi*zeta(2k+1)(Q_k(p)-Q_k(q))).
+For k!=l it supplies the cross-order Gram entries that were absent
+from the separate per-k carriers. The full finite Gram over any
+finite set of pairs (k,p) is PSD because it is an actual L2 Gram.
+This constructs a joint carrier for all odd-zeta orders; it does not
+prove rational independence or Haar independence across orders.
 
-BX-04.165 — DEVILS_KINGS_GP_HVR_SUPPORT_RANK_FACE (!!)
-For an admissible King code c and a(n)>=0 with sum a(n)/n^3<infinity,
-put
-  t_n=n^(-2), p_c(n)=W_c(n)n^(-3),
-  mu_(c,a)=sum_n a(n)p_c(n) delta_(t_n).
-Its moments and Herglotz transform are
-  m_r=int t^r dmu_(c,a),
-  F(z)=int (t-z)^(-1)dmu_(c,a).
-At each isolated atom t_n,
-  Res_(z=t_n)F(z)=-a(n)p_c(n).
-Thus the coefficient a(n) is recovered by the normalized residue
-relative to the a=1 reference measure. For the Hankel matrix
-  H_N=(m_(i+j))_(0<=i,j<=N),
-  rank H_N=min(N+1, #supp(mu_(c,a))).
-This is an exact arithmetic-support/Hankel-rank representation.
-The finite BKQR/Herglotz approximation also has the explicit bound
-  |F_mu(z)-F_N(z)| <= mu([0,1])/(4N dist(z,[0,1])^3)
-for N>=1, using Bernstein approximation of t->1/(t-z).
-These KH08/KH09 identities connect KINGS arithmetic support,
-Hankel rank, Herglotz residues and finite BKQR reconstruction.
-They do not identify this discrete measure with the continuous GP
-Mellin measure mu_k; a typed measure transform or coupling is needed.
+BX-04.169 — DEVILS_EXPLICIT_FERMI_TO_SOLOBOLO_ISOMETRY (!!)
+The universal SOLOBOLO carrier from GAB v36 is
+  H_S=L2((0,1), dx/(1-x)),
+  S=M_x, D=M_(-log x),
+  psi_r(x)=(-log x)^(r+1)/sqrt((2r+2)!).
+Define
+  x_s(y)=(1-exp(-y))/2, y>0.
+Then x_s maps (0,infinity) bijectively onto (0,1/2), and
+  dx_s/(1-x_s)=dy/(exp(y)+1)=dnu_F(y).
+Thus the map
+  (Jf)(x)=
+    f(-log(1-2x)), 0<x<1/2,
+    0,              1/2<=x<1,
+is an exact isometry H_F -> H_S. Its range is the closed reducing
+subspace L2((0,1/2),dx/(1-x)) for both S and D.
+The prime features therefore enter the SAME concrete Hilbert space
+that carries all SOLOBOLO vectors, by an explicit measure-preserving
+coordinate map. This is not an arbitrary Hilbert-space isomorphism.
 
-BX-04.166 — DEVILS_FINITE_GRAM_AMALGAMATION_CRITERION (!!)
-Let A in M_m(C), B in M_n(C) be positive semidefinite and C an
-m-by-n complex matrix. The block matrix
-  M=[[A,C],[C^*,B]]
-is positive semidefinite iff there exists a contraction K between
-the support Hilbert spaces of A and B such that
-  C=A^(1/2) K B^(1/2).
-Proof:
-If M>=0, its quadratic form gives
-  |x^* C y|^2 <= (x^*Ax)(y^*By)
-by positivity of the associated 2-variable quadratic polynomial.
-This defines a bounded sesquilinear pairing on
-Ran(B^(1/2)) x Ran(A^(1/2)) with norm at most one; it descends
-through the nullspaces and extends to the support closures, giving K.
-Conversely, if C=A^(1/2)KB^(1/2), ||K||<=1, then for all x,y,
-  x^*Ax+2 Re(x^*Cy)+y^*By
-  =||A^(1/2)x+K B^(1/2)y||^2
-    +|| (I-K^*K)^(1/2) B^(1/2)y ||^2 >=0.
-Therefore the block matrix is PSD.
-This is the exact finite-dimensional criterion for amalgamating two
-Gram carriers with a prescribed cross-Gram C. For three or more
-carriers, pairwise PSD blocks are insufficient; the full block Gram
-must be PSD (equivalently all finite principal quadratic forms).
-The theorem gives a concrete test for DEVILS cross-carrier maps:
-prime/GP, GP/SOLOBOLO, GP/HVR and projective/prime couplings.
+Under J, the common prime feature is
+  g_(k,p)(x)
+   = [(-log(1-2x))^k/sqrt(I_k)]
+     * ([(-log(1-2x))^2/4]^(i lambda_(k,p)))
+     * 1_(0,1/2)(x).
+It has norm one in H_S. All GP prime Gram and cross-order Gram
+identities are preserved exactly.
 
-CROSS-REPOSITORY INTERCONNECTIONS / EVIDENCE BOUNDARIES
-1. ODD_ZETA GP Mellin frame:
-   exact characteristic-function Gram; source dossier also records
-   R_k<1 Schur frame bounds and the GKMTC iff KGRH_WEAK receiver.
-   The latter is target-equivalent to odd-zeta irrationality on
-   cofinal factorial moduli, not an independent RH-style axiom.
-2. GAB v36:
-   one common Hilbert space for odd-weight SOLOBOLO moments;
-   unitary transport of GP positive-measure representation;
-   cyclic GP endpoint vector; two raw KINGS selectors on one state.
-   v37 adds GP coefficient-functional independence and a Wronskian
-   provider; v38 constructs a Plucker row state and nonzero reduced
-   Wronskian. Target contraction and arithmetic-row identification
-   remain open. No target closure is claimed.
-3. MasterPackage:
-   current source audit V19 exists (CurrentTopDownAuditV19.lean),
-   importing FrontierV11. Canonical GP/HVR equality is definitional
-   from one Hausdorff tower; HVR/derived-BKQR is theoremic.
-   The V19 source has genuine Herglotz semantics and explicit
-   coefficient-expansion/scaled-reciprocal-tail providers.
-   This source-level audit is not itself a terminal worker result.
-   Earlier README V16 description is stale relative to V19 source;
-   retain V16 history but use V19 as the latest inspected source audit.
-4. KINGS spectral arithmetic duality KH08–KH12:
-   normalized residues recover coefficients, Hankel rank recovers
-   support cardinality, and Bernstein finite BKQR reconstruction
-   has an explicit error. The literal marked-profile adapter is
-   not the raw Cauchy transform at integer marks; it is a typed
-   profile construction and must not be mislabeled analytic there.
-5. OZI_UPSF:
-   existing frozen master isometry remains a separate source object.
-   The exact GP prime-frame Gram/second-order receiver match and the
-   KINGS NEG/FDSP2 packet embedding remain explicitly open in the
-   odd-zeta dossier (OPTIONAL-WX02/03). BX-04.164 supplies a canonical
-   prime-to-GP isometry but does not close either source identification.
+BX-04.170 — DEVILS_PRIME_SOLOBOLO_CROSS_GRAM (!)
+For r>=0 and each prime feature g_(k,p), its exact cross-Gram
+against the SOLOBOLO vector psi_r is
+  <g_(k,p),psi_r>_(H_S)
+   = 1/sqrt(I_k(2r+2)!)
+     * integral_0^infinity
+       y^k [y^2/4]^(i lambda_(k,p))
+       [log(2/(1-exp(-y)))]^(r+1)
+       /(exp(y)+1) dy.
+The integral is absolutely convergent: near y=0 the logarithmic
+factor grows only as a power of |log y| while y^k is integrable;
+at infinity the denominator gives exponential decay and the
+logarithmic factor tends to (log 2)^(r+1).
+Hence the joint block matrix indexed by any finite selection of
+prime features and SOLOBOLO vectors is an exact positive Gram matrix.
+This is the explicit cross-Gram needed to amalgamate the two carriers.
+No closed form or nonvanishing estimate for each individual cross
+entry is claimed. The common-carrier construction itself is exact.
 
-NEW DEVILS SPIDER-WEB INSIGHT
-The three carrier kernels can now be organized by a sequence:
-  raw prime phases
-    -> GP Mellin characteristic kernel
-    -> bounded-below prime frame
-    -> canonical polar isometry
-    -> GP/SOLOBOLO common spectral carrier
-    -> canonical GP/HVR/derived-BKQR tower
-    -> Herglotz resolvent/readout.
-In parallel, KINGS discrete arithmetic measures contribute residue
-and Hankel-rank readouts. Fractalengine contributes finite projective
-Gram geometry. The finite Gram amalgamation criterion specifies exactly
-what cross-Gram must be supplied to join any two of these carriers.
-The full cross-project feature map and the OZI/UPSF identification
-remain open; positivity alone is not used as a substitute.
+BX-04.171 — DEVILS_COMMON_CARRIER_OPERATOR_COMPATIBILITY (!)
+The embedding J intertwines multiplication by y^2/4 on H_F with
+multiplication by
+  X_S(x)=(-log(1-2x))^2/4
+on the reducing subspace (0,1/2) of H_S. Consequently the GP Mellin
+phase multiplier x_orig^(i lambda) becomes X_S^(i lambda), a
+bounded unitary multiplication operator on that subspace.
+The SOLOBOLO shift S=M_x and degree operator D=M_(-log x) remain
+the original GAB operators on H_S. The prime phase multipliers are
+measurable functions of S on the reducing subspace (extended by 1
+on its orthogonal complement). Thus the prime observables and the
+SOLOBOLO S,D operators now act on one concrete Hilbert space.
+This is a common representation, not a claim that the prime
+multipliers equal powers of S or that the arithmetic and SOLOBOLO
+spectral measures coincide.
+
+CORRECTION / SCOPE FIREWALL
+1. The GP Mellin prime measure and the GAB GP endpoint measure are
+   not the same measure. Their exact common realization is obtained
+   by the Fermi base measure and the explicit embedding J above.
+2. The prime feature vectors lie in a reducing subspace of H_S.
+   The SOLOBOLO cyclic vector gamma_1 has full support; cyclicity
+   allows qualitative polynomial approximation of these vectors,
+   but no denominator/height rate follows.
+3. The GAB spectral Wronskian BX-87 is strictly nonzero, but it is
+   not the arithmetic reduced Wronskian. The common carrier does
+   not close the target-contraction or integer-dual-row problem.
+4. The full joint prime Gram is positive by construction; its
+   cross-order entries do not imply algebraic independence of the
+   odd zeta values.
+5. The prime-to-GP polar isometry J_k from BX-04.164 and the
+   new explicit embedding J from BX-04.169 are compatible:
+   J composed with J_k embeds ell2(P) isometrically into H_S.
+   This composite is not identified with OZI_UPSF's frozen master
+   isometry; its concrete source-space comparison remains open.
+
+NEW SPIDER-WEB CONSEQUENCE
+There is now a single explicit Hilbert space H_S carrying:
+  (a) all odd-weight SOLOBOLO vectors psi_r;
+  (b) the GP endpoint gamma_1 and commuting S,D;
+  (c) all odd-zeta GP Mellin prime features g_(k,p);
+  (d) all cross-order prime Gram entries;
+  (e) exact prime/SOLOBOLO cross-Gram entries.
+This is a stronger common-state carrier than the earlier abstract
+three-carrier diagram. The remaining substantive arithmetic work
+is to connect the prime cross-Gram to the FDSP2/OZI/UPSF source
+operators and to obtain quantitative rational-polynomial
+approximations in the SOLOBOLO cyclic system.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-No new WX added; the GP-to-UPSF and FDSP2-to-UPSF source maps are
-recorded as sub-obligations of WX-04.03.
+The prime/FDSP2-to-UPSF map and integer-dual-row identification
+remain sub-obligations of WX-04.03. No new WX added.
 
-ROUND 17 STATUS
-New BX: BX-04.163 through BX-04.166.
+ROUND 18 STATUS
+New BX: BX-04.167 through BX-04.171.
 No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. External repositories inspected read-only.
-Cumulative register: 166 BX, WX count 3.
+promotion. External repositories read-only; only BKQRH B-Tier register
+updated.
+Cumulative register: 171 BX, WX count 3.
 Remaining WX endpoints: 3
