@@ -9998,133 +9998,115 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 35 — 2026-12-13
-TARGET: DEVILS-UNIVERSE
-MODE: FINITE OZI/KINGS CROSS-GRAM AMALGAMATION
+ROUND 35 ADDENDUM — FIXED-WEIGHT CROSS-GRAM DECOUPLING
 
-BX-04.233 — DEVILS_COMMON_VON_MANGOLDT_FEATURE_SPACE (!!)
-Fix finite X,H and a finite set A of KINGS labels alpha=(q,a,L).
-Let I_X={n:2<=n<=X+H}. Define the common weighted space
-  H_X^Lambda=ell2(I_X), with inner product sum_n u(n)conj(v(n)).
-For each OZI shift h=1,...,H define
-  a_h(n)=N_(X,L)^(-1/2)
-     1_(n-h in P_(X,L))
-     (chi_(n-h)-m_(X,L)) sqrt(Lambda(n)).
-For each KINGS label alpha define
-  b_alpha(n)=sqrt(Lambda(n)) f_alpha(n)n^(-3)
-on I_X, with the prime-power terms retained through Lambda(n).
-Then the OZI mixed receiver is
-  C_X(h)=<a_h,sqrt(Lambda)> 
-under the consistent linear-first convention, while the KINGS
-Mellin block is the pairing of b_alpha with the vector
-  d(n)=sqrt(Lambda(n)) n^(-3) f_alpha(n)
-as specified by its native coefficient functional. More directly,
-the two families a_h and b_alpha are vectors in the same finite
-weighted von-Mangoldt coordinate space. Their individual Gram
-matrices and cross Gram are all well-defined exactly.
-This common carrier preserves prime powers, the shift h,
-progression projection, phase, n^-3 weight and finite cutoff.
-The continuous pole subtraction in the centered KINGS measure
-is retained as a separate scalar/measure component, not hidden
-inside the finite vector.
+CORRECTION TO BX-04.233:
+Use the common reference vector
+  d_X(n)=sqrt(Lambda(n))
+on I_X={2,...,X+H}. Then, with the linear-first inner product,
+  <a_h,d_X>
+   =N^(-1/2)sum_(p in P_(X,L))
+       (chi_p-m_X)Lambda(p+h),
+and for the KINGS vector
+  b_alpha(n)=sqrt(Lambda(n))f_alpha(n)n^(-3),
+  <b_alpha,d_X>
+   =sum_(n in I_X)Lambda(n)f_alpha(n)n^(-3).
+Thus the OZI and KINGS native scalar outputs are separate pairings
+against the same reference vector. The cross-Gram <a_h,b_alpha>
+is a third, genuinely mixed quantity:
+  <a_h,b_alpha>
+   =N^(-1/2)sum_(p in P_(X,L))
+       (chi_p-m_X)Lambda(p+h)
+       conjugate(f_alpha(p+h))(p+h)^(-3).
+The previous wording is refined accordingly.
 
-BX-04.234 — DEVILS_BLOCK_GRAM_POSITIVITY_AND_POLAR_CONTRACTION (!!)
-Let A:C^H->H_X^Lambda and B:C^m->H_X^Lambda be synthesis maps
-whose columns are the OZI vectors a_h and KINGS vectors b_alpha.
-Then the full block Gram is
-  G=[[A^*A,A^*B],[B^*A,B^*B]]
-   =[A B]^*[A B]>=0.
-Writing G_O=A^*A, G_K=B^*B and C=A^*B, positivity gives
-  |x^*Cy|^2<=(x^*G_Ox)(y^*G_Ky).
-Consequently there exists a contraction K between the support
-spaces of G_K and G_O such that
-  C=G_O^(1/2) K G_K^(1/2), ||K||<=1.
-This is the finite-dimensional Douglas/Ando Gram-amalgamation
-factorization. It is exact for every finite X,H and finite label
-set. It does not supply a uniform bound for the unnormalized
-families beyond the automatic normalized contraction, nor does
-it imply the cross block is small or nondegenerate.
+BX-04.237 — DEVILS_FIXED_MELLIN_WEIGHT_ASYMPTOTIC_ORTHOGONALITY (!!)
+Fix L,H and a KINGS label alpha=(q,a,L) with
+  |f_alpha(n)|<=phi(L).
+For each shift h define a_h and b_alpha as in BX-04.233.
+Since |chi_p-m_X|<=2 and n=p+h,
+  |<a_h,b_alpha>|
+   <=2 phi(L) N^(-1/2)
+       sum_(n>=2) Lambda(n)n^(-3).
+The series converges absolutely. Hence
+  <a_h,b_alpha>=O_L(N^(-1/2))
+uniformly in h in any fixed finite range and uniformly in the
+phase values (q,a), provided the amplitude bound is uniform.
+For fixed H and a finite set of KINGS labels, the entire cross
+block tends to zero in operator norm at rate O(N^(-1/2)).
+If the OZI vectors are normalized by their own norms, the
+normalized cross-correlations also tend to zero whenever those
+norms are bounded below; if their norms grow, the conclusion is
+at least as strong.
+Therefore the fixed n^(-3) KINGS Mellin feature family and the
+normalized OZI shifted-prime window become asymptotically
+orthogonal at fixed Mellin exponent. This is an absolute
+convergence phenomenon and does not use a sieve or RH input.
 
-BX-04.235 — DEVILS_PRINCIPAL_ANGLE_AND_SHARED_INFORMATION (!!)
-Let Ran(A),Ran(B) be the two finite feature subspaces in
-H_X^Lambda. The singular values of the normalized cross-Gram
-contraction K are the cosines of the principal angles between
-the support feature spaces, with zero directions removed.
-In particular:
-  ||K||=1 iff the two feature spaces have a nonzero common
-  direction (equivalently, a principal angle zero);
-  ||K||<1 iff their support spaces meet at a positive angle;
-  rank(C) is the number of nonzero principal correlations.
-This gives a finite exact measure of shared OZI/KINGS information.
-It is not a new arithmetic estimate: evaluating these singular
-values and proving uniform separation as X,H,q vary is the
-substantive number-theoretic task.
+BX-04.238 — DEVILS_CRITICAL_EXPONENT_REQUIRED_FOR_NONTRIVIAL_COUPLING (!!)
+Replace n^(-3) in b_alpha by n^(-sigma) at the level of the
+coefficient vector, so its cross pairing contains
+  N^(-1/2)sum_(p<=X)
+      Lambda(p+h)(p+h)^(-sigma).
+The absolute bound is controlled by
+  N^(-1/2)sum_(n<=X+H)log(n)n^(-sigma).
+For fixed sigma>1 this is O(N^(-1/2)) and tends to zero
+(for sigma>1, the unnormalized sum is bounded if sigma>1? More
+precisely sum log(n)n^-sigma converges for sigma>1).
+At sigma=1 it is O(N^(-1/2)(log X)^2), still tends to zero
+when N is comparable to the number of selected primes.
+For sigma<1, the sum is O(X^(1-sigma)log X), so absolute
+decoupling is not automatic; the normalized cross term can remain
+nontrivial when the scale balances N^(1/2).
+Thus the fixed n^-3 Mellin weight is too summable to yield a
+nonzero limiting OZI/KINGS cross block under the current
+normalization. A genuinely coupled critical receiver must retain
+the fractional Mellin exponent near the boundary, use a compensating
+scale, or alter the OZI normalization. This is a structural
+scale-selection result, not a proof of the required critical bound.
 
-BX-04.236 — DEVILS_CROSS_GRAM_LIMIT_CRITERION (!)
-For a sequence of finite cutoffs, let A_X,B_X be normalized
-feature synthesis maps and C_X=A_X^*B_X. A common limiting
-representation with nontrivial cross-information requires:
-  (i) convergence of G_O,X=A_X^*A_X and G_K,X=B_X^*B_X
-      in the chosen weak/operator topology;
-  (ii) tightness or uniform tail control of the feature vectors;
-  (iii) convergence of C_X on a common dense set;
-  (iv) compatibility of nullspaces so the limiting quotient
-      does not collapse nonzero source directions.
-If these hold, the block Gram matrices converge to a positive
-block kernel and its Kolmogorov/GNS construction gives a common
-limiting Hilbert carrier. If C_X->0, the limiting carriers are
-orthogonal even though every finite cutoff lives in the same
-ambient space. If ||K_X|| approaches one, shared directions
-persist. Thus finite amalgamation is automatic, but a useful
-projective-limit unification requires cross-Gram asymptotics.
-
-CORRECTION / NORMALIZATION FIREWALL
-The common finite feature space is a bookkeeping realization of
-both finite coefficient families, not an identification of the
-native OZI receiver with the KINGS Mellin functional.
-To avoid a false equality, the native outputs must be written as
-separate test pairings:
-  OZI: sum_(h,p) (chi_p-m_X)Lambda(p+h)/sqrt(N);
-  KINGS: sum_n Lambda(n)f_alpha(n)n^(-3), followed by
-         continuous principal subtraction r_alpha/(s-1).
-The cross Gram in BX-04.234 is between the explicitly defined
-feature vectors, not between these scalar outputs unless the
-corresponding test vectors are inserted. The pole subtraction
-is not an element of the finite prime-power vector without
-an explicit augmentation coordinate.
+BX-04.239 — DEVILS_CROSS-GRAM_SCALE-SELECTION PRINCIPLE (!)
+The common feature-space comparison has two regimes:
+  SUBCRITICAL/ABSOLUTELY SUMMABLE WEIGHT:
+    fixed n^-sigma with sigma>1 yields asymptotic OZI/KINGS
+    orthogonality under N^-1/2 OZI normalization.
+  CRITICAL/NON-SUMMABLE WEIGHT:
+    sigma<=1 requires cancellation, renormalization or a
+    boundary-value prescription; this is where a nontrivial
+    limiting cross-Gram may live.
+The KGRH Mellin exponent (s-3)/2 approaches -5/4 at Re(s)=1/2
+in the centered measure representation, while the coefficient
+measure itself has n^-3 atoms. The criticality is encoded in the
+cumulative centered tail and analytic continuation, not obtained
+by simply replacing n^-3 with n^-sigma without rederiving the
+measure. The scale-selection principle must therefore be applied
+to the exact Mellin transform and its centering, not to an
+unjustified formal exponent substitution.
 
 NEW CROSS-INFERENCE
-The finite OZI/KINGS amalgamation problem is now solved at the
-linear-algebra level: their feature families admit an exact
-positive block Gram and a canonical support-space contraction.
-The genuinely open content is no longer existence of a common
-finite Hilbert space. It is the asymptotic behavior of the
-principal angles/cross-Gram, preservation of the Mellin pole
-coordinate, and compatibility with the frozen OZI receiver.
-This gives a measurable bridge target: determine whether the
-normalized cross-Gram tends to zero, has a nonzero limit, or
-develops a unit singular direction along the selected conductor
-sequence.
+The finite OZI/KINGS block Gram has an unexpectedly simple
+fixed-weight limit: the direct mixed cross block vanishes by
+absolute summability. Therefore a nontrivial DEVILS coupling cannot
+be obtained by identifying the fixed n^-3 KINGS feature with the
+normalized OZI shift feature. The interesting shared information
+must occur in the centered critical Mellin boundary functional,
+where the pole subtraction and uniform 5/4 tail alter the naive
+absolute-summability estimate. This directs the next construction
+toward the critical boundary/resolvent rather than the fixed
+absolutely convergent coefficient vector.
 
 OPEN BOUNDARIES
-1. Compute/estimate the actual OZI/KINGS cross-Gram for the
-   frozen normalized source vectors, not just abstract columns.
-2. Prove convergence/tightness and nullspace compatibility along
-   the cofinal conductor sequence.
-3. Augment the common carrier with the centered pole coordinate
-   and preserve r_alpha/(s-1).
-4. Identify the finite shell embedding with the native
-   R_(X,H,T)W_(H,T) receiver.
+1. Define the correctly renormalized critical Mellin feature whose
+   OZI cross-Gram need not vanish.
+2. Prove the uniform critical 5/4 tail/receiver estimate.
+3. Identify the critical feature with the frozen OZI second-order
+   operator and preserve the pole subtraction.
+4. Preserve NEG g_k and progression normalization.
 5. GGH noncommutative response intertwiner remains open.
 
-ACTIVE WX REGISTER — UNCHANGED
-WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
-WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
-WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-
-ROUND 35 STATUS
-New BX: BX-04.233 through BX-04.236.
+ROUND 35 STATUS UPDATE
+New BX: BX-04.237 through BX-04.239.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 236 BX, WX count 3.
+Cumulative register: 239 BX, WX count 3.
 Remaining WX endpoints: 3
