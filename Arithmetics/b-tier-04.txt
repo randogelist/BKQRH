@@ -9998,29 +9998,185 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-WX-04.03 — DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING
-Construct explicit maps between:
-  (a) the prime/FDSP2/KINGS/OZI phase representation;
-  (b) the GP/BKQR/KQ positive-generator and moment representation;
-  (c) the HVR/H_XY actual-xi measure/resolvent representation;
-  (d) the RR/GolPhi/QQRH/Cayley holomorphic zero-readout face;
-  (e) the ENTIRE_EMPORER_IDENTITY character/annihilator face;
-  (f) the GGH Stokes/resolvent-Gram representation.
-The maps must preserve the relevant typed structures:
-  *-operations, states, moments, positive measures, resolvents,
-  holomorphic germs, character evaluation, and specified zero readouts.
-For each pair, prove the relevant intertwining/naturality square.
-In particular, no map is assumed to identify the prime state with
-the actual-xi H_XY state, or BKQRH's zero with a classical xi zero.
-This full naturality package is the open unification endpoint.
+ROUND 14 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+MODE: B_TIER_CONSTRUCTION_MAP
+SCOPE: project-wide preassembly of the 39 weekly identities and the
+additional active packages into a typed dependency/representation atlas.
+No project goal, theorem hypothesis or existing evidence status is changed.
 
-SCOPE / STATUS
-New BX: BX-04.136 through BX-04.142.
-New WX: WX-04.03.
-Existing WX-04.01 and WX-04.02 remain active.
-No new CX. No Lean execution, CI submission, or evidence promotion.
-No literature novelty assessment.
-The source-backed H_XY, HVR, QQRH, RR/GolPhi and FDSP2 statements
-retain their original dependencies and evidence boundaries.
-Cumulative register after this round: 142 BX, WX count 3.
+CONSTRUCTION PRINCIPLE
+Do not impose one common formula on all branches. Build a typed atlas:
+  native package object -> native representation -> common interface
+  -> structure-preserving adapter -> target readout.
+The universal operator algebra is one carrier, not the whole universe.
+Measures, unbounded operators, holomorphic functions, algebraic varieties,
+zero predicates and evolution laws retain their own types.
+
+BX-04.143 — DEVILS_TYPED_CONSTRUCTION_GRAPH (!!)
+Define the project graph W=(V,E,tau_V,tau_E).
+Vertex types:
+  ALGEBRA, HILBERT_SPACE, STATE, OPERATOR, GRAM_KERNEL,
+  POSITIVE_MEASURE, MOMENT_SEQUENCE, RESOLVENT,
+  HOLOMORPHIC_FUNCTION, ZERO_PREDICATE, DYNAMICAL_SYSTEM,
+  ALGEBRAIC_RELATION_SPACE, CERTIFICATE.
+Edge types:
+  EXACT_IDENTITY, ISOMETRY, *-HOMOMORPHISM, REPRESENTATION,
+  INTERTWINER, MOMENT_TRANSFORM, MEASURE_TRANSFORM,
+  HOLOMORPHIC_CONTINUATION, EQUIVALENCE, CONDITIONAL_IMPLICATION,
+  ASYMPTOTIC_LIMIT, COMPUTATIONAL_CERTIFICATE.
+Every edge carries its domain, codomain, assumptions, quantifiers,
+normalization, evidence class and source endpoint. A path may be composed
+only when codomain/domain types and hypotheses match. An equivalence edge
+does not create an inhabitant of either endpoint.
+
+BX-04.144 — DEVILS_STATE_GRAM_SPECTRAL_CORE (!!)
+For a unital *-algebra A, a positive normalized state omega, and a
+family (a_i), define
+  K_omega(i,j)=omega(a_i^* a_j).
+Then for every finite c,
+  sum_ij conj(c_i)K_omega(i,j)c_j
+    =omega((sum_i c_i a_i)^*(sum_j c_j a_j))>=0.
+The GNS quotient completes A/N_omega, where
+  N_omega={a:omega(a^*a)=0},
+and realizes
+  K_omega(i,j)=<pi_omega(a_i)Omega,pi_omega(a_j)Omega>.
+This is the universal state-Gram core. It does not assert that
+different project states are the same state or that their Gram kernels
+are isometric. Such identifications require explicit adapters.
+
+BX-04.145 — DEVILS_MEASURE_MOMENT_RESOLVENT_CORE (!!)
+For a positive measure mu with the relevant moments finite:
+  m_n=int t^n dmu(t),
+  G_mu(z)=int (t-z)^(-1)dmu(t), Im z>0.
+Then Im G_mu(z)>=0 for this kernel convention. For compact support,
+the complete moment sequence determines mu and hence its resolvent and
+bounded continuous functional-calculus readouts. For unbounded support,
+moment determinacy must be separately established. The multiplication
+representation on L2(mu) realizes the measure as a spectral state.
+This is the common typed interface for GP, BKQR, KQ, HVR, H_XY and
+Herglotz, subject to each package's normalization and domain adapters.
+
+BX-04.146 — DEVILS_PRIME_FROBENIUS_PHASE_GRAM_CORE (!!)
+For finite test labels i=(chi_i,a_i), define
+  v_(p),i=chi_i(Frob_p)e(<a_i,y_p>),
+  G_X(i,j)=X^(-1) sum_(p<=X, unramified)
+               log(p) v_(p),i conj(v_(p),j).
+Then G_X is positive semidefinite exactly, since it is a weighted
+sum of rank-one positive matrices. The proposed asymptotic
+  G_X=I+O_fixed(log^(2+eps)(2X)/sqrt(X))
+for every fixed finite list is the joint CX_R/CX_P receiver recorded
+in the 13 December BKQRH/AHVRPNT note. Its equivalence to the two
+inputs is a paper derivation in that note; the estimate itself remains
+conjectural. This node is the strongest direct hub for prime phases,
+Frobenius classes, OZI/KINGS/FDSP2 labels and algebraic-relation tests.
+Do not infer the estimate from positivity of G_X.
+
+BX-04.147 — DEVILS_ZERO_SPECTRAL_READOUT_CORE (!!)
+Retain the actual-xi chain as typed:
+  xi/Theta -> logarithmic derivative -> normalized moments
+  -> (under the H_XY/HVR hypotheses) positive measure/Hilbert model
+  -> resolvent -> Cayley/angular/GolPhi/QQRH readouts.
+Retain the actual BKQRH function and its distinguished zero/residue
+as a separate native analytic object. AHVRPNT supplies its own
+prime/zero reconstruction and explicit-formula interface.
+The BKQRH, AHVRPNT, classical RH, QQRH and H_XY endpoints are not
+identified unless a recorded equivalence explicitly supplies that edge.
+The H_XY Hilbert representation is RH-equivalent, not an unconditional
+actual-xi vector construction.
+
+BX-04.148 — DEVILS_RESPONSE_AND_EVOLUTION_CORE (!!)
+For a bounded response map T:H_in->H_out, define G=T^*T>=0.
+Then ||Tx||^2=<x,Gx>. GGH's R^*R response Gram, BKQR shell
+isometries, York-Korn scale identities, M7 partition energy and QFT
+branching isometries are typed instances of response/energy structures.
+The maps, domains and conservation/dissipation laws differ. The common
+quadratic identity is exact; a common dynamical conjugacy is not implied.
+For QFT branching with A0=(I-Q)^(1/2), A1=Q^(1/2), the tree
+isometry preserves total norm; fractal dimension and limiting geometry
+need separate cylinder estimates.
+
+BX-04.149 — DEVILS_ALGEBRAIC_RECONSTRUCTION_CORE (!)
+Retain two distinct reconstruction layers:
+  (a) Apéry-anchored finite rational-relation rank, which preserves
+      rational relations under its stated exponential encoding;
+  (b) ENTIRE_EMPORER_IDENTITY, which reconstructs the complex character
+      space and annihilator closure of the specified entire-function
+      algebra.
+Their common interface is relation-kernel/annihilator data and
+structure-preserving evaluation maps. No automatic equivalence between
+finite rank preservation and entire-function character reconstruction
+is asserted.
+
+BX-04.150 — DEVILS_39_IDENTITY_SOURCE_ATLAS (!!)
+Map the weekly retrospective into the typed graph as follows.
+Week 01: AWPI dyadic passivity -> ZERO_SPECTRAL_READOUT;
+         BKQR Leray-Hopf coordinates -> RESPONSE_EVOLUTION;
+         Catalan packet integral -> ANALYTIC_CONSTANT_READOUT.
+Week 02: GolPhi logarithmic density -> GRAM/ENERGY;
+         Collatz endpoint moments -> STATE/MOMENT/EXCEPTIONAL_MASS;
+         BKQR product rule -> SCALE_OPERATOR_CALCULUS.
+Week 03: AWPI-SOLOBOLO growth -> ZERO_SPECTRAL_READOUT;
+         Bernstein-Legendre weak energy -> GRAM/ENERGY;
+         GolPhi boundary norm -> HILBERT_ISOMETRY.
+Week 04: completed-pair Dirichlet GRH -> ZERO_PREDICATE;
+         random-cluster root -> PARTITION_FUNCTION/LIMIT;
+         ANCHOPI parity -> FINITE_STATE_OBSERVABLE.
+Week 05: spherical xi integral -> ZERO_MEASURE/LOG_POTENTIAL;
+         Widder growth -> SPECTRAL_SCALE_READOUT;
+         integrated angular energy -> CAYLEY_DEFECT.
+Week 06: odd-zeta Mellin-Gram -> PRIME_GRAM;
+         IMPACTG-Zetahyperbolic -> MOMENT/MEASURE;
+         QQRH Chebyshev trace -> ZERO_POWER_SUM.
+Week 07: fixed-vector resolvent -> HILBERT_RESOLVENT;
+         Bernstein cancellation -> MOMENT_VARIATION;
+         MO271 -> DETERMINANT/DENOMINATOR.
+Week 08: H_XY -> FUNCTION_SPACE_EQUIVALENCE;
+         M7 -> DISSIPATION/PARTITION_GRAM;
+         Erdős 687 -> FINITE_CHARACTER_GRAM.
+Week 09: Mertens shear -> DYNAMICAL_ENERGY/RH_READOUT;
+         helical cancellation -> BILINEAR_INTERACTION_IDENTITY;
+         York-Korn -> SCALE_ISOMETRY.
+Week 10: HVR -> ZERO_SPECTRAL_MEASURE;
+         dyadic Bernstein -> MOMENT_ENERGY;
+         FDSN -> CONDITIONAL_POWER_PRESERVATION.
+Week 11: factorial-modulus Dirichlet GRH -> ARITHMETIC_PROGRESSION_READOUT;
+         GP-AHVR probability product -> ZERO_MEASURE/PROBABILITY;
+         NSE-B -> CONDITIONAL_DYNAMICAL_CRITERION.
+Week 12: odd-zeta prime-energy gap -> PRIME_PHASE/ENERGY;
+         Christoffel determinant root -> MOMENT/DETERMINANT;
+         Kloosterman compression -> OPERATOR_CONTRACTION/INTERTWINER.
+Week 13: Apéry rank -> ALGEBRAIC_RELATION_RANK;
+         BKQRH zero position -> NATIVE_ZERO/RESIDUE;
+         KINGS dyadic Gauss -> PHASE_GRAM/FDSP2.
+This is a typed source index, not a claim that all listed endpoints
+have been independently re-proved in this round.
+
+BX-04.151 — DEVILS_MINIMAL_CROSS_BRANCH_SPINE (!)
+The current smallest candidate spine is:
+  (1) prime/Frobenius phase Gram;
+  (2) state-induced GNS Gram;
+  (3) positive measure/moment/resolvent;
+  (4) typed response Gram and evolution;
+  (5) holomorphic/algebraic reconstruction readouts.
+The arrows (1)->(2), (2)->(3), and (3)->(4)/(5) are not universal
+automatic implications. They require explicit maps preserving the
+relevant inner products, moments, domains and readout data.
+The universal GNS and positive-measure identities are exact; the
+cross-project identifications remain open where not already sourced.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+No new WX is introduced in this mapping round. These three endpoints
+remain the only active WX entries recorded for target b-tier-04.
+
+EVIDENCE / SCOPE
+The 39-identity source atlas is an inventory of recorded project work.
+This round adds dependency typing and common representation interfaces.
+It does not upgrade historical recorded checks, conditional identities,
+or conjectural estimates. No Lean execution, CI submission or formal
+evidence promotion. No change to BKQRH or any other project goal.
+Cumulative register: 151 BX, WX count 3.
 Remaining WX endpoints: 3
