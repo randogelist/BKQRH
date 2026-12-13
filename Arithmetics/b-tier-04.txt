@@ -9998,154 +9998,107 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 22 — 2026-12-13
+ROUND 23 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: CANONICAL JACOBI RESOLVENT / FINITE CERTIFICATES
+MODE: CYCLIC KERNEL / CHRISTOFFEL-DARBOUX / FINITE GRAM
 
-CORRECTION TO BX-04.184:
-With inner product linear in the first variable, the kernel
-K_(alpha,beta)(z)=< (I+zS)^(-1)v_beta,v_alpha>
-has cross-integral phase conjugated relative to <g_(k,p),psi_r>.
-Its correct explicit prime/SOLOBOLO formula contains
-  (y^2/4)^(-i lambda_(k,p)),
-not the positive exponent. BX-04.170, which defines <g_(k,p),psi_r>,
-retains the positive exponent. The two are complex conjugates at
-z=0. The abstract spectral-measure definition BX-04.181/182 is
-unchanged.
+CORRECTION TO BX-04.187:
+The orthonormal polynomials P_n are normalized in L2(mu_1), where
+mu_1([0,1])=2 log 2. Thus P_0=(2 log 2)^(-1/2), and the correct
+orthonormal basis of H_S is
+  e_n=P_n(S)gamma_1,
+without an additional factor (2 log 2)^(-1/2).
+Consequently e_0=gamma_1/sqrt(2 log 2). BX-04.179 and BX-04.189
+already use this normalization. The Jacobi matrix is unchanged.
 
-CORRECTION — GP ENDPOINT NORMALIZATION:
-For gamma_1(x)=2 sqrt(x(1-x)/(1+x^2)),
-  ||gamma_1||^2=int_0^1 4x/(1+x^2)dx=2 log 2.
-Thus the normalized first cyclic basis vector is
-  e_0=gamma_1/sqrt(2 log 2),
-not gamma_1 itself. The GP endpoint is sqrt(2 log 2)e_0.
+BX-04.192 — DEVILS_CHRISTOFFEL_DARBOUX_COMMON_KERNEL (!!)
+For dmu_1(x)=4x/(1+x^2)dx on [0,1], let P_n be its orthonormal
+polynomials and define
+  K_N(x,y)=sum_(n=0)^N P_n(x)P_n(y).
+This is the reproducing kernel for polynomials of degree at most N
+in L2(mu_1). It satisfies the Christoffel-Darboux identity
+  K_N(x,y)
+   =a_(N+1) *
+     [P_(N+1)(x)P_N(y)-P_N(x)P_(N+1)(y)]/(x-y)
+for x!=y, where a_(N+1)>0 is the off-diagonal Jacobi recurrence
+coefficient under the convention in BX-04.187. On the diagonal,
+  K_N(x,x)=sum_(n=0)^N P_n(x)^2>0.
+The orthogonal projection onto span{e_0,...,e_N} is
+  P_N^H f
+    =gamma_1(x) sum_(n=0)^N
+       <f,e_n> P_n(x).
+Thus K_N is the common finite-coordinate reconstruction kernel
+for every DEVILS state family. This connects the common carrier
+to Christoffel functions, finite Hankel determinants and polynomial
+approximation without changing the underlying Hilbert space.
 
-BX-04.187 — DEVILS_CANONICAL_SOLOBOLO_JACOBI_OPERATOR (!!)
-Let
-  dmu_1(x)=4x/(1+x^2) dx, x in (0,1),
-and let P_n be the orthonormal polynomials for mu_1, with positive
-leading coefficients. The measure has infinite support, so
-Gram-Schmidt gives a unique orthonormal polynomial sequence.
-Multiplication by x has the three-term recurrence
-  xP_n=a_(n+1)P_(n+1)+b_nP_n+a_nP_(n-1),
-where a_n>0 for n>=1, b_n real, a_0=0.
-The map W:L2(mu_1)->H_S, Wf=f gamma_1, is unitary.
-Therefore the matrix of S=M_x in the canonical basis
-  e_n=P_n(S)gamma_1/sqrt(2 log 2)
-is the bounded self-adjoint Jacobi operator
-  J=[[b_0,a_1,0,...],[a_1,b_1,a_2,...],[0,a_2,b_2,...],...].
-It satisfies 0<=J<=I and is unitarily equivalent to S.
-The coefficients are uniquely determined by the moments
-  m_n=int_0^1 x^n dmu_1(x)
-     =4 int_0^1 x^(n+1)/(1+x^2) dx.
-This is the single canonical spectral matrix for the common
-GP/SOLOBOLO/prime carrier.
+BX-04.193 — DEVILS_FINITE_STATE_GRAM_AND_DETERMINANT_LIMIT (!!)
+For any finite labelled family v_1,...,v_m in H_S, define
+  c_n(i)=<v_i,e_n>,
+  G_m(i,j)=<v_j,v_i>=sum_(n>=0)c_n(j)conj(c_n(i)).
+The finite-coordinate Gram is
+  G_m^(N)(i,j)=sum_(n=0)^N c_n(j)conj(c_n(i)).
+Then G_m^(N) is positive semidefinite and
+  G_m^(N)->G_m entrywise as N->infinity.
+For fixed m, determinant is continuous in the matrix entries, so
+  det G_m^(N)->det G_m.
+If v_1,...,v_m are linearly independent, det G_m>0, hence
+  det G_m^(N)>0 for all sufficiently large N.
+If they are dependent, det G_m=0 and det G_m^(N) tends to zero.
+This gives an exact eventual finite-determinant certificate for
+each fixed independent family, but no effective cutoff or
+denominator/height bound without quantitative coefficient-tail
+estimates. It links the Apéry/KINGS finite-rank and Gram-determinant
+readouts to the common cyclic basis.
 
-BX-04.188 — DEVILS_STATE_COORDINATE_RESOLVENT_FORMULA (!!)
-For any state-labelled vector v_alpha in H_S define
-  c_n(alpha)=<v_alpha,e_n>
-with the inner product linear in the first variable. Then
-  v_alpha=sum_n c_n(alpha)e_n,
-  sum_n |c_n(alpha)|^2=||v_alpha||^2.
-For
-  K_(alpha,beta)(z)
-   =< (I+zS)^(-1)v_beta,v_alpha>,
-the correct coordinate formula is
-  K_(alpha,beta)(z)
-   =sum_(n,m>=0) conj(c_n(alpha))
-       [(I+zJ)^(-1)]_(n,m) c_m(beta).
-For |z|<1,
-  K_(alpha,beta)(z)
-   =sum_(j>=0)(-z)^j <S^j v_beta,v_alpha>.
-For every N>=0,
-  |K_(alpha,beta)(z)
-    -sum_(j=0)^N(-z)^j<S^jv_beta,v_alpha>|
-   <=||v_alpha||||v_beta|| |z|^(N+1)/(1-|z|).
-This is a uniform finite-moment certificate for all state labels
-with bounded norms. For the unit prime features the bound is
-|z|^(N+1)/(1-|z|); for psi_r it is multiplied by
-sqrt(zeta(2r+3)) as appropriate.
+BX-04.194 — DEVILS_JACOBI_RESOLVENT_CONTINUED_FRACTION_FACE (!)
+The scalar cyclic resolvent
+  m(z)=< (I+zS)^(-1)e_0,e_0>
+is the Stieltjes transform of the normalized measure mu_1/(2 log 2).
+Its Jacobi representation is the convergent limit of finite
+continued-fraction approximants determined by the recurrence
+coefficients (a_n,b_n). Equivalently, its Taylor coefficients are
+the normalized moments m_n/(2 log 2).
+The associated finite Jacobi truncations provide rational
+approximants. The moment-series error for |z|<1 is bounded by
+  |z|^(N+1)/(1-|z|).
+This is the canonical scalar spectral readout of the DEVILS MASA.
+The continued-fraction convergents are finite-dimensional spectral
+approximants; no rate beyond the stated moment-series estimate is
+claimed for arbitrary off-diagonal state kernels.
 
-BX-04.189 — DEVILS_JACOBI_MOMENT_AND_HANKEL_IDENTIFICATION (!!)
-The canonical Jacobi matrix J is determined by the measure mu_1.
-Its powers satisfy
-  <J^n e_0,e_0>=m_n/m_0,
-  m_n=int_0^1 x^n dmu_1(x),
-  m_0=2 log 2.
-The leading principal Hankel matrices of the normalized moments
-are strictly positive definite because mu_1 has infinite support:
-for every nonzero polynomial P,
-  int |P(x)|^2 dmu_1(x)>0.
-The recurrence coefficients obey
-  a_n^2=(Delta_(n+1)Delta_(n-1))/(Delta_n^2)
-under the standard Hankel determinant convention with
-Delta_n=det(m_(i+j))_(0<=i,j<n), Delta_0=1, with the corresponding
-normalization adjustment if normalized moments are used.
-Thus the KQ/Hankel/GP spectral data determine the same Jacobi
-operator. This is an exact moment-to-operator reconstruction.
-
-BX-04.190 — DEVILS_FINITE_JACOBI_RESOLVENT_CERTIFICATE (!!)
-Let P_N project onto span{e_0,...,e_N} and J_N=P_N J P_N
-on that finite-dimensional subspace. For |z|<1, define
-  R(z)=(I+zJ)^(-1),
-  R_N(z)=(I+zJ_N)^(-1).
-The finite matrix elements
-  K_(alpha,beta)^(N)(z)
-    =<R_N(z)P_Nv_beta,P_Nv_alpha>
-converge to K_(alpha,beta)(z). One explicit bound is
-  |K-K_N|
-  <= ||v_alpha||||v_beta|| |z|^(N+1)/(1-|z|)
-     + |z|/(1-|z|)^2 *
-       ( ||(I-P_N)v_alpha|| ||v_beta||
-         + ||v_alpha|| ||(I-P_N)v_beta|| ).
-To see this, compare the full Neumann series and the compressed
-series. For powers j<=N, the matrix element of J^j between vectors
-supported in P_N agrees with the full operator only when no path
-leaves the truncation boundary; hence the displayed simple bound
-requires a corrected boundary-tail term if arbitrary vectors are
-used. The safe unconditional certificate is instead:
-  K_N(z)->K(z) locally uniformly for |z|<1
-by strong convergence P_N J P_N -> J and uniform Neumann bounds.
-A quantitative bound is available for vectors with known coefficient
-tails and a path/bandwidth estimate; it is not asserted by the
-uncorrected displayed expression.
-The exact universal truncation bound remains the moment-series
-bound in BX-04.188. This endpoint records finite matrix convergence
-without claiming the invalid naive finite-section error estimate.
-
-BX-04.191 — DEVILS_JOINT_CYCLIC_COORDINATE_RECONSTRUCTION (!)
-The common coefficient maps
-  C_prime:(k,p)->(c_n(k,p))_n,
-  C_SOLOBOLO:r->(d_n(r))_n,
-  C_GP:gamma_1->sqrt(2 log 2) e_0
-embed all three families into the same ell2 coordinate space.
-Their Gram matrices factor as C C^*, with the common Jacobi
-resolvent J inserted for analytic readouts.
-This is a coordinate-level unification of the common carrier.
-The prime labels remain in cross-state coefficients; the Jacobi
-operator alone is independent of k,p and zeta values.
+NEW CROSS-BRANCH INTERCONNECTION
+1. The weekly Christoffel determinant-root identity (Week 12) now
+   has a direct home in the common cyclic polynomial system.
+2. Apéry-anchored rank and KINGS support-rank can be compared with
+   finite state-Gram determinants through BX-04.193.
+3. KQ/GP/HVR moment reconstruction is represented by the Jacobi
+   matrix and its continued-fraction resolvent.
+4. Prime and SOLOBOLO finite Gram blocks can be approximated in one
+   common polynomial coordinate system.
+These are representation links. Equality with the historical
+Christoffel determinant, Apéry rank or FDSP2 receiver requires the
+corresponding native feature maps and normalizations.
 
 OPEN BOUNDARIES
-1. The raw FDSP2/OZI receiver to Mellin-feature coordinate transform
-   remains open.
-2. The exact GP prime-frame to OZI_UPSF master isometry remains open.
-3. No denominator-height estimates for rational approximations to
-   the coefficient vectors c_n(k,p) are established.
+1. Quantitative tail estimates for c_n(k,p) and d_n(r) are missing.
+2. The exact raw FDSP2/OZI to Mellin-feature map remains open.
+3. The common prime carrier is not identified with OZI_UPSF's frozen
+   master analysis operator.
 4. The arithmetic reduced Wronskian is not identified with the
    spectral Wronskian.
 5. The GGH noncommutative response representation still needs an
-   explicit intertwiner to the common MASA carrier.
+   explicit intertwiner.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
 
-ROUND 22 STATUS
-New BX: BX-04.187 through BX-04.191.
-One correction to BX-04.184 and one normalization correction to
-BX-04.179 are recorded above. No CX added or promoted.
-No Lean execution, CI submission or evidence promotion.
-Only BKQRH B-Tier register updated.
-Cumulative register: 191 BX, WX count 3.
+ROUND 23 STATUS
+New BX: BX-04.192 through BX-04.194.
+Correction to BX-04.187 normalization recorded.
+No CX added or promoted. No Lean execution, CI submission or evidence
+promotion. Only BKQRH B-Tier register updated.
+Cumulative register: 194 BX, WX count 3.
 Remaining WX endpoints: 3
