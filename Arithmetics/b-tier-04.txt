@@ -9998,159 +9998,126 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 18 — 2026-12-13
+ROUND 19 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: COMMON GP–SOLOBOLO–PRIME CARRIER
-Purpose: construct an explicit measure-space embedding of the entire
-odd-zeta GP Mellin prime-frame family into the existing universal
-SOLOBOLO Hilbert space. This is a new exact bridge, not merely an
-abstract separable-Hilbert-space isomorphism.
+MODE: CYCLIC-COORDINATE AMALGAMATION
+Purpose: refine the explicit common prime/GP/SOLOBOLO carrier by
+expanding every prime feature in the canonical cyclic orthonormal
+polynomial basis of the GP endpoint vector. This turns the common
+Hilbert-space embedding into explicit shared coordinates.
 
-BX-04.167 — DEVILS_FERMI_MELLIN_BASE_MEASURE (!!)
-Start from the GP Mellin measure
-  dnu(x)=dx/[sqrt(x)(exp(2sqrt(x))+1)], x>0.
-Put y=2 sqrt(x). Then
-  dnu = dy/(exp(y)+1),
-  x^k dnu = 2^(-2k) y^(2k) dy/(exp(y)+1).
-Define the finite base measure
-  dnu_F(y)=dy/(exp(y)+1), y>0,
-and
-  I_k=int_0^infinity y^(2k)dnu_F(y)
-     =Gamma(2k+1) eta(2k+1).
-Then M(k)=2^(-2k)I_k and the normalized GP measure mu_k
-is the pushforward of y^(2k)dnu_F/I_k under x=y^2/4.
-This gives one common base measure for every odd-zeta order k,
-rather than a separate unrelated probability space for each k.
+BX-04.172 — DEVILS_SOLOBOLO_CYCLIC_SPECTRAL_BASIS (!!)
+In H_S=L2((0,1),dx/(1-x)), retain
+  S=M_x,
+  gamma_1(x)=2 sqrt(x(1-x)/(1+x^2)),
+  dmu_1(x)=gamma_1(x)^2 dx/(1-x)
+          =4x/(1+x^2) dx.
+The measure mu_1 is finite and has support [0,1]. Multiplication by
+gamma_1 defines a unitary
+  W:L2(mu_1)->H_S,  Wf=f gamma_1.
+Polynomials are dense in L2(mu_1), since mu_1 is finite with compact
+support and continuous functions are dense; Weierstrass gives
+polynomial density. Let (P_n) be the orthonormal polynomial sequence
+obtained by Gram-Schmidt from 1,x,x^2,... in L2(mu_1). Then
+  e_n=P_n(S)gamma_1
+is an orthonormal basis of H_S. This upgrades qualitative cyclicity
+to an explicit canonical coordinate system. The P_n are uniquely
+fixed by positive leading coefficient.
 
-BX-04.168 — DEVILS_ALL_ODD_ORDERS_COMMON_PRIME_FEATURES (!!)
-Let
-  lambda_(k,p)=2*pi*zeta(2k+1)*Q_k(p),
-  Q_k(p)=p^(3k-1)(p-1).
-In the single Hilbert space H_F=L2((0,infinity),dnu_F), define
-  f_(k,p)(y)
-    = y^k/I_k^(1/2) * (y^2/4)^(i lambda_(k,p)).
-Then ||f_(k,p)||=1 and for all k,l>=1 and primes p,q,
-  <f_(k,p),f_(l,q)>
-   = 2^(-2i(delta))
-      Gamma(k+l+1+2i delta)
-      eta(k+l+1+2i delta)
-      / sqrt(I_k I_l),
-  delta=lambda_(k,p)-lambda_(l,q),
-with the inner product linear in its first argument. For k=l this
-reduces exactly to the GP Mellin characteristic Gram
-  Phi_k(2*pi*zeta(2k+1)(Q_k(p)-Q_k(q))).
-For k!=l it supplies the cross-order Gram entries that were absent
-from the separate per-k carriers. The full finite Gram over any
-finite set of pairs (k,p) is PSD because it is an actual L2 Gram.
-This constructs a joint carrier for all odd-zeta orders; it does not
-prove rational independence or Haar independence across orders.
+BX-04.173 — DEVILS_PRIME_FEATURE_SOLOBOLO_EXPANSION (!!)
+For g_(k,p) from BX-04.169 define
+  c_n(k,p)=<g_(k,p),e_n>_(H_S).
+Then
+  c_n(k,p)=1/sqrt(I_k) *
+    integral_0^infinity
+      y^k (y^2/4)^(i lambda_(k,p))
+      P_n((1-exp(-y))/2)
+      gamma_1((1-exp(-y))/2)
+      /(exp(y)+1) dy.
+The integral is absolutely convergent. Since (e_n) is an ONB,
+  g_(k,p)=sum_(n>=0)c_n(k,p)e_n in H_S,
+  sum_n |c_n(k,p)|^2=1.
+For any two prime/order labels (k,p),(l,q),
+  <g_(k,p),g_(l,q)>
+    =sum_n c_n(k,p) conjugate(c_n(l,q)).
+Thus the explicit GP Mellin cross-order Gram from BX-04.168 is
+exactly the SOLOBOLO cyclic-coordinate Gram. This is an exact
+common-coordinate expansion, not merely an abstract Hilbert
+isometry.
 
-BX-04.169 — DEVILS_EXPLICIT_FERMI_TO_SOLOBOLO_ISOMETRY (!!)
-The universal SOLOBOLO carrier from GAB v36 is
-  H_S=L2((0,1), dx/(1-x)),
-  S=M_x, D=M_(-log x),
-  psi_r(x)=(-log x)^(r+1)/sqrt((2r+2)!).
-Define
-  x_s(y)=(1-exp(-y))/2, y>0.
-Then x_s maps (0,infinity) bijectively onto (0,1/2), and
-  dx_s/(1-x_s)=dy/(exp(y)+1)=dnu_F(y).
-Thus the map
-  (Jf)(x)=
-    f(-log(1-2x)), 0<x<1/2,
-    0,              1/2<=x<1,
-is an exact isometry H_F -> H_S. Its range is the closed reducing
-subspace L2((0,1/2),dx/(1-x)) for both S and D.
-The prime features therefore enter the SAME concrete Hilbert space
-that carries all SOLOBOLO vectors, by an explicit measure-preserving
-coordinate map. This is not an arbitrary Hilbert-space isomorphism.
+BX-04.174 — DEVILS_SOLOBOLO_VECTOR_COORDINATES (!!)
+For each r>=0 define
+  d_(r,n)=<psi_r,e_n>_(H_S).
+Then
+  d_(r,n)=2/sqrt((2r+2)!) *
+    integral_0^1
+      (-log x)^(r+1) P_n(x)
+      sqrt(x/((1+x^2)(1-x))) dx.
+The integral is finite. The SOLOBOLO vector has expansion
+  psi_r=sum_n d_(r,n)e_n,
+  sum_n |d_(r,n)|^2=||psi_r||^2=zeta(2r+3).
+Its cross-Gram with every prime feature is therefore
+  <g_(k,p),psi_r>
+    =sum_n c_n(k,p) conjugate(d_(r,n)).
+The right side converges by Cauchy-Schwarz. This reproduces the
+direct integral BX-04.170 and supplies a common coordinate receiver
+for the prime and SOLOBOLO families.
 
-Under J, the common prime feature is
-  g_(k,p)(x)
-   = [(-log(1-2x))^k/sqrt(I_k)]
-     * ([(-log(1-2x))^2/4]^(i lambda_(k,p)))
-     * 1_(0,1/2)(x).
-It has norm one in H_S. All GP prime Gram and cross-order Gram
-identities are preserved exactly.
+BX-04.175 — DEVILS_SHARED_GRAM_FACTORISATION (!!)
+For any finite prime/order labels alpha_i=(k_i,p_i) and SOLOBOLO
+indices r_j, form the combined vector family
+  {g_alpha_i} union {psi_(r_j)} in H_S.
+Its entire block Gram factors through the common coefficient space
+ell2(N):
+  G_total = C_total C_total^*,
+where the rows of C_total are respectively
+  (c_n(alpha_i))_n and (d_(r_j,n))_n.
+Hence G_total is positive semidefinite, and every cross block is
+determined by the same coefficient coordinates. In particular,
+  G_prime(alpha,beta)=sum_n c_n(alpha)conj(c_n(beta)),
+  G_cross(alpha,r)=sum_n c_n(alpha)conj(d_(r,n)),
+  G_SOLOBOLO(r,s)=sum_n d_(r,n)conj(d_(s,n)).
+This is the exact shared Gram factorization for the three carrier
+families. It does not assert strict positivity for arbitrary mixed
+finite selections; that is equivalent to linear independence of
+the corresponding vectors and must be proved separately.
 
-BX-04.170 — DEVILS_PRIME_SOLOBOLO_CROSS_GRAM (!)
-For r>=0 and each prime feature g_(k,p), its exact cross-Gram
-against the SOLOBOLO vector psi_r is
-  <g_(k,p),psi_r>_(H_S)
-   = 1/sqrt(I_k(2r+2)!)
-     * integral_0^infinity
-       y^k [y^2/4]^(i lambda_(k,p))
-       [log(2/(1-exp(-y)))]^(r+1)
-       /(exp(y)+1) dy.
-The integral is absolutely convergent: near y=0 the logarithmic
-factor grows only as a power of |log y| while y^k is integrable;
-at infinity the denominator gives exponential decay and the
-logarithmic factor tends to (log 2)^(r+1).
-Hence the joint block matrix indexed by any finite selection of
-prime features and SOLOBOLO vectors is an exact positive Gram matrix.
-This is the explicit cross-Gram needed to amalgamate the two carriers.
-No closed form or nonvanishing estimate for each individual cross
-entry is claimed. The common-carrier construction itself is exact.
+NEW STRUCTURAL CONSEQUENCE
+The prime GP Mellin frame, all odd-weight SOLOBOLO vectors, and
+the GP endpoint cyclic state now share:
+  one explicit Hilbert space H_S;
+  one positive contraction S=M_x;
+  one commuting positive degree operator D=M_(-log x);
+  one canonical orthonormal polynomial basis (P_n(S)gamma_1);
+  one coefficient space ell2(N);
+  explicit prime, SOLOBOLO and mixed Gram coefficients.
+This is a concrete common representation, not just common abstract
+operator-algebra packaging.
 
-BX-04.171 — DEVILS_COMMON_CARRIER_OPERATOR_COMPATIBILITY (!)
-The embedding J intertwines multiplication by y^2/4 on H_F with
-multiplication by
-  X_S(x)=(-log(1-2x))^2/4
-on the reducing subspace (0,1/2) of H_S. Consequently the GP Mellin
-phase multiplier x_orig^(i lambda) becomes X_S^(i lambda), a
-bounded unitary multiplication operator on that subspace.
-The SOLOBOLO shift S=M_x and degree operator D=M_(-log x) remain
-the original GAB operators on H_S. The prime phase multipliers are
-measurable functions of S on the reducing subspace (extended by 1
-on its orthogonal complement). Thus the prime observables and the
-SOLOBOLO S,D operators now act on one concrete Hilbert space.
-This is a common representation, not a claim that the prime
-multipliers equal powers of S or that the arithmetic and SOLOBOLO
-spectral measures coincide.
-
-CORRECTION / SCOPE FIREWALL
-1. The GP Mellin prime measure and the GAB GP endpoint measure are
-   not the same measure. Their exact common realization is obtained
-   by the Fermi base measure and the explicit embedding J above.
-2. The prime feature vectors lie in a reducing subspace of H_S.
-   The SOLOBOLO cyclic vector gamma_1 has full support; cyclicity
-   allows qualitative polynomial approximation of these vectors,
-   but no denominator/height rate follows.
-3. The GAB spectral Wronskian BX-87 is strictly nonzero, but it is
-   not the arithmetic reduced Wronskian. The common carrier does
-   not close the target-contraction or integer-dual-row problem.
-4. The full joint prime Gram is positive by construction; its
-   cross-order entries do not imply algebraic independence of the
-   odd zeta values.
-5. The prime-to-GP polar isometry J_k from BX-04.164 and the
-   new explicit embedding J from BX-04.169 are compatible:
-   J composed with J_k embeds ell2(P) isometrically into H_S.
-   This composite is not identified with OZI_UPSF's frozen master
-   isometry; its concrete source-space comparison remains open.
-
-NEW SPIDER-WEB CONSEQUENCE
-There is now a single explicit Hilbert space H_S carrying:
-  (a) all odd-weight SOLOBOLO vectors psi_r;
-  (b) the GP endpoint gamma_1 and commuting S,D;
-  (c) all odd-zeta GP Mellin prime features g_(k,p);
-  (d) all cross-order prime Gram entries;
-  (e) exact prime/SOLOBOLO cross-Gram entries.
-This is a stronger common-state carrier than the earlier abstract
-three-carrier diagram. The remaining substantive arithmetic work
-is to connect the prime cross-Gram to the FDSP2/OZI/UPSF source
-operators and to obtain quantitative rational-polynomial
-approximations in the SOLOBOLO cyclic system.
+OPEN BOUNDARIES
+1. The coefficient sequences c_n(k,p) are explicit integrals, but
+   no rational/integer height bound for their truncations is derived.
+2. The arithmetic reduced Wronskian is not identified with the
+   spectral Wronskian BX-87.
+3. The common prime carrier is not yet identified with the frozen
+   OZI_UPSF master analysis operator or the Brandt/Gross resolvent Gram.
+4. The construction gives cross-order Gram data, not algebraic
+   independence of the odd zeta values.
+5. The MasterPackage V19 actual provider status remains whatever its
+   own native request reports; this B-Tier derivation does not update it.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-The prime/FDSP2-to-UPSF map and integer-dual-row identification
-remain sub-obligations of WX-04.03. No new WX added.
+The rational/integer dual-row realization and arithmetic-to-spectral
+Wronskian identification are recorded as sub-obligations of WX-04.03.
+No new WX added.
 
-ROUND 18 STATUS
-New BX: BX-04.167 through BX-04.171.
+ROUND 19 STATUS
+New BX: BX-04.172 through BX-04.175.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. External repositories read-only; only BKQRH B-Tier register
 updated.
-Cumulative register: 171 BX, WX count 3.
+Cumulative register: 175 BX, WX count 3.
 Remaining WX endpoints: 3
