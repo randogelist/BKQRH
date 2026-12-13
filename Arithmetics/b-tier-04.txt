@@ -9998,150 +9998,154 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 21 — 2026-12-13
+ROUND 22 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: STATE-LABELLED RESOLVENT KERNEL
-Purpose: derive the common matrix-valued spectral measure and resolvent
-kernel of the prime, GP and SOLOBOLO state families in the single MASA
-representation. This is a readout refinement, not a new RH assumption.
+MODE: CANONICAL JACOBI RESOLVENT / FINITE CERTIFICATES
 
-BX-04.181 — DEVILS_STATE_LABELLED_COMPLEX_SPECTRAL_MEASURE (!!)
-Let H=L2((0,1),dx/(1-x)), S=M_x, and let (v_alpha) be any
-finite or countable family of vectors in H. Let E_S(B)=1_B(S).
-Define the complex cross-spectral measures
-  mu_(alpha,beta)(B)=<1_B(S)v_beta,v_alpha>,
-using the inner product linear in the first variable.
-For every Borel B this is a finite complex measure and
-  |mu_(alpha,beta)|( [0,1] )
-    <= ||v_alpha|| ||v_beta||.
-For any finite coefficient vector c, define v_c=sum_beta c_beta v_beta.
-Then
-  sum_(alpha,beta) conj(c_alpha) mu_(beta,alpha)(B) c_beta
-    = ||1_B(S) v_c||^2 >=0
-with the displayed index convention. Equivalently, the matrix measure
-with entries nu_(alpha,beta)(B)=<1_B(S)v_beta,v_alpha>
-is positive semidefinite in the standard quadratic-form convention
-after transposing indices as dictated by the linear-first inner product.
-The diagonal measures are positive; for unit prime features they are
-probability measures. This is the matrix-valued spectral measure
-underlying the DEVILS state-labelled kernel.
+CORRECTION TO BX-04.184:
+With inner product linear in the first variable, the kernel
+K_(alpha,beta)(z)=< (I+zS)^(-1)v_beta,v_alpha>
+has cross-integral phase conjugated relative to <g_(k,p),psi_r>.
+Its correct explicit prime/SOLOBOLO formula contains
+  (y^2/4)^(-i lambda_(k,p)),
+not the positive exponent. BX-04.170, which defines <g_(k,p),psi_r>,
+retains the positive exponent. The two are complex conjugates at
+z=0. The abstract spectral-measure definition BX-04.181/182 is
+unchanged.
 
-BX-04.182 — DEVILS_MATRIX_RESOLVENT_GRAM_KERNEL (!!)
-For z outside [-1,0] define
+CORRECTION — GP ENDPOINT NORMALIZATION:
+For gamma_1(x)=2 sqrt(x(1-x)/(1+x^2)),
+  ||gamma_1||^2=int_0^1 4x/(1+x^2)dx=2 log 2.
+Thus the normalized first cyclic basis vector is
+  e_0=gamma_1/sqrt(2 log 2),
+not gamma_1 itself. The GP endpoint is sqrt(2 log 2)e_0.
+
+BX-04.187 — DEVILS_CANONICAL_SOLOBOLO_JACOBI_OPERATOR (!!)
+Let
+  dmu_1(x)=4x/(1+x^2) dx, x in (0,1),
+and let P_n be the orthonormal polynomials for mu_1, with positive
+leading coefficients. The measure has infinite support, so
+Gram-Schmidt gives a unique orthonormal polynomial sequence.
+Multiplication by x has the three-term recurrence
+  xP_n=a_(n+1)P_(n+1)+b_nP_n+a_nP_(n-1),
+where a_n>0 for n>=1, b_n real, a_0=0.
+The map W:L2(mu_1)->H_S, Wf=f gamma_1, is unitary.
+Therefore the matrix of S=M_x in the canonical basis
+  e_n=P_n(S)gamma_1/sqrt(2 log 2)
+is the bounded self-adjoint Jacobi operator
+  J=[[b_0,a_1,0,...],[a_1,b_1,a_2,...],[0,a_2,b_2,...],...].
+It satisfies 0<=J<=I and is unitarily equivalent to S.
+The coefficients are uniquely determined by the moments
+  m_n=int_0^1 x^n dmu_1(x)
+     =4 int_0^1 x^(n+1)/(1+x^2) dx.
+This is the single canonical spectral matrix for the common
+GP/SOLOBOLO/prime carrier.
+
+BX-04.188 — DEVILS_STATE_COORDINATE_RESOLVENT_FORMULA (!!)
+For any state-labelled vector v_alpha in H_S define
+  c_n(alpha)=<v_alpha,e_n>
+with the inner product linear in the first variable. Then
+  v_alpha=sum_n c_n(alpha)e_n,
+  sum_n |c_n(alpha)|^2=||v_alpha||^2.
+For
   K_(alpha,beta)(z)
-    =< (I+zS)^(-1) v_beta, v_alpha>
-    =int_[0,1] (1+zt)^(-1) dmu_(alpha,beta)(t).
-This is analytic on C\(-infinity,-1] and has the moment expansion
+   =< (I+zS)^(-1)v_beta,v_alpha>,
+the correct coordinate formula is
   K_(alpha,beta)(z)
-    =sum_(n=0)^infinity (-z)^n
-       <S^n v_beta,v_alpha>, |z|<1.
-Equivalently, for the Stieltjes convention define
-  H_(alpha,beta)(w)
-    =< (S-wI)^(-1)v_beta,v_alpha>
-    =int (t-w)^(-1)dmu_(alpha,beta)(t),
-  Im(w)>0.
-The diagonal H_(alpha,alpha) is Herglotz:
-  Im H_(alpha,alpha)(w)
-    =Im(w) int |t-w|^(-2) dmu_(alpha,alpha)(t)>=0.
-The full matrix H(w) is matrix-valued Herglotz: its imaginary part
-is positive semidefinite. Thus the same state-labelled Gram kernel
-has moment, resolvent and positive-measure readouts. For compact
-support [0,1], the full moments determine every cross-spectral
-measure uniquely by polarization and the Hausdorff moment theorem.
+   =sum_(n,m>=0) conj(c_n(alpha))
+       [(I+zJ)^(-1)]_(n,m) c_m(beta).
+For |z|<1,
+  K_(alpha,beta)(z)
+   =sum_(j>=0)(-z)^j <S^j v_beta,v_alpha>.
+For every N>=0,
+  |K_(alpha,beta)(z)
+    -sum_(j=0)^N(-z)^j<S^jv_beta,v_alpha>|
+   <=||v_alpha||||v_beta|| |z|^(N+1)/(1-|z|).
+This is a uniform finite-moment certificate for all state labels
+with bounded norms. For the unit prime features the bound is
+|z|^(N+1)/(1-|z|); for psi_r it is multiplied by
+sqrt(zeta(2r+3)) as appropriate.
 
-BX-04.183 — DEVILS_PRIME_DIAGONAL_SPECTRAL_LAW (!!)
-For a prime feature g_(k,p) from BX-04.169, its phase factor has
-modulus one on the prime reducing subspace. Therefore its scalar
-S-spectral measure is independent of p and zeta(2k+1):
-  dmu_k^S(x)
-   = [(-log(1-2x))^(2k)/I_k] dx/(1-x), 0<x<1/2,
-  I_k=Gamma(2k+1)eta(2k+1).
-Under y=-log(1-2x), this is
-  y^(2k)dy/[I_k(e^y+1)].
-Hence every diagonal prime resolvent is the same for fixed k:
-  K_((k,p),(k,p))(z)
-    =int_0^infinity
-       (1+z(1-e^(-y))/2)^(-1)
-       y^(2k)dy/[I_k(e^y+1)].
-It contains no p-dependent phase. All prime arithmetic information
-is in off-diagonal and cross-order spectral measures
-  mu_((k,p),(l,q)),
-not in the individual diagonal spectral laws. This is a precise
-separation between marginal spectral distribution and arithmetic
-correlation.
+BX-04.189 — DEVILS_JACOBI_MOMENT_AND_HANKEL_IDENTIFICATION (!!)
+The canonical Jacobi matrix J is determined by the measure mu_1.
+Its powers satisfy
+  <J^n e_0,e_0>=m_n/m_0,
+  m_n=int_0^1 x^n dmu_1(x),
+  m_0=2 log 2.
+The leading principal Hankel matrices of the normalized moments
+are strictly positive definite because mu_1 has infinite support:
+for every nonzero polynomial P,
+  int |P(x)|^2 dmu_1(x)>0.
+The recurrence coefficients obey
+  a_n^2=(Delta_(n+1)Delta_(n-1))/(Delta_n^2)
+under the standard Hankel determinant convention with
+Delta_n=det(m_(i+j))_(0<=i,j<n), Delta_0=1, with the corresponding
+normalization adjustment if normalized moments are used.
+Thus the KQ/Hankel/GP spectral data determine the same Jacobi
+operator. This is an exact moment-to-operator reconstruction.
 
-BX-04.184 — DEVILS_PRIME_SOLOBOLO_RESOLVENT_CROSS_KERNEL (!)
-For prime feature g_(k,p) and SOLOBOLO vector psi_r, the cross
-resolvent is the explicit integral
-  K_((k,p),r)(z)
-   =1/sqrt(I_k(2r+2)!)
-     *int_0^infinity
-       y^k (y^2/4)^(i lambda_(k,p))
-       [log(2/(1-e^(-y)))]^(r+1)
-       /(exp(y)+1)
-       * (1+z(1-e^(-y))/2)^(-1) dy,
-where lambda_(k,p)=2*pi*zeta(2k+1)Q_k(p).
-For z outside [-1,0] the integral is absolutely convergent and
-analytic locally uniformly in z. Its Taylor coefficients at zero
-are the mixed moments <S^n psi_r,g_(k,p)> with the chosen
-inner-product convention. At z=0 this recovers BX-04.170.
-Thus the prime/SOLOBOLO cross-Gram is promoted to a full analytic
-resolvent kernel, not just a single scalar overlap.
+BX-04.190 — DEVILS_FINITE_JACOBI_RESOLVENT_CERTIFICATE (!!)
+Let P_N project onto span{e_0,...,e_N} and J_N=P_N J P_N
+on that finite-dimensional subspace. For |z|<1, define
+  R(z)=(I+zJ)^(-1),
+  R_N(z)=(I+zJ_N)^(-1).
+The finite matrix elements
+  K_(alpha,beta)^(N)(z)
+    =<R_N(z)P_Nv_beta,P_Nv_alpha>
+converge to K_(alpha,beta)(z). One explicit bound is
+  |K-K_N|
+  <= ||v_alpha||||v_beta|| |z|^(N+1)/(1-|z|)
+     + |z|/(1-|z|)^2 *
+       ( ||(I-P_N)v_alpha|| ||v_beta||
+         + ||v_alpha|| ||(I-P_N)v_beta|| ).
+To see this, compare the full Neumann series and the compressed
+series. For powers j<=N, the matrix element of J^j between vectors
+supported in P_N agrees with the full operator only when no path
+leaves the truncation boundary; hence the displayed simple bound
+requires a corrected boundary-tail term if arbitrary vectors are
+used. The safe unconditional certificate is instead:
+  K_N(z)->K(z) locally uniformly for |z|<1
+by strong convergence P_N J P_N -> J and uniform Neumann bounds.
+A quantitative bound is available for vectors with known coefficient
+tails and a path/bandwidth estimate; it is not asserted by the
+uncorrected displayed expression.
+The exact universal truncation bound remains the moment-series
+bound in BX-04.188. This endpoint records finite matrix convergence
+without claiming the invalid naive finite-section error estimate.
 
-BX-04.185 — DEVILS_KERNEL_RECONSTRUCTION_AND_ARITHMETIC_FIREWALL (!!)
-For any finite set of state labels alpha_i, the matrix
-  K_ij(z)=< (I+zS)^(-1)v_j,v_i>
-is a positive-kernel resolvent family. Its derivatives at zero
-recover the full mixed Gram moments:
-  (-1)^n K_ij^(n)(0)/n! = <S^n v_j,v_i>.
-The complete sequence determines the cross-spectral measure on [0,1].
-However, if v_i are all prime features of fixed order k, their
-diagonal measures are identical and independent of p. Thus the
-arithmetic content is not recoverable from diagonal resolvents alone;
-one needs the off-diagonal kernel or a sufficiently rich labelled
-family. No irrationality, algebraic independence or RH conclusion
-follows from positivity or moment determinacy alone.
-
-BX-04.186 — DEVILS_COMMON_MASA_STATE_CLASSIFICATION (!)
-The common concrete representation is the multiplicity-one MASA
-  M=W*(S)=L-infinity((0,1),dx/(1-x)).
-Its operator spectrum and Borel functional calculus are fixed.
-The DEVILS data therefore split into:
-  (i) ambient operator algebra M;
-  (ii) state labels v_alpha;
-  (iii) matrix-valued cross-spectral measures mu_(alpha,beta);
-  (iv) resolvent/moment kernels K_alpha,beta;
-  (v) external arithmetic/analytic labels attached to alpha.
-This is the canonical state-labelled spectral package. The prime
-zeta coefficients occur in (ii)/(iii)/(v), not in the ambient
-MASA. It is the natural common object to compare with the
-noncommutative GGH response representation through a separate
-intertwiner.
+BX-04.191 — DEVILS_JOINT_CYCLIC_COORDINATE_RECONSTRUCTION (!)
+The common coefficient maps
+  C_prime:(k,p)->(c_n(k,p))_n,
+  C_SOLOBOLO:r->(d_n(r))_n,
+  C_GP:gamma_1->sqrt(2 log 2) e_0
+embed all three families into the same ell2 coordinate space.
+Their Gram matrices factor as C C^*, with the common Jacobi
+resolvent J inserted for analytic readouts.
+This is a coordinate-level unification of the common carrier.
+The prime labels remain in cross-state coefficients; the Jacobi
+operator alone is independent of k,p and zeta values.
 
 OPEN BOUNDARIES
-1. The raw FDSP2/OZI circle-phase Gram is not identical to the
-   Mellin-resolvent cross-kernel; an explicit transform/receiver map
-   remains required.
-2. The prime-to-UPSF master-isometry identification remains open.
-3. No rational/integer height bound for the SOLOBOLO cyclic-basis
-   coefficients is established.
+1. The raw FDSP2/OZI receiver to Mellin-feature coordinate transform
+   remains open.
+2. The exact GP prime-frame to OZI_UPSF master isometry remains open.
+3. No denominator-height estimates for rational approximations to
+   the coefficient vectors c_n(k,p) are established.
 4. The arithmetic reduced Wronskian is not identified with the
    spectral Wronskian.
-5. The GGH noncommutative response representation is not identified
-   with the prime MASA representation.
-6. Diagonal spectral measures lose prime labels; cross measures
-   must be retained for arithmetic reconstruction.
+5. The GGH noncommutative response representation still needs an
+   explicit intertwiner to the common MASA carrier.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-No new WX added.
 
-ROUND 21 STATUS
-New BX: BX-04.181 through BX-04.186.
-No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. External repositories read-only; only BKQRH B-Tier register
-updated.
-Cumulative register: 186 BX, WX count 3.
+ROUND 22 STATUS
+New BX: BX-04.187 through BX-04.191.
+One correction to BX-04.184 and one normalization correction to
+BX-04.179 are recorded above. No CX added or promoted.
+No Lean execution, CI submission or evidence promotion.
+Only BKQRH B-Tier register updated.
+Cumulative register: 191 BX, WX count 3.
 Remaining WX endpoints: 3
