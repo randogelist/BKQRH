@@ -10477,3 +10477,151 @@ orients every existing signed limit. The universal finite-cutoff
 ordering is refuted. Strict asymptotic separation remains outside
 this result. No Lean execution, CI submission or evidence promotion.
 Remaining WX endpoints: 3
+
+ROUND 45 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+TOPIC: Positive transfer identities from the prime-root order
+Dependencies: BX-04.275–281. The order is definable in ZF. The
+operator identities use the numerical scores, not an extra choice
+axiom. The Poisson kernel and the determinant calculation below are
+standard tools. No claim of literature priority is made.
+
+Use H=ell^2(roots), E_(s,r)=|s><r| and D=diag(h_r), with
+  h_r=limsup_m N_r(m)/log_2 m,    r <= s ordered by (h_r,r).
+Write L=[D, . ] on Hilbert-Schmidt root matrices, alpha_v(C)=
+exp(i v D) C exp(-i v D). Call C forward if C_(s,r)=0 unless r <= s.
+All formulas on h hold without a density convergence assumption.
+Only an existing signed limit omega_(s,r) is identified with h_s-h_r.
+
+BX-04.282 — DEVILS_ORDERED_POISSON_TRANSFER_AND_CUT_IDENTITY (!)
+Define P_x=1_(x,1](D) for 0<=x<=1. On Hilbert-Schmidt matrices,
+  |L| C = int_0^1 [P_x,[P_x,C]] dx,
+  <|L| C,C>_HS = int_0^1 ||[P_x,C]||_HS^2 dx.
+Indeed, on E_(s,r) the squared indicator difference integrates to
+|h_s-h_r|. Finite matrices are dense, and each double commutator
+has Hilbert-Schmidt operator norm at most one by the entry formula.
+The integral is consequently well defined in Hilbert-Schmidt norm.
+
+There is also a positive pairing on directed pairs. Represent
+(r,s) by f_(r,s)(x)=1_(x<h_s)-1_(x<h_r) in L2([0,1]).
+Then f_(r,s)+f_(s,k)=f_(r,k) and ||f_(r,s)||^2=|h_s-h_r|.
+Writing d(i,j)=|h_i-h_j|, polarization gives
+  2 <f_(r,s),f_(a,b)> = d(s,a)+d(r,b)-d(s,b)-d(r,a).
+For forward pairs this is twice the length of overlap of their
+score intervals. This pairs transitions even when their labels
+are orthogonal in the original root basis.
+
+For t>0 the Poisson average on bounded root operators is
+  T_t(C)=int_R alpha_v(C) t/[pi(t^2+v^2)] dv,
+  T_t(E_(s,r))=K_t(s,r) E_(s,r),
+  K_t(s,r)=exp(-t |h_s-h_r|).
+The entry formula follows by Fourier transformation of the Cauchy
+density (close the contour in the upper half-plane for positive
+frequency, lower for negative, and use unit mass at zero).
+A probability average of unitary conjugations preserves identity
+and positivity at every matrix level. The entry formula gives
+T_t T_u=T_(t+u), T_0=identity and T_t=exp(-t|L|) on Hilbert-Schmidt
+matrices. On bounded operators this average is normal by integration
+of its trace-class predual, or by monotone convergence of positive
+quadratic forms.
+
+For forward C one has T_t(C)=alpha_(i t)(C)=exp(-tD) C exp(tD).
+The boundedness of D justifies this complex-time substitution.
+The forward operators form an algebra: any nonzero summand in
+(AB)_(s,r) requires r <= j <= s. The sum converges absolutely by
+Cauchy-Schwarz. Thus T_t(AB)=T_t(A)T_t(B) on this algebra, and
+  K_t(k,i)=K_t(k,j) K_t(j,i)   for i <= j <= k.
+On the full algebra only the completely positive extension is
+asserted. It is the unique normal positive linear extension of the
+forward rule, since positivity preserves adjoints, the forward
+units and their adjoints exhaust the matrix units, and finite
+matrices are ultraweakly dense.
+
+BX-04.283 — DEVILS_POSITIVE_KERNEL_TEST_FOR_SIGNED_DENSITY (!)
+For fixed t>0 and m>=2 use the actual GENERALIZED_GP moments
+  d_r(m)=m H_mu_r(0,m)/log_2 m,
+  K_(t,m)(s,r)=exp(-t |d_s(m)-d_r(m)|).
+Every finite kernel is positive semidefinite by the same Cauchy
+Fourier formula. For any one pair the following are equivalent:
+  (i)  omega_(s,r)=lim_X (N_s(X)-N_r(X))/log_2 X exists,
+  (ii) K_(t,m)(s,r) converges for this single t>0.
+In case of convergence and r <= s,
+  omega_(s,r)=-(1/t) log(lim_m K_(t,m)(s,r)).
+Proof. Put a_m=d_s(m)-d_r(m). BX-04.278 gives
+  a_m=(N_s(m)-N_r(m))/log_2 m + O(1/log m).
+The count difference changes by at most one per integer step, and
+is O(log m). Consequently a_(m+1)-a_m tends to zero. The sequence
+is bounded, so the positive kernel is bounded away from zero.
+Its convergence gives |a_m| -> c>=0 by the logarithm. If c=0 then
+a_m -> 0. Otherwise eventually |a_m|>c/2 and each step has size
+less than c, which prevents a change of sign. Thus a_m converges.
+The converse is continuity. Apply BX-04.278 for real cutoffs and
+BX-04.279 for the orientation. The proof does not interchange
+limsup and subtraction or require any finite-cutoff ordering.
+
+BX-04.284 — DEVILS_ORDERED_FINITE_GRAM_DETERMINANT (!)
+For any ordered real list b_1<=...<=b_N and t>0 put
+  K_ij=exp(-t |b_i-b_j|),   c_i=exp(-t(b_i-b_(i-1))) for i>=2.
+Then
+  det K = product_(i=2)^N (1-c_i^2).
+Indeed subtract c_i times row i-1 from row i, in descending order
+i=N,...,2. Entries left of the diagonal cancel, and the diagonal
+becomes 1,1-c_2^2,...,1-c_N^2. The rank equals the number of
+distinct scores: equal values give repeated rows, and retaining
+one representative of each value gives positive determinant.
+Applied to b_i=h_(r_i), this tests separation of upper densities.
+It detects strict ordered limiting frequencies if all adjacent
+signed limits exist. It does not by itself establish those limits.
+
+BX-04.285 — DEVILS_POSITIVE_PRIME_FIBRE_DETERMINANT_BOUND (!!)
+Fix a depth n and any N distinct roots r_i. Put p_i=F^[n](r_i).
+BX-04.275 ensures the p_i are distinct. By BX-04.277, 1/p_i is
+the depth-n diagonal entry of J_(r_i)* B J_(r_i). Thus the extra
+coordinate log p_i is determined by the prime-root compression.
+For t>=0 and u>0 use the joint kernel
+  K^(n)_(t,u)(i,j)=exp(-t |h_(r_i)-h_(r_j)|)
+                     [min(p_i,p_j)/max(p_i,p_j)]^u.
+Reindex this finite list in increasing PRIME order p_1<...<p_N.
+This permutation preserves the determinant and need not agree with
+the order by h. Then
+  det K^(n)_(t,u) >= product_(i=2)^N [1-(p_(i-1)/p_i)^(2u)] > 0.
+Proof. The first factor is a unit-diagonal positive Gram by
+BX-04.282, with unit vectors a_i. The second is BX-04.284 applied
+to b_i=log p_i and parameter u, with unit Gram vectors b'_i.
+The entrywise product is the Gram of a_i tensor b'_i. For each i
+the preceding tensor vectors lie in the whole first space tensor
+span(b'_1,...,b'_(i-1)). Distance to the preceding vectors' span
+is at least distance to this larger space, which is exactly the
+distance of b'_i to its preceding span since ||a_i||=1.
+Multiplying squared distances gives the determinant bound by
+Gram-Schmidt. Equality holds for t=0 or when all h scores coincide.
+For n=1 and roots 5,11 the sorted primes are 23,31. At u=1/2,
+  det K = 1-(23/31) exp(-2t |h_5-h_11|) >= 8/31.
+This strict bound uses the second coordinate. It cannot certify
+a nonzero difference of asymptotic densities.
+
+For a fixed depth the joint kernel acts by entrywise multiplication
+as a unital completely positive map, by two successive independent
+Poisson averages with diagonal generators D and diag(log p).
+For unbounded log p take the weak operator average of the bounded
+unitary conjugations. On a density-ordered triple i <= j <= k,
+letting x_i=log p_i and I the closed interval between x_i and x_k,
+  K(k,j) K(j,i) = K(k,i) exp(-2u dist(x_j,I)).
+Here the indices refer to density order again. This follows by
+subtracting |x_k-x_i| from |x_k-x_j|+|x_j-x_i|. The ratio measures
+exactly the failure of the intermediate prime to lie between the
+endpoint primes. This is a fixed-depth statement.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 45 STATUS
+New paper entries BX-04.282 through BX-04.285. No new CX.
+A single positive-kernel limit tests the signed frequency.
+The prime coordinate supplies strict finite Gram positivity.
+Actual existence and strict separation of limiting frequencies
+remain separate arithmetic questions. No Lean execution, CI
+submission or promotion of formal evidence.
+Remaining WX endpoints: 3
