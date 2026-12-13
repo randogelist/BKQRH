@@ -11351,3 +11351,314 @@ power-family evaluation have separate hypotheses. They do not
 establish any new period transcendence or settle the active WX.
 No Lean execution, CI submission or formal evidence promotion.
 Remaining WX endpoints: 3
+
+ROUND 50 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+TOPIC: Constructing first-order directions from sparse binary
+expansions on the prime-root fibres
+Dependencies: BX-04.275 and BX-04.280 for the root structure,
+BX-04.301–304 for the detector interpretation. The digit argument
+below is self-contained. No conjectural input or assumed algebraic
+independence of the constructed constants. No priority claim.
+
+CORRECTION: For the sparse observations below, choosing a
+transcendence basis of an unknown field is unnecessary. The first
+derivatives of the highest homogeneous part of a putative relation
+can be tested by translating its binary coefficients. The new
+observations retain every fibre level. They are distinct from the
+signed asymptotic density limits and from the original GP moments.
+
+BX-04.306 — DEVILS_SPARSE_TRANSLATION_LEMMA (!)
+Let S_1,...,S_l be disjoint sets of positive integers. Write
+  S=union_i S_i,   #(S intersect [u,2u]) <= C  for all u>=1,
+  F_i(z)=sum_(s in S_i) z^s,   x_i=F_i(1/2).
+The bound is needed only for a finite collection of sets at a
+time. A member of S has color i if it belongs to S_i.
+For m_j in S tending to infinity, pass to a subsequence so that
+for every fixed integer h, the colors at m_j+h stabilize, with
+absence allowed as a color. This uses a diagonal subsequence.
+At most C offsets are occupied in the limit, because every fixed
+finite window about m_j eventually lies in a single dyadic interval.
+Write L_i(z) for the finite sum of z^h over limiting offsets of
+color i. Write v_i=L_i(1/2). Collect all such rational vectors v
+over all translated limits in a set V. Offset zero is occupied.
+
+Claim. If P in Z[X_1,...,X_l] has degree d>=1 and P(x)=0, every
+v in V gives a polynomial Q_v over Q of degree at most d-1 such
+that Q_v(x)=0 and its homogeneous part in degree d-1 is
+  (Q_v)_(d-1)(X)=sum_i v_i partial_i P_d(X),              (50.1)
+where P_d is the homogeneous part of P in degree d. Lower terms of
+Q_v can depend on the subsequence. In degree one this gives the
+actual linear part of P evaluated on v.
+
+Proof, step 1. The integer coefficients a_n=[z^n]P(F(z)) are
+bounded independently of n. Indeed an ordered representation of
+n as a sum of k positive members of S has a largest member in
+[n/k,n]. There are boundedly many possibilities by covering that
+interval with a number of dyadic intervals depending only on k.
+Choose its position in at most k ways and apply induction on k to
+the remaining sum. The empty tuple represents only zero. Restricting
+colors only reduces the bound. Summing over the monomials proves
+the assertion. This argument also bounds coefficients of any fixed
+polynomial in F.
+
+Step 2. Fix v and a sequence realizing it. Pass to a further
+subsequence for the following finite construction, to depth d.
+Start at residual R_j=m_j. At a node with R_j tending to positive
+infinity list in decreasing order the elements of
+  S intersect [R_j/(2d),2R_j]
+which do not exceed the previously chosen member if there was one.
+There are boundedly many. Stabilize the list length and colors
+by extraction. For each choice s_j, replace R_j by R_j-s_j.
+Pass to a subsequence on which the new integer residual is constant
+or tends to positive or negative infinity. Stop that path at a
+constant, at negative infinity or at depth d. Continue splitting
+only at positive infinity. Finite branching to bounded depth permits
+all these extractions on one subsequence. The previous offsets
+and colors remain fixed. Every chosen entry tends to infinity.
+
+This tree works for every fixed offset h. For a representation
+of m_j+h by at most d summands, process the summands in decreasing
+order. At a positive divergent residual the largest remaining
+summand lies in the displayed interval for all sufficiently large j,
+since the remaining sum equals R_j+h. At negative divergent residual
+no representation is possible. At a constant residual r, the
+remaining summands have fixed sum r+h, hence are bounded and
+eventually smaller than the last selected entry. No path ending
+at depth d with divergent residual can complete a representation.
+These statements are for each fixed h, with no uniformity in h
+needed. The interval choices in the tree were independent of h.
+
+Step 3. For each nonzero multi-index alpha of size at most d form
+a Laurent polynomial C_alpha(z). A path stopping at constant r
+whose selected entries have color counts alpha contributes z^(-r)
+times the number of ways to order those entries within the slots
+of each color. Equal entries are counted with their multiplicity
+factorials divided out. The comparisons and ties may be stabilized
+during the same finite extraction. The sorted path is unique for
+each such multiset. In particular C_(e_i)=L_i.
+
+For a monomial X^beta the slots of escaping entries can be selected
+in product_i binom(beta_i,alpha_i) ways. The remaining, bounded
+entries contribute the coefficient of degree h+r in F^(beta-alpha),
+taken as zero for negative degrees. This proves the coefficientwise
+identity for each integer h,
+  lim_j a_(m_j+h) = [z^h] W(z),
+  W(z)=sum_(1<=|alpha|<=d)
+       C_alpha(z) (partial^alpha P)(F(z))/alpha!.         (50.2)
+The empty choice contributes nothing since m_j+h tends to infinity.
+The expansion has a finite lower exponent bound, even though its
+upper exponents can be unbounded. It converges absolutely at z=1/2.
+
+Step 4. For fixed positive integer H and sufficiently large j,
+multiply P(x)=0 by 2^(m_j-H). The terms through index m_j-H
+are integers. Consequently
+  sum_(h> -H) a_(m_j+h) 2^(-H-h) is an integer.
+Step 1 gives domination by a summable geometric series at fixed H.
+Taking j to infinity gives an integer again. For every H larger
+than the absolute value of the lowest possible negative exponent
+in (50.2), the resulting integer is 2^(-H) W(1/2). Since this holds
+for arbitrarily large H, W(1/2)=0. Thus
+  Q_v(X)=sum_(1<=|alpha|<=d)
+        C_alpha(1/2) (partial^alpha P)(X)/alpha!
+has the desired properties. Its degree d-1 part comes only from
+|alpha|=1, proving (50.1). In particular higher-order terms have
+not been discarded at x. It is the highest homogeneous part of
+the new polynomial that detects a first derivative.
+
+BX-04.307 — DEVILS_SPARSE_BINARY_RANK_IDENTITY (!!)
+With the hypotheses and notation of BX-04.306,
+  trdeg_Q Q(x_1,...,x_l)
+    = dim_Q span_Q V
+    = dim_Q span_Q{1,x_1,...,x_l} - 1.                 (50.3)
+In particular rational linear independence together with 1 suffices
+for algebraic independence in this class. The dyadic sparsity is
+essential to this proof. No such inference is made for general
+periods or odd zeta values.
+
+First, the rational annihilator of V is exactly
+  {c in Q^l : c dot x belongs to Q}.                     (50.4)
+One inclusion follows by applying (50.1) to the affine rational
+relation after clearing denominators. Conversely let c annihilate
+V. Scale c to integers and choose a positive integer g with
+2^g>2 max_i |c_i|. Break S into successive blocks by cutting at
+every gap >g. All sufficiently late blocks have size <=C, since
+C+1 successive entries starting at s>Cg with gaps <=g would lie
+in [s,2s]. This also precludes an infinite block.
+
+If infinitely many blocks have nonzero weighted sum, take m_j at
+their first entries and pass to a subsequence stabilizing the
+whole block relative to m_j, including its colors. This is possible
+because these block lengths and all internal gaps are bounded.
+Extract a limiting pattern as in BX-04.306. Its translated block
+has no other occupied offsets within distance g on either side.
+A finite weighted pattern with integer weights c_i and total
+sum zero at 1/2 splits into zero sums across every gap >g.
+Indeed at a cut just after occupied offset b the left sum is an
+integer multiple of 2^(-b), whereas the absolute right sum is at
+most max_i |c_i| times 2^(-b-g), strictly less than 2^(-b).
+Apply this at the boundaries of the stabilized block whenever
+there are other offsets beyond them. Since c dot v=0, the block
+sum must vanish, contradicting its choice. Thus all late blocks
+cancel exactly and c dot x is a finite dyadic sum. This proves
+(50.4), including the case of finite S. Rank-nullity applied to
+c -> c dot x modulo Q now gives the second equality of (50.3).
+
+For the first equality choose a maximal subtuple y of x linearly
+independent together with 1 over Q. Its length is the rank on the
+right of (50.3). The projections of V onto these coordinates span
+the full rational coordinate space by (50.4). If there were a
+nonzero rational relation P(y)=0, clear denominators and minimize
+its total degree d. View it as a polynomial of the original tuple
+depending only on y. All Q_v in BX-04.306 still depend only on y.
+Their smaller degree forces them to be zero polynomials. By (50.1)
+all directional derivatives of P_d along the projected V vanish
+identically. The spanning property forces every partial derivative
+of P_d to vanish. This contradicts positive degree in characteristic
+zero. Thus y is algebraically independent. Every other x_i is an
+affine rational combination of y by maximality, proving (50.3).
+Equivalently the whole ideal of polynomial relations is generated
+by the affine rational relations, by substitution of those formulas.
+
+BX-04.308 — DEVILS_EXPLICIT_SPARSE_DERIVATION_SPACE (!)
+Identify a Q-derivation D:Q(x) -> R with the velocity tuple
+  (D(x_1),...,D(x_l)).
+The set of possible velocities is exactly span_R V. Necessity
+follows by differentiating the affine rational relations in
+(50.4). Conversely a vector in span_R V assigns consistent values
+on all affine combinations. Prescribe its selected coordinates as
+derivatives of the independent y in BX-04.307, extend by polynomial
+differentiation and the quotient rule, then use x_i in Q+span_Q y.
+This realizes that vector on the original coordinates.
+
+For any finite basis v_1,...,v_b selected from V, put
+  M=sum_(a=1)^b v_a v_a^T,
+  G=lim_(epsilon down to zero) M(M+epsilon I)^(-1).
+An empty basis gives M=0. Spectral decomposition makes G the
+orthogonal projection onto the possible velocities and
+  trace G = trdeg_Q Q(x).
+A nonzero real input x_i has absolute detector value 1 exactly
+when G_ii>0. If G_ii=0, (50.4) gives x_i rational, so its value is
+infinity. Zero input retains the separate value 0 of BX-04.302.
+Whenever translated singleton patterns are proved to exist for
+all colors, the basis is explicitly the coordinate vectors and
+G=I. Finding the full span for arbitrary input sets can require
+asymptotic information. A finite pattern seen once need not persist.
+
+BX-04.309 — DEVILS_FULL_PRIME_ROOT_BINARY_DIFFERENCES (!!)
+For every odd prime root r use all q_(r,n)=F^[n](r) from BX-04.275.
+Define the new observable
+  X_r=sum_(n>=0) 2^(-q_(r,n)).
+In the GP realization it is half the value at y=1/2 of the
+continuous density sum_n y^(q_(r,n)-1) of the y-marginal on
+0<y<1. The series converges locally uniformly there. Distinct
+fibres are disjoint, and each fibre has at most one entry per
+[u,2u] since q_(r,n+1)>2q_(r,n). Every finite union therefore
+satisfies BX-04.306. For any nonempty finite set of roots and
+any signs sigma_r in {1,-1},
+  sum_r sigma_r X_r is transcendental over Q.             (50.5)
+Indeed every limiting pattern of this union contains offset zero
+and has finitely many distinct occupied offsets. Its signed sum
+of powers of two is nonzero, since multiplying by the power of
+two at the largest offset gives one odd summand and all others
+even. Thus sigma does not annihilate V. The signed linear form
+is a nonconstant affine rational polynomial in the algebraically
+independent y of BX-04.307. If algebraic, substitution into its
+nonzero univariate minimal polynomial would give a nonzero
+relation on y. This proves (50.5), in particular for X_r-X_s
+at every distinct pair of roots.
+
+One also has 2^(-r)<X_r<2^(1-r) by comparison with the geometric
+tail. Thus X_r^(-1) gives an unbounded family of transcendental
+numbers as r ranges over the unbounded roots of BX-04.280.
+For r<s the same bounds give X_r>X_s. This positivity concerns
+this digit observable only. The argument does not assert algebraic
+independence of the entire unsquared family or identify X_r-X_s
+with an asymptotic density difference.
+
+BX-04.310 — DEVILS_SQUARED_PRIME_POSITIONS_INDEPENDENCE (!!)
+For every odd prime root r and positive integer h, set
+  Y_(r,h)=sum_(n>=0) 2^(-(h q_(r,n))^2).
+These are heat traces at time h^2 log(2) for the diagonal operator
+with eigenvalues q_(r,n)^2. No depth is dropped. The entire
+countable family {Y_(r,h)} is algebraically independent over Q.
+
+Fix any finite set of distinct pairs (r,h). Each of its exponent
+sets has successive ratios greater than four. Distinct sets meet
+only finitely often. Indeed a coincidence (h p)^2=(k q)^2 for
+positive prime labels p,q gives h p=k q. If p=q, then h=k and
+the unique root is the same. Otherwise p divides k and q divides h,
+leaving only finitely many possibilities for fixed h,k. Delete
+the finitely many common positions from these sets for this proof.
+This changes each real number by a rational constant only and
+does not affect its generated field or algebraic independence.
+
+All remaining positions are distinct perfect squares. The distance
+from a square u^2 to any other square is at least 2u-1 for u>=1.
+For each color take m_j to infinity along that color. The only
+limiting occupied offset is zero, giving exactly the corresponding
+coordinate vector v. Thus (50.3) gives full transcendence degree
+for this finite tuple. Undo the rational translations and use the
+finite support of every polynomial to prove the countable claim.
+
+In particular for a single fixed root r, use the unbounded sequence
+  Z_h=1/Y_(r,h),   Z_h > 2^((hr)^2-1).
+The strict bound follows by summing the geometric series over
+all integer positions starting at (hr)^2. Inverting the variables
+preserves algebraic independence by clearing monomial denominators.
+There is an explicitly prescribed derivation on Q(Z_1,Z_2,...),
+  D(Z_h)=h Z_h,     D(P)=sum_h h Z_h (partial_h P)(Z)
+for rational polynomials, extended by the quotient rule. Only
+finitely many terms enter each field expression. This definition
+is justified by the digit proof, independently of any chosen
+transcendence basis of C. For every h>=1 the finite-epsilon
+expression of BX-04.302 at Z_h equals
+  (h^2+epsilon)/(h^2+epsilon^2).
+Consequently it tends to one uniformly in h. This D detects the
+specified generators. It need not detect every transcendental
+rational function of them, since for example D(Z_2/Z_1^2)=0.
+The simultaneous kernel assertion of BX-04.301 concerns a
+different choice of derivation.
+
+BX-04.311 — DEVILS_PI_WEIGHTED_INDEPENDENCE_BOUND (!)
+For the family Y in BX-04.310 there exists a set E of at most
+one pair (r,h) such that
+  {pi^h / Y_(r,h) : (r,h) outside E}
+is algebraically independent over Q(pi).
+If pi is transcendental over Q(Y), all Y remain independent over
+Q(pi), by clearing denominators and comparing powers of pi.
+Otherwise take a finite inclusion-minimal set I of indices for
+which pi is algebraic over Q(Y_i : i in I). Under Lindemann's
+theorem I is nonempty. Choose i_0 in I. A polynomial relation
+after clearing denominators makes Y_(i_0) algebraic over the field
+generated by pi and the other members of I. Its coefficients as
+a polynomial in Y_(i_0) cannot all vanish since pi is transcendental
+over the field of the other members by minimality and those members
+are independent. If pi were also algebraic over the field of all
+Y except Y_(i_0), transitivity would make Y_(i_0) algebraic over
+that field, a contradiction. Hence pi is transcendental over the
+remaining field, so removing i_0 suffices. Inversion and multiplication
+by nonzero scalars in Q(pi) preserve independence. The same proof
+applies to any fixed nonzero rational prefactors.
+
+Thus all but at most one of these pi-weighted numbers have absolute
+detector value 1 and lie outside Q pi^m for every integer m. This
+bound does not identify an exceptional index or assert that one
+exists. The unweighted family is fully independent. A family of
+pure rational multiples of powers of pi still has transcendence
+degree at most one as in BX-04.302.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 50 STATUS
+New paper entries BX-04.306 through BX-04.311. No new CX.
+The binary observation on each complete root fibre and its signed
+differences are evaluated. The squared positions give full
+algebraic independence and explicit first-order velocities.
+No conclusion on the open density limits, on other period values
+or on the three active WX endpoints is inferred.
+No Lean execution, CI submission or formal evidence promotion.
+Remaining WX endpoints: 3
