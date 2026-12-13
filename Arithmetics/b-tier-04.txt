@@ -9998,129 +9998,121 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 36 — 2026-12-13
+ROUND 37 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: EXACT MELLIN / PRIME-POWER / CENTERED-POLE DECOMPOSITION
+MODE: CRITICAL MELLIN TAIL / FOUR-CORNER GRAM TRANSFER
 
-BX-04.240 — DEVILS_MATRIX_MEASURE_MELLIN_IS_KINGS_DIRICHLET_SERIES (!!)
-Use the native AHVR matrix measure
-  M_q^Lambda
-   =sum_(n>=1,(n,q)=1)Lambda(n)n^(-3)
-      u_nu_n^* delta_(n^(-2)),
-with u_n=(chi(n))_chi, and the Gauss coefficient vector g
-satisfying g^*u_n=f_(q,a,L)(n). Let e_0 be the trivial-character
-coordinate. Define
-  nu_(q,a,L)^Lambda=g^*M_q^Lambda e_0.
-For Re(s)>1, absolute convergence and the atom identity give
-  F_(q,a,L)(s)
-   :=int_[0,1] t^((s-3)/2)dnu_(q,a,L)^Lambda(t)
-    =sum_(n>=1,(n,q)=1)Lambda(n)f_(q,a,L)(n)n^(-s).
-Indeed t=n^-2 gives t^((s-3)/2)=n^(3-s), cancelling n^-3.
-This is the exact Mellin-to-Dirichlet identity and fixes the
-normalization of the KINGS receiver.
-
-BX-04.241 — DEVILS_PRIME_ONLY_PLUS_HOLOMORPHIC_PRIME_POWER_CORRECTION (!!)
-Write
-  F_(q,a,L)(s)=P_(q,a,L)(s)+E_(q,a,L)(s),
-where
-  P(s)=sum_(p prime,p not dividing q)
-          Lambda(p)f_(q,a,L)(p)p^(-s),
-  E(s)=sum_(p prime,p not dividing q)sum_(r>=2)
-          log(p)f_(q,a,L)(p^r)p^(-rs).
-For fixed L and |f|<=phi(L),
-  |E(s)|<=phi(L)sum_p log(p)p^(-2sigma)/(1-p^(-sigma)).
-The right side converges locally uniformly for sigma>1/2.
-Hence E is holomorphic on Re(s)>1/2, uniformly bounded on
-compact subsets independently of q,a. Therefore the full
-von-Mangoldt Mellin receiver and its prime-only KINGS receiver
-differ by a holomorphic correction throughout the target
-half-plane. Any local-L2 or local-boundedness criterion on a
-compact U subset Re(s)>1/2 transfers in both directions, with
-an explicit additive bound sup_U|E|.
-
-BX-04.242 — DEVILS_CENTERED_POLE_SUBTRACTION_EXACTNESS (!!)
-The principal coefficient is
-  r_(q,a,L)=g^*P_triv e_0
-under the native Gauss/trivial normalization. The centered
-cross-measure is
-  nu^0=nu^Lambda-(r/2)dt.
-Since
-  integral_0^1 t^((s-3)/2)dt=2/(s-1)
-for Re(s)>1, its Mellin transform is exactly
-  F^0(s)=F(s)-r/(s-1)
-       =P(s)+E(s)-r/(s-1).
-Thus the pole subtraction in the measure is not an informal
-renormalization: it is exactly the principal Dirichlet pole
-subtraction. The prime-only centered receiver is
-  P^0(s)=P(s)-r/(s-1)=F^0(s)-E(s).
-By BX-04.241, F^0 and P^0 have identical holomorphic-extension
-and compact-local-L2 boundedness status on Re(s)>1/2, up to a
-uniform holomorphic correction. This is a bidirectional analytic
-transfer, not a proof that either receiver satisfies the bound.
-
-BX-04.243 — DEVILS_MATRIX_POSITIVITY_VS_CROSS_HERGLOTZ_FIREWALL (!!)
-The matrix measure M_q^Lambda is positive semidefinite as an
-operator-valued measure. Its diagonal scalar measures
-  g^*M(E)g >=0
-have Herglotz Stieltjes transforms. The cross-measure
-  nu=g^*M e_0
-is generally complex and signed; its scalar transform need not
-have nonnegative imaginary part. Its total variation is bounded
-by the matrix Cauchy-Schwarz estimate. Therefore the centered
-cross-resolvent F^0 is not itself automatically a Herglotz
-function. The correct positivity object is the full matrix
-measure, while the KINGS Gauss/trivial entry is a cross-channel.
-This distinction is essential when connecting to RR/HVR.
-
-BX-04.244 — DEVILS_CRITICAL_RECEIVER_PRIME-POWER_INVARIANCE (!!)
-Fix L and a compact K subset {Re(s)>1/2}. Define
-  C_(L,K)=phi(L) sup_(s in K)
-       sum_p log(p)p^(-2 Re(s))/(1-p^(-Re(s))).
-Then C_(L,K)<infinity independently of q,a. Consequently
-  sup_(q,a) ||E_(q,a,L)||_(L-infinity(K))<=C_(L,K).
-For any family indexed by j,
+BX-04.245 — DEVILS_5_OVER_4_TAIL_TO_LOCAL_MELLIN_BOUND (!!)
+Let nu_j^0 be finite complex measures on [0,1], with cumulative
+  V_j(t)=nu_j^0([0,t]).
+Assume for every eta in (0,1/4) there is C_eta independent of j
+such that
+  |V_j(t)|<=C_eta t^(5/4-eta), 0<t<=1.
+For alpha=(s-3)/2 and Re(s)>1/2, Stieltjes integration by parts
+gives
+  F_j^0(s)=int_(0,1]t^alpha dnu_j^0(t)
+   =V_j(1)-alpha int_0^1 t^(alpha-1)V_j(t)dt,
+provided the endpoint convention includes any atom at 1 in V_j(1).
+The lower boundary term vanishes because
+  Re(alpha)+5/4-eta=(Re(s)-1/2)/2-eta>0
+when eta<(Re(s)-1/2)/2.
+Consequently
+  |F_j^0(s)|
+   <=C_eta[1+|alpha|/
+        (Re(alpha)+5/4-eta)]
+uniformly in j on compact subsets of Re(s)>1/2, after choosing
+eta below the compact's half-plane margin. Hence
   sup_j integral_K |F_j^0(s)|^2 dA(s)<infinity
-if and only if
-  sup_j integral_K |P_j^0(s)|^2 dA(s)<infinity,
-with quantitative inequalities
-  ||F_j^0||_(L2(K))
-    <=||P_j^0||_(L2(K))+C_(L,K)|K|^(1/2),
-and conversely. Thus the critical selected Gauss-directional
-L2 problem is invariant under removal of prime powers. It is
-enough to prove it for the prime-only receiver or the full
-matrix-measure receiver, whichever matches the native OZI source
-more directly.
+for every compact K subset Re(s)>1/2.
+This is the exact analytic implication from a uniform centered
+5/4 cumulative tail to the critical local-L2 receiver. It is
+consistent with the existing BX-05 criterion in the Strong KGRH
+dossier; it does not prove the uniform cumulative-tail hypothesis.
+
+BX-04.246 — DEVILS_MATRIX_MEASURE_BOUNDARY_GAP (!!)
+For the AHVR matrix measure M_q^Lambda, positivity gives
+  |g^*M(E)e_0|
+    <=(g^*M(E)g)^(1/2)(e_0^*M(E)e_0)^(1/2),
+and the total variation bound
+  ||nu_(q,a,L)^Lambda||_TV<=C_Lambda
+uniformly in q,a. This yields only
+  |V_(q,a,L)(t)|<=C_Lambda,
+not the required decay O(t^(5/4-eta)) as t->0.
+The atom structure t=n^-2 gives
+  V(t)=sum_(n>=t^(-1/2),(n,q)=1)
+       Lambda(n)f(n)n^-3
+       - (r/2)t
+with the correct tail orientation after fixing the cumulative
+convention. Absolute values alone give a bound of order
+  sum_(n>=t^(-1/2))log(n)n^-3=O(t log(1/t)),
+which is weaker than t^(5/4-eta) for small t. Oscillatory
+cancellation in the Gauss polynomial phase is essential.
+Therefore matrix positivity and finite total variation cannot
+close the critical 5/4 tail. The selected Gauss-directional
+cancellation remains the substantive estimate.
+
+BX-04.247 — DEVILS_FOUR_CORNER_GRAM_CONDITIONAL_TRANSPORT (!!)
+Let H_src be a Hilbert source space carrying the frozen graded
+OZI channels and let H_tar be the DEVILS critical Mellin feature
+space. Suppose a source map J on the selected Gauss/trivial
+subspace satisfies the exact four-corner Gram identities:
+  <Jx_i,Jx_j>_(H_tar)=<x_i,x_j>_(H_src)
+for all vectors in a dense algebraic core of the selected channel.
+Then J extends uniquely to an isometry on the closure of that
+source subspace. For any bounded readout A_tar on H_tar, the
+transported source readout is J^*A_tar J, and its norm is at most
+||A_tar||. If the frozen OZI second-order receiver is represented
+by A_tar=R_tar^*R_tar and J intertwines the grading projections,
+then
+  ||R_tar Jx||^2=<x,J^*R_tar^*R_tar Jx>
+is exactly the source four-corner Gram energy.
+This is the precise conditional content needed from the
+BX-OS18-AE/AF/AG four-corner transport theorem. The hypothesis
+is a packet-specific source embedding with exact cross-channel
+Gram preservation; the abstract extension theorem does not
+construct that embedding or prove its uniformity along conductors.
+
+BX-04.248 — DEVILS_CRITICAL_RECEIVER_MINIMAL_OBLIGATION (!!)
+The critical receiver can be reduced to the following single
+source-faithful statement for the selected sequence (q_j,a_j):
+  sup_j sup_(s in K)
+    | int t^((s-3)/2)dnu_j^0(t) | < infinity
+for every compact K subset Re(s)>1/2,
+or the corresponding local-area L2 bound if that is the native
+endpoint. It suffices to establish either:
+  (A) uniform centered cumulative tail
+      |nu_j^0([0,t])|<=C_eta t^(5/4-eta);
+  (B) a direct packet-specific OZI second-order receiver estimate
+      after a proven source embedding J_j.
+The existing finite Fourier/Gauss transform, matrix-measure
+positivity, prime-power holomorphic correction, pole subtraction
+and finite four-corner Gram do not by themselves imply (A) or (B).
+This is the single arithmetic/analytic bottleneck; no further
+abstract operator-algebra enlargement is needed to state it.
 
 NEW CROSS-INFERENCE
-This resolves an important part of the coefficient-side mismatch:
-the KINGS full von-Mangoldt measure and the prime-only phase
-receiver differ by an explicit holomorphic prime-power correction.
-The principal pole is exactly the continuous centering coordinate.
-Hence the analytic target is carried by a centered cross-resolvent
-whose critical local-L2 status is equivalent to that of the
-prime-only receiver. The remaining OZI bridge concerns the
-prime-window shift operator and its second-order shell realization,
-not prime-power contamination or pole normalization.
-
-OPEN BOUNDARIES
-1. Prove the selected critical local-L2 bound for the centered
-   Gauss/trivial cross-channel on compact subsets of Re(s)>1/2.
-2. Identify the selected cross-channel with the frozen OZI
-   second-order receiver and its exact H_2 normalization.
-3. Preserve the NEG multiplier g_k and progression normalization.
-4. Construct the GGH noncommutative response intertwiner.
-5. The source-space comparison with OZI_UPSF's frozen master
-   analysis operator remains part of full naturality.
+The critical bridge has now been reduced to a sharp separation:
+  algebraic layer: exact finite Gauss transform and four-corner
+                   Gram transport, conditionally isometric;
+  measure layer: exact centered Mellin transform and prime-power
+                 correction;
+  analytic layer: uniform 5/4 cumulative cancellation.
+The first two layers are source-registered. The third is the
+remaining nontrivial estimate. Positivity supplies bounded total
+variation but not the needed small-t cancellation.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+The selected Gauss critical 5/4 estimate remains a sub-obligation
+of WX-04.03; it is not counted as a new independent WX in the
+BKQRH Arithmetics register.
 
-ROUND 36 STATUS
-New BX: BX-04.240 through BX-04.244.
+ROUND 37 STATUS
+New BX: BX-04.245 through BX-04.248.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. External source dossiers read-only; only BKQRH B-Tier
 register updated.
-Cumulative register: 244 BX, WX count 3.
+Cumulative register: 248 BX, WX count 3.
 Remaining WX endpoints: 3
