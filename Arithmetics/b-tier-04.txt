@@ -9998,141 +9998,150 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 41 — 2026-12-13
+ROUND 42 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: AHVRPNT EXHAUSTION / ORDERED LIMIT / FINITE ARITHMETIC RECEIVER
+MODE: RIESZ–LAGUERRE COMMON LOG-DERIVATIVE KERNEL
 
-BX-04.263 — DEVILS_ORDERED_EXHAUSTION_LIMIT_THEOREM (!!)
-Let K_R be an increasing compact exhaustion of a noncompact
-spectral parameter space and let w_R be the corresponding truncated
-resolvent weights, with w_R increasing pointwise to w. Let A_X be
-the prime-cutoff arithmetic readout. Assume:
-  (i) for every fixed R, A_X(w_R)->A(w_R) as X->infinity;
-  (ii) A_X and A are positive on nonnegative weights;
-  (iii) the iterated arithmetic limit L=lim_R A(w_R) exists
-       and is finite;
-  (iv) the target full resolvent is represented by
-       A(w)=lim_R A(w_R), with the specified monotone or dominated
-       convergence justification.
+BX-04.268 — DEVILS_LAGUERRE_GENERATING_KERNEL_IDENTITY (!!)
+For generalized Laguerre polynomials,
+  sum_(k>=0)L_k^(1)(x)w^k
+    =(1-w)^(-2) exp(-xw/(1-w)), |w|<1.
+Consequently, for every finite arithmetic cutoff Y and Re s
+initially sufficiently large, define
+  P_Y(s)=sum_(2<=n<=Y)Lambda_pi(n)n^(-s).
 Then
-  lim_R lim_X A_X(w_R)=A(w).
-The order of limits is essential: fixed-test prime convergence
-does not by itself imply a uniform-in-R estimate or allow the
-limits to be exchanged. If a uniform tail bound
-  sup_X |A_X(w-w_R)| ->0
-is available, then the two limits can be interchanged and the
-diagonal sequence X(R) can be selected with an explicit error
-budget. Without such a tail bound, only the prescribed iterated
-limit is justified. This abstracts the exact two-stage structure
-of WeightedArithmeticReadout in the AHVRPNT exhaustion source.
+  sum_(k>=0) [
+    r_(pi,k)-5 sum_(2<=n<=floor(exp(4k)))
+       Lambda_pi(n)n^(-3)L_k^(1)(5log n)
+  ] w^k
+is not literally the Taylor series of P_Y because the cutoff
+depends on k. If the optional PrimeLaguerreIdentity replaces each
+finite sum by its infinite absolutely convergent counterpart, the
+infinite receiver has the exact generating identity
+  sum_(k>=0) [
+    r_(pi,k)-5 sum_(n>=2)Lambda_pi(n)n^(-3)L_k^(1)(5log n)
+  ]w^k
+   =R_pi(w)-5(1-w)^(-2)
+       sum_(n>=2)Lambda_pi(n)n^(-3-5w/(1-w)),
+where R_pi(w)=sum_k r_(pi,k)w^k.
+The rightmost Dirichlet series is the prime-side logarithmic
+derivative evaluated at the same Cayley coordinate
+  s(w)=3+5w/(1-w).
+The finite moving-cutoff statistic differs from this infinite
+receiver by the source's exponential Laguerre tail. This is the
+exact kernel-level bridge from the prime-Laguerre coefficients
+to the logarithmic derivative, with the finite-tail provider
+kept explicit.
 
-BX-04.264 — DEVILS_EXHAUSTION_DEFECT_AS_POSITIVE_OFF_AXIS_ENERGY (!!)
-In the AHVRPNT/PLSI resolvent decomposition, write
-  fullResolvent = criticalTrace + offAxisEnergy,
-where the off-axis kernel is nonnegative and its integral is
-well-defined under the supplied anchor/integrability providers.
-Then
-  Def_exh := fullResolvent - criticalTrace >=0.
-The source's exact defect theorem identifies
-  Def_exh=0 iff every registered zero is on the critical line.
-The arithmetic exhaustion inequality
-  fullResolvent <= arithmeticLimit
-combined with the weighted readout identity and the reverse
-critical-trace inequality forces Def_exh=0; conversely global
-PLSI conservation supplies equality and hence exhaustion.
-This is the mechanism behind
-  AHVRPNT_EXHAUSTION_IFF_GLOBAL_PLSI.
-Fixed-test sharp reconstruction alone does not provide the
-noncompact exhaustion inequality. This is a conditional source
-theorem with explicit ResolventDecomposition,
-AHVRPNTFamilyExtension and WeightedArithmeticReadout providers.
+BX-04.269 — DEVILS_RIESZ_FIXED_KERNEL_MELLIN_IDENTITY (!!)
+The Riesz source defines
+  Omega(v)=int_1^2 u^(-5/4)(max(0,1-v/u))^3du,
+  K3(s)=6/[s(s+1)(s+2)(s+3)],
+  H_c(z)=int_1^2 u^(z-1/4)du.
+For Re(s)>0, Tonelli/Fubini and the beta integral give
+  int_0^infty Omega(v)v^(s-1)dv
+    =K3(s)H_c(s-1/2).
+Thus the Riesz channel is a fixed multiplicative convolution
+whose Mellin multiplier is exactly K3(s)H_c(s-1/2), nonzero
+on Re(s)>=1/2. This is not the Laguerre generating kernel:
+Laguerre produces the Cayley substitution s=3+5w/(1-w)
+and factor 5(1-w)^(-2), while Riesz produces a fixed Mellin
+multiplier and a ratio-2 smoothing channel. Both act on the
+same underlying logarithmic derivative after their respective
+normalizations.
 
-BX-04.265 — DEVILS_FINITE_PRIME_LAGUERRE_READOUT (!!)
-For the standard-L arithmetic model, retain the exact finite statistic
-  T_(pi,k)=r_(pi,k)
-    -5 sum_(2<=n<=floor(exp(4k)))
-       Lambda_pi(n)n^(-3)L_k^(1)(5 log n).
-The source records the equivalence
-  GRAND_RH <-> finiteArithmeticBound
-under its exact Taylor-coefficient, exponential Laguerre-tail,
-local Taylor-obstruction and reflection inputs. The finite statistic
-is an arithmetic receiver for the logarithmic-derivative/zero
-divisor data, not merely a numerical approximation. The bound is
-the substantive arithmetic frontier; the equivalence itself does
-not prove that bound.
-This is the finite arithmetic counterpart to the Riesz single-channel
-integer transform. Their kernels differ, so a crosswalk requires
-matching the completed function, test weights and correction terms.
+BX-04.270 — DEVILS_TWO_KERNEL_COMMON_LOG_DERIVATIVE_DIAGRAM (!!)
+Let D_pi(s) denote the same correctly completed logarithmic
+derivative after all Euler, gamma, conductor and principal-pole
+corrections are fixed.
+The Laguerre readout is a Taylor/Cayley coefficient transform:
+  D_pi(s(w)) -> Taylor coefficients -> finite moving-cutoff
+  T_(pi,k), with the exponential tail provider.
+The Riesz readout is a Mellin convolution:
+  D_pi(s) -> R_lambda(x) -> fixed ratio-2 shell W_lambda(x)
+  -> integer Dirichlet transform L_lambda(z),
+  L_lambda(z)=H_c(z)K3(1/2+z)D_pi(1/2+z)+G_lambda(z),
+where G_lambda is the explicit holomorphic sampling/triangle
+correction from the Riesz source.
+Therefore the two finite arithmetic systems are not related
+by a direct coefficientwise identity. They are two different
+regularization kernels applied to a common D_pi. A valid
+intertwiner is the composition:
+  Laguerre coefficient generating transform
+    -> D_pi on the Cayley image
+    -> inverse Mellin/Riesz convolution (where defined)
+    -> Riesz integer sampling.
+Its boundedness requires the source's Laguerre tail and the
+Riesz sampling estimates; no bounded invertible map on arbitrary
+coefficient sequences is asserted.
 
-BX-04.266 — DEVILS_READOUT_FAMILY_ALIGNMENT_REQUIREMENT (!!)
-The AHVRPNT/PLSI exhaustion theorem is a family-level statement.
-Its family extension must match the principal AHVR zero measure and
-principal AHVRPNT test statistics to the same distinguished datum;
-reconstruction at other indices is a separate provider. Similarly,
-the Riesz and KINGS readouts must use the same actual completed
-function and zero coverage. Equality of formulas at one fixed
-character or one compact test does not supply:
-  (i) exact family extension;
-  (ii) uniformity over the designated family;
-  (iii) the second noncompact cutoff limit;
-  (iv) two-sided zero coverage.
-Thus DEVILS must carry a family-alignment map, not just pointwise
-readout identities. This is the precise interface between the
-zero-divisor bundle and the AHVRPNT exhaustion package.
+BX-04.271 — DEVILS_KERNEL_COMPATIBILITY_AND_ZERO_INVARIANCE (!!)
+On any domain where both readout identities hold and the
+completion corrections are matched, the two transforms have
+the same meromorphic divisor data because:
+  (i) the Laguerre Cayley map s(w) is biholomorphic on its
+      disk of definition and maps its local domain into the
+      Dirichlet half-plane;
+  (ii) the Riesz multiplier H_c(z)K3(1/2+z) has no zeros
+      on Re z>=0;
+  (iii) the remaining terms are holomorphic in the stated domains.
+Thus poles arising from zeros of the common D_pi cannot be
+removed by either kernel in the common right-side region.
+This identifies their zero readouts after coordinate change,
+not equality of their finite coefficients or positive boundary
+measures. Boundary multiplicity corrections from A_lambda and
+completion poles must be retained.
 
-BX-04.267 — DEVILS_TWO_LEVEL_ARITHMETIC_SPECTRAL_CERTIFICATE (!)
-The combined architecture now has a finite-to-global certificate
-with two independent exhaustion axes:
-  arithmetic cutoff X -> infinity at each fixed compact spectral
-      test R;
-  compact spectral cutoff R -> infinity after the prime limit.
-The first limit is controlled by fixed-test prime reconstruction.
-The second is controlled by WeightedArithmeticReadout and its
-noncompact exhaustion inequality. The resulting full resolvent
-splits into critical trace plus nonnegative off-axis energy.
-Its vanishing is equivalent to zero-line placement under the
-actual Hadamard decomposition. The Riesz finite Laguerre statistic
-is a complementary finite arithmetic readout of the same
-logarithmic derivative after kernel compatibility is supplied.
-This creates a typed route:
-  finite prime arithmetic
-    -> fixed-test readout
-    -> ordered exhaustion
-    -> full resolvent defect
-    -> zero-divisor condition.
-No limit exchange, family extension or arithmetic bound is silently
-assumed.
+BX-04.272 — DEVILS_AHVRPNT_EXHAUSTION_AS_KERNEL_INDEPENDENT_LIMIT (!!)
+Suppose two arithmetic readouts A_X^(1)(phi_R) and A_X^(2)(psi_R)
+both converge, for each fixed compact cutoff R, to the same
+critical trace functional after applying their exact kernel
+transforms to D_pi. If each has its own ordered noncompact
+exhaustion limit and both limits equal the full resolvent, then
+  lim_R lim_X A_X^(1)(phi_R)
+   =lim_R lim_X A_X^(2)(psi_R)
+   =fullResolvent.
+This is a uniqueness-of-limit consequence, not a direct finite
+kernel equivalence. The two cutoff families need not be equal;
+they need only approximate the same target with their own
+uniformly justified tails. AHVRPNT exhaustion therefore acts as
+a kernel-independent comparison layer between Riesz and
+Laguerre finite arithmetic systems.
 
 NEW CROSS-INFERENCE
-The common zero-divisor bundle can now be attached to a finite
-arithmetic exhaustion system. Riesz contributes a fixed single-channel
-finite statistic; AHVRPNT contributes a weighted family readout with
-two ordered limits; PLSI contributes the positive off-axis defect;
-HVR supplies the actual moment/resolvent realization when its
-moment-matching provider holds. The common object is the completed
-logarithmic derivative and its zero divisor, while the exhaustion
-is the mechanism that transports finite arithmetic information to
-the full spectral object.
+The proposed direct Riesz/Laguerre coefficient conversion is
+replaced by a more accurate common-source construction:
+  both are distinct explicit transforms of the same completed
+  logarithmic derivative.
+Laguerre uses the Cayley/Taylor kernel; Riesz uses the fixed
+Mellin convolution kernel. Their zero readouts agree wherever
+the completed function and corrections are matched, while their
+finite statistics remain different. AHVRPNT ordered exhaustion
+can compare their limits without requiring a bounded inverse
+between finite coefficient sequences.
 
 OPEN BOUNDARIES
-1. Establish the native AHVRPNT family extension and noncompact
-   exhaustion inequality for the selected DEVILS family.
-2. Match the Riesz Laguerre statistic to the KINGS/AHVR Mellin
-   normalization, including all completion factors.
-3. Prove actual HVR normalized-moment/germ matching.
-4. Prove the selected Gauss/trivial critical 5/4 tail or direct
-   local-L2 estimate and identify it with the OZI receiver.
-5. GGH noncommutative response intertwiner remains open.
+1. Verify that the exact r_(pi,k) in the native skeleton are the
+   Taylor coefficients of the same normalized D_pi(s(w)), with
+   all constants and regularization terms.
+2. Establish the optional infinite PrimeLaguerreIdentity and
+   exponential tail for the actual datum/family.
+3. Match the Riesz Xi_lambda and Grand-RH L_pi completions,
+   including Euler/gamma factors and affine Hadamard gauge.
+4. Establish both readout families' noncompact exhaustion bounds
+   and common critical trace.
+5. The selected Gauss critical 5/4 estimate and GGH intertwiner
+   remain open.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
 
-ROUND 41 STATUS
-New BX: BX-04.263 through BX-04.267.
+ROUND 42 STATUS
+New BX: BX-04.268 through BX-04.272.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. External source repositories read-only; only BKQRH
 B-Tier register updated.
-Cumulative register: 267 BX, WX count 3.
+Cumulative register: 272 BX, WX count 3.
 Remaining WX endpoints: 3
