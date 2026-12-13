@@ -9998,120 +9998,119 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 38 — 2026-12-13
+ROUND 39 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: FOUR-CORNER INNOVATION / RIESZ READOUT INTEGRATION
+MODE: ZERO-DIVISOR MASTER READOUT / RIESZ-HVR-QQRH CROSSWALK
 
-BX-04.249 — DEVILS_SELECTED_CHANNEL_SCHUR_INNOVATION (!!)
-Let H be a Hilbert space, X:C^m->H and y_1,...,y_r in H.
-Write A=X^*X, C=X^*Y, B=Y^*Y for the finite family map
-Y:C^r->H. The four-corner Gram is
-  G=[[A,C],[C^*,B]]=[X Y]^*[X Y]>=0.
-Let A^dagger be the Moore-Penrose inverse on the finite-dimensional
-support. Then Ran(C) is contained in Ran(A), and the orthogonal
-projection onto Ran(X) is P_X=X A^dagger X^*. The residual/innovation
-Gram is exactly
-  S_Y=B-C^*A^dagger C
-    =Y^*(I-P_X)Y >=0.
-For a selected unit direction e in C^r,
-  e^*Be
-   =||P_XYe||^2+|| (I-P_X)Ye||^2,
-  e^*S_Ye=||(I-P_X)Ye||^2.
-Thus the selected channel decomposes into its part explained by
-the existing OZI graded channels and its orthogonal innovation.
-The identity is exact and is the finite-dimensional Schur-complement
-form of the four-corner Gram. Positivity gives S_Y>=0 but supplies
-no upper bound tending to zero. A critical receiver defect-zero
-claim is exactly the additional assertion e^*S_Ye->0 for the
-selected Gauss direction, with the appropriate source normalizations.
-This identifies the mathematical meaning of the source dossier's
-four-corner defect without inventing its unrecovered frozen blocks.
+BX-04.253 — DEVILS_RIESZ_ATOMIC_MEASURE_IS_WEIGHTED_ZERO_DIVISOR (!!)
+Under the retained Riesz source hypotheses and RH for a datum,
+the arithmetic transform has the local meromorphic expansion
+  L_lambda(z)=sum_tau b_tau/(z-i tau)+J_lambda(z),
+  b_tau=H_c(i tau)K_3(1/2+i tau)
+       [Res_(s=1/2+i tau)A_lambda(s)-m_lambda(tau)],
+where m_lambda(tau)=ord_(1/2+i tau)Xi_lambda and J is holomorphic
+near the boundary. Its positive boundary measure satisfies
+  (eps/pi)|L_lambda(eps+it)|^2dt
+    -> sum_tau |b_tau|^2 delta_tau
+vaguely on compact frequency sets. At points where A is regular,
+  |b_tau|^2
+   =|H_c(i tau)K_3(1/2+i tau)|^2 m_lambda(tau)^2.
+Thus this is a known weighted square-multiplicity measure of the
+actual completed zero divisor, not the unweighted zero-counting
+measure and not the KINGS matrix measure. The weight is strictly
+positive for every real tau and is comparable to (1+|tau|)^(-10).
+Boundary poles of A require the explicit residue correction;
+the squared measure alone does not recover a cancelled multiplicity.
 
-BX-04.250 — DEVILS_FOUR_CORNER_ISOMETRY_COMPATIBILITY_CRITERION (!!)
-Suppose a source four-corner Gram G_X is formed from graded vectors
-and a target four-corner Gram G_Y from their proposed images.
-Equality G_X=G_Y on every finite packet is necessary and sufficient
-for the linear map sending each source vector to its target vector
-to extend to an isometry between the closures of their spans.
-Necessity follows by preservation of all pairwise inner products.
-For sufficiency, equality of Gram matrices makes the map
-well-defined on finite linear combinations (zero-norm relations
-are preserved) and norm-preserving; it extends by completion.
-If the source/target are graded by projections P_j, the isometry
-intertwines grading iff the corresponding cross-grade Gram blocks
-are preserved and the projection actions agree on the algebraic
-generators. This is the exact finite-packet criterion needed to
-instantiate the conditional four-corner master transport theorem.
-The native OZI source four-corner blocks are not reconstructed in
-this round; the criterion is a reusable abstract endpoint.
+BX-04.254 — DEVILS_RIESZ_DEWEIGHTED_LOCAL_ZERO_MEASURE (!!)
+Let
+  w(t)=|H_c(it)K_3(1/2+it)|^2.
+On every compact interval I, w is continuous and bounded below
+by a positive constant. Therefore the Riesz atomic measure
+  nu_R=sum_tau w(tau)m_lambda(tau)^2 delta_tau
+determines, on I, the weighted-corrected measure
+  w^(-1)nu_R=sum_tau m_lambda(tau)^2 delta_tau.
+It determines the zero ordinates and squared multiplicities wherever
+the completion-factor correction is known. Globally, w^(-1) grows
+like (1+|t|)^10, so this deweighting is only locally finite and
+does not yield a finite global measure without extra zero-density
+weights. This is a local exact reconstruction, not an assertion
+that the KINGS/HVR measures coincide with nu_R.
 
-BX-04.251 — DEVILS_RIESZ_SINGLE_CHANNEL_ZERO_MEASURE_ADAPTER (!!)
-The UNIVERSAL_SINGLE_CHANNEL_RIESZ_SPECTRAL_RESOLVENT source in
-attack-on-stokes/langlands-assembly gives an independent analytic
-readout of completed-function zeros. For a retained datum lambda,
-its fixed arithmetic channel has an exact Mellin multiplier
-  H_c(z)=(2^(c+z)-1)/(c+z), c=1/4,
-  K_3(s)=6/[s(s+1)(s+2)(s+3)],
-with H_c nonzero on Re z>=0. The integer arithmetic transform
-satisfies
-  L_lambda(z)=H_c(z)K_3(1/2+z)
-       D_lambda(1/2+z)+G_lambda(z),
-where G_lambda is holomorphic on the source's stated domain
-Re z>Delta_lambda-1. Hence its right-half-plane poles encode
-zero displacement, and its holomorphy abscissa equals the
-spectral defect Delta_lambda under that source's retained
-analytic realization. Under RH, its Abel residues recover
-critical-line zero multiplicities and its scaled boundary
-densities converge vaguely to a positive atomic zero measure.
-This is a distinct single-channel Riesz representation, not
-automatically the same as the KINGS Gauss/trivial matrix measure
-or the OZI second-order receiver. Its value for DEVILS is to add
-a fixed-kernel zero-readout interface with explicit nonvanishing
-multiplier and a polynomial conditioning bound.
+BX-04.255 — DEVILS_COMMON_ZERO_DIVISOR_AS_INTERMEDIATE_OBJECT (!!)
+Let Xi be a fixed completed entire function with its zero divisor
+D_Xi=sum_rho m(rho)[rho]. Three existing representations are
+typed readouts of this same divisor:
+  (i) Riesz arithmetic transform: pole residues multiplied by
+      H_c(z)K_3(1/2+z), and under RH its positive boundary measure
+      records w(tau)m(1/2+i tau)^2;
+  (ii) HVR/QQRH: logarithmic-derivative moments and resolvent germs
+      encode the divisor through sums of reciprocal powers, subject
+      to the actual-moment/germ matching condition;
+  (iii) KINGS/AHVR: Gauss/trivial matrix-measure Mellin transform
+      encodes the prime-side logarithmic derivative, with its exact
+      prime-power correction and principal pole subtraction.
+The common intermediate object is D_Xi (or Xi'/Xi), not a
+single positive measure. The Riesz boundary measure is positive
+and quadratic in multiplicity; HVR is a positive moment measure
+only under its actual normalized-moment hypothesis; KINGS is a
+complex cross-channel matrix-measure entry and is not generally
+Herglotz. This typed common-divisor diagram is valid only after
+the completed function, Euler factors, archimedean factors,
+trivial zeros and normalization are matched exactly.
 
-BX-04.252 — DEVILS_RIESZ_KGRH_CROSSWALK_FIREWALL (!!)
-The Riesz single-channel transform and the KINGS/AHVR centered
-fractional Mellin transform are both arithmetic Dirichlet readouts,
-but their kernels differ:
-  Riesz: finite cubic cutoff response, fixed ratio-2 channel,
-         Omega(v), H_c(z)K_3(1/2+z);
-  KINGS/AHVR: matrix-measure atoms n^-2, Mellin power
-         t^((s-3)/2), principal coefficient r/(s-1).
-They can be compared through their common logarithmic-derivative
-and zero-divisor data only after matching the underlying completed
-function, Euler factors, archimedean corrections and normalization.
-The Riesz source gives a route from a single arithmetic series to
-zero-location data without reconstructing the OZI four-corner
-operator. Conversely, it does not prove the selected Gauss-direction
-5/4 tail or the KINGS critical local-L2 estimate. Keep the two
-readout interfaces distinct in DEVILS.
+BX-04.256 — DEVILS_QQRH_ABSCISSA_DEFECT_CROSSWALK (!!)
+The Riesz source records the exact identity
+  Delta_lambda
+   =sigma_hol^+(lambda)=sigma_abs^+(lambda)
+   =lim_(a->infinity)(a/2)log Gamma_C(lambda;a),
+  Delta_lambda^2
+   =lim_(a->infinity)(a^2/2)(Gamma_B(lambda;a)-1).
+These are arithmetic Dirichlet-abscissa, QQRH/Cayley and
+HVR/Bernstein readouts of the same horizontal zero defect on the
+retained analytic realization. They do not prove Delta_lambda=0.
+The universal zero-line conclusion requires the corresponding
+defect to vanish for every datum. Under the retained realization,
+the single-channel arithmetic criterion and the QQRH/HVR defect
+limits are equivalent representations of that vanishing condition.
+
+BX-04.257 — DEVILS_COMMON_ZERO_READOUT_COMPATIBILITY_CONTRACT (!)
+To identify Riesz, HVR/QQRH and KINGS/AHVR as readouts of one
+actual completed function, verify:
+  (a) identical completed Xi and dual/reflection convention;
+  (b) identical zero divisor including multiplicities;
+  (c) identical primitive Euler factors and omitted-prime corrections;
+  (d) identical gamma/archimedean logarithmic derivatives;
+  (e) identical principal-pole and trivial-zero subtractions;
+  (f) actual normalized HVR moments equal the moments of its
+      proposed positive measure;
+  (g) the KINGS Gauss/trivial cross-entry is compared as a complex
+      measure, not incorrectly treated as a positive Herglotz scalar.
+When these hold, all readouts factor through Xi'/Xi and D_Xi.
+Without them, the common-divisor diagram is a target compatibility
+contract, not an established identification.
 
 NEW CROSS-INFERENCE
-The four-corner construction now has a precise innovation
-interpretation:
-  total selected energy
-    = OZI-explained projection energy
-      + orthogonal critical innovation.
-The exact Gram/isometry criterion says what must be preserved
-to transport this decomposition. The zero-innovation limit is
-not implied by positivity; it is the missing estimate.
-In parallel, the Riesz single-channel construction supplies an
-independent zero-spectrum readout. DEVILS therefore has two
-complementary analytic paths:
-  (A) matrix-measure/KINGS/OZI critical cross-channel;
-  (B) single-channel Riesz pole and residue readout.
-They may be cross-checked through a shared completed-function
-zero divisor, but neither substitutes for the other's open estimate.
+The strongest common analytic hub is now the completed zero divisor,
+rather than a common scalar measure. Riesz supplies a positive,
+weighted square-multiplicity boundary measure; HVR/QQRH supplies
+resolvent and defect limits; KINGS/AHVR supplies a complex
+prime-side Mellin cross-measure. Their natural meeting point is
+the logarithmic derivative Xi'/Xi and its divisor. This prevents
+the false merger of positive diagonal spectral measures with
+complex arithmetic cross-measures while preserving a genuine
+cross-branch reconstruction target.
 
 OPEN BOUNDARIES
-1. Recover the native OZI four-corner blocks and selected Gauss
-   vector normalization; estimate its Schur innovation.
-2. Prove the selected 5/4 cumulative cancellation or direct
-   critical local-L2 receiver bound.
-3. Identify the KINGS matrix-measure readout with the OZI frozen
-   second-order receiver.
-4. Match the Riesz single-channel and KINGS/AHVR completions
-   with all Euler/archimedean corrections.
+1. Match the actual completed functions and all correction factors
+   across the Riesz, HVR/QQRH and KINGS/AHVR packages.
+2. Prove actual HVR normalized-moment/germ equality for the
+   completed function under study; it remains a substantive
+   RH-equivalent condition in the cited source.
+3. Prove the selected KINGS Gauss/trivial 5/4 tail or direct
+   local-L2 receiver estimate.
+4. Identify that selected cross-channel with the frozen OZI
+   second-order receiver and its grading.
 5. GGH noncommutative response intertwiner remains open.
 
 ACTIVE WX REGISTER — UNCHANGED
@@ -10119,10 +10118,10 @@ WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
 
-ROUND 38 STATUS
-New BX: BX-04.249 through BX-04.252.
+ROUND 39 STATUS
+New BX: BX-04.253 through BX-04.257.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. External source repositories read-only; only BKQRH
 B-Tier register updated.
-Cumulative register: 252 BX, WX count 3.
+Cumulative register: 257 BX, WX count 3.
 Remaining WX endpoints: 3
