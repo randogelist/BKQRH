@@ -997,8 +997,7 @@ For ell=5 the same permutation preserves 5-adic divisibility.
 On the d-th weight level the local law is uniform on the
 subgroup 5^min(d,a) Z/5^a Z. A primitive character averages to
 zero unless d>=a. The absolute weighted factor is
-Pr(D>=a)=eta*5^(-6(a-1)) <= 5^(-a/6).
-If ell does not divide r_h there is no nontrivial local factor.
+Pr(D>=a)=eta*5^(-6(a-1)) <= 5^(-a/6).If ell does not divide r_h there is no nontrivial local factor.
 
 For ell>=7, M is a unit modulo ell^a, so change variable
 x=1+M*t. The local factor is the normalized primitive complete
@@ -1997,8 +1996,7 @@ for integer g>=3,
 The same geometric expansion and interchange as BX-04.21
 prove these identities. For T=2^N,
  C_m=sum_{l=m+1}^N binom(N,l),
- S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g),
-we have
+ S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g),we have
  f*S_g/[(f-1)*T] <= zeta(g)
               <= f*(S_g+N+1)/[(f-1)*T].
 Use N=4096 for g=7,9,11. Executed exact integer accelerated
@@ -2997,8 +2995,7 @@ Jn=Jd=1
 used=0
 assert 3018**3<31**7<=3019**3
 for p in range(7,3019):
-    if not prime(p): continue
-    d=p*(p-1)
+    if not prime(p): continue    d=p*(p-1)
     n=d+(p-1)**2*min(p,30)
     assert (n+p*p)**7<=p**3*n**7
     a,b=n**7,d**7*p**3
@@ -3997,8 +3994,7 @@ the separately weighted scalar laws. It has the same support
 progressions and irrational/rational dichotomy.
 
 Split K into I={i:alpha_i irrational} and R={i:alpha_i rational}.
-For the free model replace t by alpha_i*P_(k_i)(p)-E_(k_i)(p).
-For actual alpha_i=zeta(2k_i+1) the O(1/p) phase errors in
+For the free model replace t by alpha_i*P_(k_i)(p)-E_(k_i)(p).For actual alpha_i=zeta(2k_i+1) the O(1/p) phase errors in
 PROOF.md vanish in the fixed-j limit, also for the vector.
 Each W_(k_i) is a positive convergent geometric indicator
 expansion in fixed progressions; the finite product has the
@@ -4997,8 +4993,7 @@ finite Fourier inversion on H gives
 The finite rational projection's total variation error
 is at most half the same expression. In the mixed case,
 the unchanged Haar factors tensor this estimate, giving
-the same total variation bound on convergence to R15.2.
-If H is trivial the error is zero. This extends the
+the same total variation bound on convergence to R15.2.If H is trivial the error is zero. This extends the
 denominator-uniform scalar relative mixing theorem to
 arbitrary finite collections of distinct odd orders,
 including correlated rational interior lattices and
@@ -5997,8 +5992,7 @@ now with the common precision N=2048 (no new precision
 for the already tested larger scalar orders).
 Put T=2^N and
  D0=T*lcm_{g in {3,5,7,9,11}}(2^(g-1)-1).
-For each g put f_g=2^(g-1) and
- S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g),
+For each g put f_g=2^(g-1) and S_g=sum_{m=0}^{N-1}floor((-1)^m*C_m/(m+1)^g),
  C_m=sum_{l=m+1}^N binom(N,l).
 The rigorous bounds from BX-04.36 give the integer-scaled
 interval [L_g/D0,U_g/D0], where
@@ -6997,8 +6991,7 @@ for model,r,n in [(0,4,4),(1,3,4),(2,2,5)]:
            for i in range(n)]+[[0]*n+[Q]]
         R,_=reduce_exact(B)
         assert abs(det(R))==Q
-        assert all((dot(v[:-1],z)-v[-1])%Q==0 for v in R)
-        for v in R[:r]:
+        assert all((dot(v[:-1],z)-v[-1])%Q==0 for v in R)        for v in R[:r]:
             assert rel(v[:-1],(dot(v[:-1],z)-v[-1])//Q)
         assert max(dot(v,v) for v in R[:r])<10000
         tail=min(gs(R)[1][r:])
@@ -7997,8 +7990,7 @@ convergent on [0,1]. Therefore for m!=0,
  -(2*pi*m)^2*P_hat(m)
   = integral_R g''(u)*exp(-2*pi*i*m*u)du
   = c*integral_0^infinity F'(x)*x^(-i*tau)dx.
-For Re z>0 integration by parts and the standard
-Gamma--zeta integral give
+For Re z>0 integration by parts and the standardGamma--zeta integral give
  integral_0^infinity F'(x)*x^z dx
        = -z*Gamma(1+z)*zeta(1+z).
 The integral is holomorphic for Re z>-1 since F' is
@@ -8997,8 +8989,7 @@ All Fourier coefficients are therefore zero and the
 tail is identically zero. The reverse implication follows
 from the finite exponential sum
  W_I-W_J=sum_(k in I triangle J)d_k*a_k^s,
-which is entire. The zeta factor is holomorphic on
-Re s=0. For two eventually periodic patterns R25.11
+which is entire. The zeta factor is holomorphic onRe s=0. For two eventually periodic patterns R25.11
 says equality of all imaginary-axis principal parts is
 exactly equality modulo finitely many indices.
 
@@ -9663,3 +9654,183 @@ counting theorems do not establish the actual
 periodicity hypothesis or any new irrationality.
 The canonical BKQRH goal has not been changed.
 Remaining WX endpoints: 1
+
+ROUND 12 — 2026-12-13
+Meso: construct one joint operator-algebraic object for the prime arithmetic,
+GP, BKQR, KQ, Cayley and QFT channels. Macro unchanged: arithmetic
+investigation of BKQRH; no conjecture is promoted and no proof of BKQRH
+or universal odd-zeta irrationality is claimed.
+
+CORRECTION (scaling): The uncentred prime generator log(p) has a trivial
+positive-time state limit under p~X. Replace it in the finite prime model
+by T_X=log(p/X) on H_X=P_X ell^2(P), where P_X projects onto X<p<2X.
+Then 0<=T_X<=log 2 on H_X, and its state moments have nontrivial limits.
+The uncentred operator log(p) remains useful for Dirichlet powers, but is
+not the correct generator for a nontrivial fixed-cutoff scaling limit.
+
+AX-04.09 — WEIGHTED_PNT_AND_PRIME_POLYNOMIAL_WEYL_INPUT
+Let w be nonnegative C_c^1((1,2)) with integral 1. Use the classical
+weighted PNT
+  X^(-1) sum_p log(p) w(p/X) f(log(p/X))
+      -> integral_1^2 w(u) f(log u) du
+for continuous f, by the prime number theorem and approximation.
+For fixed irrational alpha and nonzero integer m, the weighted prime
+polynomial Weyl sum
+  X^(-1) sum_p log(p) w(p/X) f(log(p/X)) e(m alpha p^k)
+      -> 0
+for fixed k>=1 and continuous f, by Rhin/Weyl cancellation,
+partial summation and smooth approximation. These are explicit
+classical analytic inputs, not CX assumptions.
+
+BX-04.131 — DEVILS_UNIVERSAL_TWO_CONTRACTION_ALGEBRA (!!)
+Let D be the universal unital C*-algebra generated by two positive
+contractions r,q, with only
+  0<=r<=1, 0<=q<=1
+imposed and with no commutation relation imposed.
+Equivalently D is the universal C*-algebra of a pair of positive
+contractions. Its representations are pairs (R,Q) of positive
+contractions on a Hilbert space. This is the joint operator-algebraic
+carrier. The absence of a commutation relation is deliberate:
+the prime representation below is commutative, whereas the GGH
+representation need not be.
+For any positive self-adjoint generator T, put R=(1+T)^(-1);
+for any positive bounded response operator G, choose
+Q=G/(1+||G||). These give representations of D. The bounded
+resolvent R retains the functional calculus of T, including the
+heat, Cayley and KQ functions.
+
+BX-04.132 — DEVILS_PRIME_REPRESENTATION_AND_JOINT_LIMIT (!!)
+For X>=2 let H_X be the finite-dimensional span of prime basis
+vectors |p> with X<p<2X. Define
+  T_X|p>=log(p/X)|p>,
+  a_p(X)=X^(-1)log(p)w(p/X),
+  Z_X=sum_{X<p<2X}a_p(X),
+  psi_X=Z_X^(-1/2)sum sqrt(a_p(X))|p>.
+Then ||psi_X||=1 and Z_X->1.
+Set R_X=(1+T_X)^(-1). For fixed k,b>=1 put
+  E_k(p)=prod_{ell<=p prime}(1-ell^(-(2k+1)))^(-1),
+  U_(k,b)|p>=e(b p^k E_k(p))|p>,
+  Q_(k,b)=(2I-U_(k,b)-U_(k,b)^*)/4.
+Then 0<=Q_(k,b)<=I, and [R_X,Q_(k,b)]=0. Hence
+  r->R_X, q->Q_(k,b)
+is a representation of D which factors through its commutative quotient.
+The finite state omega_X(A)=<psi_X,A psi_X> is positive and normalized.
+
+For f continuous on [0,log 2],
+  omega_X(f(T_X))-> integral_1^2 w(u)f(log u)du.
+Also
+  0<=zeta(2k+1)-E_k(p)<=p^(-2k)/(2k).
+If alpha=zeta(2k+1) is irrational, weighted prime polynomial
+equidistribution gives the joint limiting law
+  (T_X, {b p^k E_k(p)})
+       -> rho_w tensor Haar(T),
+  d rho_w(t)=w(e^t)e^t dt, 0<t<log 2.
+Consequently the spectral law of Q_(k,b) is the arcsine law
+  dq/(pi sqrt(q(1-q))), 0<q<1.
+If alpha=A/B in lowest terms, the phase instead has the finite
+pushforward law of uniform reduced residue classes p mod B under
+r->b A r^k/B mod 1. In particular b=B gives Q_(k,B)->0
+in the limiting state. Therefore, for each fixed k,
+  alpha irrational iff for every b>=1 the limiting Q_(k,b)
+  distribution is the arcsine law.
+This is a one-coordinate statement; no joint Haar independence
+between different odd-zeta orders is inferred.
+
+BX-04.133 — DEVILS_GP_BKQR_CAYLEY_FUNCTIONAL_CALCULUS (!!)
+For T_X as above and h>0 define S_(h,X)=exp(-h T_X).
+The prime GP transform is
+  G_X(h)=omega_X(S_(h,X))
+        -> integral_1^2 w(u)u^(-h)du.
+For every n>=0,
+  (-d/dh)^n G_X(h)
+       =omega_X(T_X^n exp(-hT_X)).
+The BKQR finite difference
+  delta_(eps,X)=(I-exp(-eps T_X))/eps
+satisfies the exact identity
+  delta_(eps,X)^n
+    =eps^(-n) sum_(j=0)^n (-1)^j binom(n,j) exp(-j eps T_X),
+and delta_(eps,X)->T_X in operator norm uniformly in X as eps->0,
+since ||T_X||<=log 2. Thus GP derivatives and BKQR finite
+differences are two exact calculi of the same positive generator.
+For a>0 define
+  C_(a,X)=(aI-T_X)(aI+T_X)^(-1),
+  D_(a,X)=I-C_(a,X)^2=4aT_X/(aI+T_X)^2.
+Then 0<=D_(a,X)<=I and all these operators commute with R_X
+and Q_(k,b). The historical GP model and this prime GP transform
+are not identified merely by notation; an explicit normalization
+intertwiner to the canonical GP moment package remains to be proved.
+
+BX-04.134 — DEVILS_KQ_PARSEVAL_AND_JOINT_GRAM_IDENTITY (!!)
+For 0<q0<1 define the frozen KQ weights
+  pi_K(z)=q0^(K(K-1)/2) z^K/
+          ((q0;q0)_K (-z;q0)_infinity), z>=0.
+They satisfy pi_K(z)>=0 and sum_K pi_K(z)=1.
+For any positive self-adjoint T define
+  Psi_K=pi_K(eta T)^(1/2).
+Then sum_K Psi_K^*Psi_K=I by spectral calculus.
+For any Hilbert vector xi and any bounded operator A,
+  ||A xi||^2=sum_K ||Psi_K A xi||^2.
+More generally, for a positive contraction Q and bounded
+functional-calculus factor F(T)>=0,
+  <Q^(1/2)xi,F(T)Q^(1/2)xi>
+    =sum_K ||Psi_K F(T)^(1/2)Q^(1/2)xi||^2.
+This identity requires no commutation between Q and T.
+In the prime representation, Q_(k,b) commutes with T_X, so it
+reduces to the ordinary mixed moment omega_X(F(T_X)Q_(k,b)).
+This is the joint Gram-Parseval identity: it is the exact common
+quadratic form from which GP, BKQR, KQ and arithmetic moments
+can be read. For GGH, use T=A_Stokes and Q=normalized Q_v;
+the same identity holds, although the two operators need not commute.
+
+BX-04.135 — DEVILS_QFT_BRANCHING_ISOMETRY (!)
+For any positive contraction Q define A0=(I-Q)^(1/2),
+A1=Q^(1/2), and on the binary-tree boundary shift space define
+  F_Q=S0 tensor A0 + S1 tensor A1,
+where S0,S1 are isometric shifts with orthogonal ranges.
+Then
+  F_Q^*F_Q=I tensor(A0^*A0+A1^*A1)=I.
+The cylinder energy at word omega is
+  ||A_omega xi||^2,
+and summing over all words of length n gives ||xi||^2.
+For Q=Q_(k,b), this is the arithmetic-driven QFT branching model.
+Its finite-cutoff conservation law is exact. The limiting
+arcsine/atomic driving law is supplied by BX-04.132; no Hausdorff
+dimension formula follows without a separate cylinder-scaling proof.
+
+WX-04.02 — DEVILS_GGH_ARITHMETIC_INTERTWINER
+Construct a bounded or appropriately closed intertwining map J
+between the prime arithmetic representation (R_X,Q_(k,b),omega_X)
+and the GGH representation ((1+A_Stokes)^(-1), normalized Q_v,
+the GGH response state), with a specified limit as X grows.
+The exact target is to identify the joint mixed Gram data, not merely
+to observe that both branches use positive operators and KQ frames.
+No such intertwiner is currently derived.
+
+SCOPE / NON-IDENTIFICATIONS
+1. The universal two-contraction algebra D is noncommutative in
+   general. The prime representation factors through a commutative
+   quotient because all prime observables are diagonal.
+2. The GGH representation can be noncommutative because its Stokes
+   generator and response Gram operator need not commute.
+3. The exact KQ Parseval identity works in both representations;
+   it does not identify their spectra or states.
+4. The prime GP transform is a new scaled prime realization.
+   Its equality with the historical canonical GP function requires
+   a separate normalization/intertwining proof.
+5. OZI supplies the individual odd-zeta phase criterion. KINGS
+   congruence-restricted observables can be added as further diagonal
+   generators, but cross-order Haar independence requires the
+   corresponding FDSP2/multidegree input.
+6. No implication from this operator-algebraic packaging to BKQRH,
+   RH, universal odd-zeta irrationality or NSE regularity is claimed
+   beyond the explicitly stated conditional phase law.
+
+ROUND 12 STATUS
+New BX entries: BX-04.131 through BX-04.135.
+New WX: WX-04.02.
+Cumulative register: 135 BX, !:36, !!:98, !!!:0, !!!!:0.
+Existing WX-04.01 remains active. No new CX.
+No Lean execution, no CI submission, no A-Tier evidence promotion.
+No literature novelty assessment.
+
+Remaining WX endpoints: 2
