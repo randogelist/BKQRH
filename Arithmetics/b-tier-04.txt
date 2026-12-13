@@ -9998,115 +9998,129 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 35 ADDENDUM — FIXED-WEIGHT CROSS-GRAM DECOUPLING
+ROUND 36 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+MODE: EXACT MELLIN / PRIME-POWER / CENTERED-POLE DECOMPOSITION
 
-CORRECTION TO BX-04.233:
-Use the common reference vector
-  d_X(n)=sqrt(Lambda(n))
-on I_X={2,...,X+H}. Then, with the linear-first inner product,
-  <a_h,d_X>
-   =N^(-1/2)sum_(p in P_(X,L))
-       (chi_p-m_X)Lambda(p+h),
-and for the KINGS vector
-  b_alpha(n)=sqrt(Lambda(n))f_alpha(n)n^(-3),
-  <b_alpha,d_X>
-   =sum_(n in I_X)Lambda(n)f_alpha(n)n^(-3).
-Thus the OZI and KINGS native scalar outputs are separate pairings
-against the same reference vector. The cross-Gram <a_h,b_alpha>
-is a third, genuinely mixed quantity:
-  <a_h,b_alpha>
-   =N^(-1/2)sum_(p in P_(X,L))
-       (chi_p-m_X)Lambda(p+h)
-       conjugate(f_alpha(p+h))(p+h)^(-3).
-The previous wording is refined accordingly.
+BX-04.240 — DEVILS_MATRIX_MEASURE_MELLIN_IS_KINGS_DIRICHLET_SERIES (!!)
+Use the native AHVR matrix measure
+  M_q^Lambda
+   =sum_(n>=1,(n,q)=1)Lambda(n)n^(-3)
+      u_nu_n^* delta_(n^(-2)),
+with u_n=(chi(n))_chi, and the Gauss coefficient vector g
+satisfying g^*u_n=f_(q,a,L)(n). Let e_0 be the trivial-character
+coordinate. Define
+  nu_(q,a,L)^Lambda=g^*M_q^Lambda e_0.
+For Re(s)>1, absolute convergence and the atom identity give
+  F_(q,a,L)(s)
+   :=int_[0,1] t^((s-3)/2)dnu_(q,a,L)^Lambda(t)
+    =sum_(n>=1,(n,q)=1)Lambda(n)f_(q,a,L)(n)n^(-s).
+Indeed t=n^-2 gives t^((s-3)/2)=n^(3-s), cancelling n^-3.
+This is the exact Mellin-to-Dirichlet identity and fixes the
+normalization of the KINGS receiver.
 
-BX-04.237 — DEVILS_FIXED_MELLIN_WEIGHT_ASYMPTOTIC_ORTHOGONALITY (!!)
-Fix L,H and a KINGS label alpha=(q,a,L) with
-  |f_alpha(n)|<=phi(L).
-For each shift h define a_h and b_alpha as in BX-04.233.
-Since |chi_p-m_X|<=2 and n=p+h,
-  |<a_h,b_alpha>|
-   <=2 phi(L) N^(-1/2)
-       sum_(n>=2) Lambda(n)n^(-3).
-The series converges absolutely. Hence
-  <a_h,b_alpha>=O_L(N^(-1/2))
-uniformly in h in any fixed finite range and uniformly in the
-phase values (q,a), provided the amplitude bound is uniform.
-For fixed H and a finite set of KINGS labels, the entire cross
-block tends to zero in operator norm at rate O(N^(-1/2)).
-If the OZI vectors are normalized by their own norms, the
-normalized cross-correlations also tend to zero whenever those
-norms are bounded below; if their norms grow, the conclusion is
-at least as strong.
-Therefore the fixed n^(-3) KINGS Mellin feature family and the
-normalized OZI shifted-prime window become asymptotically
-orthogonal at fixed Mellin exponent. This is an absolute
-convergence phenomenon and does not use a sieve or RH input.
+BX-04.241 — DEVILS_PRIME_ONLY_PLUS_HOLOMORPHIC_PRIME_POWER_CORRECTION (!!)
+Write
+  F_(q,a,L)(s)=P_(q,a,L)(s)+E_(q,a,L)(s),
+where
+  P(s)=sum_(p prime,p not dividing q)
+          Lambda(p)f_(q,a,L)(p)p^(-s),
+  E(s)=sum_(p prime,p not dividing q)sum_(r>=2)
+          log(p)f_(q,a,L)(p^r)p^(-rs).
+For fixed L and |f|<=phi(L),
+  |E(s)|<=phi(L)sum_p log(p)p^(-2sigma)/(1-p^(-sigma)).
+The right side converges locally uniformly for sigma>1/2.
+Hence E is holomorphic on Re(s)>1/2, uniformly bounded on
+compact subsets independently of q,a. Therefore the full
+von-Mangoldt Mellin receiver and its prime-only KINGS receiver
+differ by a holomorphic correction throughout the target
+half-plane. Any local-L2 or local-boundedness criterion on a
+compact U subset Re(s)>1/2 transfers in both directions, with
+an explicit additive bound sup_U|E|.
 
-BX-04.238 — DEVILS_CRITICAL_EXPONENT_REQUIRED_FOR_NONTRIVIAL_COUPLING (!!)
-Replace n^(-3) in b_alpha by n^(-sigma) at the level of the
-coefficient vector, so its cross pairing contains
-  N^(-1/2)sum_(p<=X)
-      Lambda(p+h)(p+h)^(-sigma).
-The absolute bound is controlled by
-  N^(-1/2)sum_(n<=X+H)log(n)n^(-sigma).
-For fixed sigma>1 this is O(N^(-1/2)) and tends to zero
-(for sigma>1, the unnormalized sum is bounded if sigma>1? More
-precisely sum log(n)n^-sigma converges for sigma>1).
-At sigma=1 it is O(N^(-1/2)(log X)^2), still tends to zero
-when N is comparable to the number of selected primes.
-For sigma<1, the sum is O(X^(1-sigma)log X), so absolute
-decoupling is not automatic; the normalized cross term can remain
-nontrivial when the scale balances N^(1/2).
-Thus the fixed n^-3 Mellin weight is too summable to yield a
-nonzero limiting OZI/KINGS cross block under the current
-normalization. A genuinely coupled critical receiver must retain
-the fractional Mellin exponent near the boundary, use a compensating
-scale, or alter the OZI normalization. This is a structural
-scale-selection result, not a proof of the required critical bound.
+BX-04.242 — DEVILS_CENTERED_POLE_SUBTRACTION_EXACTNESS (!!)
+The principal coefficient is
+  r_(q,a,L)=g^*P_triv e_0
+under the native Gauss/trivial normalization. The centered
+cross-measure is
+  nu^0=nu^Lambda-(r/2)dt.
+Since
+  integral_0^1 t^((s-3)/2)dt=2/(s-1)
+for Re(s)>1, its Mellin transform is exactly
+  F^0(s)=F(s)-r/(s-1)
+       =P(s)+E(s)-r/(s-1).
+Thus the pole subtraction in the measure is not an informal
+renormalization: it is exactly the principal Dirichlet pole
+subtraction. The prime-only centered receiver is
+  P^0(s)=P(s)-r/(s-1)=F^0(s)-E(s).
+By BX-04.241, F^0 and P^0 have identical holomorphic-extension
+and compact-local-L2 boundedness status on Re(s)>1/2, up to a
+uniform holomorphic correction. This is a bidirectional analytic
+transfer, not a proof that either receiver satisfies the bound.
 
-BX-04.239 — DEVILS_CROSS-GRAM_SCALE-SELECTION PRINCIPLE (!)
-The common feature-space comparison has two regimes:
-  SUBCRITICAL/ABSOLUTELY SUMMABLE WEIGHT:
-    fixed n^-sigma with sigma>1 yields asymptotic OZI/KINGS
-    orthogonality under N^-1/2 OZI normalization.
-  CRITICAL/NON-SUMMABLE WEIGHT:
-    sigma<=1 requires cancellation, renormalization or a
-    boundary-value prescription; this is where a nontrivial
-    limiting cross-Gram may live.
-The KGRH Mellin exponent (s-3)/2 approaches -5/4 at Re(s)=1/2
-in the centered measure representation, while the coefficient
-measure itself has n^-3 atoms. The criticality is encoded in the
-cumulative centered tail and analytic continuation, not obtained
-by simply replacing n^-3 with n^-sigma without rederiving the
-measure. The scale-selection principle must therefore be applied
-to the exact Mellin transform and its centering, not to an
-unjustified formal exponent substitution.
+BX-04.243 — DEVILS_MATRIX_POSITIVITY_VS_CROSS_HERGLOTZ_FIREWALL (!!)
+The matrix measure M_q^Lambda is positive semidefinite as an
+operator-valued measure. Its diagonal scalar measures
+  g^*M(E)g >=0
+have Herglotz Stieltjes transforms. The cross-measure
+  nu=g^*M e_0
+is generally complex and signed; its scalar transform need not
+have nonnegative imaginary part. Its total variation is bounded
+by the matrix Cauchy-Schwarz estimate. Therefore the centered
+cross-resolvent F^0 is not itself automatically a Herglotz
+function. The correct positivity object is the full matrix
+measure, while the KINGS Gauss/trivial entry is a cross-channel.
+This distinction is essential when connecting to RR/HVR.
+
+BX-04.244 — DEVILS_CRITICAL_RECEIVER_PRIME-POWER_INVARIANCE (!!)
+Fix L and a compact K subset {Re(s)>1/2}. Define
+  C_(L,K)=phi(L) sup_(s in K)
+       sum_p log(p)p^(-2 Re(s))/(1-p^(-Re(s))).
+Then C_(L,K)<infinity independently of q,a. Consequently
+  sup_(q,a) ||E_(q,a,L)||_(L-infinity(K))<=C_(L,K).
+For any family indexed by j,
+  sup_j integral_K |F_j^0(s)|^2 dA(s)<infinity
+if and only if
+  sup_j integral_K |P_j^0(s)|^2 dA(s)<infinity,
+with quantitative inequalities
+  ||F_j^0||_(L2(K))
+    <=||P_j^0||_(L2(K))+C_(L,K)|K|^(1/2),
+and conversely. Thus the critical selected Gauss-directional
+L2 problem is invariant under removal of prime powers. It is
+enough to prove it for the prime-only receiver or the full
+matrix-measure receiver, whichever matches the native OZI source
+more directly.
 
 NEW CROSS-INFERENCE
-The finite OZI/KINGS block Gram has an unexpectedly simple
-fixed-weight limit: the direct mixed cross block vanishes by
-absolute summability. Therefore a nontrivial DEVILS coupling cannot
-be obtained by identifying the fixed n^-3 KINGS feature with the
-normalized OZI shift feature. The interesting shared information
-must occur in the centered critical Mellin boundary functional,
-where the pole subtraction and uniform 5/4 tail alter the naive
-absolute-summability estimate. This directs the next construction
-toward the critical boundary/resolvent rather than the fixed
-absolutely convergent coefficient vector.
+This resolves an important part of the coefficient-side mismatch:
+the KINGS full von-Mangoldt measure and the prime-only phase
+receiver differ by an explicit holomorphic prime-power correction.
+The principal pole is exactly the continuous centering coordinate.
+Hence the analytic target is carried by a centered cross-resolvent
+whose critical local-L2 status is equivalent to that of the
+prime-only receiver. The remaining OZI bridge concerns the
+prime-window shift operator and its second-order shell realization,
+not prime-power contamination or pole normalization.
 
 OPEN BOUNDARIES
-1. Define the correctly renormalized critical Mellin feature whose
-   OZI cross-Gram need not vanish.
-2. Prove the uniform critical 5/4 tail/receiver estimate.
-3. Identify the critical feature with the frozen OZI second-order
-   operator and preserve the pole subtraction.
-4. Preserve NEG g_k and progression normalization.
-5. GGH noncommutative response intertwiner remains open.
+1. Prove the selected critical local-L2 bound for the centered
+   Gauss/trivial cross-channel on compact subsets of Re(s)>1/2.
+2. Identify the selected cross-channel with the frozen OZI
+   second-order receiver and its exact H_2 normalization.
+3. Preserve the NEG multiplier g_k and progression normalization.
+4. Construct the GGH noncommutative response intertwiner.
+5. The source-space comparison with OZI_UPSF's frozen master
+   analysis operator remains part of full naturality.
 
-ROUND 35 STATUS UPDATE
-New BX: BX-04.237 through BX-04.239.
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 36 STATUS
+New BX: BX-04.240 through BX-04.244.
 No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 239 BX, WX count 3.
+promotion. External source dossiers read-only; only BKQRH B-Tier
+register updated.
+Cumulative register: 244 BX, WX count 3.
 Remaining WX endpoints: 3
