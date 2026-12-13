@@ -10968,3 +10968,175 @@ It does not evaluate unknown arithmetic limits, construct a GGH map,
 or prove the full naturality required by WX-04.03.
 No Lean execution, CI submission or formal evidence promotion.
 Remaining WX endpoints: 3
+
+ROUND 48 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+TOPIC: First infinitesimal order with coefficient in Q pi^3
+Dependencies: BX-04.275 and BX-04.291. Classical inputs are the
+Fourier series of a quadratic and Lindemann's theorem for pi.
+No conjectural arithmetic input.
+
+CORRECTION: Round 47 measured membership of a nonzero vector in
+a prescribed subspace. To make 1 refer to infinitesimal order,
+first take the linear term of a germ vanishing at zero. Fix the
+arithmetic target for that coefficient separately. Work modulo
+t^2 when testing a first jet. A higher-order germ has zero first
+jet even when the germ itself is nonzero.
+
+BX-04.296 — GENERALIZED_GP_FIRST_ORDER_PI_CUBED (!)
+For a>=0 define the analytic germ
+  B_a(t)=4[GP(a,2)-GP(a+t,2)].
+For |t|<1+a the series from BX-04.275 converges normally on
+compact subdisks. Differentiation gives
+  -partial_a GP(a,s)=s GP(a,s+1)   (s=2,3),
+  B_a(t)=8 GP(a,3) t - 12 GP(a,4) t^2 + O(t^3).
+Write chi(n)=sin(pi n/2), the real character modulo 4. In particular
+  B_0(t)=16 sum_(n>=1) chi(n) [1/n^2-1/(n+t)^2].
+Integrating the uniformly convergent cosine series
+  sum_(n>=1) cos(nx)/n^2 = pi^2/6 - pi x/2 + x^2/4
+from 0 to x in [0,2pi] gives
+  sum_(n>=1) sin(nx)/n^3 = pi^2 x/6 - pi x^2/4 + x^3/12.
+At x=pi/2 the sum is pi^3/32. Consequently
+  B_0'(0) = 32 sum_(n>=1) chi(n)/n^3 = pi^3.
+For q in Q, B_0(qt) and q B_0(t) have the same first jet q pi^3 t.
+For q nonzero both have order one. Their higher coefficients need
+not agree. For q=0 both germs vanish identically.
+
+The power three is the GP exponent 2 raised by one derivative.
+For q nonzero rational, q pi^3 is transcendental, since algebraicity
+would imply algebraicity of pi by transitivity. More precisely,
+  ker(Q[X,Y] -> R, X -> pi^3, Y -> q pi^3)=(Y-qX).
+Divide by the monic polynomial Y-qX in Y. The remainder in Q[X]
+vanishes at pi^3 only when identically zero. Thus
+  trdeg_Q Q(pi^3,q pi^3)=1.
+For comparison [Q(pi):Q(pi^3)]=3 by Eisenstein at T for X^3-T
+over Q[T] and the isomorphism Q(T) -> Q(pi^3). This relative
+algebraic degree is distinct from the transcendence degree.
+
+BX-04.297 — DEVILS_FIRST_JET_RATIONAL_MULTIPLE_TEST (!)
+The target line has an intrinsic description inside Q(pi). Define
+  E(R(pi))=(pi/3) R'(pi)   for R in Q(X).
+This is a derivation on the rational function field transported
+by evaluation at a transcendental generator. It is not a derivative
+of a real constant with respect to the germ variable t. We have
+  ker(E-I)=Q pi^3.
+Indeed E(R(pi))=R(pi) iff X R'(X)=3R(X), equivalently
+(R(X)/X^3)'=0. The constants in Q(X) are Q, since for coprime
+numerator and denominator a zero derivative forces each nonzero
+one to divide its own derivative, hence to be constant. Conversely
+every q X^3 works. On jets the Euler operator t d/dt acts by one
+on every linear term. Requiring both eigenvalues to be one selects
+precisely the nonzero terms q pi^3 t within Q(pi) t.
+This field derivation is not assumed to act on an unknown period.
+
+For an arbitrary complex analytic germ f(0)=0 write x=f'(0), A=pi^3.
+For q in Q nonzero use BX-04.291 with projection onto the first
+coordinate of C^2 and measured vector v_q=(x,x(x-qA)). Thus
+  D_A(f) = inf_(q in Q nonzero) lim_(epsilon down to zero)
+    [ |x|^2/(|x|^2+epsilon) + |x|^2 |x-qA|^2/epsilon ].
+The three cases are exact:
+  0          iff f=0 modulo t^2,
+  1          iff ord_0 f=1 and f=q B_0 modulo t^2 for some q in Q*,
+  +infinity  iff ord_0 f=1 and x is outside Q A.
+Here Q* denotes the nonzero rationals. For x=0 both terms vanish.
+For x nonzero the first tends to one and the second tends to zero
+or infinity according as x=qA or not. Take the infimum AFTER the
+limit. Reversing them would yield one for every nonzero real x by
+density of Q*. The single prescribed target uses only that q.
+This is a criterion for exact representation, not a decision
+algorithm based on finite precision.
+
+BX-04.298 — GENERALIZED_GP_PRIME_DELETION_ON_JETS (!)
+For each odd prime p use the commuting operators
+  T_p f(t)=f(t/p),   D_p=I-chi(p) p^(-2) T_p.
+For a finite set S of odd primes let F_S=(product_(p in S) D_p) B_0.
+Expanding the product or applying one deletion at a time gives
+  F_S(t)=16 sum_(n>=1, gcd(n,product_(p in S) p)=1)
+                chi(n)[1/n^2-1/(n+t)^2].
+Indeed the omitted p-multiples n=pm have chi(pm)=chi(p)chi(m)
+and their bracket is p^(-2) times the bracket at (m,t/p).
+Previously excluded primes are distinct from p, so the exclusion
+on pm is the same as on m. Equivalently on every monomial t^k,
+  D_p t^k=(1-chi(p)/p^(k+2)) t^k.
+Thus for all k>=1, writing [t^k] for Taylor coefficient,
+  [t^k] F_S = 16 (-1)^(k+1) (k+1) L(k+2,chi)
+               product_(p in S) (1-chi(p)/p^(k+2)),
+where L(s,chi)=sum_(n>=1) chi(n)/n^s, by the binomial series.
+In particular
+  F_S'(0)=pi^3 product_(p in S) (1-chi(p)/p^3).
+Every finite product here is positive rational. This includes any
+finite selection of odd primes along one or several root fibres.
+Every such germ has first order, transcendental slope and D_A=1.
+
+For distinct odd prime labels r,s, write F_{r} for the singleton
+S={r} and likewise for s.
+Then
+  (F_{r}-F_{s})'(0) = pi^3 [chi(s)/s^3-chi(r)/r^3].
+The bracket cannot vanish because the absolute values are distinct.
+For 3 and 5, both roots in BX-04.275 since their orders of 2 are
+2 and 4 and hence cannot be odd predecessor primes,
+  F_{3}'(0)=(28/27) pi^3,   F_{5}'(0)=(124/125) pi^3,
+  (F_{3}-F_{5})'(0)=(152/3375) pi^3.
+The positive orientation can be chosen by comparing the two signed
+rational numbers chi(p)/p^3. This tests prime deletion in GP. No
+equality with the asymptotic fibre-density action has been used.
+
+BX-04.299 — GENERALIZED_GP_LIMIT_OF_PRIME_DELETIONS (!)
+Let finite S exhaust all odd primes by inclusion, in any order.
+Every odd n>1 is eventually deleted and even n have chi(n)=0.
+For |t|<=rho<1 the brackets are bounded by
+  (1+(1-rho)^(-2))/n^2.
+The summable majorant proves uniform convergence on compact
+subdisks, with convergence of each derivative at zero. Therefore
+  F_S(t) -> F_all(t)=16[1-(1+t)^(-2)],
+  F_S'(0) -> 32,
+  product_(p odd prime)(1-chi(p)/p^3)=32/pi^3.
+The limiting product is transcendental by Lindemann. Although
+every finite slope belongs to Q* pi^3, the limit 32 does not,
+since otherwise pi^3 would be rational. Thus
+  D_A(F_S)=1 for every finite S,   D_A(F_all)=+infinity.
+The ordinary vanishing order remains one throughout. Exact rational
+membership fails to pass to this analytic limit even with absolutely
+convergent Euler factors. This calculation makes no assertion about
+the arithmetic nature of a product over one infinite root fibre.
+
+BX-04.300 — GENERALIZED_GP_EXACT_SECOND_ORDER_CANCELLATION (!)
+Write c_a=8 GP(a,3) and H(a)=GP(a,4)/GP(a,3). For a>=0,
+  GP(a,s)=(1/Gamma(s)) int_0^infty u^(s-1) e^(-au) 2/cosh(u) du
+for s=3,4, by BX-04.275 with y=exp(-u). Thus c_a>0, and H(a)
+equals one third of the mean of u in the probability law with
+density proportional to u^2 e^(-au) 2/cosh(u). All polynomial
+moments exist locally uniformly in a by the exponential tail.
+Differentiating the normalized mean by the quotient rule gives
+  H'(a)=-Var_a(u)/3 < 0
+because the density is positive on (0,infinity).
+For a distinct from b and arbitrary scalar q,
+  ord_0(B_b-q B_a)=1 if q differs from c_b/c_a,
+  ord_0(B_b-q B_a)=2 if q equals c_b/c_a.
+In the second case the quadratic coefficient is exactly
+  (3/2)c_b[H(a)-H(b)] != 0
+by BX-04.296. Here q multiplies the whole germ, not its argument.
+
+Example: GP(1,3)=(1/2) sum_(n>=1) (-1)^(n-1)/n^3
+                =(3/8) zeta(3)
+by separating even terms. Set Z=B_1/3, so Z'(0)=zeta(3).
+  D_A(Z)=1  iff  there is q in Q* with ord_0(Z-q B_0)=2
+            iff  zeta(3)/pi^3 is rational.
+If this equality held, zeta(3) would be transcendental.
+The alternative D_A(Z)=+infinity is equivalent to rational
+independence of zeta(3) and pi^3 and would not by itself prove
+transcendence of zeta(3). Neither alternative is asserted.
+This is an illustrative equivalence, not an added project target.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 48 STATUS
+New paper entries BX-04.296 through BX-04.300. No new CX.
+The first-order GP examples and the all-prime limit are evaluated.
+The exact cancellation criterion does not settle the zeta(3)
+ratio or any of the three active WX endpoints.
+No Lean execution, CI submission or formal evidence promotion.
+Remaining WX endpoints: 3
