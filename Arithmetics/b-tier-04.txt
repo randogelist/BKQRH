@@ -9998,198 +9998,167 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 16 — 2026-12-13
+ROUND 17 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: CROSS_REPOSITORY_PREASSEMBLY
-Repositories inspected read-only: randogelist/attack-on-stokes,
-BKQRH, Hilber-Vector-Resolvent-Theory, QUASIQUASI-RIEMANN-HYPOTHESIS,
-Fractalengine, BRAINWASHMASCHINE, NSE---MAXWELL---GR---QFT,
-AHVRPNT, Methlib. Additional repository inventory is available
-through the authenticated GitHub connection. This round records
-source-level architecture and candidate maps; it does not modify
-those repositories or alter their native project goals.
+MODE: CROSS-CARRIER GRAM AMALGAMATION
+Scope: derive exact feature-space bridges using existing ODD_ZETA GP
+Mellin frame, GAB common GP/SOLOBOLO carrier, KINGS spectral duality,
+and the existing MasterPackage GP/HVR/BKQR/Herglotz chain.
+No source repository other than this BKQRH B-Tier register is modified.
 
-CORRECTION — REUSE THE EXISTING MASTERPACKAGE
-The attack-on-stokes README and A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md
-already specify the canonical middle chain:
-  one Hausdorff moment tower
-    -> canonical GP trace moments
-    -> HVR moments
-    -> derived BKQR towers
-    -> Herglotz via exact marked-coordinate sampling
-    -> reverse reconstruction via finite truncations,
-       uniform profile tails and target-truncation convergence.
-The canonical GP/HVR and HVR/derived-BKQR links are definitional/theoremic
-from the same Hausdorff tower in that source architecture. Herglotz->BKQR
-is theoremic after the exact sampling equations. BKQR->Herglotz is
-theoremic from the explicit truncation representation.
-The actual provider obligations remain:
-  six AHVR sectors;
-  AHVR <-> canonical GP in every sector;
-  intended-profile marked sampling;
-  finite truncation representations and uniform convergence data.
-The V16 register reports its request SUBMITTED / terminal UNKNOWN.
-Therefore DEVILS must reuse this chain as an existing package spine,
-not recreate an independent GP/HVR/BKQR/Herglotz chain and not promote
-V16 to verified closure.
+BX-04.163 — DEVILS_GP_MELLIN_PRIME_FEATURE_MAP (!!)
+For k>=1 define
+  dnu(x)=dx/[sqrt(x)(exp(2sqrt(x))+1)], x>0,
+  M(z)=int_0^infty x^z dnu(x)
+      =2^(-2z) Gamma(2z+1) eta(2z+1),
+  m_k=M(k)>0, dmu_k=x^k dnu/m_k.
+Then mu_k is a probability measure. Its logarithmic characteristic
+function is
+  Phi_k(tau)=int x^(i tau)dmu_k(x)=M(k+i tau)/M(k).
+For Q_k(p)=p^(3k-1)(p-1), z_k=zeta(2k+1), define
+  v_(k,p)(x)=x^(2 pi i z_k Q_k(p)).
+Then
+  <v_(k,p),v_(k,q)>_(L2(mu_k))
+     =Phi_k(2 pi z_k(Q_k(p)-Q_k(q))).
+This is an exact feature map from prime labels to the GP Mellin
+Hilbert space. It is the Mellin-smoothed phase Gram, not the raw
+rank-one phase Gram e(z_k(Q_k(p)-Q_k(q))). Evaluation at x=e
+recovers the raw phase pointwise, but point evaluation is not
+asserted to be a bounded functional on L2(mu_k).
+Source: ODD_ZETA_SERIOUS_CANDIDATE/B-Tier.txt, Sections 3–5.
+Its frame estimate and GKMTC receiver are recorded separately below.
 
-BX-04.157 — DEVILS_MASTERPACKAGE_HAUSDORFF_SPINE_REUSE (!!)
-The canonical typed diagram is
-  HausdorffMomentData M
-     -> gpTraceDataOfHausdorff(M)
-     -> HVR moments(M)
-     -> derivedBKQRData(M)
-     -> HerglotzData H.
-The first three objects share one moment tower. The last equivalence
-requires exact marked-coordinate sampling and the explicit truncation
-representation with uniform tails and target convergence.
-This is a source-registered integration in attack-on-stokes
-A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md, with terminal request
-state UNKNOWN. DEVILS imports the architecture and preserves its
-open providers; no new proof or evidence promotion is claimed.
+BX-04.164 — DEVILS_GP_PRIME_FRAME_POLAR_ISOMETRY (!!)
+Use the ODD_ZETA_SERIOUS_CANDIDATE frame estimate: there is an explicit
+R_k<1 such that for every finitely supported c on primes,
+  (1-R_k)||c||_2^2
+   <= ||sum_p c_p v_(k,p)||_(L2(mu_k))^2
+   <= (1+R_k)||c||_2^2.
+Define V_k on c_00(P) by V_k c=sum_p c_p v_(k,p).
+The upper bound extends V_k boundedly to ell^2(P); the lower bound
+gives
+  (1-R_k)I <= S_k:=V_k^*V_k <= (1+R_k)I.
+Thus S_k is positive boundedly invertible. Its polar normalization
+  J_k=V_k S_k^(-1/2)
+satisfies exactly
+  J_k^*J_k=I.
+Hence J_k is an isometric embedding of the prime coefficient Hilbert
+space into L2(mu_k), with closed range. This is a derived consequence
+of the source frame inequality and functional calculus for positive
+invertible operators. It does not identify J_k with OZI_UPSF's frozen
+master isometry; that requires a concrete source-space intertwiner.
 
-BX-04.158 — DEVILS_HVR_ACTUAL_XI_CONDITIONAL_MEASURE_FACE (!!)
-The Hilber-Vector-Resolvent-Theory source contains:
-  actualLogDerivative;
-  actualNormalizedMoment;
-  actualHausdorffMeasure(h) under H00;
-  actual_logDerivative_resolvent_germ;
-  nativeRH_of_actual_hausdorff_moments;
-  nativeRH_of_H00_via_measure_resolvent.
-The measure/resolvent route identifies the actual xi logarithmic
-derivative germ with a positive compact-support resolvent when the
-actual normalized moments are represented by a probability measure
-on [0,1]. H00 -> RH is provided by the source's two routes;
-the README explicitly states H00 remains unproved and the package
-does not establish unconditional RH. Thus the DEVILS HVR face is
-a conditional actual-xi representation, not an unconditional state.
-The common moment/measure/resolvent interface is exact once its
-moment hypothesis is supplied.
+BX-04.165 — DEVILS_KINGS_GP_HVR_SUPPORT_RANK_FACE (!!)
+For an admissible King code c and a(n)>=0 with sum a(n)/n^3<infinity,
+put
+  t_n=n^(-2), p_c(n)=W_c(n)n^(-3),
+  mu_(c,a)=sum_n a(n)p_c(n) delta_(t_n).
+Its moments and Herglotz transform are
+  m_r=int t^r dmu_(c,a),
+  F(z)=int (t-z)^(-1)dmu_(c,a).
+At each isolated atom t_n,
+  Res_(z=t_n)F(z)=-a(n)p_c(n).
+Thus the coefficient a(n) is recovered by the normalized residue
+relative to the a=1 reference measure. For the Hankel matrix
+  H_N=(m_(i+j))_(0<=i,j<=N),
+  rank H_N=min(N+1, #supp(mu_(c,a))).
+This is an exact arithmetic-support/Hankel-rank representation.
+The finite BKQR/Herglotz approximation also has the explicit bound
+  |F_mu(z)-F_N(z)| <= mu([0,1])/(4N dist(z,[0,1])^3)
+for N>=1, using Bernstein approximation of t->1/(t-z).
+These KH08/KH09 identities connect KINGS arithmetic support,
+Hankel rank, Herglotz residues and finite BKQR reconstruction.
+They do not identify this discrete measure with the continuous GP
+Mellin measure mu_k; a typed measure transform or coupling is needed.
 
-BX-04.159 — DEVILS_FRACTALENGINE_PROJECTIVE_GRAM_FACE (!)
-Fractalengine/QQRH_HILBERT_DEVELOPMENT.txt defines a finite
-13-component coefficient vector v and
-  w(z)=(v_n z^n)_(n=0..N),
-  H(z)=<w(z),v>,
-  K(z,w)=H(z conjugate(w)).
-It defines
-  coherence(z)=|H(z)|^2/K(z,z)
-and the Fubini-Study pullback metric
-  g(z)=partial_z partial_conjugate(z) log K(z,z)
-      =(||w||^2||w'||^2-|<w',w>|^2)/||w||^4.
-The pair-sum expression is nonnegative. This is a genuine finite
-projective Hilbert/Gram geometry and can be registered as a
-finite-dimensional representation of the DEVILS state-Gram interface.
-It is not the prime Hilbert space, and the finite binary64 coefficient
-table has no rigorous full-Theta truncation enclosure. Its overlap
-zeros are not automatically zeros of xi/zeta; no RH consequence follows.
+BX-04.166 — DEVILS_FINITE_GRAM_AMALGAMATION_CRITERION (!!)
+Let A in M_m(C), B in M_n(C) be positive semidefinite and C an
+m-by-n complex matrix. The block matrix
+  M=[[A,C],[C^*,B]]
+is positive semidefinite iff there exists a contraction K between
+the support Hilbert spaces of A and B such that
+  C=A^(1/2) K B^(1/2).
+Proof:
+If M>=0, its quadratic form gives
+  |x^* C y|^2 <= (x^*Ax)(y^*By)
+by positivity of the associated 2-variable quadratic polynomial.
+This defines a bounded sesquilinear pairing on
+Ran(B^(1/2)) x Ran(A^(1/2)) with norm at most one; it descends
+through the nullspaces and extends to the support closures, giving K.
+Conversely, if C=A^(1/2)KB^(1/2), ||K||<=1, then for all x,y,
+  x^*Ax+2 Re(x^*Cy)+y^*By
+  =||A^(1/2)x+K B^(1/2)y||^2
+    +|| (I-K^*K)^(1/2) B^(1/2)y ||^2 >=0.
+Therefore the block matrix is PSD.
+This is the exact finite-dimensional criterion for amalgamating two
+Gram carriers with a prescribed cross-Gram C. For three or more
+carriers, pairwise PSD blocks are insufficient; the full block Gram
+must be PSD (equivalently all finite principal quadratic forms).
+The theorem gives a concrete test for DEVILS cross-carrier maps:
+prime/GP, GP/SOLOBOLO, GP/HVR and projective/prime couplings.
 
-BX-04.160 — DEVILS_REVERSIBLE_FRACTAL_TRANSPORT_FACE (!)
-BRAINWASHMASCHINE/candidates/zeta-fractal-generators/TIME_EVOLUTION.md
-defines a reversible family
-  U_(kappa,w)=S_(-kappa) R_w S_kappa,
-  U_(kappa,w)^(-1)=U_(kappa,conjugate(w)),
-  U_(kappa,w)U_(kappa,v)=U_(kappa,wv),
-  det(D U_(kappa,w))=1,
-with conserved pulled-back energy
-  E_kappa(x,y)=(x+kappa y^2)^2+y^2.
-The transition cocycle A_(r,t)=V_r V_t^(-1) satisfies
-  A_(s,r)A_(r,t)=A_(s,t)
-even under changing controls, without claiming one fixed energy for
-varying kappa.
-The BRAINWASH controllability note separately defines an exact
-finite RGB565 permutation representation on (F_2^16)^G, reversible
-XOR interventions and a protected-component reachability theorem.
-These are distinct state spaces: the smooth real coordinate map is
-not the bitwise XOR module, and neither is automatically the prime
-Hilbert space. They enter DEVILS as typed dynamical/transport
-representations, with possible state/Gram adapters to be investigated.
+CROSS-REPOSITORY INTERCONNECTIONS / EVIDENCE BOUNDARIES
+1. ODD_ZETA GP Mellin frame:
+   exact characteristic-function Gram; source dossier also records
+   R_k<1 Schur frame bounds and the GKMTC iff KGRH_WEAK receiver.
+   The latter is target-equivalent to odd-zeta irrationality on
+   cofinal factorial moduli, not an independent RH-style axiom.
+2. GAB v36:
+   one common Hilbert space for odd-weight SOLOBOLO moments;
+   unitary transport of GP positive-measure representation;
+   cyclic GP endpoint vector; two raw KINGS selectors on one state.
+   v37 adds GP coefficient-functional independence and a Wronskian
+   provider; v38 constructs a Plucker row state and nonzero reduced
+   Wronskian. Target contraction and arithmetic-row identification
+   remain open. No target closure is claimed.
+3. MasterPackage:
+   current source audit V19 exists (CurrentTopDownAuditV19.lean),
+   importing FrontierV11. Canonical GP/HVR equality is definitional
+   from one Hausdorff tower; HVR/derived-BKQR is theoremic.
+   The V19 source has genuine Herglotz semantics and explicit
+   coefficient-expansion/scaled-reciprocal-tail providers.
+   This source-level audit is not itself a terminal worker result.
+   Earlier README V16 description is stale relative to V19 source;
+   retain V16 history but use V19 as the latest inspected source audit.
+4. KINGS spectral arithmetic duality KH08–KH12:
+   normalized residues recover coefficients, Hankel rank recovers
+   support cardinality, and Bernstein finite BKQR reconstruction
+   has an explicit error. The literal marked-profile adapter is
+   not the raw Cauchy transform at integer marks; it is a typed
+   profile construction and must not be mislabeled analytic there.
+5. OZI_UPSF:
+   existing frozen master isometry remains a separate source object.
+   The exact GP prime-frame Gram/second-order receiver match and the
+   KINGS NEG/FDSP2 packet embedding remain explicitly open in the
+   odd-zeta dossier (OPTIONAL-WX02/03). BX-04.164 supplies a canonical
+   prime-to-GP isometry but does not close either source identification.
 
-BX-04.161 — DEVILS_CROSS_REPOSITORY_REPRESENTATION_ATLAS (!)
-The current repository map is:
-  attack-on-stokes:
-    GP/HVR/derived-BKQR/Herglotz MasterPackage;
-    GGH response Gram; NSE/QFA/MMSM; OZI/KINGS/FDSP2;
-    Grand-RH/PLSI and arithmetic identity atlases.
-  Hilber-Vector-Resolvent-Theory:
-    actual-xi moments, H00, Hausdorff measure, resolvent,
-    Bernstein and Cayley routes.
-  QUASIQUASI-RIEMANN-HYPOTHESIS:
-    native Cayley/GolPhi, QQRH, BKQR and GP finite-difference
-    source modules and assembly packages.
-  Fractalengine:
-    finite QQRH Hilbert overlap kernel, projective metric,
-    spectral polynomial and numerical fractal visualizations.
-  BRAINWASHMASCHINE:
-    QFT fractal control, reversible arithmetic geometry,
-    zeta-fractal generators, protected-component transport.
-  NSE---MAXWELL---GR---QFT:
-    separate NSE/GR/Maxwell/classical-mechanics/quantum
-    equivalence assemblies with their own exact scopes and
-    evidence boundaries.
-  AHVRPNT:
-    prime arithmetic, explicit formula, Mellin, moments,
-    spectral, zero-sum and reconstruction source modules.
-  Methlib:
-    broad library of HVR, Collatz, Erdős and related
-    mathematical source packages.
-  BKQRH:
-    native RH/residue/odd-zeta arithmetic B-Tier publication.
-This map is a read-only inventory; no claim that every repository
-or every file has been exhaustively audited.
-
-BX-04.162 — DEVILS_COMMON_REPRESENTATION_INTERFACES_V2 (!!)
-Refine the candidate interface set:
-  I1 PRIME_FEATURE:
-     weighted prime vectors, Frobenius labels, FDSP2/KINGS phases.
-  I2 STATE_GRAM:
-     positive state, GNS quotient, finite and limiting Gram kernels.
-  I3 MOMENT_MEASURE:
-     Hausdorff moments, positive measure, multiplication operator.
-  I4 RESOLVENT_ANALYTIC:
-     Herglotz/GP/HVR/Cayley resolvents and holomorphic germs.
-  I5 RESPONSE_ENERGY:
-     bounded/closed response maps, G=T^*T, shell/scale energies.
-  I6 PROJECTIVE_GEOMETRY:
-     overlap kernels, Fubini-Study metrics, projective coherence.
-  I7 DYNAMICAL_TRANSPORT:
-     unitary/isometric evolution, cocycles, branching and protected
-     interventions, with the appropriate linear or nonlinear state type.
-  I8 RELATION_RECONSTRUCTION:
-     phase relation lattices, Apéry rank, annihilators, characters,
-     entire-function and zero readouts.
-A repository/package may implement multiple interfaces. An edge between
-interfaces must be an explicit typed map; sharing a Hilbert-space word
-or positive quadratic expression is insufficient.
-
-NEW CROSS-INFERENCE
-The most concrete next merge is not a universal algebra proof. It is a
-three-carrier comparison:
-  (A) prime/Frobenius feature Gram from BKQRH/AHVRPNT and FDSP2/KINGS;
-  (B) one-Hausdorff-tower GP/HVR/derived-BKQR/Herglotz carrier;
-  (C) finite projective overlap Gram from Fractalengine.
-All three produce positive Gram kernels, but their feature vectors,
-index sets, limiting measures and scalar products differ. Construct
-explicit feature maps and compare kernel rank, nullspaces and spectral
-measures. The prime-to-Hausdorff and projective-to-actual-xi maps are
-not yet derived.
-A second comparison is:
-  GGH response Gram <-> York-Korn/M7 response energies
-  <-> BRAINWASH reversible transport.
-This requires response-space maps and preservation laws; no dynamical
-conjugacy is inferred from common energy notation.
+NEW DEVILS SPIDER-WEB INSIGHT
+The three carrier kernels can now be organized by a sequence:
+  raw prime phases
+    -> GP Mellin characteristic kernel
+    -> bounded-below prime frame
+    -> canonical polar isometry
+    -> GP/SOLOBOLO common spectral carrier
+    -> canonical GP/HVR/derived-BKQR tower
+    -> Herglotz resolvent/readout.
+In parallel, KINGS discrete arithmetic measures contribute residue
+and Hankel-rank readouts. Fractalengine contributes finite projective
+Gram geometry. The finite Gram amalgamation criterion specifies exactly
+what cross-Gram must be supplied to join any two of these carriers.
+The full cross-project feature map and the OZI/UPSF identification
+remain open; positivity alone is not used as a substitute.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-No new WX added in this round; existing WX-04.03 now includes the
-cross-repository naturality squares for the additional carriers.
+No new WX added; the GP-to-UPSF and FDSP2-to-UPSF source maps are
+recorded as sub-obligations of WX-04.03.
 
-ROUND 16 STATUS
-New BX: BX-04.157 through BX-04.162.
-No CX added or promoted. No Lean execution, CI submission, or evidence
-promotion. Existing repositories were inspected read-only; only this
-BKQRH B-Tier file is updated.
-Cumulative register: 162 BX, WX count 3.
+ROUND 17 STATUS
+New BX: BX-04.163 through BX-04.166.
+No CX added or promoted. No Lean execution, CI submission or evidence
+promotion. External repositories inspected read-only.
+Cumulative register: 166 BX, WX count 3.
 Remaining WX endpoints: 3
