@@ -10145,3 +10145,232 @@ promotion. External source repositories read-only; only BKQRH
 B-Tier register updated.
 Cumulative register: 272 BX, WX count 3.
 Remaining WX endpoints: 3
+
+ROUND 43 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+ADJUNCTION: GENERALIZED_GP
+Scope. Add a commutative spectral representation to the typed atlas
+of BX-04.136, together with explicit maps to its existing carriers.
+The ambient operator algebra retains its noncommutative representations.
+All inner products below are linear in the first argument.
+
+INDEX AND DEPENDENCIES
+BX-04.273   GENERALIZED_GP representation and Mellin calculus
+BX-04.274   Hausdorff reconstruction and cyclic intertwining criterion
+BX-04.275   Historical GolPhi, centred prime and prime-root specializations
+BX-04.276   GolPhi to Fermi, SOLOBOLO, Jacobi and prime phase intertwiner
+BX-04.277   Prime-root compression and equal-depth transport
+BX-04.278   Horizontal generator from one Hausdorff moment direction
+Use BX-04.131–134 and BX-04.136–137. The last three results give local
+maps within the scope of WX-04.03. No identification of all states is
+assumed. Paper derivations only. No CX input.
+
+Source locators in randogelist/BKQRH, Arithmetics/b-tier-04.txt.
+The incoming text at 597b652e3f7c5d07113eb000f020b58ae225b568 jumps
+from BX-04.142 to BX-04.268. Relevant historical sections are at
+  0d3afc167764861bcc5aa042e5ce064ad4a8238c   WX-04.03 specification
+  336c44fae1dc02b03ef13005ef617683f67745b5   BX-04.167–171 Fermi map
+  38a7763600d7e5619b0e510ade0fbbf8b3b69e82   BX-04.181–186 resolvent
+  bf0b71f2de2f1c3066e35c27027a39cd7d28eef6   BX-04.187–191 Jacobi model
+  65769d091b6546397459c0783df6942ea0ab9508   corrected cyclic normalization
+  413f687d504938f14811cb43f83055e92a7c7868   BX-04.195 phase orbit
+Prime-root definitions are in randogelist/attack-on-stokes at
+8daa59e93eb331cc6c5c39a718ff6dca74c32d1d, attack-on-primes/PRIME_ROOT_THEOREM.md.
+
+BX-04.273 — DEVILS_GENERALIZED_GP_REPRESENTATION (!)
+Let mu be a nonzero finite positive Borel measure on (0,1] x (0,1).
+Write c=mu(total), H=L2(mu), Omega=1, X=M_x, Y=M_y,
+A=-log X and B=-log Y. The last two are strongly commuting
+nonnegative self-adjoint multiplication operators. B>0 a.e.
+The bounded representation of the universal pair is
+  pi(r)=(I+B)^(-1),     pi(q_depth)=X.
+The remaining free slots of BX-04.136 may be sent to zero for
+contractions and identity for unitaries, giving an explicit extension.
+Only this representation factors through the commutative quotient.
+Indeed Y=f(pi(r)), f(t)=exp(1-1/t) for t>0 and f(0)=0. Conversely
+pi(r)=(1-log Y)^(-1), interpreted by continuous extension at zero.
+Thus the generated von Neumann algebra is W*(X,Y)=L^infinity(mu)
+since the two coordinates generate the Borel sets. The unit vector
+Omega/sqrt(c) gives a state. Keep c in the unnormalized transforms.
+
+For real a,b>=0, Re z>0 and absolute integrability, set
+  Phi_mu(a,b,z)=Gamma(z) GENERALIZED_GP_mu(a,b,z)
+               =int x^b y^a (-log y)^(z-1) dmu
+               =<exp(-bA-aB) B^(z-1) Omega,Omega>.
+The last display denotes a spectral integral. A literal vector
+application needs square integrability. Positive real bases use
+their real logarithms. On interiors with locally integrable majorants,
+  (-partial_a)^j Phi_mu(a,b,z)=Phi_mu(a,b,z+j),
+  (-partial_b)^k inserts A^k, and partial_z^l inserts (log B)^l.
+This follows by differentiation under the integral. For the unscaled
+GP the first identity carries the factor Gamma(z+j)/Gamma(z).
+For B the Cayley transform, resolvent and KQ Parseval calculus of
+BX-04.133–134 apply by spectral calculus. No uniform norm derivative
+bound for an unbounded B is used.
+
+BX-04.274 — DEVILS_GENERALIZED_GP_CYCLIC_MOMENT_CRITERION (!)
+For j,k>=0 let
+  H_mu(j,k)=GENERALIZED_GP_mu(k,j,1)=int x^j y^k dmu.
+With forward differences,
+  (-1)^(h+l) Delta_j^h Delta_k^l H_mu(j,k)
+     =int x^j y^k (1-x)^h (1-y)^l dmu >= 0.
+The derived BKQR coordinates at fixed j are H_mu(j,k) and
+H_mu(j,k)-H_mu(j,k+1). For |w|<1 the resolvent readout is
+  <(I+wY)^(-1) X^j Omega,Omega>=sum_(k>=0) (-w)^k H_mu(j,k)
+by uniform geometric expansion. Pushing x^j dmu to y also gives
+a Herglotz integral int x^j/(y-zeta) dmu for Im zeta>0, with
+nonnegative imaginary part.
+
+The mass and all normalized mixed moments determine the measure:
+extend by zero to [0,1]^2 and use polynomial density in continuous
+functions and uniqueness of finite measures. More generally, two
+cyclic pairs of commuting positive contractions with equal unit-vector moments
+of all bidegrees admit a unique unitary taking one cyclic vector
+to the other and intertwining both coordinates. Send P(X,Y) v to P(X',Y') v'. Equality
+of moments identifies every polynomial Gram entry, hence all null
+vectors and norms. Cyclicity makes the extension unitary, and
+multiplication on polynomials gives the two intertwining identities.
+The converse follows by taking moments. The spectral theorem carries
+the identity to the common integrability domain of Phi. This supplies
+a precise test for a local state identification under WX-04.03.
+
+BX-04.275 — DEVILS_GENERALIZED_GP_SPECIALIZATIONS (!)
+Write G_mu=GENERALIZED_GP_mu. The GolPhi measure is
+  dmu_G(x,y)=delta_1(dx) 4 dy/(1+y^2).
+For a>=0 and Re z>0,
+  G_mu_G(a,0,z)=GP(a,z)=4 sum_(l>=0) (-1)^l (2l+a+1)^(-z).
+Expand 1/(1+y^2) by finite alternating geometric sums. These
+are uniformly bounded on (0,1) and the weight y^a(-log y)^(Re z-1)
+is integrable. The substitution t=-log y evaluates each integral.
+In particular GP(a,z)+GP(a+2,z)=4(a+1)^(-z).
+
+For a nonempty weighted prime window in BX-04.132 with Z_X>0,
+put mass a_p(X)/Z_X at (1,X/p) for each X<p<2X. Its B is exactly
+log(p/X) and G_mu(h,0,1)=G_X(h) of BX-04.133. This gives the same
+transform convention. The finite atomic window and continuous
+GolPhi law have different spectral measures.
+
+Let F(p) be the least prime factor of 2^p-1 on odd primes. Its
+output has 2 of order p, so F(p)=2 kappa p+1, kappa>=1. The order
+recovers p, and descending predecessors terminate. Each odd prime
+has a unique root rho and depth n with q_(rho,n)=F^[n](rho).
+For fixed rho abbreviate q_n=q_(rho,n). Set
+  dmu_rho(x,y)=sum_(n>=0) delta_(2^(-n))(dx) y^(q_n-1) dy.
+Then c_rho=sum_n 1/q_n < 2/rho by q_(n+1)>2q_n. Integration gives
+  G_mu_rho(a,b,z)=sum_n 2^(-bn) (q_n+a)^(-z)
+     =(1/4) sum_n 2^(-bn) [GP(q_n+a-1,z)+GP(q_n+a+1,z)].
+Both formulas use a,b>=0 and Re z>0. The paired expression is
+absolutely summable by geometric growth. The depth parameter is
+u=2^(-b). The prime-root transform F_rho(u,z) is the slice a=0.
+The two moment arrays
+  H_mu_rho(j,k)=sum_n 2^(-jn)/(q_n+k),
+  G_mu_rho(0,j,k+1)=sum_n 2^(-jn)/q_n^(k+1)
+are distinct slices of this same GP.
+
+BX-04.276 — DEVILS_GENERALIZED_GP_FERMI_JACOBI_INTERTWINER (!!)
+The a=1 tilt of GolPhi gives dmu_1(y)=4y dy/(1+y^2).
+For t=-2 log y, the pushforward of mu_1 is 2 dt/(exp(t)+1).
+Thus mu_1 has mass 2 log 2, and for k>=1
+  I_k=int_0^infty t^(2k) dt/(exp(t)+1)
+     =2^(2k-1) Phi_mu_G(1,0,2k+1).
+This is the Fermi normalization of BX-04.167. Set
+  H_S=L2((0,1),ds/(1-s)), S=M_s, P=1_(0,1/2)(S),
+  (Wf)(s)=sqrt(2) f(sqrt(1-2s)) for 0<s<1/2 and zero elsewhere.
+Since s=(1-y^2)/2 gives |ds|/(1-s)=2y dy/(1+y^2), W is unitary
+from L2(mu_1) onto P H_S, with inverse given by the inverse change
+of variable and division by sqrt(2). It sends the normalized constant
+to 1_(0,1/2)/sqrt(log 2). On this reducing subspace,
+  W Y W* = (I-2S)^(1/2),
+  W B W* = -(1/2) log(I-2S),
+  W B^2 W* = X_P = (1/4) [-log(I-2S)]^2,
+  W* (I+w S)^(-1) W = [I+(w/2)(I-Y^2)]^(-1)
+whenever the displayed resolvents exist. Unbounded equalities are
+on the transported spectral domains. The functional calculus thus
+identifies the entire unitary orbit of BX-04.195:
+  W (B^2)^(i lambda) = U(lambda) W,    lambda real,
+where U(lambda)=X_P^(i lambda) on P H_S and is identity off it.
+In particular f_k(y)=(2B(y))^k/sqrt(2 I_k) is a unit vector, and
+  W (B^2)^(i lambda_(k,p)) f_k = g_(k,p),
+  lambda_(k,p)=2 pi zeta(2k+1) p^(3k-1)(p-1).
+Here g_(k,p) is exactly the Fermi prime feature of BX-04.168–169.
+No phase independence is required.
+
+The distinct cyclic unitary from L2(mu_1) onto ALL of H_S is
+  (Lf)(s)=gamma_1(s) f(s), gamma_1(s)=2 sqrt(s(1-s)/(1+s^2)).
+Its squared density is dmu_1, and gamma_1>0 a.e. Thus L Y L*=S.
+For polynomials P_n orthonormal in mu_1, e_n=P_n(S) gamma_1
+with e_0=gamma_1/sqrt(2 log 2), using the Round 23 correction.
+In this basis S has its Jacobi matrix J. Conjugation of the above
+bounded readouts by the basis unitary replaces S by J, including
+the projection P. W and L have different ranges and coordinate maps.
+Their explicit distinction preserves the state labels.
+
+BX-04.277 — DEVILS_PRIME_ROOT_COMPRESSION_AND_TRANSPORT (!!)
+In L2(mu_rho) use t=-log y. The n-th summand has measure
+exp(-q_n t) dt on t>0. Define J_rho from ell^2(N_0) into this
+space by J_rho e_n=sqrt(q_n) times the constant in summand n,
+zero in the others. Orthogonality and integral 1/q_n prove isometry.
+For the diagonal operator Q_rho e_n=q_n e_n, integration gives
+  J_rho* X J_rho=diag(2^(-n)),
+  J_rho* Y^a J_rho=Q_rho (Q_rho+a I)^(-1),   a>=0,
+  J_rho* B J_rho=Q_rho^(-1).
+The last identity follows from q_n int t exp(-q_n t)dt=1/q_n.
+Indeed J_rho* B^2 J_rho=2 Q_rho^(-2), so this is a compression,
+not a multiplicative identification of all functions of B.
+The vector xi_rho=(q_n^(-1/2))_n satisfies J_rho xi_rho=Omega.
+On the prime corner of ell^2(N), M e_p=(log p)e_p. Sending
+e_n to e_(q_n) identifies log Q_rho with the restriction of M
+to the rho chain. Prime projections and all bounded diagonal prime
+phases are restricted by the same basis map.
+
+For roots rho,sigma and fixed n write p=q_(rho,n), q=q_(sigma,n).
+The equal-depth transfer lifts to the exact unitary
+  (U_(sigma,rho) f)_n(t)=sqrt(q/p) f_n((q/p)t).
+Substitution gives the source norm, and exchanging p,q gives
+the inverse. The maps compose by multiplying ratios. They send
+J_rho e_n to J_sigma e_n, preserve X and intertwine p t with q t.
+They need not preserve the constant vectors or B itself.
+On the direct sum over roots, extend each transfer by zero away
+from its source. Its adjoint is the reverse transfer. Together
+with the diagonal spectral algebra these partial isometries give
+a noncommutative enlargement: the source and range projections
+differ for distinct roots. No global finite prime vector is used.
+
+BX-04.278 — DEVILS_GENERALIZED_GP_HORIZONTAL_GENERATOR (!)
+For integer m>=2 let N_rho(m) count chain entries <=m and put
+  d_rho(m)=m H_mu_rho(0,m)/log_2 m.
+The exact signed error before division is
+  m H_mu_rho(0,m)-N_rho(m)
+     =sum_(q_n>m) m/(m+q_n) - sum_(q_n<=m) q_n/(m+q_n).
+Each nonnegative sum is at most 2 by geometric growth, in the
+first case forward from the first point above m and in the second
+backward from the last point <=m. Therefore the absolute error
+is at most 2, uniformly in the root. Since N_rho(m)<=log_2 m,
+D_m=direct sum_rho d_rho(m) I_rho is uniformly bounded.
+For the partial transfer V_(sigma,rho) of BX-04.277,
+  d/dt at 0 [exp(i t D_m) V_(sigma,rho) exp(-i t D_m)]
+    =i [D_m,V_(sigma,rho)]
+    =i (d_sigma(m)-d_rho(m)) V_(sigma,rho).
+Consequently the frequency differs from
+  (N_sigma(m)-N_rho(m))/log_2 m
+by at most 4/log_2 m. Passing to real cutoffs via the floor
+changes the normalized counts by o(1). Thus the signed density
+limit exists iff the scalar moment frequency converges, with
+identical value. This does not assume separate limits, assert
+nonvanishing or promote a pointwise calculation to an operator
+norm limit over every pair.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 43 STATUS
+GENERALIZED_GP adjoined as the commutative spectral representation
+of DEVILS-UNIVERSE. New paper endpoints BX-04.273 through BX-04.278.
+For WX-04.03 we now have local intertwiners and a cyclic test. The
+actual-xi, zero-readout and GGH identifications remain open.
+The value and existence of a nonzero limiting root frequency are
+outside this representation result. No new CX, Lean or CI action,
+formal certification, or claim of literature novelty.
+Remaining WX endpoints: 3
