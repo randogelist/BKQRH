@@ -10625,3 +10625,192 @@ Actual existence and strict separation of limiting frequencies
 remain separate arithmetic questions. No Lean execution, CI
 submission or promotion of formal evidence.
 Remaining WX endpoints: 3
+
+ROUND 46 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+TOPIC: Infinite prime-fibre Gram bounds and prime-size regularization
+Dependencies: BX-04.275 and BX-04.277–285. Log denotes natural log.
+The optional final extension names its external prime-cluster input.
+
+SCOPE AND NOTATION
+Index points by distinct primes p_i=F^[n_i](r_i) with their unique
+root and depth. Allow one depth, one root or the whole odd prime set.
+For fixed t>=0,u>0 and increasing real coordinate f, put
+  x_i=u f(p_i),    y_i=t h_(r_i),    0<=y_i<=t,
+  K_f(i,j)=exp(-|x_i-x_j|-|y_i-y_j|).
+BX-04.285 uses f=log. The two questions are different:
+  (a) Does entrywise multiplication C -> K_f o C define a unital
+      completely positive map on bounded operators?
+  (b) Do constants 0<c<=C<infinity bound every finite principal
+      Gram matrix by c I <= K_f <= C I in positive operator order?
+The Cauchy Fourier averages give (a) for every f here. Property (b)
+is the Riesz sequence condition, equivalent to a bounded and
+boundedly invertible positive Gram operator on ell^2 of the index
+set. Equivalence follows by extending the finite quadratic forms
+by continuity and testing on finitely supported vectors. A kernel
+can satisfy (a) while even its upper Gram bound in (b) fails.
+
+BX-04.286 — DEVILS_HYPERBOLIC_LOCALIZATION_AND_RIESZ_TEST (!!)
+Write k(v)=exp(-|v|). For a>0 define
+  psi_a(v)=sinh(max(a-|v|,0))/sinh(a),    c_a=tanh(a/2).
+These kernels satisfy the two-sided positive-kernel order
+  c_a psi_a <= k <= c_a^(-1) psi_a.
+Here positive-kernel order means that every finite sampled
+difference is positive semidefinite. Indeed
+  sinh(a) psi_a(v)=cosh(a) k(v)-[k(v+a)+k(v-a)]/2.
+With Fourier convention exp(-i xi v), k has transform 2/(1+xi^2).
+Thus the transform ratio psi_hat_a/k_hat equals
+  (cosh(a)-cos(a xi))/sinh(a) in [c_a,1/c_a].
+Integration against the squared modulus of a finite exponential
+sum proves both inequalities and positivity of psi_a.
+
+If each distinct pair obeys |x_i-x_j|>=a OR |y_i-y_j|>=b,
+then psi_a(x_i-x_j) psi_b(y_i-y_j) is the identity matrix.
+By the Schur product theorem applied to both one-dimensional
+comparisons,
+  c_a c_b I <= K_f <= (c_a c_b)^(-1) I.
+If x alone is a-separated, multiply its one-dimensional bounds
+by the positive unit-diagonal y kernel to obtain the stronger
+  c_a I <= K_f <= c_a^(-1) I.
+
+Consequently, with at least two points, the following are equivalent:
+  (i)  inf_(i!=j) max(|x_i-x_j|,|y_i-y_j|)=delta>0,
+  (ii) a positive uniform lower Gram bound,
+  (iii) the two-sided Riesz bounds in (b).
+Use a=b=delta for (i) -> (iii). If delta=0, the unit two-point
+difference (e_i-e_j)/sqrt(2) has Rayleigh quotient 1-K_f(i,j)
+arbitrarily close to zero. This proves necessity.
+
+The upper bound alone holds iff the numbers of x_i in unit
+intervals are uniformly bounded. In any one such interval every
+entry is >=exp(-1-t), so the constant unit vector on M indices
+has quotient >=M exp(-1-t). In the other direction, a bound B
+on counts per half-open unit interval gives absolute row sums
+at most 2B sum_(k>=0) exp(-k) by splitting either side of x_i
+into unit intervals. Symmetry and the Schur test finish the proof.
+
+BX-04.287 — DEVILS_VERTICAL_BOUNDS_AND_HORIZONTAL_COLLAPSE (!!)
+For f=log on one infinite root chain, every consecutive x gap is
+greater than u log 2 by BX-04.275 and y is constant. Therefore,
+uniformly in the root and every finite section,
+  [(2^u-1)/(2^u+1)] I <= K_log <= [(2^u+1)/(2^u-1)] I.
+In particular u=1 gives bounds 1/3 and 3.
+
+On the horizontal layer of all roots at depth zero, Euler's
+divergence of the prime reciprocal sum suffices. The exact
+partition into roots and outputs of F, with F(p)>2p, gives
+  sum_(r root<=X) 1/r
+    = sum_(p odd prime<=X) 1/p - sum_(p odd prime,F(p)<=X) 1/F(p)
+    >= (1/2) sum_(p odd prime<=X) 1/p -> infinity.
+For completeness, the finite Euler product over p<=X dominates
+the harmonic sum up to X. Its logarithm differs from sum 1/p by
+a bounded amount since sum 1/p^2 converges. Removing 2 is harmless.
+
+Bounded root counts per unit x=u log r interval would make the
+reciprocal sum at most a constant times sum_(k>=0) exp(-k/u).
+Thus arbitrarily many roots lie in some unit horizontal intervals.
+The upper Gram bound fails. Their y coordinates stay in [0,t].
+Packing unbounded numbers of points into translates of a fixed
+bounded rectangle forces pairs with both gaps arbitrarily small.
+BX-04.286 excludes a positive uniform lower bound as well.
+Hence for initial sections of all roots up to X,
+  lambda_min(K_log) -> 0,    lambda_max(K_log) -> infinity.
+Indeed the sections are nested, so every finite test vector stays
+available at later cutoffs. The same failure holds on all odd primes
+by restriction, independently of any density limits. A separately fixed
+positive-depth layer still needs its own separation test.
+
+BX-04.288 — DEVILS_EXACT_GAP_WEIGHTED_CONTRACTION (!)
+One can keep the logarithmic kernel and change the sampling measure.
+For a finite, strictly increasing list x_1,...,x_N let
+  A_ij=exp(-|x_i-x_j|),  rho_i=exp(-(x_(i+1)-x_i)).
+Set v_i=(1-rho_i)/(1+rho_i) for 1<=i<N and v_0=v_N=1.
+Use w_i=(v_(i-1)+v_i)/2 and W=diag(w_i). Then
+  A w = 1,      0 <= sqrt(W) K_f sqrt(W) <= I,
+  tr(sqrt(W) K_f sqrt(W))=1+sum_(i=1)^(N-1) tanh((x_(i+1)-x_i)/2).
+For the first identity fix a row j. The internal edge i contributes
+v_i (A_(ji)+A_(j,i+1))/2 = |A_(ji)-A_(j,i+1)|/2.
+These telescope on each side of the diagonal maximum 1. Adding
+the two endpoint halves gives 1, also valid for N=1.
+The Schur test with positive vector (sqrt(w_i)) gives norm <=1
+since 0<=K_f(i,j)<=A_ij entrywise. Positivity is preserved by
+diagonal congruence, and the trace follows by summing weights.
+For an infinite increasing list tending to infinity the same
+weights with only a left endpoint work: the right boundary term
+vanishes row by row. No diagonal weighting can yield both uniform
+bounds on the full root layer for f=log. A lower bound would force
+every weight to be bounded below by the diagonal test, and an upper
+bound would then imply one for the original Gram by inverse scaling.
+
+BX-04.289 — DEVILS_PRIME_COORDINATE_CRITICAL_EXPONENT (!!)
+For beta>=0 let
+  f_0(p)=log p,   f_beta(p)=(p^beta-1)/beta for beta>0.
+Then K_(f_beta) has uniform two-sided Gram bounds on the full
+root layer, equivalently in this family on ALL odd primes, iff
+  beta >= 1.
+For 0<=beta<1 the root count in each unit x interval cannot be
+bounded. The logarithmic case was proved in BX-04.287. Otherwise
+a bound would give #roots<=X = O(1+X^beta), implying a finite
+root reciprocal sum by dyadic summation. The same packing argument
+excludes both uniform bounds. For beta>=1 the derivative p^(beta-1)
+is at least 1 for p>=1. Distinct odd primes are at least 2 apart,
+so the x coordinate alone is 2u-separated. Therefore
+  tanh(u) I <= K_(f_beta) <= coth(u) I
+on every selection of odd primes, independent of t and the depths.
+This describes an added family of spectral coordinates. It does
+not change the definition of the original density generator.
+
+To retain the original logarithmic and density coordinates, add
+the commuting prime-size observable Q e_p=p e_p, recovered on each
+fibre as the inverse of J_r* B J_r in BX-04.277. For epsilon>0,
+  K_epsilon(i,j)=K_log(i,j) exp(-epsilon |p_i-p_j|),
+  tanh(epsilon) I <= K_epsilon <= coth(epsilon) I.
+Use the one-dimensional comparison on epsilon p_i and Schur
+multiply by the original positive unit-diagonal K_log. This adds
+a Poisson average of the prime-size unitary conjugations. Each
+finite section converges entrywise and in norm to its unmodified
+section as epsilon decreases to zero. On the full root layer
+the lower constants cannot stay positive or the upper constants
+stay finite in this limit, by testing all finite sections.
+For epsilon=(log 3)/2 the certified constants are 1/2 and 2.
+
+BX-04.290 — DEVILS_ASYMPTOTIC_SLOPE_TEST_WITH_PRIME_CLUSTERS (!)
+External theorem used only in this extension: W. D. Banks, T. Freiberg
+and C. L. Turnage-Butterbaugh, Consecutive primes in tuples,
+Acta Arithmetica 167 (2015), 261–266. The consequence used is that
+for each M>=2, a sufficiently large admissible tuple of distinct
+integer shifts b_j and fixed g coprime to their product give at
+least M simultaneous primes among g n+b_j for infinitely many n.
+This is a classical input here. No formal proof is asserted.
+
+Take k sufficiently large for M and b_j=3+8 j k!, 1<=j<=k, g=8.
+These shifts are odd and admissible: modulo primes <=k they occupy
+just one residue, and modulo primes >k at most k residues. The
+resulting primes are 3 modulo 8, hence roots by BX-04.280.
+Consequently, for each fixed M, arbitrarily late intervals of a
+fixed length depending on M contain at least M roots.
+
+Let f be strictly increasing and eventually differentiable with
+lim_(x->infinity) f'(x)=L in [0,infinity]. For L=0 the image of
+each fixed-length late interval under u f has length tending to
+zero by the mean value theorem. The clusters give unbounded local
+counts, so both uniform bounds fail on the root layer. For L>0,
+including positive infinity, the derivative has an eventual positive
+lower bound. Separation of the odd primes and strict increase across
+the finite prefix give uniform x separation and hence both bounds.
+In particular f(x)=x/log x for x>=3 still fails on the root layer.
+BX-04.286–289 do not depend on this prime-cluster input.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 46 STATUS
+New paper entries BX-04.286 through BX-04.290. No new CX.
+The original finite Gram positivity and the completely positive
+transfer maps remain valid. Uniform invertibility across all roots
+requires a further separation mechanism. No conclusion on the
+nonzero limiting density or on any of the three WX endpoints.
+No Lean execution, CI submission or formal evidence promotion.
+Remaining WX endpoints: 3
