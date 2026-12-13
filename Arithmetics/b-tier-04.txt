@@ -9998,103 +9998,120 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 31 — 2026-12-13
+ROUND 32 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: DYADIC MELLIN TAIL EMBEDDING INTO RAMANUJAN SHELL SPACE
+MODE: DYADIC PRIME-POWER ATOMS / OZI MIXED-RECEIVER COMPARISON
 
-BX-04.216 — DEVILS_CENTERED_MEASURE_DYADIC_SHELL_EMBEDDING (!!)
-Let nu^0 be a finite complex measure on [0,1] with cumulative
-  V(t)=nu^0([0,t]).
-Assume for some eta in (0,1/4) and constant C,
-  |V(t)|<=C t^(5/4-eta), 0<t<=1.
-Set I_j=(2^(-2(j+1)),2^(-2j)] and define
-  c_j=2^((5/2-3eta)j) nu^0(I_j), j>=0.
-Since
-  nu^0(I_j)=V(2^(-2j))-V(2^(-2(j+1)))
-and both endpoints are O(C 2^(-2j(5/4-eta))),
-we have
-  |nu^0(I_j)|<=C(1+2^(-2(5/4-eta)))2^(-2j(5/4-eta))
-             <=2C 2^(-j(5/2-2eta)).
-Therefore
-  |c_j|<=2C 2^(-eta j),
-and
-  ||c||_ell2<=2C/(sqrt(1-2^(-2eta))).
-Thus the centered Mellin measure determines a bounded dyadic
-Ramanujan-shell candidate vector in ell2(N_0). The construction
-is linear in nu^0. It is an exact bounded embedding on the
-subspace of measures satisfying the stated weighted cumulative
-tail norm, with operator bound 2/sqrt(1-2^(-2eta)).
-This is the candidate source map into H_2; it is not yet identified
-with the native W_(H,T) shell coordinates.
+BX-04.219 — DEVILS_DYADIC_ATOM_BLOCK_FORMULA (!!)
+For the KINGS cross-measure
+  nu_(q,a,L)=sum_(n>=1) Lambda(n)f_(q,a,L)(n)n^(-3)
+                      delta_(n^(-2)),
+with centered measure nu^0=nu-(r/2)dt, the dyadic interval
+  I_j=(2^(-2(j+1)),2^(-2j)]
+corresponds exactly to integers
+  2^j <= n < 2^(j+1)
+(up to the endpoint convention, which is fixed by the half-open
+interval). Therefore
+  nu^0(I_j)
+   =sum_(2^j<=n<2^(j+1))
+       Lambda(n)f_(q,a,L)(n)n^(-3)
+      -(r/2)(2^(-2j)-2^(-2(j+1)))
+   =sum_block Lambda(n)f(n)n^(-3)
+      -(3r/8)2^(-2j).
+The dyadic shell vector from BX-04.216 is thus explicitly
+  c_j=2^((5/2-3eta)j)
+      [sum_(2^j<=n<2^(j+1))Lambda(n)f(n)n^(-3)
+        -(3r/8)2^(-2j)].
+This is a weighted block sequence of the actual von Mangoldt
+polynomial phase coefficients, not an abstract measure coordinate.
+Its ell2 bound follows from the centered 5/4 cumulative-tail
+hypothesis as in BX-04.216. The formula makes the arithmetic
+content of each candidate shell explicit.
 
-BX-04.217 — DEVILS_FRACTIONAL_MELLIN_DYADIC_RECONSTRUCTION (!)
-For Re(s)>1/2, let alpha=(s-3)/2. On each dyadic interval I_j,
-write
-  int_(I_j) t^alpha dnu^0(t)
-   =2^(-2j alpha) int_(1/4,1] u^alpha dnu^0_j(u),
-where nu^0_j is the pushforward of nu^0|I_j under t=2^(-2j)u.
-The absolute value of the jth contribution is bounded by
-  C_s 2^(-2j(Re(alpha)+5/4-eta))
-  =C_s 2^(-2j((Re(s)-1/2)/2-eta)).
-Hence the dyadic series converges absolutely and locally uniformly
-whenever
-  eta < (Re(s)-1/2)/2.
-For any compact K subset Re(s)>1/2, choose eta smaller than
-  (min_(s in K)Re(s)-1/2)/2.
-Then the centered fractional Mellin transform is a locally
-uniformly convergent sum of dyadic shell contributions. This
-recovers the 5/4 critical exponent directly from the shell
-decomposition. The estimate uses the cumulative tail bound, not
-just total variation.
+BX-04.220 — DEVILS_BLOCK_TO_ADDITIVE_FOURIER_FACTORISATION (!!)
+For fixed rational conductor q and each dyadic integer block
+B_j={n:2^j<=n<2^(j+1)}, the phase
+  f_(q,a,L)(n)=phi(L)1_(n==1 mod L)e_q(aQ_k(n))
+has the exact additive Fourier expansion
+  f(n)=sum_(b mod q)fhat(b)e_q(bn)
+on integers coprime to q, with f extended by zero on nonunits
+and the progression projector included in f. Hence the centered
+block sum in BX-04.219 factors exactly as
+  sum_(n in B_j) [Lambda(n)f(n)-r]n^(-3)
+   =sum_(b mod q) fhat(b)
+       sum_(n in B_j)Lambda(n)e_q(bn)n^(-3)
+     -r sum_(n in B_j)n^(-3),
+with the appropriate conjugation convention fixed by the
+definition of fhat. For the progression modulus L, the character
+projection can alternatively be left explicit:
+  1_(n==1 mod L)=phi(L)^(-1)
+       sum_(chi mod L)chi(n)
+on units, producing additive-multiplicative mixed sums.
+This is an exact finite decomposition of each dyadic Mellin shell
+into additive Fourier prime-power blocks. It supplies a concrete
+interface to OZI Fourier frequencies, but the OZI receiver uses
+centered prime samples and shifted Lambda(p+h), so an additional
+prime-only extraction and source map is still required.
 
-BX-04.218 — DEVILS_CANDIDATE_RAMANUJAN_RECEIVER_FACTORISATION (!)
-Define the dyadic shell map J_eta(nu^0)=c in ell2 by BX-04.216.
-If the native OZI shell basis identifies its H_2 coordinates with
-these dyadic intervals (up to a specified bounded invertible
-triangular transform T_OZI), then
-  J_OZI=T_OZI J_eta
-is a bounded map into H_2. If additionally the frozen receiver
-R_(X,H,T)W_(H,T) agrees on this range with the dyadic Mellin
-synthesis operator whose jth coefficient is
-  int_(I_j)t^((s-3)/2)dnu^0(t),
-then its output is exactly the centered fractional Mellin transform.
-These are explicit sufficient intertwining conditions. The current
-source only records that H_2 has residual/iterated-log Ramanujan
-shells and gives separate U_S,W_S,H,R formulas; it does not yet
-identify those shells with the intervals I_j or the fractional
-Mellin synthesis. Therefore this endpoint remains conditional and
-does not close the native OZI map.
+BX-04.221 — DEVILS_OZI_MIXED_RECEIVER_NONIDENTIFICATION_AND_BRIDGE (!!)
+The native OZI dossier supplies the exact mixed receiver
+  C_(X,H,L)=N_(X,L)^(-1/2)
+     sum_(h=1)^H sum_(p in P_(X,L))
+       (chi_p-m_(X,L))Lambda(p+h),
+and its fixed-H,L decorrelation
+  |C_(X,H,L)|/||y_(X,H)||=O_(H,L)(1/log X).
+The DEVILS centered Mellin dyadic block instead contains
+  sum_(n in [2^j,2^(j+1))}
+     [Lambda(n)f_(q,a,L)(n)-r]n^(-3).
+These are not equal: the first is a shifted prime-window correlation;
+the second is a centered von Mangoldt coefficient block with a
+polynomial additive phase and n^(-3) weight. Their exact common
+feature is a Fourier/Gram pairing, not equality of coefficient
+sequences. A valid intertwiner must specify a map from the weighted
+block vector to the OZI window vector, including:
+  (i) n=p^r prime-power separation;
+  (ii) progression p==1 mod L;
+  (iii) shift h and window H;
+  (iv) additive divisor shells q|M_X;
+  (v) the factor n^(-3) and principal pole subtraction;
+  (vi) NEG multiplier g_k where applicable.
+The fixed-window OZI decorrelation cannot be substituted for the
+centered KINGS Mellin tail estimate. It is an auxiliary edge,
+potentially useful after a source map is constructed.
 
 NEW CROSS-INFERENCE
-The 5/4 centered Mellin tail is not merely an analytic boundary
-estimate. It canonically creates an ell2 sequence of dyadic shell
-masses. This gives a concrete candidate vector in the OZI second
-order space. The remaining issue is now sharply localized:
-compare the Mellin dyadic shells I_j=(2^(-2(j+1)),2^(-2j)]
-with the native Ramanujan shells generated by U_S and W_(S,H),
-and determine whether the native receiver is a boundedly
-equivalent synthesis map.
+The candidate H_2 vector now has explicit dyadic von Mangoldt
+block coordinates, and each block has an exact additive Fourier
+decomposition. The remaining OZI task is no longer "find a
+Ramanujan expansion" in general. It is the specific comparison
+between:
+  weighted dyadic additive-frequency blocks of Lambda(n)f(n)n^-3
+and
+  the frozen shifted-window Ramanujan receiver C_(X,H,L).
+The source dossiers confirm that the latter's fixed-window
+decorrelation is unconditional, but it does not yet control the
+former's critical Mellin boundary behavior.
 
 OPEN BOUNDARIES
-1. Prove/derive the native shell coordinate formula for W_(H,T)
-   and R_(X,H,T) on the candidate dyadic measure vector.
-2. Establish the exact or boundedly invertible transform between
-   Mellin dyadic shells and iterated-log Ramanujan shells.
-3. Prove the uniform critical receiver L2 bound on the selected
-   Gauss direction.
-4. Preserve progression and NEG multiplier normalizations.
-5. GGH noncommutative response intertwiner remains open.
+1. Construct the exact block-to-window map preserving n^-3,
+   prime-power correction and pole subtraction.
+2. Recover the native S_X, W_(X,H), R_(X,H,T) definitions and
+   their action on the mapped block vector.
+3. Prove the selected critical receiver L2 bound.
+4. Preserve NEG/KINGS phase normalization.
+5. GGH noncommutative intertwiner remains open.
 
 ACTIVE WX REGISTER — UNCHANGED
 WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-The dyadic Mellin-to-native-OZI map is a sub-obligation of WX-04.03.
+The block-to-window map is a sub-obligation of WX-04.03.
 No new WX added.
 
-ROUND 31 STATUS
-New BX: BX-04.216 through BX-04.218.
+ROUND 32 STATUS
+New BX: BX-04.219 through BX-04.221.
 No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 218 BX, WX count 3.
+promotion. External source dossiers read-only; only BKQRH B-Tier
+register updated.
+Cumulative register: 221 BX, WX count 3.
 Remaining WX endpoints: 3
