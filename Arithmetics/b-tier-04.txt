@@ -9998,192 +9998,198 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 15 — 2026-12-13
+ROUND 16 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: B_TIER_SPIDER_WEB_EDGE_MAP
-Purpose: refine the construction map by recording typed cross-branch
-edges, hubs, and edge-specific proof obligations. This is a preassembly
-map, not a declaration that all 39 weekly identities are one theorem.
+MODE: CROSS_REPOSITORY_PREASSEMBLY
+Repositories inspected read-only: randogelist/attack-on-stokes,
+BKQRH, Hilber-Vector-Resolvent-Theory, QUASIQUASI-RIEMANN-HYPOTHESIS,
+Fractalengine, BRAINWASHMASCHINE, NSE---MAXWELL---GR---QFT,
+AHVRPNT, Methlib. Additional repository inventory is available
+through the authenticated GitHub connection. This round records
+source-level architecture and candidate maps; it does not modify
+those repositories or alter their native project goals.
 
-BX-04.152 — DEVILS_TYPED_EDGE_CALCULUS (!!)
-For every edge e:i->j in the project graph, store:
-  source type; target type; map; preserved structure;
-  hypotheses; normalization; quantifier order; evidence status.
-Permitted edge classes:
-  ID  literal identity / exact algebraic rewrite;
-  ISO isometry / unitary equivalence;
-  REP representation / GNS construction;
-  MOM moment or measure transform;
-  RES resolvent / functional-calculus transform;
-  INT intertwining / naturality;
-  LIM asymptotic or weak-* limit;
-  EQV proved equivalence;
-  COND conditional implication;
-  HYP conjectural input;
-  NUM finite computational certificate.
-Composition is allowed only if target/source types match and all
-hypotheses and quantifiers compose. In particular:
-  positivity -> existence of a Gram representation (REP);
-  positivity -/-> a desired asymptotic estimate;
-  equivalence -/-> an inhabitant;
-  same abstract C*-algebra -/-> same state or representation;
-  same moment formula -/-> same measure without determinacy.
-This is the graph's anti-circularity rule.
+CORRECTION — REUSE THE EXISTING MASTERPACKAGE
+The attack-on-stokes README and A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md
+already specify the canonical middle chain:
+  one Hausdorff moment tower
+    -> canonical GP trace moments
+    -> HVR moments
+    -> derived BKQR towers
+    -> Herglotz via exact marked-coordinate sampling
+    -> reverse reconstruction via finite truncations,
+       uniform profile tails and target-truncation convergence.
+The canonical GP/HVR and HVR/derived-BKQR links are definitional/theoremic
+from the same Hausdorff tower in that source architecture. Herglotz->BKQR
+is theoremic after the exact sampling equations. BKQR->Herglotz is
+theoremic from the explicit truncation representation.
+The actual provider obligations remain:
+  six AHVR sectors;
+  AHVR <-> canonical GP in every sector;
+  intended-profile marked sampling;
+  finite truncation representations and uniform convergence data.
+The V16 register reports its request SUBMITTED / terminal UNKNOWN.
+Therefore DEVILS must reuse this chain as an existing package spine,
+not recreate an independent GP/HVR/BKQR/Herglotz chain and not promote
+V16 to verified closure.
 
-BX-04.153 — DEVILS_CENTRAL_HUBS_AND_TYPED_EDGES (!!)
-Record the following high-confidence hub structure.
+BX-04.157 — DEVILS_MASTERPACKAGE_HAUSDORFF_SPINE_REUSE (!!)
+The canonical typed diagram is
+  HausdorffMomentData M
+     -> gpTraceDataOfHausdorff(M)
+     -> HVR moments(M)
+     -> derivedBKQRData(M)
+     -> HerglotzData H.
+The first three objects share one moment tower. The last equivalence
+requires exact marked-coordinate sampling and the explicit truncation
+representation with uniform tails and target convergence.
+This is a source-registered integration in attack-on-stokes
+A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md, with terminal request
+state UNKNOWN. DEVILS imports the architecture and preserves its
+open providers; no new proof or evidence promotion is claimed.
 
-HUB H1: PRIME / FROBENIUS / PHASE GRAM
-  OZI, KINGS, FDSP2, AHVRPNT prime tests, BKQRH prime identities.
-  Common object: finite weighted vectors v_p and Gram
-    G_X(i,j)=X^(-1) sum_p log(p) v_(p),i conjugate(v_(p),j).
-  Exact edge: finite Gram positivity.
-  Exact edge: FDSP2 adjacent-degree phase identity.
-  Conditional/research edge: joint Haar or quantitative CX_R/CX_P
-    asymptotic. Do not infer this from Gram positivity.
+BX-04.158 — DEVILS_HVR_ACTUAL_XI_CONDITIONAL_MEASURE_FACE (!!)
+The Hilber-Vector-Resolvent-Theory source contains:
+  actualLogDerivative;
+  actualNormalizedMoment;
+  actualHausdorffMeasure(h) under H00;
+  actual_logDerivative_resolvent_germ;
+  nativeRH_of_actual_hausdorff_moments;
+  nativeRH_of_H00_via_measure_resolvent.
+The measure/resolvent route identifies the actual xi logarithmic
+derivative germ with a positive compact-support resolvent when the
+actual normalized moments are represented by a probability measure
+on [0,1]. H00 -> RH is provided by the source's two routes;
+the README explicitly states H00 remains unproved and the package
+does not establish unconditional RH. Thus the DEVILS HVR face is
+a conditional actual-xi representation, not an unconditional state.
+The common moment/measure/resolvent interface is exact once its
+moment hypothesis is supplied.
 
-HUB H2: MOMENT / MEASURE / RESOLVENT
-  GP, BKQR, KQ, HVR, H_XY, Herglotz, IMPACTG.
-  Common object: positive measure mu, moments m_n, multiplication
-  operator T, vector 1, and resolvent integral.
-  Exact edges: compact-support moment uniqueness; multiplication
-  representation; KQ Parseval when its weights sum to one;
-  finite BKQR binomial identities.
-  Conditional edge: actual-xi H_XY/HVR positive measure, since its
-  existence is RH-equivalent in the recorded package.
-  Open edge: identify the historical GP/BKQR normalization with the
-  actual-xi HVR measure and the prime-scaled measure.
+BX-04.159 — DEVILS_FRACTALENGINE_PROJECTIVE_GRAM_FACE (!)
+Fractalengine/QQRH_HILBERT_DEVELOPMENT.txt defines a finite
+13-component coefficient vector v and
+  w(z)=(v_n z^n)_(n=0..N),
+  H(z)=<w(z),v>,
+  K(z,w)=H(z conjugate(w)).
+It defines
+  coherence(z)=|H(z)|^2/K(z,z)
+and the Fubini-Study pullback metric
+  g(z)=partial_z partial_conjugate(z) log K(z,z)
+      =(||w||^2||w'||^2-|<w',w>|^2)/||w||^4.
+The pair-sum expression is nonnegative. This is a genuine finite
+projective Hilbert/Gram geometry and can be registered as a
+finite-dimensional representation of the DEVILS state-Gram interface.
+It is not the prime Hilbert space, and the finite binary64 coefficient
+table has no rigorous full-Theta truncation enclosure. Its overlap
+zeros are not automatically zeros of xi/zeta; no RH consequence follows.
 
-HUB H3: ZERO / ANGULAR / CAYLEY READOUT
-  AWPI, SOLOBOLO, QQRH, RR, GolPhi, Cayley, spherical xi, Widder,
-  Chebyshev zero traces, H_XY/HVR.
-  Common object: actual completed xi/Theta and its zero divisor,
-  with scalar defect, angular profile, logarithmic derivative and
-  resolvent readouts.
-  Exact edges: native function identifications and stated pointwise
-  Cayley/angular identities.
-  EQV edges: only the registered RH equivalences with their domains.
-  Open edge: a common positive measure carrying all zero readouts
-  while retaining off-line displacement information without assuming RH.
+BX-04.160 — DEVILS_REVERSIBLE_FRACTAL_TRANSPORT_FACE (!)
+BRAINWASHMASCHINE/candidates/zeta-fractal-generators/TIME_EVOLUTION.md
+defines a reversible family
+  U_(kappa,w)=S_(-kappa) R_w S_kappa,
+  U_(kappa,w)^(-1)=U_(kappa,conjugate(w)),
+  U_(kappa,w)U_(kappa,v)=U_(kappa,wv),
+  det(D U_(kappa,w))=1,
+with conserved pulled-back energy
+  E_kappa(x,y)=(x+kappa y^2)^2+y^2.
+The transition cocycle A_(r,t)=V_r V_t^(-1) satisfies
+  A_(s,r)A_(r,t)=A_(s,t)
+even under changing controls, without claiming one fixed energy for
+varying kappa.
+The BRAINWASH controllability note separately defines an exact
+finite RGB565 permutation representation on (F_2^16)^G, reversible
+XOR interventions and a protected-component reachability theorem.
+These are distinct state spaces: the smooth real coordinate map is
+not the bitwise XOR module, and neither is automatically the prime
+Hilbert space. They enter DEVILS as typed dynamical/transport
+representations, with possible state/Gram adapters to be investigated.
 
-HUB H4: RESPONSE / DYNAMICS / ENERGY
-  BKQR Leray-Hopf, GGH, York-Korn, M7, NSE, FDSN, QFT fractals.
-  Common object: a response map T and positive Gram G=T^*T,
-  plus a separately typed evolution or branching operator.
-  Exact edges: G=T^*T positivity; BKQR shell isometry where stated;
-  York-Korn scale identity; QFT binary branching isometry.
-  Open edge: actual response-space intertwiners and compatibility
-  of conservation/dissipation laws. Same Gram form does not imply
-  conjugate dynamics.
+BX-04.161 — DEVILS_CROSS_REPOSITORY_REPRESENTATION_ATLAS (!)
+The current repository map is:
+  attack-on-stokes:
+    GP/HVR/derived-BKQR/Herglotz MasterPackage;
+    GGH response Gram; NSE/QFA/MMSM; OZI/KINGS/FDSP2;
+    Grand-RH/PLSI and arithmetic identity atlases.
+  Hilber-Vector-Resolvent-Theory:
+    actual-xi moments, H00, Hausdorff measure, resolvent,
+    Bernstein and Cayley routes.
+  QUASIQUASI-RIEMANN-HYPOTHESIS:
+    native Cayley/GolPhi, QQRH, BKQR and GP finite-difference
+    source modules and assembly packages.
+  Fractalengine:
+    finite QQRH Hilbert overlap kernel, projective metric,
+    spectral polynomial and numerical fractal visualizations.
+  BRAINWASHMASCHINE:
+    QFT fractal control, reversible arithmetic geometry,
+    zeta-fractal generators, protected-component transport.
+  NSE---MAXWELL---GR---QFT:
+    separate NSE/GR/Maxwell/classical-mechanics/quantum
+    equivalence assemblies with their own exact scopes and
+    evidence boundaries.
+  AHVRPNT:
+    prime arithmetic, explicit formula, Mellin, moments,
+    spectral, zero-sum and reconstruction source modules.
+  Methlib:
+    broad library of HVR, Collatz, Erdős and related
+    mathematical source packages.
+  BKQRH:
+    native RH/residue/odd-zeta arithmetic B-Tier publication.
+This map is a read-only inventory; no claim that every repository
+or every file has been exhaustively audited.
 
-HUB H5: ALGEBRAIC RELATIONS / RANK / CHARACTERS
-  Apéry-anchored rank, FDSP2 relation phases, KINGS cardinal spectrum,
-  ENTIRE_EMPORER_IDENTITY, annihilator closure.
-  Common object: relation kernel, quotient algebra, finite relation
-  lattice and evaluation/character maps.
-  Exact edges: Apéry encoding's finite rational-relation preservation
-  under its stated anchor hypotheses; annihilator double-annihilator
-  closure in its specified algebraic setting.
-  Open edge: identify finite phase-Gram nullspaces with the exact
-  rational relation lattice and then with entire-algebra characters.
+BX-04.162 — DEVILS_COMMON_REPRESENTATION_INTERFACES_V2 (!!)
+Refine the candidate interface set:
+  I1 PRIME_FEATURE:
+     weighted prime vectors, Frobenius labels, FDSP2/KINGS phases.
+  I2 STATE_GRAM:
+     positive state, GNS quotient, finite and limiting Gram kernels.
+  I3 MOMENT_MEASURE:
+     Hausdorff moments, positive measure, multiplication operator.
+  I4 RESOLVENT_ANALYTIC:
+     Herglotz/GP/HVR/Cayley resolvents and holomorphic germs.
+  I5 RESPONSE_ENERGY:
+     bounded/closed response maps, G=T^*T, shell/scale energies.
+  I6 PROJECTIVE_GEOMETRY:
+     overlap kernels, Fubini-Study metrics, projective coherence.
+  I7 DYNAMICAL_TRANSPORT:
+     unitary/isometric evolution, cocycles, branching and protected
+     interventions, with the appropriate linear or nonlinear state type.
+  I8 RELATION_RECONSTRUCTION:
+     phase relation lattices, Apéry rank, annihilators, characters,
+     entire-function and zero readouts.
+A repository/package may implement multiple interfaces. An edge between
+interfaces must be an explicit typed map; sharing a Hilbert-space word
+or positive quadratic expression is insufficient.
 
-HUB H6: BKQRH / AHVRPNT / DEDekind-DIRICHLET READOUT
-  Common object: completed functions, prime sums, Frobenius characters,
-  zero and residue data.
-  Exact edges: finite character orthogonality; stated completed-pair
-  algebra; explicit coefficient/residue identities.
-  Conditional/research edges: sharp AHVRPNT reconstruction, twisted
-  PNT estimates, BKQRH zero-line equivalence, and universal
-  odd-zeta cancellation. Preserve all original input scopes.
+NEW CROSS-INFERENCE
+The most concrete next merge is not a universal algebra proof. It is a
+three-carrier comparison:
+  (A) prime/Frobenius feature Gram from BKQRH/AHVRPNT and FDSP2/KINGS;
+  (B) one-Hausdorff-tower GP/HVR/derived-BKQR/Herglotz carrier;
+  (C) finite projective overlap Gram from Fractalengine.
+All three produce positive Gram kernels, but their feature vectors,
+index sets, limiting measures and scalar products differ. Construct
+explicit feature maps and compare kernel rank, nullspaces and spectral
+measures. The prime-to-Hausdorff and projective-to-actual-xi maps are
+not yet derived.
+A second comparison is:
+  GGH response Gram <-> York-Korn/M7 response energies
+  <-> BRAINWASH reversible transport.
+This requires response-space maps and preservation laws; no dynamical
+conjugacy is inferred from common energy notation.
 
-BX-04.154 — DEVILS_WEEKLY_IDENTITY_EDGE_ASSIGNMENT (!!)
-The 39 selected weekly identities are assigned to the hubs as follows.
-A number may occur in multiple hubs.
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+No new WX added in this round; existing WX-04.03 now includes the
+cross-repository naturality squares for the additional carriers.
 
-W01.1 AWPI dyadic passivity: H3, H2 (defect readout).
-W01.2 BKQR Leray-Hopf coordinates: H4, H2 (shell isometry).
-W01.3 Catalan packet integral: H2/H5 boundary constant evaluation.
-W02.1 logarithmic density-GolPhi: H2, H4 (positive kernel energy).
-W02.2 Collatz endpoint moments: H2, H4 (conditional expectation/moment).
-W02.3 BKQR product rule: H2, H4 (scale calculus).
-W03.1 AWPI-SOLOBOLO growth: H3, H2 (zero displacement).
-W03.2 Bernstein-Legendre energy: H2 (quadratic transform).
-W03.3 GolPhi boundary norm: H2, H3 (isometric boundary readout).
-W04.1 completed-pair Dirichlet GRH: H3, H6.
-W04.2 random-cluster root: H2, H4 (partition function/monotone limit).
-W04.3 ANCHOPI parity: H4 (finite-state observable).
-W05.1 spherical xi integral: H3, H2 (zero divisor/log potential).
-W05.2 Widder growth: H3, H2 (scale-dependent zero readout).
-W05.3 integrated angular energy: H3 (Cayley defect integral).
-W06.1 odd-zeta Mellin-Gram: H1, H2 (prime discrepancy Gram).
-W06.2 IMPACTG-Zetahyperbolic: H2 (moment/measure model).
-W06.3 QQRH Chebyshev trace: H3 (zero power sums).
-W07.1 fixed-vector resolvent: H2, H3.
-W07.2 Bernstein cancellation: H2, H3 (moment variation).
-W07.3 MO271 Schur denominator: H1, H5 (arithmetic denominator form).
-W08.1 H_XY: H2, H3 (RH-equivalent function-space atlas).
-W08.2 M7 partition Gram: H2, H4.
-W08.3 Erdos 687 determinant: H1, H5 (finite character Gram).
-W09.1 Mertens shear energy: H3, H4.
-W09.2 helical cancellation: H4 (bilinear interaction identity).
-W09.3 York-Korn: H2, H4 (scale isometry).
-W10.1 HVR: H2, H3 (zero spectral measure, under RH).
-W10.2 dyadic Bernstein energy: H2, H3.
-W10.3 FDSN power preservation: H4 (conditional).
-W11.1 factorial-modulus Dirichlet GRH: H1, H3, H6.
-W11.2 GP-AHVR probability product: H2, H3, H6.
-W11.3 NSE-B dyadic drop: H4 (conditional QFB).
-W12.1 odd-zeta prime-energy gap: H1, H2.
-W12.2 Christoffel determinant root: H2, H5.
-W12.3 Kloosterman compression: H1, H4 (operator contraction).
-W13.1 Apéry-anchored exact rank: H5, H1.
-W13.2 BKQRH zero-position identity: H3, H6, H1.
-W13.3 KINGS dyadic Gauss moment: H1, H2, H5.
-
-BX-04.155 — DEVILS_CANDIDATE_MINIMAL_INTERFACE_SET (!!)
-The project can be preassembled around six interfaces:
-  I1 PRIME_FEATURE: finite prime-indexed feature vectors and weights;
-  I2 STATE_GRAM: positive normalized state and its Gram kernel;
-  I3 MOMENT_MEASURE: moment sequence, measure and multiplication operator;
-  I4 RESOLVENT_READOUT: Herglotz/GP/HVR/Cayley analytic transforms;
-  I5 RESPONSE_EVOLUTION: response Gram and typed evolution law;
-  I6 RELATION_RECONSTRUCTION: relation lattice, quotient, characters,
-     entire-function and zero predicates.
-A package joins the atlas by supplying an implementation of one or more
-interfaces and explicit maps between them. The interface set is a
-candidate minimal design, not a proved categorical universal property.
-
-BX-04.156 — DEVILS_PRIORITY_EDGE_RANKING (!)
-Priority A: W06.1 Mellin-Gram <-> H1 prime Gram <-> W13.3 KINGS Gauss.
-Reason: these already contain explicit prime-indexed Gram data and
-the FDSP2 phase identity gives a concrete common character.
-Priority B: W07.1 fixed-vector resolvent <-> W10.1 HVR <-> W05.2 Widder
-<-> W01.1 AWPI.
-Reason: same actual xi zero data, but different readouts and RH scope.
-Priority C: W01.2 BKQR <-> W09.3 York-Korn <-> GGH response Gram <-> W08.2 M7.
-Reason: positive response and scale-energy interfaces; dynamical
-intertwiner remains to be constructed.
-Priority D: W13.1 Apéry rank <-> FDSP2/KINGS relation lattice
-<-> ENTIRE_EMPORER characters.
-Reason: finite rational-relation preservation and infinite character
-reconstruction are complementary, but a common kernel map is open.
-Priority E: BKQRH/AHVRPNT <-> H1/H3.
-Reason: strongest arithmetic/zero junction, but includes conjectural
-prime estimates and native RH hypotheses; keep it separate from
-unconditional representation identities.
-
-WX-04.01 — ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE (unchanged).
-WX-04.02 — DEVILS_GGH_ARITHMETIC_INTERTWINER (unchanged).
-WX-04.03 — DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING (unchanged;
-this round specifies its hub-edge decomposition).
-
-ROUND 15 STATUS
-New BX entries: BX-04.152 through BX-04.156.
-New WX: none.
-Cumulative register: 156 BX, WX count 3.
-No CX added or promoted. No Lean execution, CI submission or formal
-evidence promotion. No literature novelty assessment.
-The 39 weekly identities are indexed; their cross-branch maps are not
-all constructed. Macro and target goal unchanged.
-
+ROUND 16 STATUS
+New BX: BX-04.157 through BX-04.162.
+No CX added or promoted. No Lean execution, CI submission, or evidence
+promotion. Existing repositories were inspected read-only; only this
+BKQRH B-Tier file is updated.
+Cumulative register: 162 BX, WX count 3.
 Remaining WX endpoints: 3
