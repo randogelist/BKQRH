@@ -9998,96 +9998,134 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 33 CORRECTION — CROSS-RECEIVER INDEXING
-BX-04.223 is stated canonically as follows. The OZI mixed receiver
-pairs the centered prime signal directly with W_(S,H):
-  C_X(S,H)=N^(-1/2)sum_(p in P_(X,L))
-      (chi_p-m_X) conjugate(W_(S,H)(p)).
-Its exact unreduced Fourier expansion is
-  C_X(S,H)
-   =sum_(q in S)mu(q)/phi(q)
-      sum_(a mod q)^* conjugate(D_H(a/q))
-      Rtilde_X(q,a),
-where
-  Rtilde_X(q,a)=N^(-1/2)sum_(p in P_(X,L))
-        (chi_p-m_X)e_q(-ap),
-  D_H(theta)=sum_(h=1)^H e(h theta).
-Conductor reduction collects equal rational frequencies into
-their unique reduced-denominator shells. No extra fhat factor
-belongs in this formula; fhat appears only when a separate
-KINGS phase function is contracted against the same shell vector.
-This corrects the redundant/misindexed fhat formulation in the
-original BX-04.223 paragraph. BX-04.222 and BX-04.224 are unchanged.
+ROUND 34 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+MODE: PRIME-POWER / SHIFT-CORRELATION TRANSFER AUDIT
 
-BX-04.226 — DEVILS_OZI_DIAGONAL_RAMANUJAN_RECEIVER (!!)
-Let the finite shell space be
-  K_X=direct_sum_(q|M_X,q>1) C^*((Z/qZ)^*),
-with shell coordinates indexed by reduced additive frequencies
-(q,a), identifying duplicate rational frequencies by reduced
-denominator. Define the diagonal multiplier
-  (M_(S,H)r)(q,a)
-    =mu(q)/phi(q) * conjugate(D_H(a/q)) * r(q,a)
-for q in S, and zero otherwise. Then the OZI mixed receiver is
-exactly
-  C_X(S,H)=<M_(S,H)R_X,R_X^phase>
-under the matching coordinate convention; equivalently it is the
-linear functional sum_(q,a)mu(q)/phi(q)
-conj(D_H(a/q)) Rtilde_X(q,a).
-The multiplier obeys
-  |D_H(theta)|<=min(H,1/(2||theta||))
-for theta not integral, and |D_H(theta)|<=H everywhere.
-Therefore
-  ||M_(S,H)||<=H max_(q in S)1/phi(q)
-(and more sharply the supremum of |mu(q)D_H(a/q)|/phi(q)).
-This is an exact operator realization of the recovered OZI
-Ramanujan window on the finite divisor-shell space. It does not
-identify the full frozen R_(X,H,T) operator; it identifies the
-explicit arithmetic window component only.
+BX-04.228 — DEVILS_VON_MANGOLDT_PRIME_POWER_SPLIT (!!)
+For every n>=1,
+  Lambda(n)=sum_(p prime,r>=1:p^r=n)log p.
+Hence for any finitely supported weight a(n),
+  sum_n Lambda(n)a(n)
+    =sum_p sum_(r>=1)log(p)a(p^r).
+For the KINGS Mellin coefficient
+  a(n)=f_(q,a,L)(n)n^(-3),
+the exact decomposition is
+  M_KINGS
+   =sum_p log(p)p^(-3)f(p)
+      +sum_p sum_(r>=2)log(p)p^(-3r)f(p^r).
+The higher-power correction is absolutely bounded by
+  phi(L) sum_p log(p)sum_(r>=2)p^(-3r)
+  <= phi(L) sum_p log(p) p^(-6)/(1-p^(-3)),
+which converges. Thus the prime-only part is the leading term
+and the higher prime powers define a fixed absolutely convergent
+analytic correction in the Mellin region. For general s, replace
+p^(-3r) by p^(-r sigma) and the higher-power series is locally
+uniformly convergent for sigma>1/2. This separation is exact.
 
-BX-04.227 — DEVILS_KINGS_PHASE_VECTOR_IN_THE_OZI_SHELL_SPACE (!!)
-For rational phase f_(q0,a0,L), let fhat_(q0,a0,L)(b) be its
-additive Fourier coefficients on Z/q0Z. Embed this finite
-coefficient vector into K_X whenever q0|M_X, placing its
-coordinates in the reduced-denominator shells d|q0 by
-  (J_(q0,a0,L)fhat)(d,b')
-     =fhat((q0/d)b').
-The map is an isometry after the normalization
-  ||fhat||^2=q0^(-1)sum_u|f(u)|^2;
-if the OZI shell coordinates use a different Parseval scaling,
-insert the explicit diagonal factor sqrt(q0) or its inverse.
-Then the rational KINGS phase receiver is a vector in the same
-finite OZI shell space as the Ramanujan window multiplier
-M_(S,H). Its mixed OZI/KINGS readout is the finite inner product
-  <M_(S,H)R_X,J_(q0,a0,L)fhat>.
-This is the exact shared-frequency-space realization. It does
-not assert that the dyadic Mellin block vector equals this finite
-phase vector; that comparison still needs the n^-3 weight-transfer.
+BX-04.229 — DEVILS_OZI_SHIFT-CORRELATION AS PRIME-CONVOLUTION (!!)
+Let P_(X,L) be the selected primes in the progression and
+z_X(p)=N^(-1/2)(chi_p-m_X). For fixed H define
+  C_X(h)=N^(-1/2)sum_(p in P_(X,L))
+             (chi_p-m_X)Lambda(p+h).
+Then the OZI receiver is exactly
+  C_X(H)=sum_(h=1)^H C_X(h).
+Changing variable n=p+h gives
+  C_X(h)=N^(-1/2)sum_n
+       1_(n-h in P_(X,L))
+       (chi_(n-h)-m_X)Lambda(n).
+Thus OZI is a finite sum of shifted prime-indicator/phase
+correlations against Lambda(n). It is a discrete cross-correlation
+between the prime phase signal and the von Mangoldt sequence.
+The shift variable h is retained explicitly; no replacement by
+the unshifted KINGS phase f(n) is valid without an additional
+correlation identity.
+
+BX-04.230 — DEVILS_TWO-CHANNEL_VON_MANGOLDT_TENSOR (!!)
+Define the finite coefficient tensor
+  T_X(h,n)=N^(-1/2)
+      1_(n-h in P_(X,L))
+      (chi_(n-h)-m_X)Lambda(n),
+  1<=h<=H, n in [2, X+H].
+Then
+  C_X(H)=sum_(h=1)^H sum_n T_X(h,n).
+For any shift test coefficients b_h and Mellin test coefficients
+a_n, define the bilinear pairing
+  B_X(b,a)=sum_(h,n)b_h a_n T_X(h,n).
+The OZI receiver is B_X(1,1); the KINGS Mellin block receiver is
+a different contraction of the same von-Mangoldt index n, with
+  a_n=f_(q,a,L)(n)n^(-3)
+and no prime-phase factor at n-h. Therefore the exact shared
+object is the two-channel tensor T_X, while the two packages are
+different contractions. This gives a common ambient finite tensor
+without claiming their scalar outputs are equal.
+
+BX-04.231 — DEVILS_FINITE_WEIGHT_TRANSFER_OPERATOR (!!)
+For fixed X,H define
+  (A_X,H b)(n)
+    =sum_(h=1)^H b_h
+       1_(n-h in P_(X,L))(chi_(n-h)-m_X).
+Then
+  C_X(H)=N^(-1/2)sum_n Lambda(n)(A_X,H 1)(n).
+For any b in C^H,
+  ||A_X,H b||_(ell2_n)
+    <=sqrt(N) ||b||_1
+    <=sqrt(NH)||b||_2,
+since |chi_p-m_X|<=2 and the sharper constant 2 may be inserted:
+  ||A_X,H||_(ell2->ell2)<=2sqrt(NH).
+The KINGS phase vector f(n)n^-3 is a second test vector on the
+same n-coordinate space. Thus at finite X there is a bounded
+operator/tensor comparison between the OZI shift channel and the
+KINGS Mellin channel. No uniform-in-X bound after the chosen
+normalizations, nor a map equating the two tests, is asserted.
+
+BX-04.232 — DEVILS_WEIGHT-MISMATCH OBSTRUCTION_AND_REMEDY (!!)
+The exact prime-power split shows why the naive convolution
+identification fails:
+  OZI contracts Lambda(n) against
+    sum_h 1_(n-h prime in progression)
+       (chi_(n-h)-m_X),
+  whereas KINGS contracts Lambda(n) against
+    f_(q,a,L)(n)n^(-3).
+These are structurally different coefficient functions. The
+first is a shifted prime-phase correlation; the second is a
+periodic polynomial phase with a Mellin weight and pole centering.
+A legitimate bridge must be a bilinear transference identity,
+not pointwise equality of the coefficient functions.
+The correct target is to construct a bounded map between the
+closures of the two test-vector families, or prove a controlled
+cross-Gram estimate. Finite-dimensional existence is automatic
+only after the cross-Gram block is shown positive semidefinite;
+uniform boundedness is the substantive issue.
 
 NEW CROSS-INFERENCE
-The OZI shell window is now represented as a diagonal Fourier
-multiplier on the exact finite shell space, while rational KINGS
-phases are vectors in that same space. Thus the finite OZI/KINGS
-interaction is a single operator pairing. The remaining analytic
-bridge to the centered Mellin measure is a coefficient-side map
-between:
-  (a) prime-window Fourier coefficients Rtilde_X(q,a);
-  (b) dyadic weighted von Mangoldt blocks
-      sum_(n in B_j)Lambda(n)f(n)n^-3 - principal subtraction.
-This is not a frequency-space problem anymore; it is a weighted
-sampling/Mellin transfer problem.
+The coefficient-side transfer has been refined into a common
+two-channel von Mangoldt tensor. OZI and KINGS are now two
+different contractions against the same Lambda index. The higher
+prime powers in KINGS are an absolutely convergent correction;
+OZI's shift channel samples Lambda(p+h) with p prime. This reveals
+the exact obstruction and prevents the false identification of
+the two receivers. The next viable route is a cross-Gram estimate
+for their test-vector families, rather than a direct sequence
+equality.
 
 OPEN BOUNDARIES
-1. Prove a bounded weight-transfer from the centered Mellin dyadic
-   block sequence to the OZI prime-window shell vector.
-2. Recover the complete frozen R_(X,H,T) normalization and show
-   the diagonal multiplier is its appropriate restriction.
-3. Prove the selected critical Mellin boundary L2 bound.
-4. Preserve NEG g_k normalization in the packet embedding.
+1. Establish a uniform cross-Gram bound between the OZI shift
+   test vectors and KINGS polynomial-phase Mellin test vectors.
+2. Recover the complete frozen R_(X,H,T) map and its exact
+   normalization from the native source.
+3. Prove the selected critical Mellin boundary L2 estimate.
+4. Preserve NEG g_k and progression factors.
 5. GGH noncommutative response intertwiner remains open.
 
-ROUND 33 STATUS UPDATE
-New BX: BX-04.226 through BX-04.227, plus correction to BX-04.223.
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 34 STATUS
+New BX: BX-04.228 through BX-04.232.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 227 BX, WX count 3.
+Cumulative register: 232 BX, WX count 3.
 Remaining WX endpoints: 3
