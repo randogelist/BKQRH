@@ -9998,124 +9998,123 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 34 — 2026-12-13
+ROUND 35 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: PRIME-POWER / SHIFT-CORRELATION TRANSFER AUDIT
+MODE: FINITE OZI/KINGS CROSS-GRAM AMALGAMATION
 
-BX-04.228 — DEVILS_VON_MANGOLDT_PRIME_POWER_SPLIT (!!)
-For every n>=1,
-  Lambda(n)=sum_(p prime,r>=1:p^r=n)log p.
-Hence for any finitely supported weight a(n),
-  sum_n Lambda(n)a(n)
-    =sum_p sum_(r>=1)log(p)a(p^r).
-For the KINGS Mellin coefficient
-  a(n)=f_(q,a,L)(n)n^(-3),
-the exact decomposition is
-  M_KINGS
-   =sum_p log(p)p^(-3)f(p)
-      +sum_p sum_(r>=2)log(p)p^(-3r)f(p^r).
-The higher-power correction is absolutely bounded by
-  phi(L) sum_p log(p)sum_(r>=2)p^(-3r)
-  <= phi(L) sum_p log(p) p^(-6)/(1-p^(-3)),
-which converges. Thus the prime-only part is the leading term
-and the higher prime powers define a fixed absolutely convergent
-analytic correction in the Mellin region. For general s, replace
-p^(-3r) by p^(-r sigma) and the higher-power series is locally
-uniformly convergent for sigma>1/2. This separation is exact.
+BX-04.233 — DEVILS_COMMON_VON_MANGOLDT_FEATURE_SPACE (!!)
+Fix finite X,H and a finite set A of KINGS labels alpha=(q,a,L).
+Let I_X={n:2<=n<=X+H}. Define the common weighted space
+  H_X^Lambda=ell2(I_X), with inner product sum_n u(n)conj(v(n)).
+For each OZI shift h=1,...,H define
+  a_h(n)=N_(X,L)^(-1/2)
+     1_(n-h in P_(X,L))
+     (chi_(n-h)-m_(X,L)) sqrt(Lambda(n)).
+For each KINGS label alpha define
+  b_alpha(n)=sqrt(Lambda(n)) f_alpha(n)n^(-3)
+on I_X, with the prime-power terms retained through Lambda(n).
+Then the OZI mixed receiver is
+  C_X(h)=<a_h,sqrt(Lambda)> 
+under the consistent linear-first convention, while the KINGS
+Mellin block is the pairing of b_alpha with the vector
+  d(n)=sqrt(Lambda(n)) n^(-3) f_alpha(n)
+as specified by its native coefficient functional. More directly,
+the two families a_h and b_alpha are vectors in the same finite
+weighted von-Mangoldt coordinate space. Their individual Gram
+matrices and cross Gram are all well-defined exactly.
+This common carrier preserves prime powers, the shift h,
+progression projection, phase, n^-3 weight and finite cutoff.
+The continuous pole subtraction in the centered KINGS measure
+is retained as a separate scalar/measure component, not hidden
+inside the finite vector.
 
-BX-04.229 — DEVILS_OZI_SHIFT-CORRELATION AS PRIME-CONVOLUTION (!!)
-Let P_(X,L) be the selected primes in the progression and
-z_X(p)=N^(-1/2)(chi_p-m_X). For fixed H define
-  C_X(h)=N^(-1/2)sum_(p in P_(X,L))
-             (chi_p-m_X)Lambda(p+h).
-Then the OZI receiver is exactly
-  C_X(H)=sum_(h=1)^H C_X(h).
-Changing variable n=p+h gives
-  C_X(h)=N^(-1/2)sum_n
-       1_(n-h in P_(X,L))
-       (chi_(n-h)-m_X)Lambda(n).
-Thus OZI is a finite sum of shifted prime-indicator/phase
-correlations against Lambda(n). It is a discrete cross-correlation
-between the prime phase signal and the von Mangoldt sequence.
-The shift variable h is retained explicitly; no replacement by
-the unshifted KINGS phase f(n) is valid without an additional
-correlation identity.
+BX-04.234 — DEVILS_BLOCK_GRAM_POSITIVITY_AND_POLAR_CONTRACTION (!!)
+Let A:C^H->H_X^Lambda and B:C^m->H_X^Lambda be synthesis maps
+whose columns are the OZI vectors a_h and KINGS vectors b_alpha.
+Then the full block Gram is
+  G=[[A^*A,A^*B],[B^*A,B^*B]]
+   =[A B]^*[A B]>=0.
+Writing G_O=A^*A, G_K=B^*B and C=A^*B, positivity gives
+  |x^*Cy|^2<=(x^*G_Ox)(y^*G_Ky).
+Consequently there exists a contraction K between the support
+spaces of G_K and G_O such that
+  C=G_O^(1/2) K G_K^(1/2), ||K||<=1.
+This is the finite-dimensional Douglas/Ando Gram-amalgamation
+factorization. It is exact for every finite X,H and finite label
+set. It does not supply a uniform bound for the unnormalized
+families beyond the automatic normalized contraction, nor does
+it imply the cross block is small or nondegenerate.
 
-BX-04.230 — DEVILS_TWO-CHANNEL_VON_MANGOLDT_TENSOR (!!)
-Define the finite coefficient tensor
-  T_X(h,n)=N^(-1/2)
-      1_(n-h in P_(X,L))
-      (chi_(n-h)-m_X)Lambda(n),
-  1<=h<=H, n in [2, X+H].
-Then
-  C_X(H)=sum_(h=1)^H sum_n T_X(h,n).
-For any shift test coefficients b_h and Mellin test coefficients
-a_n, define the bilinear pairing
-  B_X(b,a)=sum_(h,n)b_h a_n T_X(h,n).
-The OZI receiver is B_X(1,1); the KINGS Mellin block receiver is
-a different contraction of the same von-Mangoldt index n, with
-  a_n=f_(q,a,L)(n)n^(-3)
-and no prime-phase factor at n-h. Therefore the exact shared
-object is the two-channel tensor T_X, while the two packages are
-different contractions. This gives a common ambient finite tensor
-without claiming their scalar outputs are equal.
+BX-04.235 — DEVILS_PRINCIPAL_ANGLE_AND_SHARED_INFORMATION (!!)
+Let Ran(A),Ran(B) be the two finite feature subspaces in
+H_X^Lambda. The singular values of the normalized cross-Gram
+contraction K are the cosines of the principal angles between
+the support feature spaces, with zero directions removed.
+In particular:
+  ||K||=1 iff the two feature spaces have a nonzero common
+  direction (equivalently, a principal angle zero);
+  ||K||<1 iff their support spaces meet at a positive angle;
+  rank(C) is the number of nonzero principal correlations.
+This gives a finite exact measure of shared OZI/KINGS information.
+It is not a new arithmetic estimate: evaluating these singular
+values and proving uniform separation as X,H,q vary is the
+substantive number-theoretic task.
 
-BX-04.231 — DEVILS_FINITE_WEIGHT_TRANSFER_OPERATOR (!!)
-For fixed X,H define
-  (A_X,H b)(n)
-    =sum_(h=1)^H b_h
-       1_(n-h in P_(X,L))(chi_(n-h)-m_X).
-Then
-  C_X(H)=N^(-1/2)sum_n Lambda(n)(A_X,H 1)(n).
-For any b in C^H,
-  ||A_X,H b||_(ell2_n)
-    <=sqrt(N) ||b||_1
-    <=sqrt(NH)||b||_2,
-since |chi_p-m_X|<=2 and the sharper constant 2 may be inserted:
-  ||A_X,H||_(ell2->ell2)<=2sqrt(NH).
-The KINGS phase vector f(n)n^-3 is a second test vector on the
-same n-coordinate space. Thus at finite X there is a bounded
-operator/tensor comparison between the OZI shift channel and the
-KINGS Mellin channel. No uniform-in-X bound after the chosen
-normalizations, nor a map equating the two tests, is asserted.
+BX-04.236 — DEVILS_CROSS_GRAM_LIMIT_CRITERION (!)
+For a sequence of finite cutoffs, let A_X,B_X be normalized
+feature synthesis maps and C_X=A_X^*B_X. A common limiting
+representation with nontrivial cross-information requires:
+  (i) convergence of G_O,X=A_X^*A_X and G_K,X=B_X^*B_X
+      in the chosen weak/operator topology;
+  (ii) tightness or uniform tail control of the feature vectors;
+  (iii) convergence of C_X on a common dense set;
+  (iv) compatibility of nullspaces so the limiting quotient
+      does not collapse nonzero source directions.
+If these hold, the block Gram matrices converge to a positive
+block kernel and its Kolmogorov/GNS construction gives a common
+limiting Hilbert carrier. If C_X->0, the limiting carriers are
+orthogonal even though every finite cutoff lives in the same
+ambient space. If ||K_X|| approaches one, shared directions
+persist. Thus finite amalgamation is automatic, but a useful
+projective-limit unification requires cross-Gram asymptotics.
 
-BX-04.232 — DEVILS_WEIGHT-MISMATCH OBSTRUCTION_AND_REMEDY (!!)
-The exact prime-power split shows why the naive convolution
-identification fails:
-  OZI contracts Lambda(n) against
-    sum_h 1_(n-h prime in progression)
-       (chi_(n-h)-m_X),
-  whereas KINGS contracts Lambda(n) against
-    f_(q,a,L)(n)n^(-3).
-These are structurally different coefficient functions. The
-first is a shifted prime-phase correlation; the second is a
-periodic polynomial phase with a Mellin weight and pole centering.
-A legitimate bridge must be a bilinear transference identity,
-not pointwise equality of the coefficient functions.
-The correct target is to construct a bounded map between the
-closures of the two test-vector families, or prove a controlled
-cross-Gram estimate. Finite-dimensional existence is automatic
-only after the cross-Gram block is shown positive semidefinite;
-uniform boundedness is the substantive issue.
+CORRECTION / NORMALIZATION FIREWALL
+The common finite feature space is a bookkeeping realization of
+both finite coefficient families, not an identification of the
+native OZI receiver with the KINGS Mellin functional.
+To avoid a false equality, the native outputs must be written as
+separate test pairings:
+  OZI: sum_(h,p) (chi_p-m_X)Lambda(p+h)/sqrt(N);
+  KINGS: sum_n Lambda(n)f_alpha(n)n^(-3), followed by
+         continuous principal subtraction r_alpha/(s-1).
+The cross Gram in BX-04.234 is between the explicitly defined
+feature vectors, not between these scalar outputs unless the
+corresponding test vectors are inserted. The pole subtraction
+is not an element of the finite prime-power vector without
+an explicit augmentation coordinate.
 
 NEW CROSS-INFERENCE
-The coefficient-side transfer has been refined into a common
-two-channel von Mangoldt tensor. OZI and KINGS are now two
-different contractions against the same Lambda index. The higher
-prime powers in KINGS are an absolutely convergent correction;
-OZI's shift channel samples Lambda(p+h) with p prime. This reveals
-the exact obstruction and prevents the false identification of
-the two receivers. The next viable route is a cross-Gram estimate
-for their test-vector families, rather than a direct sequence
-equality.
+The finite OZI/KINGS amalgamation problem is now solved at the
+linear-algebra level: their feature families admit an exact
+positive block Gram and a canonical support-space contraction.
+The genuinely open content is no longer existence of a common
+finite Hilbert space. It is the asymptotic behavior of the
+principal angles/cross-Gram, preservation of the Mellin pole
+coordinate, and compatibility with the frozen OZI receiver.
+This gives a measurable bridge target: determine whether the
+normalized cross-Gram tends to zero, has a nonzero limit, or
+develops a unit singular direction along the selected conductor
+sequence.
 
 OPEN BOUNDARIES
-1. Establish a uniform cross-Gram bound between the OZI shift
-   test vectors and KINGS polynomial-phase Mellin test vectors.
-2. Recover the complete frozen R_(X,H,T) map and its exact
-   normalization from the native source.
-3. Prove the selected critical Mellin boundary L2 estimate.
-4. Preserve NEG g_k and progression factors.
+1. Compute/estimate the actual OZI/KINGS cross-Gram for the
+   frozen normalized source vectors, not just abstract columns.
+2. Prove convergence/tightness and nullspace compatibility along
+   the cofinal conductor sequence.
+3. Augment the common carrier with the centered pole coordinate
+   and preserve r_alpha/(s-1).
+4. Identify the finite shell embedding with the native
+   R_(X,H,T)W_(H,T) receiver.
 5. GGH noncommutative response intertwiner remains open.
 
 ACTIVE WX REGISTER — UNCHANGED
@@ -10123,9 +10122,9 @@ WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
 
-ROUND 34 STATUS
-New BX: BX-04.228 through BX-04.232.
+ROUND 35 STATUS
+New BX: BX-04.233 through BX-04.236.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 232 BX, WX count 3.
+Cumulative register: 236 BX, WX count 3.
 Remaining WX endpoints: 3
