@@ -9998,117 +9998,126 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 39 — 2026-12-13
+ROUND 40 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: ZERO-DIVISOR MASTER READOUT / RIESZ-HVR-QQRH CROSSWALK
+MODE: CANONICAL ZERO-DIVISOR OBJECT / HADAMARD NORMALIZATION / READOUT MAPS
 
-BX-04.253 — DEVILS_RIESZ_ATOMIC_MEASURE_IS_WEIGHTED_ZERO_DIVISOR (!!)
-Under the retained Riesz source hypotheses and RH for a datum,
-the arithmetic transform has the local meromorphic expansion
-  L_lambda(z)=sum_tau b_tau/(z-i tau)+J_lambda(z),
-  b_tau=H_c(i tau)K_3(1/2+i tau)
-       [Res_(s=1/2+i tau)A_lambda(s)-m_lambda(tau)],
-where m_lambda(tau)=ord_(1/2+i tau)Xi_lambda and J is holomorphic
-near the boundary. Its positive boundary measure satisfies
-  (eps/pi)|L_lambda(eps+it)|^2dt
-    -> sum_tau |b_tau|^2 delta_tau
-vaguely on compact frequency sets. At points where A is regular,
-  |b_tau|^2
-   =|H_c(i tau)K_3(1/2+i tau)|^2 m_lambda(tau)^2.
-Thus this is a known weighted square-multiplicity measure of the
-actual completed zero divisor, not the unweighted zero-counting
-measure and not the KINGS matrix measure. The weight is strictly
-positive for every real tau and is comparable to (1+|tau|)^(-10).
-Boundary poles of A require the explicit residue correction;
-the squared measure alone does not recover a cancelled multiplicity.
+BX-04.258 — DEVILS_ZERO_DIVISOR_WITH_HADAMARD_GAUGE (!!)
+For a nonzero entire function Xi of finite order at most one, let
+D_Xi=sum_rho m(rho)[rho] be its complete zero divisor, including
+all trivial zeros and multiplicities. Hadamard factorization gives
+  Xi(s)=s^m exp(a+bs) product_(rho!=0)
+       (1-s/rho) exp(s/rho),
+with the canonical genus-one product, under the usual convergence
+ordering. Consequently
+  Xi'(s)/Xi(s)
+   =m/s+b+sum_(rho!=0)m(rho)
+       [1/(s-rho)+1/rho],
+locally normally away from zeros, with the canonical convergence
+prescription. Therefore the complete divisor determines the
+logarithmic derivative up to the additive constant b. The value
+Xi(s0) at one nonzero regular anchor fixes exp(a+bs0) only up to
+the expected exponential gauge; the logarithmic derivative at
+one regular anchor fixes b. Thus the canonical DEVILS zero object
+must retain both the divisor and a logarithmic-derivative anchor
+(or equivalent completion normalization). A divisor alone is
+not sufficient to identify Xi'/Xi exactly.
 
-BX-04.254 — DEVILS_RIESZ_DEWEIGHTED_LOCAL_ZERO_MEASURE (!!)
-Let
-  w(t)=|H_c(it)K_3(1/2+it)|^2.
-On every compact interval I, w is continuous and bounded below
-by a positive constant. Therefore the Riesz atomic measure
-  nu_R=sum_tau w(tau)m_lambda(tau)^2 delta_tau
-determines, on I, the weighted-corrected measure
-  w^(-1)nu_R=sum_tau m_lambda(tau)^2 delta_tau.
-It determines the zero ordinates and squared multiplicities wherever
-the completion-factor correction is known. Globally, w^(-1) grows
-like (1+|t|)^10, so this deweighting is only locally finite and
-does not yield a finite global measure without extra zero-density
-weights. This is a local exact reconstruction, not an assertion
-that the KINGS/HVR measures coincide with nu_R.
+BX-04.259 — DEVILS_COMPLETION_GAUGE_AND_PRIME_READOUT_COMPATIBILITY (!!)
+Suppose two nonzero entire order-at-most-one completions Xi_1,Xi_2
+have the same complete zero divisor. Then
+  Xi_1(s)=exp(a+bs)Xi_2(s)
+for constants a,b (with the same canonical product convention), so
+  Xi_1'/Xi_1=Xi_2'/Xi_2+b.
+If they are completed L-functions with different Euler factors,
+gamma factors, conductor normalizations or trivial-zero conventions,
+equality of nontrivial zero sets alone does not establish this
+hypothesis. A valid Riesz/HVR/KINGS comparison must first write
+each completed object as
+  Xi_i(s)=E_i(s) Gamma_i(s) L_i(s)
+with all finite exceptional factors explicit, compare complete
+divisors including trivial/archimedean zeros, and calculate the
+logarithmic derivative difference. The remaining entire gauge
+must be shown affine (or otherwise controlled under a stronger
+growth hypothesis) and its slope fixed by an anchor. This prevents
+the false inference that matching nontrivial zero ordinates
+automatically identifies the prime-side logarithmic derivative.
 
-BX-04.255 — DEVILS_COMMON_ZERO_DIVISOR_AS_INTERMEDIATE_OBJECT (!!)
-Let Xi be a fixed completed entire function with its zero divisor
-D_Xi=sum_rho m(rho)[rho]. Three existing representations are
-typed readouts of this same divisor:
-  (i) Riesz arithmetic transform: pole residues multiplied by
-      H_c(z)K_3(1/2+z), and under RH its positive boundary measure
-      records w(tau)m(1/2+i tau)^2;
-  (ii) HVR/QQRH: logarithmic-derivative moments and resolvent germs
-      encode the divisor through sums of reciprocal powers, subject
-      to the actual-moment/germ matching condition;
-  (iii) KINGS/AHVR: Gauss/trivial matrix-measure Mellin transform
-      encodes the prime-side logarithmic derivative, with its exact
-      prime-power correction and principal pole subtraction.
-The common intermediate object is D_Xi (or Xi'/Xi), not a
-single positive measure. The Riesz boundary measure is positive
-and quadratic in multiplicity; HVR is a positive moment measure
-only under its actual normalized-moment hypothesis; KINGS is a
-complex cross-channel matrix-measure entry and is not generally
-Herglotz. This typed common-divisor diagram is valid only after
-the completed function, Euler factors, archimedean factors,
-trivial zeros and normalization are matched exactly.
+BX-04.260 — DEVILS_CANONICAL_ZERO_READOUT_BUNDLE (!!)
+For each actual completed function Xi define the typed bundle
+  ZB(Xi)=(
+    Xi, D_Xi, b_Xi(s0), A_Xi(s0),
+    RieszData_Xi, HVRData_Xi, KINGSData_Xi
+  ),
+where:
+  D_Xi is the full zero divisor;
+  b_Xi(s0)=Xi'(s0)/Xi(s0) at a regular anchor s0;
+  A_Xi(s0) records the known completion/archimedean logarithmic
+       derivative normalization at that anchor;
+  RieszData stores its fixed-kernel arithmetic transform, multiplier,
+       pole residues and (when RH is assumed) positive boundary measure;
+  HVRData stores actual normalized complex moments, proposed positive
+       measure, germ matching and resolvent;
+  KINGSData stores the prime-side matrix measure, Gauss/trivial cross
+       channel, prime-power correction and principal-pole subtraction.
+The bundle is not a single scalar measure. It is a typed collection
+of readouts linked through the actual Xi and Xi'/Xi. Every component
+retains its own hypotheses and normalization.
 
-BX-04.256 — DEVILS_QQRH_ABSCISSA_DEFECT_CROSSWALK (!!)
-The Riesz source records the exact identity
-  Delta_lambda
-   =sigma_hol^+(lambda)=sigma_abs^+(lambda)
-   =lim_(a->infinity)(a/2)log Gamma_C(lambda;a),
-  Delta_lambda^2
-   =lim_(a->infinity)(a^2/2)(Gamma_B(lambda;a)-1).
-These are arithmetic Dirichlet-abscissa, QQRH/Cayley and
-HVR/Bernstein readouts of the same horizontal zero defect on the
-retained analytic realization. They do not prove Delta_lambda=0.
-The universal zero-line conclusion requires the corresponding
-defect to vanish for every datum. Under the retained realization,
-the single-channel arithmetic criterion and the QQRH/HVR defect
-limits are equivalent representations of that vanishing condition.
+BX-04.261 — DEVILS_READOUT_COMPATIBILITY_DIAGRAM (!!)
+For any proposed comparison of Riesz, HVR/QQRH and KINGS/AHVR
+readouts, require a commuting diagram:
+  source data_i -> Xi_i'/Xi_i -> canonical divisor-plus-gauge data
+             -> target readout_j.
+The source-to-log-derivative edge must explicitly account for:
+  (i) primitive Euler factors and omitted primes;
+  (ii) gamma/archimedean logarithmic derivatives;
+  (iii) principal poles and their residues;
+  (iv) trivial zeros and completion zeros;
+  (v) the affine Hadamard gauge b;
+  (vi) the selected character/Gauss normalization.
+If the corrected logarithmic derivatives agree, their Riesz pole
+data and zero divisors agree. Conversely, equality of complete
+divisors gives equality of logarithmic derivatives only after
+the affine gauge slope is matched. This is the exact compatibility
+criterion; equality of zero sets alone is insufficient.
 
-BX-04.257 — DEVILS_COMMON_ZERO_READOUT_COMPATIBILITY_CONTRACT (!)
-To identify Riesz, HVR/QQRH and KINGS/AHVR as readouts of one
-actual completed function, verify:
-  (a) identical completed Xi and dual/reflection convention;
-  (b) identical zero divisor including multiplicities;
-  (c) identical primitive Euler factors and omitted-prime corrections;
-  (d) identical gamma/archimedean logarithmic derivatives;
-  (e) identical principal-pole and trivial-zero subtractions;
-  (f) actual normalized HVR moments equal the moments of its
-      proposed positive measure;
-  (g) the KINGS Gauss/trivial cross-entry is compared as a complex
-      measure, not incorrectly treated as a positive Herglotz scalar.
-When these hold, all readouts factor through Xi'/Xi and D_Xi.
-Without them, the common-divisor diagram is a target compatibility
-contract, not an established identification.
+BX-04.262 — DEVILS_RIESZ_HVR_KINGS_INFORMATION_LOSS_TABLE (!)
+The readouts retain different information:
+  Riesz complex residues: signed/complex multiplicity information
+      after known completion correction; positive boundary measure
+      retains only weighted squared absolute values.
+  HVR actual moment sequence: retains complex germ coefficients
+      if all normalized moments are matched; a positive measure
+      alone is insufficient unless its moments equal those actual
+      complex moments.
+  KINGS cross-measure: retains the complex Gauss/trivial matrix
+      entry; taking its real part or treating it as positive loses
+      phase information.
+  QQRH defect limits: retain the scalar horizontal displacement
+      defect, not the complete divisor or multiplicities.
+Thus the minimal lossless common analytic datum is the corrected
+logarithmic derivative Xi'/Xi together with its anchor and the
+known completion factors. The positive measures and scalar defects
+are derived projections of that datum.
 
 NEW CROSS-INFERENCE
-The strongest common analytic hub is now the completed zero divisor,
-rather than a common scalar measure. Riesz supplies a positive,
-weighted square-multiplicity boundary measure; HVR/QQRH supplies
-resolvent and defect limits; KINGS/AHVR supplies a complex
-prime-side Mellin cross-measure. Their natural meeting point is
-the logarithmic derivative Xi'/Xi and its divisor. This prevents
-the false merger of positive diagonal spectral measures with
-complex arithmetic cross-measures while preserving a genuine
-cross-branch reconstruction target.
+The common zero-divisor proposal is refined: the true lossless
+junction is not the bare divisor and not a universal positive
+measure. It is the completed logarithmic derivative with its
+Hadamard affine gauge fixed. The zero divisor determines its
+principal parts; the anchor fixes the residual entire slope.
+Riesz, HVR, KINGS and QQRH then become distinct, typed readout
+functors from this canonical analytic object. This is a stronger
+and more precise unification than equating their measures.
 
 OPEN BOUNDARIES
-1. Match the actual completed functions and all correction factors
-   across the Riesz, HVR/QQRH and KINGS/AHVR packages.
-2. Prove actual HVR normalized-moment/germ equality for the
-   completed function under study; it remains a substantive
-   RH-equivalent condition in the cited source.
+1. For the actual Riesz, HVR/QQRH and KINGS completions, verify
+   complete-divisor equality or calculate the corrected
+   logarithmic-derivative difference, including the affine gauge.
+2. Establish actual HVR normalized-moment/germ matching.
 3. Prove the selected KINGS Gauss/trivial 5/4 tail or direct
-   local-L2 receiver estimate.
+   critical local-L2 receiver bound.
 4. Identify that selected cross-channel with the frozen OZI
    second-order receiver and its grading.
 5. GGH noncommutative response intertwiner remains open.
@@ -10118,10 +10127,10 @@ WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
 WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
 WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
 
-ROUND 39 STATUS
-New BX: BX-04.253 through BX-04.257.
+ROUND 40 STATUS
+New BX: BX-04.258 through BX-04.262.
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. External source repositories read-only; only BKQRH
 B-Tier register updated.
-Cumulative register: 257 BX, WX count 3.
+Cumulative register: 262 BX, WX count 3.
 Remaining WX endpoints: 3
