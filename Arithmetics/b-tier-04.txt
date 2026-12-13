@@ -10814,3 +10814,157 @@ requires a further separation mechanism. No conclusion on the
 nonzero limiting density or on any of the three WX endpoints.
 No Lean execution, CI submission or formal evidence promotion.
 Remaining WX endpoints: 3
+
+ROUND 47 — 2026-12-13
+TARGET: DEVILS-UNIVERSE
+TOPIC: A 0, 1, +infinity test for a specified representation
+Dependencies: BX-04.137, BX-04.274, BX-04.278–279, BX-04.286–289.
+The target space, measured signal and mode of convergence must be
+fixed first. Zero means no measured action. One means nonzero
+realization of the specified target. Infinity means failure of
+that mathematical test. Missing evidence is a separate status.
+
+BX-04.291 — DEVILS_PROJECTED_RESOLVENT_TRICHOTOMY (!)
+Let P be the orthogonal projection onto a closed target subspace
+of a real or complex Hilbert space, and v the measured vector.
+Put w=Pv, e=(I-P)v, B=ww*, where ww* is the unnormalized rank-one
+operator x -> <x,w>w (inner product linear in the first variable).
+For epsilon>0 take the positive resolvent readout
+  R_epsilon(v,P)=<(B+epsilon I)^(-1)v,v>
+     =||w||^2/(||w||^2+epsilon)+||e||^2/epsilon.
+Indeed B acts by ||w||^2 on w and vanishes on e. This includes
+w=0. The associated positive scalar spectral measure for v is
+  nu=||w||^2 delta_(||w||^2) + ||e||^2 delta_0.
+Thus R_epsilon is the Stieltjes integral int dnu(x)/(x+epsilon).
+Its limit as epsilon decreases to zero is
+  0          iff v=0,
+  1          iff v is nonzero and in ran P,
+  +infinity  iff v is outside ran P.
+The same scalar equals min ||c||^2 subject to v=c w, taking the
+infimum of an empty feasible set to be infinity. For v=w=0 choose
+c=0. In particular it is invariant under a common unitary change
+of coordinates and under rescaling v by any nonzero scalar in
+the limit. Normalizing w before forming B would destroy the unit
+value. The zero spectral mass equals the squared projection error:
+  lim_(epsilon down to 0) epsilon R_epsilon(v,P) = ||e||^2.
+
+BX-04.292 — DEVILS_SIGNED_FREQUENCY_TRICHOTOMY_AND_OSCILLATION (!!)
+For ordered roots r <= s of BX-04.279 choose the signed signal
+  a_m=d_s(m)-d_r(m),  d_r(m)=m H_mu_r(0,m)/log_2 m,  m>=2.
+Use two independent cutoffs m,n and v_(m,n)=(a_m,a_n)/sqrt(2).
+The target subspace is the diagonal {(c,c)}. P averages the two
+coordinates. Write b=(a_m+a_n)/2 and d=(a_m-a_n)/2. Then
+  R_epsilon(v_(m,n),P)=b^2/(b^2+epsilon)+d^2/epsilon.
+Define
+  L_epsilon=lim_(N to infinity) sup_(m,n>=N) R_epsilon(v_(m,n),P),
+  T_(s,r)=lim_(epsilon down to 0) L_epsilon.
+The first limit is decreasing in N, finite for each epsilon
+because a_m is bounded. The second exists by monotonicity.
+Let W=limsup a_m - liminf a_m. The supremum of |a_m-a_n|
+on a tail equals its diameter, decreasing to W. Since the first
+summand lies in [0,1],
+  W^2/(4 epsilon) <= L_epsilon <= 1+W^2/(4 epsilon),
+  lim_(epsilon down to 0) 4 epsilon L_epsilon = W^2.
+If W>0 this forces infinity. If W=0, a_m converges to a number a.
+At fixed epsilon continuity gives L_epsilon=a^2/(a^2+epsilon).
+By BX-04.278–279, a equals the ordinary signed density limit
+omega_(s,r) and is nonnegative for the chosen orientation. Hence
+  T_(s,r)=0          iff omega_(s,r) exists and equals zero,
+  T_(s,r)=1          iff omega_(s,r) exists and is strictly positive,
+  T_(s,r)=+infinity  iff the signed density limit fails to exist.
+Reversing the orientation gives the same test for nonvanishing.
+Order of limits matters. With a_m=1/m the correct answer is zero,
+whereas taking epsilon to zero on each unequal pair first gives
+infinity. The example is a test sequence, not a prime-fibre claim.
+The order-O(1/log m) discrepancy in BX-04.278 tends uniformly to
+zero on tails, so raw count differences give the same result.
+Neither a finite reversal nor an unresolved limit implies infinity.
+
+BX-04.293 — DEVILS_ALL_ROOT_ACTION_TEST (!)
+List all distinct forward pairs (r_j,s_j), j>=1, by increasing
+maximum prime label and then lexicographically within each finite
+group. In ell^2 let v_m have coordinates
+  2^(-j/2) [d_(s_j)(m)-d_(r_j)(m)].
+Apply the two-cutoff test of BX-04.292 with v_(m,n)=(v_m,v_n)/sqrt(2)
+and diagonal projection on ell^2 direct sum ell^2. The two summands
+become the same formula with squared norms of the half-sum and
+half-difference. The tail diameter tends to zero iff the vector
+sequence is Cauchy. Completeness gives a norm limit in that case.
+Coordinate convergence follows from norm convergence. Conversely
+the bound of BX-04.278 is uniform in the root, and the geometric
+weights make the squared tail uniformly small. Convergence in all
+coordinates therefore implies norm convergence.
+The resulting single number is zero if all pair frequencies exist
+and vanish, one if all exist and at least one is nonzero, and
+infinity if even one pair lacks a limit. For the middle case
+the limiting squared norm is sum_j 2^(-j) omega_(s_j,r_j)^2.
+This fixes the quantifier for a nontrivial whole action. Strict
+positivity for every pair would be a different requirement.
+
+BX-04.294 — DEVILS_CYCLIC_STATE_IDENTIFICATION_TEST (!)
+For two cyclic pairs of commuting positive contractions (X_i,Y_i)
+with cyclic vectors v_i, fix the unnormalized mixed moments
+  M_i(j,k)=<X_i^j Y_i^k v_i,v_i>,  j,k>=0.
+The vectors m_i=(2^(-(j+k+2)/2) M_i(j,k))_(j,k) are in ell^2
+since each moment has modulus <=||v_i||^2. Use BX-04.291 with
+v=(m_1,m_2)/sqrt(2) and the diagonal projection. Here the exact
+zero-mass coefficient of the scalar resolvent measure is
+  (1/4) sum_(j,k>=0) 2^(-(j+k+2)) |M_1(j,k)-M_2(j,k)|^2.
+The test gives zero iff both cyclic vectors vanish, by the (0,0)
+moment. It gives one iff the cyclic data are nonzero and a unitary
+carries one vector and both operators to the other. Indeed every
+weight is positive, so vanishing of the coefficient means equality
+of every mixed moment. Apply the polynomial Gram isometry in
+BX-04.274 with equal vector norms. Otherwise the value is infinity.
+For normalized states zero cannot occur. For example two copies
+of the same nonzero cyclic realization give one. The normalized
+GolPhi measure of BX-04.275 and any normalized prime-root measure
+give infinity for direct coordinate identification: the former
+has first X moment 1, the latter strictly less than 1 owing to
+positive mass at every depth n>=1. This does not obstruct the
+separate changes of variables or compressions of BX-04.276–277.
+No assertion is made for unspecified state or observable maps.
+
+BX-04.295 — DEVILS_UNIFORM_GRAM_REPRESENTATION_TEST (!)
+For the uniform stability target of Round 46, let G be a positive
+semidefinite kernel on a nonempty index set and G_F its nonempty
+finite principal matrices. Set
+  C(G)=sup_(F,epsilon>0) ||G_F|| ||(G_F+epsilon I)^(-1)||,
+  R(G)=lim_(k to infinity) C(G)^(1/k),
+with infinity to every strictly positive power equal to infinity.
+Each factor product is the norm on finite Hilbert-Schmidt matrices
+of A -> G_F A (G_F+epsilon I)^(-1), since the units in an eigenbasis
+have factors lambda_i/(lambda_j+epsilon). The supremum is taken
+BEFORE the root. This detects unbounded conditioning of sections.
+
+If G=0 then C=0. Otherwise fix a positive diagonal entry g (one
+exists by the two-point Cauchy-Schwarz bound). If C<infinity, append
+this index to any section. On the enlarged section the extremes
+straddle g, and sending epsilon to zero shows the smallest eigenvalue
+is at least g/C and the largest at most Cg. Restrict back to the
+original section. Conversely uniform bounds 0<c I<=G_F<=M I give
+C<=M/c. Thus R(G)=0 exactly for zero Gram, R(G)=1 exactly for
+uniformly stable nonzero Gram, R(G)=infinity otherwise.
+
+Actual evaluations from BX-04.287 and BX-04.289:
+  R(0)=0.
+  R(K_log on one prime-root chain)=1.
+  R(K_log on all roots at depth zero)=infinity.
+  R(K_log times exp(-eta |p_i-p_j|) on all odd primes)=1 for eta>0.
+A unit-diagonal kernel cannot be zero. This last test concerns
+uniform realization of the Gram family. A zero horizontal generator
+and a zero Gram operator have different meanings. The Gram verdicts
+do not decide any open signed-frequency limit.
+
+ACTIVE WX REGISTER — UNCHANGED
+WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
+WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
+WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
+
+ROUND 47 STATUS
+New paper entries BX-04.291 through BX-04.295. No new CX.
+The resolvent trichotomy gives exact tests for the specified targets.
+It does not evaluate unknown arithmetic limits, construct a GGH map,
+or prove the full naturality required by WX-04.03.
+No Lean execution, CI submission or formal evidence promotion.
+Remaining WX endpoints: 3
