@@ -9998,84 +9998,40 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 26 — 2026-12-13
+ROUND 27 — 2026-12-13
 TARGET: DEVILS-UNIVERSE
-MODE: FINITE PHASE-GRAM RECEIVER / OZI-UPS FACING
+MODE: GRAM CONVENTION AUDIT
 
-BX-04.202 — DEVILS_FINITE_PHASE_GRAM_APPROXIMATION (!!)
-Let lambda_1,...,lambda_m be any finite real frequency list and
-let xi_epsilon be the unit localization state from BX-04.201.
-Define
-  G_raw(i,j)=exp(i(lambda_i-lambda_j)),
-  G_epsilon(i,j)
-    =<U(lambda_i)xi_epsilon,U(lambda_j)xi_epsilon>
-    =A_epsilon(lambda_i-lambda_j),
-with the inner product linear in the first variable.
-Then both matrices are positive semidefinite Gram matrices and
-  |G_epsilon(i,j)-G_raw(i,j)|
-       <= epsilon |lambda_i-lambda_j|.
-If Lambda=max_i |lambda_i|, then
-  max_ij |G_epsilon(i,j)-G_raw(i,j)|<=2 epsilon Lambda,
-and the operator norm bound is
-  ||G_epsilon-G_raw||_op<=2m epsilon Lambda.
-Consequently, for every coefficient vector c in C^m,
-  |c^*(G_epsilon-G_raw)c|
-      <=2m epsilon Lambda ||c||_2^2.
-For any prescribed finite packet and tolerance delta>0, choosing
-  epsilon<=delta/(2m Lambda)
-(with the zero-frequency case trivial) makes the entire Gram
-receiver accurate to delta in operator norm.
-This gives a rigorous finite-dimensional receiver approximation
-for OZI/FDSP2 phase packets. It is not uniform over unbounded
-frequency families unless epsilon is chosen using their maximum
-frequency and packet size.
-
-BX-04.203 — DEVILS_WEIGHTED_PHASE_RECEIVER_APPROXIMATION (!)
-Let weights w_i>=0 and define the weighted feature map
-  T_raw c=sum_i c_i sqrt(w_i) exp(i lambda_i) in C,
-and its localized Mellin counterpart in L2(sigma_k),
-  T_epsilon c=sum_i c_i sqrt(w_i) U(lambda_i)xi_epsilon.
+CORRECTION TO BX-04.203 — SYNTHESIS COEFFICIENT CONVENTION
+The inner product throughout this carrier is linear in its first
+argument. With G_ij=<v_i,v_j>, the standard positive quadratic
+form is c^*Gc=sum_ij conj(c_i)G_ij c_j.
+The synthesis map whose norm equals this form is
+  T c = sum_i conj(c_i) sqrt(w_i) v_i,
+not sum_i c_i sqrt(w_i) v_i.
+Equivalently, if one insists on T c=sum_i c_i sqrt(w_i)v_i,
+then ||Tc||^2=c^T G conjugate(c).
+Thus BX-04.203 is corrected by defining
+  T_raw c=sum_i conj(c_i)sqrt(w_i)exp(i lambda_i),
+  T_epsilon c=sum_i conj(c_i)sqrt(w_i)U(lambda_i)xi_epsilon.
 Then
   ||T_epsilon c||^2=c^*G_epsilon^w c,
-  ||T_raw c||^2=c^*G_raw^w c,
-where G^w is the diagonally weighted Gram. If W=max_i w_i,
-then
+  ||T_raw c||^2=c^*G_raw^w c.
+The entrywise and operator-norm estimates are unchanged.
+
+BX-04.204 — DEVILS_WEIGHTED_RECEIVER_CONVENTION_AUDIT (!)
+The weighted Gram approximation is now fully convention-consistent:
+  G^w_ij=sqrt(w_i w_j)<v_i,v_j>.
+It is positive semidefinite and its synthesis map uses conjugated
+coefficient coordinates as above. The estimate
   ||G_epsilon^w-G_raw^w||_op
-     <=2m epsilon Lambda W.
-Thus every fixed finite weighted OZI/UPSF receiver can be
-approximated by the localized Mellin orbit with explicit error.
-This is the finite-packet bridge only. Passing to infinite prime
-packets requires uniform summability/tail bounds in the packet
-weights and frequency-dependent localization errors.
+     <=2m epsilon Lambda W
+remains valid for 0<=w_i<=W.
+This correction changes no underlying construction or bound.
 
-NEW CROSS-INFERENCE
-The FDSP2 phase receiver is now connected to the GP/Mellin orbit
-through a two-step exact/quantitative construction:
-  multiplicative FDSP2 time cocycle
-    -> common unitary orbit U(lambda)
-    -> localized matrix coefficients
-    -> finite raw phase Gram approximation.
-The construction identifies the raw phase receiver at any fixed
-finite packet resolution. The remaining OZI_UPSF problem is now
-a uniform limit problem: choose localization widths and prove
-the weighted infinite-packet tails uniformly, while preserving
-the frozen master operator's exact normalization and projections.
-
-OPEN BOUNDARIES
-1. Uniform epsilon choice for cofinal/unbounded FDSP2 frequencies.
-2. Infinite-packet weighted tail control needed for OZI_UPSF.
-3. Exact equality with the frozen OZI_UPSF master analysis operator.
-4. Arithmetic reduced Wronskian versus spectral Wronskian.
-5. GGH noncommutative response intertwiner.
-
-ACTIVE WX REGISTER — UNCHANGED
-WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
-WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
-WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-
-ROUND 26 STATUS
-New BX: BX-04.202 through BX-04.203.
+ROUND 27 STATUS
+New BX: BX-04.204 (convention-audit correction).
 No CX added or promoted. No Lean execution, CI submission or evidence
 promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 203 BX, WX count 3.
+Cumulative register: 204 BX, WX count 3.
 Remaining WX endpoints: 3
