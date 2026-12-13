@@ -9998,120 +9998,18 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 32 — 2026-12-13
-TARGET: DEVILS-UNIVERSE
-MODE: DYADIC PRIME-POWER ATOMS / OZI MIXED-RECEIVER COMPARISON
-
-BX-04.219 — DEVILS_DYADIC_ATOM_BLOCK_FORMULA (!!)
-For the KINGS cross-measure
-  nu_(q,a,L)=sum_(n>=1) Lambda(n)f_(q,a,L)(n)n^(-3)
-                      delta_(n^(-2)),
-with centered measure nu^0=nu-(r/2)dt, the dyadic interval
-  I_j=(2^(-2(j+1)),2^(-2j)]
-corresponds exactly to integers
-  2^j <= n < 2^(j+1)
-(up to the endpoint convention, which is fixed by the half-open
-interval). Therefore
+ROUND 32 CORRECTION — CONTINUOUS CENTERING IS NOT A DISCRETE r-WEIGHT
+BX-04.220 must be read with the following exact centered-block
+formula:
   nu^0(I_j)
-   =sum_(2^j<=n<2^(j+1))
-       Lambda(n)f_(q,a,L)(n)n^(-3)
-      -(r/2)(2^(-2j)-2^(-2(j+1)))
-   =sum_block Lambda(n)f(n)n^(-3)
-      -(3r/8)2^(-2j).
-The dyadic shell vector from BX-04.216 is thus explicitly
-  c_j=2^((5/2-3eta)j)
-      [sum_(2^j<=n<2^(j+1))Lambda(n)f(n)n^(-3)
-        -(3r/8)2^(-2j)].
-This is a weighted block sequence of the actual von Mangoldt
-polynomial phase coefficients, not an abstract measure coordinate.
-Its ell2 bound follows from the centered 5/4 cumulative-tail
-hypothesis as in BX-04.216. The formula makes the arithmetic
-content of each candidate shell explicit.
-
-BX-04.220 — DEVILS_BLOCK_TO_ADDITIVE_FOURIER_FACTORISATION (!!)
-For fixed rational conductor q and each dyadic integer block
-B_j={n:2^j<=n<2^(j+1)}, the phase
-  f_(q,a,L)(n)=phi(L)1_(n==1 mod L)e_q(aQ_k(n))
-has the exact additive Fourier expansion
-  f(n)=sum_(b mod q)fhat(b)e_q(bn)
-on integers coprime to q, with f extended by zero on nonunits
-and the progression projector included in f. Hence the centered
-block sum in BX-04.219 factors exactly as
-  sum_(n in B_j) [Lambda(n)f(n)-r]n^(-3)
-   =sum_(b mod q) fhat(b)
-       sum_(n in B_j)Lambda(n)e_q(bn)n^(-3)
-     -r sum_(n in B_j)n^(-3),
-with the appropriate conjugation convention fixed by the
-definition of fhat. For the progression modulus L, the character
-projection can alternatively be left explicit:
-  1_(n==1 mod L)=phi(L)^(-1)
-       sum_(chi mod L)chi(n)
-on units, producing additive-multiplicative mixed sums.
-This is an exact finite decomposition of each dyadic Mellin shell
-into additive Fourier prime-power blocks. It supplies a concrete
-interface to OZI Fourier frequencies, but the OZI receiver uses
-centered prime samples and shifted Lambda(p+h), so an additional
-prime-only extraction and source map is still required.
-
-BX-04.221 — DEVILS_OZI_MIXED_RECEIVER_NONIDENTIFICATION_AND_BRIDGE (!!)
-The native OZI dossier supplies the exact mixed receiver
-  C_(X,H,L)=N_(X,L)^(-1/2)
-     sum_(h=1)^H sum_(p in P_(X,L))
-       (chi_p-m_(X,L))Lambda(p+h),
-and its fixed-H,L decorrelation
-  |C_(X,H,L)|/||y_(X,H)||=O_(H,L)(1/log X).
-The DEVILS centered Mellin dyadic block instead contains
-  sum_(n in [2^j,2^(j+1))}
-     [Lambda(n)f_(q,a,L)(n)-r]n^(-3).
-These are not equal: the first is a shifted prime-window correlation;
-the second is a centered von Mangoldt coefficient block with a
-polynomial additive phase and n^(-3) weight. Their exact common
-feature is a Fourier/Gram pairing, not equality of coefficient
-sequences. A valid intertwiner must specify a map from the weighted
-block vector to the OZI window vector, including:
-  (i) n=p^r prime-power separation;
-  (ii) progression p==1 mod L;
-  (iii) shift h and window H;
-  (iv) additive divisor shells q|M_X;
-  (v) the factor n^(-3) and principal pole subtraction;
-  (vi) NEG multiplier g_k where applicable.
-The fixed-window OZI decorrelation cannot be substituted for the
-centered KINGS Mellin tail estimate. It is an auxiliary edge,
-potentially useful after a source map is constructed.
-
-NEW CROSS-INFERENCE
-The candidate H_2 vector now has explicit dyadic von Mangoldt
-block coordinates, and each block has an exact additive Fourier
-decomposition. The remaining OZI task is no longer "find a
-Ramanujan expansion" in general. It is the specific comparison
-between:
-  weighted dyadic additive-frequency blocks of Lambda(n)f(n)n^-3
-and
-  the frozen shifted-window Ramanujan receiver C_(X,H,L).
-The source dossiers confirm that the latter's fixed-window
-decorrelation is unconditional, but it does not yet control the
-former's critical Mellin boundary behavior.
-
-OPEN BOUNDARIES
-1. Construct the exact block-to-window map preserving n^-3,
-   prime-power correction and pole subtraction.
-2. Recover the native S_X, W_(X,H), R_(X,H,T) definitions and
-   their action on the mapped block vector.
-3. Prove the selected critical receiver L2 bound.
-4. Preserve NEG/KINGS phase normalization.
-5. GGH noncommutative intertwiner remains open.
-
-ACTIVE WX REGISTER — UNCHANGED
-WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
-WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
-WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-The block-to-window map is a sub-obligation of WX-04.03.
-No new WX added.
-
-ROUND 32 STATUS
-New BX: BX-04.219 through BX-04.221.
-No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. External source dossiers read-only; only BKQRH B-Tier
-register updated.
-Cumulative register: 221 BX, WX count 3.
-Remaining WX endpoints: 3
+    =sum_(n in B_j)Lambda(n)f(n)n^(-3)
+       -(3r/8)2^(-2j).
+The additive Fourier decomposition applies to the first sum:
+  sum_(n in B_j)Lambda(n)f(n)n^(-3)
+    =sum_(b mod q)fhat(b)
+       sum_(n in B_j)Lambda(n)e_q(bn)n^(-3),
+with fhat formed from the complete progression-supported function
+on Z/qZ. The continuous principal subtraction remains the separate
+term (3r/8)2^(-2j); it is not equal to r times the discrete
+sum of n^(-3). This correction preserves the exact measure identity
+and the additive Fourier factorization.
