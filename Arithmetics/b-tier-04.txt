@@ -9998,162 +9998,20 @@ Gram representations only after explicit representation maps
 are constructed. It does not derive BKQRH, AHVRPNT, RH or
 universal odd-zeta irrationality merely by unification.
 
-ROUND 30 — 2026-12-13
-TARGET: DEVILS-UNIVERSE
-MODE: EXACT DIVISOR-SHELL / GAUSS TRANSFORM / RATIONAL-APPROXIMATION AUDIT
-
-CORRECTION — FINITE FOURIER MAP IS EXACT; LOCALIZED GP MAP IS A DIFFERENT APPROXIMATION
-The finite additive-to-multiplicative Gauss transform in the
-STRONG_KGRH source is already exact. For finite rational phase
-a/q, no spectral localization is needed to move between additive
-Fourier coordinates and multiplicative character coordinates.
-The GP localization construction is useful for approximating raw
-irrational phases by Mellin-orbit matrix coefficients, but it does
-not replace the exact finite Fourier transform and should not be
-inserted into the OZI shell map without an explicit intertwiner.
-
-BX-04.211 — DEVILS_DIVISOR_SHELL_FOURIER_DECOMPOSITION (!!)
-For q>=2 and f:G_q=(Z/qZ)^*->C, extend f by zero to Z/qZ.
-Define
-  fhat(b)=q^(-1)sum_(u mod q)f(u)e_q(-bu).
-Then
-  sum_(b mod q)|fhat(b)|^2
-     =q^(-1)sum_u|f(u)|^2.
-Every b mod q has unique reduced denominator
-  d=q/gcd(b,q),
-and can be written b=(q/d)b' with b' in (Z/dZ)^* for d>1;
-b=0 is the d=1 shell. Thus the additive Fourier coefficient
-space decomposes orthogonally as
-  C^(Z/qZ)= direct_sum_(d|q) C^*((Z/dZ)^*)
-with the d=1 shell one-dimensional, under the canonical
-frequency-coordinate permutation. For f supported on G_q with
-|f|=1, the normalized vector
-  F_q=sqrt(q/phi(q)) fhat
-has norm one. The divisor-shell blocks F_(q,d) satisfy
-  sum_(d|q)||F_(q,d)||^2=1.
-This is the exact finite shell decomposition required before
-embedding into the factorial Ramanujan coordinates.
-
-BX-04.212 — DEVILS_EXACT_GAUSS_TRANSFORM_AS_SCALED_UNITARY (!!)
-Let b_chi=phi(q)^(-1)sum_(u in G_q)f(u)conj(chi(u)) be the
-multiplicative Fourier coefficients. Then ||b||_2=1 and
-  b_chi=phi(q)^(-1)sum_(b mod q)
-      fhat(b) tau(conj(chi),b).
-Define A_q from the normalized additive vector F_q to b by
-  (A_q F_q)_chi
-    =sqrt(q/phi(q))*phi(q)^(-1)
-       sum_b fhat(b)tau(conj(chi),b).
-Then A_q F_q=b and ||A_q F_q||=||F_q||=1.
-On the subspace of additive Fourier vectors arising from
-functions supported on G_q, A_q is a unitary coordinate change
-between two phi(q)-dimensional realizations of l2(G_q).
-It preserves the full finite Gram of any family of rational
-phase functions f_(q,a), including cross-a correlations.
-The formula includes nonunit additive frequencies and all divisor
-shells. This is an exact finite-dimensional isometry, with no
-spectral localization or limiting argument.
-
-BX-04.213 — DEVILS_OZI_FACTORIAL_SHELL_CONTRACTION (!!)
-Let M_X=(X+1)! and q|M_X. For the centered prime signal
-  z_X(p)=N^(-1/2)(chi_p-m_X),
-define the OZI shell coordinates
-  Rtilde_X(d,b')
-   =N^(-1/2)sum_(p<=X,p==1 mod L)
-       (chi_p-m_X)e_d(-b'p).
-For a rational phase f_(q,a), its prime contraction is exactly
-  <z_X,conj(f_(q,a))>
-    =sum_(d|q)sum_(b' in (Z/dZ)^*}
-        conj(fhat((q/d)b')) Rtilde_X(d,b'),
-with the d=1 term interpreted as the constant frequency.
-This is the divisor-shell form of the exact additive Fourier
-contraction in the source. It identifies the finite rational
-KINGS phase receiver with a linear functional on the OZI
-Ramanujan shell vector. The map is exact at each finite X,q,a
-provided q|M_X and the same progression, centering and N
-normalizations are used.
-This is the precise finite source-coordinate map into the
-OZI shell coordinates. It does not yet identify the shell vector
-with the output R_(X,H,T)W_(H,T)c of the frozen second-order
-operator; that requires the native definition of W and R.
-
-BX-04.214 — DEVILS_RATIONAL_APPROXIMATION_WINDOW_AUDIT (!!)
-For alpha=zeta(2k+1), let a/q be a rational approximant. For
-fixed prime p and degree j,
-  |e(alpha Q_j(p))-e((a/q)Q_j(p))|
-     <=2*pi Q_j(p)|alpha-a/q|.
-For the finite set p<=P and j<=J, put
-  Q_max(P,J)=max_(p<=P,1<=j<=J)Q_j(p)
-              <=P^(3J) (P-1).
-Then the uniform finite-packet phase error is at most
-  2*pi Q_max(P,J)|alpha-a/q|.
-If a/q is a continued-fraction convergent, |alpha-a/q|<1/q^2,
-so the error is at most
-  2*pi P^(3J)(P-1)/q^2.
-This tends to zero if q/P^( (3J+1)/2 ) -> infinity.
-However, the OZI factorial-shell condition q| (X+1)! with prime
-packet cutoff P=X forces q<=X+1. If the packet simultaneously
-uses all primes p<=X and J>=1, the above sufficient error bound
-does not tend to zero from ordinary convergents: for J=1 it
-is at best order X^0 at q~X, and for J>1 it grows.
-Thus one cannot silently combine:
-  (i) full prime window p<=X;
-  (ii) q| (X+1)!;
-  (iii) uniform raw-phase replacement by a/q
-using only |alpha-a/q|<q^-2.
-A separate mechanism is required: shorter prime window P=o(q^(2/(3J+1))),
-stronger structured approximation, or a different shell embedding
-whose conductor q is not bounded by the prime cutoff. This is a
-real scale-compatibility obstruction, not a failure of the finite
-Fourier identity.
-
-BX-04.215 — DEVILS_FINITE_RATIONAL_RECEIVER_TO_MELLIN_RECEIVER (!)
-For each fixed finite prime/degree packet, the exact rational
-phase receiver in BX-04.213 and the GP Mellin orbit receiver
-in BX-04.201 are two representations of the same raw phase
-vector up to the explicit rational-approximation error
-  2*pi Q_max |alpha-a/q|
-and the Mellin localization error
-  epsilon Lambda.
-The total Gram/receiver error is bounded by the sum of the
-corresponding finite-dimensional operator-norm errors.
-This gives a finite-packet comparison diagram:
-  OZI divisor shells
-    <- exact finite additive Fourier transform
-  rational KINGS phase
-    -> rational approximation
-  irrational odd-zeta phase
-    -> GP Mellin localized orbit.
-No infinite-packet uniformity is asserted. The scale obstruction
-BX-04.214 must be resolved before taking a simultaneous prime-cutoff,
-conductor and degree limit.
-
-NEW SPIDER-WEB CONSEQUENCE
-We have now separated three maps that were previously conflated:
-  (A) exact finite additive Fourier <-> multiplicative Gauss transform;
-  (B) exact finite rational-phase <-> OZI divisor-shell contraction;
-  (C) approximate irrational-phase <-> GP Mellin localized orbit.
-Only the map from the OZI divisor-shell vector into the frozen
-second-order operator output R W c remains at the operator-source
-level. This is substantially narrower than the former request to
-identify all arithmetic phases with the master isometry at once.
-
-OPEN BOUNDARIES
-1. Inspect native W_(H,T), R_(X,H,T) and prove the divisor-shell
-   vector is exactly in the range of R W, with all weights.
-2. Resolve the q<=X+1 versus q>>X^(3J+1)/2 scale conflict for
-   growing prime windows.
-3. Prove the selected critical Mellin boundary L2 estimate.
-4. Preserve NEG multiplier g_k versus uncompressed KINGS phase.
-5. GGH noncommutative intertwiner remains open.
-
-ACTIVE WX REGISTER — UNCHANGED
-WX-04.01 ACTUAL_RESIDUE_OR_ZERO_ENCLOSURE.
-WX-04.02 DEVILS_GGH_ARITHMETIC_INTERTWINER.
-WX-04.03 DEVILS_FULL_TYPED_NATURALITY_AND_INTERTWINING.
-
-ROUND 30 STATUS
-New BX: BX-04.211 through BX-04.215.
-No CX added or promoted. No Lean execution, CI submission or evidence
-promotion. Only BKQRH B-Tier register updated.
-Cumulative register: 215 BX, WX count 3.
-Remaining WX endpoints: 3
+ROUND 30 CORRECTION — RATIONAL-APPROXIMATION SCALE EXPONENT
+The denominator obstruction BX-04.214 is sharpened and its
+overestimate corrected. Since
+  Q_j(p)=p^(3j-1)(p-1)<=p^(3j)<=P^(3J)
+for p<=P and j<=J, the correct sufficient phase-error bound is
+  2*pi P^(3J)/q^2
+for a continued-fraction convergent a/q.
+Thus it suffices that q/P^(3J/2)->infinity.
+The moving-conductor source chooses q prime and q| (X+1)!;
+for prime q this forces q<=X+1. If P=X and J>=1, the sufficient
+bound cannot tend to zero from this q^-2 estimate: at q~X it is
+of order X^(3J-2), which grows for every J>=1.
+For composite q, q|(X+1)! does NOT imply q<=X+1; the obstruction
+as stated applies to the source's prime-denominator sequence.
+Composite-conductor shell embeddings require a separate analysis
+of divisor structure and the rational approximation quality.
+The correct short-window condition is P=o(q^(2/(3J))).
