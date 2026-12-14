@@ -1,6 +1,6 @@
 CX_GR — FROZEN LITERATURE-ANCHORED EQUIVALENCE
 =========================================
-VERSION: 1.1
+VERSION: 1.2
 DATE: 2026-12-14
 BRANCH: main
 MODE: B-Tier
@@ -12,7 +12,7 @@ STATUS: User correction requests a literature-anchored linked equivalence.
         Conditional deductions paper-closed; both transport directions
         remain unproved; no new Lean work pass.
 
-CX-01 — GENERALIZED_RAMANUJAN_CONJECTURE (GRC)
+CX-01 — CX_GRC := GENERALIZED_RAMANUJAN_CONJECTURE (GRC)
 Freeze the classical literature formulation: for every number field K,
 every n >= 1, and every unitary cuspidal automorphic representation pi
 of GL_n(A_K), every local component pi_v is tempered. At each unramified
@@ -24,7 +24,7 @@ No enlargement to arbitrary matrices or arbitrary Satake data is made.
 GRC is not asserted as proved. Reference: P. Sarnak, Notes on the
 Generalized Ramanujan Conjectures (2005).
 
-CX-02 — RH_zeta
+CX-02 — CX_RH := RH_zeta
 Classical Riemann hypothesis. Required for the full BKQR critical-strip
 statement, not for the direct irrationality consequence of CX_GR and GRC.
 
@@ -78,6 +78,20 @@ irrationality equivalence is the canonical BKQR theorem.
 No further transport assumption is required for these conditional
 deductions. Neither GRC nor RH_zeta must be asserted to state them.
 Evidence: paper composition only; no new Lean execution.
+
+BX-04 — FROZEN LITERATURE-ANCHORED MASTER CHAIN
+In the standing context CX_GR, the user-designated master chain is
+  (CX_GRC and CX_RH) -> BKQRH -> AllOddIrrational,
+where CX_GRC and CX_RH are exactly the classical literature conjectures.
+The first arrow is obtained from the forward half of CX_GR and BX-02;
+the second is the canonical BKQR theorem (BX-02 and BX-01).
+Fully discharged statement:
+  CX_GR -> ((CX_GRC and CX_RH) -> (BKQRH and AllOddIrrational)).
+Also BKQRH -> AllOddIrrational independently of CX_GR.
+The master-chain notation does not discharge CX_GR or establish that
+the two literature conjectures alone imply BKQRH. CX_GR is a separate
+standing conjectural bridge, not a result of GRC or RH.
+Evidence: paper composition, no new Lean work pass.
 
 OPEN OUTSIDE THIS CONDITIONAL TARGET
 Proving either direction of CX_GR without admitting it remains open.
