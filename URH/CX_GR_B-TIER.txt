@@ -1,0 +1,88 @@
+CX_GR — FROZEN CONJECTURAL TRANSPORT EDGE
+=========================================
+VERSION: 1.0
+DATE: 2026-12-14
+BRANCH: main
+MODE: B-Tier
+TARGET: Explicit conditional chain from classical GRC and RH to BKQRH and
+        universal odd-zeta irrationality, with CX_GR admitted.
+STATUS: CX_GR frozen by user instruction; conditional deductions paper-closed.
+        The underlying transport is unproved; no new Lean work pass.
+
+CX-01 — GENERALIZED_RAMANUJAN_CONJECTURE (GRC)
+Freeze the classical literature formulation: for every number field K,
+every n >= 1, and every unitary cuspidal automorphic representation pi
+of GL_n(A_K), every local component pi_v is tempered. At each unramified
+finite place v, in unitary normalization, this implies
+  |alpha_(pi,v,j)| = 1 for 1 <= j <= n,
+where L_v(s,pi)=prod_j(1-alpha_(pi,v,j) q_v^(-s))^(-1).
+Only the unramified consequence is relevant to the proposed transport.
+No enlargement to arbitrary matrices or arbitrary Satake data is made.
+GRC is not asserted as proved. Reference: P. Sarnak, Notes on the
+Generalized Ramanujan Conjectures (2005).
+
+CX-02 — RH_zeta
+Classical Riemann hypothesis. Required for the full BKQR critical-strip
+statement, not for the direct irrationality consequence of CX_GR and GRC.
+
+AX-01 — CANONICAL BKQR DATA
+  rho = Res_(s=2) B(s)
+      = sum_{k>=1: zeta(2k+1) rational} (zeta(2k+1)-1).
+  0 <= rho < 1/16.
+  B(s)=(1/4-rho) zeta(s)+rho zeta(s-1).
+  RAM_BKQR := |1+4*rho|=1.
+Sources: ../README.md, ../PROOF.md, ../BKQRH_B-TIER.txt.
+Each exceptional summand is positive.
+
+CX_GR — EXACT ADMITTED EDGE (FROZEN)
+  CX_GR := GENERALIZED_RAMANUJAN_CONJECTURE -> RAM_BKQR.
+Equivalently:
+  GRC -> |1+4 Res_(s=2) B(s)|=1.
+This is the minimal implication being admitted. It is not a theorem of
+the literature, not GRC itself, not an automorphic realization, and not
+an assumption of BKQRH. It is an explicit hypothesis in subsequent
+conditional theorems; no new global Lean axiom declaration is authorized.
+The earlier proposed GL2 trace domination is a possible sufficient route
+to proving CX_GR, not a separately admitted premise.
+
+BX-01 — RESIDUE DECODER
+  RAM_BKQR iff rho=0
+because 1+4*rho >= 1.
+  rho=0 iff AllOddIrrational
+because every summand of the exceptional residue is positive.
+Dependencies: AX-01.
+Existing conditional native work evidence:
+  RH_RAMANUJAN_IFF_BKQRH_A-TIER.txt
+  RAMANUJAN_ALL_ODD_A-TIER.txt
+Those work passes use explicit CanonicalBKQRData / CanonicalBKQROddData
+theorem-input structures and do not establish the analytic inputs in Lean.
+
+BX-02 — BKQR EQUIVALENCE
+  (RH_zeta and RAM_BKQR) iff BKQRH.
+Dependencies: canonical BKQR equivalence and BX-01.
+Same previously recorded conditional native work pass; no promotion.
+
+BX-03 — CONDITIONAL COMPOSITION
+  CX_GR and GRC -> RAM_BKQR -> AllOddIrrational.
+  CX_GR and GRC and RH_zeta -> BKQRH and AllOddIrrational.
+Proof: apply CX_GR to GRC, then BX-01; combine RAM_BKQR with RH_zeta and
+apply BX-02. This needs no additional conjectural transport.
+Evidence: paper composition only; no new Lean execution.
+
+OPEN OUTSIDE THIS CONDITIONAL TARGET
+Proving CX_GR without admitting it remains open. In particular, no
+automorphic realization or trace domination is supplied. The independent
+selectedUniversal-to-BKQRH transport is unchanged. Odd-zeta transcendence
+and algebraic independence do not follow from the residue decoder for
+rationality; their strengthened encodings and transports remain separate.
+
+WORKFLOW AND EVIDENCE
+Provider reference observed: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+(as in the existing URH dossiers and current provider main observation).
+No new consumer pin adoption. No compile, CI submission, certification,
+database admission or binary publication. CX_GR is classified CX, not BX.
+The count concerns the conditional composition only, not a proof of CX_GR
+or the conjectures in its antecedent.
+
+Remaining WX endpoints: 0
+A-Tierability ready (conditional target only)
